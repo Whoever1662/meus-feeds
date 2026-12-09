@@ -643,6 +643,105 @@ def enriquecer(itens, cfg, estado, novos=frozenset(), primeira_vez=False):
     return {it.get("link") for it in itens}
 
 
+# ------------------------------------------------- checagem do conteudo
+
+# Formas de escrever a area de Fisica num edital. "Educacao fisica" e apagada
+# antes; "pessoa fisica" (CPF) nao casa com nenhuma destas.
+FISICA_RE = re.compile(
+    r"\b(?:em|de|da) fisica\b|\bfisica (?:geral|basica|experimental|teorica|aplicada|"
+    r"moderna|classica|computacional|estatistica|matematica|nuclear|medica|quantica|"
+    r"da materia|do estado solido|de materiais|ambiental|e astronomia)|\(fisica\)|"
+    r"[:\-\u2013/] ?fisica\b|\bfisica ?[\-\u2013:/(]|\bphysics\b")
+
+
+# Usos de "fisica" que nao sao a area de Fisica.
+FALSOS_FISICA_RE = re.compile(
+    r"\b(?:educacao|ed\.|pessoas?|atividades?|deficiencias?|integridade|aptidao|capacidade|"
+    r"estrutura|presenca|forma|geografia|midia|copia|via|avaliacao|condicao|saude|"
+    r"terapia|reabilitacao|seguranca|area|planta|localizacao) fisicas?\b")
+
+
+def _tem(texto, termos):
+    return any(t in texto for t in termos)
+
+
+def _avaliar_texto(texto, regra):
+    """Devolve (ok, destaque, trecho). Com "licenciatura", a mencao a Fisica so
+    vale se o trecho em volta (300 caracteres) citar licenciatura ou nao exigir
+    bacharelado, a mesma regra do antigo feed do DOU."""
+    orig, norm = preparar(texto or "")
+    norm = FALSOS_FISICA_RE.sub(lambda m: " " * len(m.group(0)), norm)
+    t = re.sub(r"\s+", " ", norm)
+    trecho, ok = "", False
+    if regra.get("fisica"):
+        for m in FISICA_RE.finditer(norm):
+            janela = norm[max(0, m.start() - 300): m.end() + 300]
+            if regra.get("licenciatura") and "licenciatura" not in janela and "bachar" in janela:
+                continue
+            ok = True
+            ini, fim = max(0, m.start() - 160), m.end() + 160
+            trecho = "..." + re.sub(r"\s+", " ", orig[ini:fim]).strip() + "..."
+            break
+    if not ok and _tem(t, [sem_acento(x) for x in regra.get("termos", [])]):
+        ok = True
+    destaque = _tem(t, [sem_acento(x) for x in regra.get("destacar", [])])
+    return ok, destaque, trecho
+
+
+def _checar_link(item, regra):
+    """Abre a pagina (e, se ela nao bastar, os PDFs) e diz se o item interessa."""
+    fonte = reunir(item["link"])
+    ok, destaque, trecho = _avaliar_texto(item.get("titulo", "") + "\n" + fonte["pagina"], regra)
+    if (not ok or not destaque) and fonte["pdfs_citados"] and not fonte["pdf"]:
+        ler_pdfs(fonte)
+    if fonte["pdf"]:
+        ok2, dest2, trecho2 = _avaliar_texto(fonte["pdf"], regra)
+        if ok2 and not ok:
+            trecho = trecho2
+        ok, destaque = ok or ok2, destaque or dest2
+    return {"ok": ok, "destaque": destaque, "trecho": trecho, "quando": time.time()}
+
+
+def verificar_conteudo(itens, cfg, estado):
+    """Mantem so os itens cujo conteudo (pagina + PDFs) bate com a regra do feed.
+
+    Cada link e aberto uma unica vez; o resultado fica guardado. Itens que
+    casam com "destacar" ganham uma estrela no titulo.
+    """
+    regra = cfg["verificar_conteudo"]
+    cache = estado.setdefault("_conteudo", {})
+    faltam = [it for it in itens if it["link"] not in cache]
+    if faltam:
+        from concurrent.futures import ThreadPoolExecutor
+
+        def seguro(it):
+            try:
+                return _checar_link(it, regra)
+            except Exception as exc:
+                print(f"[CONTEUDO] não consegui abrir {it['link']}: {exc}")
+                return None     # tenta de novo na proxima execucao
+        with ThreadPoolExecutor(max_workers=EM_PARALELO) as pool:
+            for it, res in zip(faltam, pool.map(seguro, faltam)):
+                if res is not None:
+                    cache[it["link"]] = res
+    mantidos = []
+    for it in itens:
+        res = cache.get(it["link"])
+        if not res or not res["ok"]:
+            continue
+        if res.get("trecho") and regra.get("mostrar_trecho"):
+            it["descricao"] = f"Trecho sobre Física: {res['trecho']}"
+        if res.get("destaque") and regra.get("prefixo_destaque"):
+            it["titulo"] = regra["prefixo_destaque"] + it["titulo"]
+        mantidos.append(it)
+    print(f"[CONTEUDO] {cfg['nome']}: {len(mantidos)} de {len(itens)} itens passaram "
+          f"({len(faltam)} abertos agora)")
+    limite = time.time() - 180 * 86400
+    for link in [k for k, v in cache.items() if v.get("quando", 0) < limite]:
+        del cache[link]
+    return mantidos
+
+
 def _resumir_seguro(item):
     try:
         return resumir_link(item)

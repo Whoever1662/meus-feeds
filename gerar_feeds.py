@@ -273,8 +273,8 @@ def montar_rss(cfg, itens, estado_feed):
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<rss version="2.0"><channel>',
         f"<title>{escape(cfg['nome'])}</title>",
-        f"<link>{escape(cfg['url'])}</link>",
-        f"<description>{escape(cfg.get('descricao_feed', 'Feed gerado de ' + cfg['url']))}</description>",
+        f"<link>{escape(endereco_principal(cfg))}</link>",
+        f"<description>{escape(cfg.get('descricao_feed', 'Feed gerado de ' + endereco_principal(cfg)))}</description>",
         f"<lastBuildDate>{email.utils.formatdate(agora, usegmt=True)}</lastBuildDate>",
     ]
     for quando, guid, it in entradas:
@@ -365,13 +365,13 @@ def registrar_saude(cfg, slug, problema, saude, avisos, novos_alertas):
             msg = (f"{cfg['nome']}: {FALHAS_PARA_ALERTA} execuções seguidas sem dados; "
                    f"{problema}.")
             avisos.append({"quando": agora, "titulo": f"Problema: {cfg['nome']}",
-                           "descricao": msg + f" Página: {cfg['url']}", "link": cfg["url"]})
+                           "descricao": msg + f" Página: {endereco_principal(cfg)}", "link": endereco_principal(cfg)})
             novos_alertas.append(msg)
     else:
         if falhas >= FALHAS_PARA_ALERTA:
             avisos.append({"quando": agora, "titulo": f"Voltou a funcionar: {cfg['nome']}",
                            "descricao": f"{cfg['nome']} voltou a trazer dados normalmente.",
-                           "link": cfg["url"]})
+                           "link": endereco_principal(cfg)})
         saude[slug] = 0
 
 
@@ -814,6 +814,13 @@ def processar_dou(cfg, estado):
 MAX_ITENS_COMBINADO = 120   # teto de itens de um feed que junta varias paginas
 
 
+def endereco_principal(cfg):
+    if cfg.get("url"):
+        return cfg["url"]
+    primeira = como_lista(cfg.get("urls"))[0]
+    return primeira["url"] if isinstance(primeira, dict) else primeira
+
+
 def ler_paginas(cfg):
     """Le a pagina do feed ou, com "urls", varias paginas, e junta os itens.
 
@@ -824,13 +831,22 @@ def ler_paginas(cfg):
     """
     urls = como_lista(cfg.get("urls")) or [cfg["url"]]
     listas, brutos, falhas = [], 0, []
-    for url in urls:
-        sub = dict(cfg, url=url)
+    for entrada in urls:
+        # Cada pagina pode ser so o endereco ou um bloco com "url", "rotulo"
+        # (vai no inicio do titulo, ex.: [UFC]) e ajustes proprios (item, contem...).
+        ajustes = dict(entrada) if isinstance(entrada, dict) else {"url": entrada}
+        url = ajustes["url"]
+        rotulo = ajustes.pop("rotulo", None)
+        sub = dict(cfg, **ajustes)
         try:
             resp = requests.get(url, headers=CABECALHOS, timeout=40)
             resp.raise_for_status()
             resp.encoding = resp.apparent_encoding or resp.encoding
-            listas.append(extrair_itens(resp.text, sub))
+            achados = extrair_itens(resp.text, sub)
+            if rotulo:
+                for it in achados:
+                    it["titulo"] = f"[{rotulo}] {it['titulo']}"
+            listas.append(achados)
             brutos += len(selecionar(BeautifulSoup(resp.text, "html.parser"), sub))
         except Exception as exc:
             falhas.append(f"{url}: {exc}")
@@ -847,7 +863,8 @@ def ler_paginas(cfg):
                 if chave not in vistos:
                     vistos.add(chave)
                     itens.append(lista[posicao])
-    return itens[: (MAX_ITENS_COMBINADO if len(urls) > 1 else MAX_ITENS)], brutos
+    teto = cfg.get("max_itens") or (MAX_ITENS_COMBINADO if len(urls) > 1 else MAX_ITENS)
+    return itens[:teto], brutos
 
 
 def apagar_feeds_antigos(config):
@@ -901,7 +918,7 @@ def main():
 
         if itens is None:
             if (SAIDA / f"{slug}.xml").exists():
-                gerados.append((cfg["nome"], slug, cfg["url"], cfg.get("grupo", "Outros")))  # mantem o feed anterior
+                gerados.append((cfg["nome"], slug, endereco_principal(cfg), cfg.get("grupo", "Outros")))  # mantem o feed anterior
             continue
 
         if not itens and cfg.get("tipo") == "dou":
@@ -909,6 +926,11 @@ def main():
         elif not itens:
             print(f"[AVISO] {cfg['nome']}: nenhum item passou pelos filtros; "
                   f"confira o seletor {cfg.get('item')!r} e os filtros")
+        if cfg.get("verificar_conteudo") and itens:
+            try:
+                itens = resumir.verificar_conteudo(itens, cfg, estado)
+            except Exception as exc:   # na duvida, o feed sai sem a checagem
+                print(f"[CONTEUDO] falhou em {cfg['nome']}: {exc}")
         primeira_vez = not estado.get(slug) and not estado.get("_guids", {}).get(slug)
         novos = atribuir_guids(itens, slug, estado)
         if cfg.get("resumir") and itens:
@@ -925,7 +947,7 @@ def main():
         estado[slug] = {k: v for k, v in estado_feed.items() if k in atuais or v > limite}
         mapa = estado["_guids"][slug]
         estado["_guids"][slug] = {k: v for k, v in mapa.items() if v in estado[slug]}
-        gerados.append((cfg["nome"], slug, cfg["url"], cfg.get("grupo", "Outros")))
+        gerados.append((cfg["nome"], slug, endereco_principal(cfg), cfg.get("grupo", "Outros")))
         print(f"[OK] {cfg['nome']}: {len(itens)} itens -> docs/{slug}.xml")
         time.sleep(2)  # educacao com os servidores (varias paginas do mesmo site)
 

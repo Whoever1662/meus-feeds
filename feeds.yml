@@ -26,6 +26,11 @@
 #   data_no_texto          true: usa como data do item a primeira data dd/mm/aaaa
 #                          (e hora, se houver) que aparece junto dele no site
 #   tipo: dou              feed especial do Diario Oficial da Uniao (nao usa seletor)
+#   urls com rotulo        cada pagina pode ser {url: ..., rotulo: "UFC"}; o rotulo
+#                          vai no inicio do titulo, e a pagina pode ter item/contem proprios
+#   verificar_conteudo     abre cada item (pagina e, se preciso, PDFs) e so mantem
+#                          os que tem Fisica (fisica: true) ou algum dos "termos";
+#                          os que tem algum termo de "destacar" ganham o prefixo_destaque
 #   resumir: true          abre a pagina de cada item novo (e o PDF do edital, se
 #                          houver) e poe no feed: cargo, requisitos, remuneracao,
 #                          datas principais e prova. Usa a IA gratuita do GitHub
@@ -83,16 +88,73 @@ feeds:
     data_no_texto: true
     arquivo: "cnpq-noticias"
 
-  # ==================== Diário Oficial da União ====================
-
-  # Le todo dia a Secao 3 do DOU (editais) pela pagina publica, sem cadastro.
-  # Entra: ato de universidade ou instituto federal sobre concurso ou selecao
-  # de professor que cite a area de Fisica, desde que o trecho sobre Fisica
-  # cite licenciatura ou nao exija bacharelado. Cobre todo o Brasil.
+  # ==================== DOU: concursos de Física (Brasil) ====================
+  # Toda universidade federal e todo IF publica o edital docente no DOU, Seção 3.
+  # O GitHub não consegue ler o in.gov.br direto (é desviado para o portal), então
+  # o DOU é lido pelo ValorFinal, que publica cada ato na íntegra, por estado,
+  # com o link do ato oficial. Somam-se as páginas oficiais de concursos que
+  # dá para ler automaticamente (algumas publicam antes do DOU).
+  # Entra: edital de universidade ou instituto federal com vaga de Física, desde
+  # que o trecho sobre Física cite licenciatura ou não exija bacharelado.
   - nome: "DOU - Concursos de Física"
     grupo: "Diário Oficial da União"
-    tipo: dou
-    url: "https://www.in.gov.br/leiturajornal"
+    urls:
+      - &dou_estado
+        url: "https://valorfinal.com.br/concursos/estado/ac"
+        rotulo: "AC"
+        item: "a[href*='/concursos/edital/']"
+        contexto: null     # cada cartão do site já traz órgão, edital e data
+        contem: ["universidade federal", "instituto federal", "univasf", "unilab", "lusofonia",
+                 "unila", "unifesspa", "unifap", "cefet", "colégio pedro ii",
+                 "universidade tecnológica federal", "utfpr", "unipampa", "unifal", "unifei"]
+      - {<<: *dou_estado, url: "https://valorfinal.com.br/concursos/estado/al", rotulo: "AL"}
+      - {<<: *dou_estado, url: "https://valorfinal.com.br/concursos/estado/am", rotulo: "AM"}
+      - {<<: *dou_estado, url: "https://valorfinal.com.br/concursos/estado/ap", rotulo: "AP"}
+      - {<<: *dou_estado, url: "https://valorfinal.com.br/concursos/estado/ba", rotulo: "BA"}
+      - {<<: *dou_estado, url: "https://valorfinal.com.br/concursos/estado/ce", rotulo: "CE"}
+      - {<<: *dou_estado, url: "https://valorfinal.com.br/concursos/estado/df", rotulo: "DF"}
+      - {<<: *dou_estado, url: "https://valorfinal.com.br/concursos/estado/es", rotulo: "ES"}
+      - {<<: *dou_estado, url: "https://valorfinal.com.br/concursos/estado/go", rotulo: "GO"}
+      - {<<: *dou_estado, url: "https://valorfinal.com.br/concursos/estado/ma", rotulo: "MA"}
+      - {<<: *dou_estado, url: "https://valorfinal.com.br/concursos/estado/mg", rotulo: "MG"}
+      - {<<: *dou_estado, url: "https://valorfinal.com.br/concursos/estado/ms", rotulo: "MS"}
+      - {<<: *dou_estado, url: "https://valorfinal.com.br/concursos/estado/mt", rotulo: "MT"}
+      - {<<: *dou_estado, url: "https://valorfinal.com.br/concursos/estado/pa", rotulo: "PA"}
+      - {<<: *dou_estado, url: "https://valorfinal.com.br/concursos/estado/pb", rotulo: "PB"}
+      - {<<: *dou_estado, url: "https://valorfinal.com.br/concursos/estado/pe", rotulo: "PE"}
+      - {<<: *dou_estado, url: "https://valorfinal.com.br/concursos/estado/pi", rotulo: "PI"}
+      - {<<: *dou_estado, url: "https://valorfinal.com.br/concursos/estado/pr", rotulo: "PR"}
+      - {<<: *dou_estado, url: "https://valorfinal.com.br/concursos/estado/rj", rotulo: "RJ"}
+      - {<<: *dou_estado, url: "https://valorfinal.com.br/concursos/estado/rn", rotulo: "RN"}
+      - {<<: *dou_estado, url: "https://valorfinal.com.br/concursos/estado/ro", rotulo: "RO"}
+      - {<<: *dou_estado, url: "https://valorfinal.com.br/concursos/estado/rr", rotulo: "RR"}
+      - {<<: *dou_estado, url: "https://valorfinal.com.br/concursos/estado/rs", rotulo: "RS"}
+      - {<<: *dou_estado, url: "https://valorfinal.com.br/concursos/estado/sc", rotulo: "SC"}
+      - {<<: *dou_estado, url: "https://valorfinal.com.br/concursos/estado/se", rotulo: "SE"}
+      - {<<: *dou_estado, url: "https://valorfinal.com.br/concursos/estado/sp", rotulo: "SP"}
+      - {<<: *dou_estado, url: "https://valorfinal.com.br/concursos/estado/to", rotulo: "TO"}
+      # páginas oficiais (rótulo = instituição)
+      - {url: "https://ccv.ufc.br/concursos/em-andamento/", rotulo: "UFC"}
+      - {url: "https://www.progep.ufpb.br/editais/concurso-docentes-magisterio-superior/", rotulo: "UFPB"}
+      - {url: "https://www.progep.ufpb.br/editais/concurso-docentes-ebtt/", rotulo: "UFPB"}
+      - {url: "https://www.ufpe.br/progepe/concursos/concursos-em-andamento", rotulo: "UFPE"}
+      - {url: "https://concursos.ufape.edu.br/", rotulo: "UFAPE"}
+      - {url: "http://cmop.ufs.br/pagina/33060-editais-concursos-e-selecoes-docentes-2026", rotulo: "UFS"}
+      - {url: "https://concursos.ifpb.edu.br/", rotulo: "IFPB"}
+      - {url: "https://www.ifpb.edu.br/concursopublico/professor", rotulo: "IFPB"}
+    # regras das páginas oficiais (as do DOU por estado estão no bloco acima)
+    item: "a"
+    contexto: auto
+    contem: ["edital", "concurso", "professor", "docente", "magistério", "ebtt", "seleção", "processo seletivo"]
+    nao_contem: ["técnico-administrativ", "técnicos administrativos", "remoção", "redistribuição",
+                 "discente", "estudant", "vestibular", "monitoria", "psct", "pscs", "ingresso",
+                 "aferição", "heteroidentifica"]
+    ano_atual_ou_seguinte: true
+    max_itens: 600        # muitas páginas; a checagem de Física filtra depois
+    verificar_conteudo:
+      fisica: true
+      licenciatura: true
+      mostrar_trecho: true
     resumir: true
     arquivo: "dou-concursos-fisica"
 
@@ -162,3 +224,29 @@ feeds:
     ano_atual_ou_seguinte: true
     resumir: true
     arquivo: "pci-fisica"
+
+  # ==================== Pós-doc em Física ====================
+  - nome: "Pós-doc em Física (Brasil)"
+    grupo: "Pós-doutorado"
+    urls:
+      - url: "https://oportunidades.fapesp.br/"
+        rotulo: "FAPESP"
+        item: "a[href*='oportunidades.fapesp.br/']"
+        contem: ["bolsa de pd", "pós-doutorado", "pós-doc", "postdoc", "post-doc"]
+      - url: "https://www.oportunidadesdocentes.com/"
+        rotulo: "Oport. Docentes"
+        item: "a[href*='blogspot.com']"
+        contem: ["pós-doutorado", "pós doutorado", "pós-doc", "posdoc", "pós-doutoramento"]
+    verificar_conteudo:
+      fisica: true
+      # também entram vagas sem a palavra "física", mas destes temas
+      termos: ["magnetismo", "magnético", "magnética", "spintrônica", "spintronics", "spin",
+               "neuromórfic", "neuromorphic", "matéria condensada", "condensed matter",
+               "magnon", "materiais quânticos", "quantum materials"]
+      # estes ganham uma estrela no título
+      destacar: ["magnetismo", "magnétic", "magnetic", "spintrôn", "spintron", "spin ",
+                 "neuromórf", "neuromorph", "magnon", "skyrmion", "memristor",
+                 "ferromagn", "antiferromagn", "magnetorresist", "magnetoimped"]
+      prefixo_destaque: "⭐ "
+    resumir: true
+    arquivo: "posdoc-fisica"

@@ -504,9 +504,14 @@ DOU_FISICA_FALSA = [
 ]
 
 
-def extrair_json_array(html):
-    """Devolve a lista de atos (jsonArray) embutida na pagina, ou None se nao achar."""
-    sopa = BeautifulSoup(html, "html.parser")
+def extrair_json_array(html_pagina):
+    """Devolve a lista de atos embutida na pagina do DOU, ou None se nao achar.
+
+    Primeiro tenta o formato conhecido (script com "jsonArray"). Se a pagina
+    mudou, procura qualquer lista JSON de objetos com "urlTitle", inclusive
+    com aspas escapadas (&quot; ou \\").
+    """
+    sopa = BeautifulSoup(html_pagina, "html.parser")
     for script in sopa.find_all("script"):
         texto = script.string or script.get_text() or ""
         if "jsonArray" not in texto:
@@ -523,8 +528,42 @@ def extrair_json_array(html):
             if isinstance(lista, list):
                 return lista
         except ValueError:
-            continue
+            pass
+    # Plano B: procurar listas de atos em qualquer lugar da pagina.
+    import html as _html
+    candidatos = [_html.unescape(html_pagina)]
+    candidatos.append(candidatos[0].replace('\\"', '"'))
+    decodificador = json.JSONDecoder()
+    for texto in candidatos:
+        pos = texto.find('"urlTitle"')
+        tentativas = 0
+        while pos != -1 and tentativas < 20:
+            tentativas += 1
+            # volta ate o "[" que abre a lista que contem este ato
+            inicio = texto.rfind("[", 0, pos)
+            for _ in range(8):
+                if inicio == -1:
+                    break
+                try:
+                    lista, _ = decodificador.raw_decode(texto[inicio:])
+                    if (isinstance(lista, list) and lista and isinstance(lista[0], dict)
+                            and "urlTitle" in lista[0]):
+                        return lista
+                except ValueError:
+                    pass
+                inicio = texto.rfind("[", 0, inicio)
+            pos = texto.find('"urlTitle"', pos + 10)
     return None
+
+
+def salvar_amostra_dou(pagina, dia, secao):
+    """Guarda a pagina do DOU que nao foi entendida, para diagnostico."""
+    try:
+        destino = SAIDA / "diagnostico"
+        destino.mkdir(exist_ok=True)
+        (destino / f"dou-{secao}-{dia}.html").write_text(pagina[:600000], encoding="utf-8")
+    except Exception:
+        pass
 
 
 def orgao_do_ato(hierarquia):
@@ -609,7 +648,7 @@ def avaliar_ato(ato, dou):
 
 def diagnostico_dou(html_pagina):
     """Resumo do que veio na pagina do DOU, para o log."""
-    titulo = re.search(r"<title>(.*?)</title>", html_pagina or "", re.S | re.I)
+    titulo = re.search(r"<title[^>]*>(.*?)</title>", html_pagina or "", re.S | re.I)
     return (f"{len(html_pagina or '')} caracteres, título {limpar(titulo.group(1))[:80]!r}"
             if titulo else f"{len(html_pagina or '')} caracteres, sem título")
 
@@ -650,7 +689,8 @@ def processar_dou(cfg, estado):
                     break
                 if dia_util and secao in ("do3", "dou3"):
                     print(f"[DOU] {dia} {secao}: {'lista vazia' if atos == [] else 'sem lista de atos'}"
-                          f" em {url} ({diagnostico_dou(pagina)})")
+                          f" em {url} ({diagnostico_dou(pagina)}); cópia em docs/diagnostico/")
+                    salvar_amostra_dou(pagina, dia, secao)
                 time.sleep(2)
             if not atos:
                 continue

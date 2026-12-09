@@ -352,6 +352,177 @@ def escrever_avisos(avisos):
     (SAIDA / "avisos.xml").write_text("\n".join(partes) + "\n", encoding="utf-8")
 
 
+# ============================ Diario Oficial da Uniao ============================
+# Le o indice publico do DOU (in.gov.br/leiturajornal), que traz embutida no HTML
+# a lista de todos os atos da secao do dia, sem precisar de cadastro.
+
+DOU_INDICE = "https://www.in.gov.br/leiturajornal?data={data}&secao={secao}"
+DOU_ATO = "https://www.in.gov.br/web/dou/-/{url_title}"
+DOU_ORGAOS = ["universidade", "instituto federal", "centro federal de educacao tecnologica",
+              "colegio pedro ii", "instituto nacional de educacao de surdos",
+              "instituto benjamin constant"]
+# Expressoes com "fisica" que nao tem nada a ver com a area de Fisica.
+DOU_FISICA_FALSA = [
+    "educacao fisica", "ed. fisica", "pessoa fisica", "pessoas fisicas", "deficiencia fisica",
+    "deficiencias fisicas", "aptidao fisica", "integridade fisica", "condicao fisica",
+    "condicoes fisicas", "capacidade fisica", "atividade fisica", "atividades fisicas",
+    "presenca fisica", "saude fisica", "avaliacao fisica", "forma fisica", "estrutura fisica",
+    "via fisica", "midia fisica", "entrega fisica", "limitacao fisica", "mobilidade fisica",
+    "acessibilidade fisica", "agressao fisica", "violencia fisica",
+]
+
+
+def extrair_json_array(html):
+    """Devolve a lista de atos (jsonArray) embutida na pagina, ou None se nao achar."""
+    sopa = BeautifulSoup(html, "html.parser")
+    for script in sopa.find_all("script"):
+        texto = script.string or script.get_text() or ""
+        if "jsonArray" not in texto:
+            continue
+        try:
+            dados = json.loads(texto)
+            if isinstance(dados, dict) and isinstance(dados.get("jsonArray"), list):
+                return dados["jsonArray"]
+        except ValueError:
+            pass
+        inicio = texto.find("[", texto.find('"jsonArray"'))
+        try:
+            lista, _ = json.JSONDecoder().raw_decode(texto[inicio:])
+            if isinstance(lista, list):
+                return lista
+        except ValueError:
+            continue
+    return None
+
+
+def orgao_do_ato(hierarquia):
+    partes = [p.strip() for p in (hierarquia or "").split("/") if p.strip()]
+    for parte in partes:
+        if any(k in sem_acento(parte) for k in DOU_ORGAOS):
+            return parte
+    return partes[-1] if partes else ""
+
+
+def trecho_fisica(texto_original):
+    """Procura um trecho sobre a area de Fisica que aceite licenciatura.
+
+    Para cada mencao a "Fisica" (fora de expressoes como "pessoa fisica"),
+    olha 300 caracteres antes e depois. O trecho vale se citar licenciatura
+    ou se nao citar bacharelado. Devolve (trecho, cita_licenciatura) ou None.
+    """
+    original = unicodedata.normalize("NFC", limpar(texto_original))
+    norm = sem_acento(original)
+    alinhado = len(norm) == len(original)
+    t = norm
+    for falsa in DOU_FISICA_FALSA:
+        t = t.replace(falsa, " " * len(falsa))
+    for m in re.finditer(r"\bfisica\b", t):
+        janela = t[max(0, m.start() - 300): m.end() + 300]
+        cita_lic = "licenciatura" in janela
+        if cita_lic or "bachar" not in janela:
+            ini, fim = max(0, m.start() - 160), m.end() + 160
+            base = original if alinhado else norm
+            return "..." + base[ini:fim].strip() + "...", cita_lic
+    return None
+
+
+def avaliar_ato(ato, dou):
+    """Aplica os filtros a um ato do indice; devolve o item do feed ou None."""
+    url_title = ato.get("urlTitle")
+    if not url_title or url_title in dou["vistos"]:
+        return None
+    previa = sem_acento(" ".join(str(ato.get(k, "")) for k in
+                                 ("title", "titulo", "subTitulo", "content", "artType")))
+    if not any(k in sem_acento(ato.get("hierarchyStr", "")) for k in DOU_ORGAOS):
+        dou["vistos"][url_title] = time.time()
+        return None
+    if "edital" not in sem_acento(ato.get("artType", "")) and not any(
+            k in previa for k in ("concurso", "seletivo", "professor", "magisterio", "docente")):
+        dou["vistos"][url_title] = time.time()
+        return None
+
+    # Candidato: abre o texto completo do ato.
+    link = DOU_ATO.format(url_title=url_title)
+    time.sleep(1)
+    resp = requests.get(link, headers=CABECALHOS, timeout=40)
+    resp.raise_for_status()   # erro: o ato nao e marcado como visto e volta na proxima execucao
+    resp.encoding = resp.apparent_encoding or resp.encoding
+    sopa = BeautifulSoup(resp.text, "html.parser")
+    for lixo in sopa(["script", "style", "noscript"]):
+        lixo.decompose()
+    corpo = sopa.select_one(".texto-dou") or sopa.select_one("article") or sopa
+    texto = corpo.get_text(" ")
+    dou["vistos"][url_title] = time.time()
+
+    t = sem_acento(texto)
+    if not any(k in t for k in ("concurso", "processo seletivo", "selecao publica")):
+        return None
+    if not any(k in t for k in ("professor", "magisterio", "docente")):
+        return None
+    achado = trecho_fisica(texto)
+    if achado is None:
+        return None
+    trecho, cita_lic = achado
+    formacao = ("Cita licenciatura." if cita_lic
+                else "Não exige bacharelado no trecho sobre Física.")
+    orgao = orgao_do_ato(ato.get("hierarchyStr"))
+    titulo = limpar(ato.get("title") or ato.get("titulo") or "Ato do DOU")
+    return {
+        "titulo": f"{titulo} - {orgao}" if orgao else titulo,
+        "link": link,
+        "descricao": f"{orgao}. {formacao} Trecho: {trecho}",
+        "data": data_no_texto(str(ato.get("pubDate", ""))) or time.time(),
+    }
+
+
+def processar_dou(cfg, estado):
+    """Le as edicoes recentes da Secao 3 e devolve (itens, problema)."""
+    dou = estado.setdefault("_dou", {"datas": [], "vistos": {}, "itens": []})
+    agora = datetime.datetime.now(FUSO_BRASILIA)
+    problema = None
+    for atras in range(3, -1, -1):           # hoje e os 3 dias anteriores, se faltarem
+        data_dia = agora - datetime.timedelta(days=atras)
+        dia = data_dia.strftime("%d-%m-%Y")
+        dia_util = data_dia.weekday() < 5
+        if dia in dou["datas"] or (atras == 0 and agora.hour < 7):
+            continue
+        # Edicoes extras (do3e) saem ao longo do dia: so sao lidas no dia seguinte.
+        secoes = ["do3"] if atras == 0 else ["do3", "do3e"]
+        total, completo = 0, True
+        for secao in secoes:
+            resp = requests.get(DOU_INDICE.format(data=dia, secao=secao),
+                                headers=CABECALHOS, timeout=60)
+            resp.raise_for_status()
+            atos = extrair_json_array(resp.text)
+            if atos is None:
+                if secao == "do3" and dia_util:
+                    problema = "a página do DOU não trouxe a lista de atos (o site pode ter mudado)"
+                    completo = False
+                continue
+            total += len(atos)
+            for ato in atos:
+                try:
+                    item = avaliar_ato(ato, dou)
+                except Exception as exc:
+                    print(f"[AVISO] DOU: não consegui abrir um ato ({exc}); tento de novo depois")
+                    completo = False
+                    continue
+                if item:
+                    dou["itens"].append(item)
+                    print(f"[DOU] {item['titulo']}")
+            time.sleep(2)
+        # Dia passado sem edicao (fim de semana, feriado) tambem conta como lido.
+        if completo and (total > 0 or atras > 0):
+            dou["datas"].append(dia)
+        print(f"[DOU] {dia}: {total} atos lidos")
+    dou["datas"] = dou["datas"][-20:]
+    limite = time.time() - 60 * 86400
+    dou["itens"] = [i for i in dou["itens"] if i["data"] > limite]
+    dou["vistos"] = {k: v for k, v in dou["vistos"].items() if v > time.time() - 10 * 86400}
+    itens = sorted(dou["itens"], key=lambda i: i["data"], reverse=True)
+    return [dict(i) for i in itens], problema
+
+
 def main():
     config = yaml.safe_load((RAIZ / "feeds.yml").read_text(encoding="utf-8"))
     estado = json.loads(ARQ_ESTADO.read_text()) if ARQ_ESTADO.exists() else {}
@@ -365,14 +536,17 @@ def main():
     for cfg in config["feeds"]:
         slug = cfg.get("arquivo") or slugify(cfg["nome"])
         try:
-            resp = requests.get(cfg["url"], headers=CABECALHOS, timeout=40)
-            resp.raise_for_status()
-            resp.encoding = resp.apparent_encoding or resp.encoding
-            itens = extrair_itens(resp.text, cfg)
-            # Quantos elementos o seletor achou ANTES dos filtros. Zero aqui
-            # indica que o site mudou ou bloqueou; zero depois dos filtros e normal.
-            brutos = len(selecionar(BeautifulSoup(resp.text, "html.parser"), cfg))
-            problema = None if brutos else "a página não tem mais os itens esperados (o site pode ter mudado de layout)"
+            if cfg.get("tipo") == "dou":
+                itens, problema = processar_dou(cfg, estado)
+            else:
+                resp = requests.get(cfg["url"], headers=CABECALHOS, timeout=40)
+                resp.raise_for_status()
+                resp.encoding = resp.apparent_encoding or resp.encoding
+                itens = extrair_itens(resp.text, cfg)
+                # Quantos elementos o seletor achou ANTES dos filtros. Zero aqui
+                # indica que o site mudou ou bloqueou; zero depois dos filtros e normal.
+                brutos = len(selecionar(BeautifulSoup(resp.text, "html.parser"), cfg))
+                problema = None if brutos else "a página não tem mais os itens esperados (o site pode ter mudado de layout)"
         except Exception as exc:  # uma pagina com problema nao derruba as outras
             print(f"[ERRO] {cfg['nome']}: {exc}", file=sys.stderr)
             erros += 1
@@ -385,9 +559,11 @@ def main():
                 gerados.append((cfg["nome"], slug, cfg["url"], cfg.get("grupo", "Outros")))  # mantem o feed anterior
             continue
 
-        if not itens:
+        if not itens and cfg.get("tipo") == "dou":
+            print(f"[OK] {cfg['nome']}: nenhum edital de Física encontrado até agora (normal)")
+        elif not itens:
             print(f"[AVISO] {cfg['nome']}: nenhum item passou pelos filtros; "
-                  f"confira o seletor {cfg['item']!r} e os filtros")
+                  f"confira o seletor {cfg.get('item')!r} e os filtros")
         estado_feed = estado.setdefault(slug, {})
         (SAIDA / f"{slug}.xml").write_text(montar_rss(cfg, itens, estado_feed), encoding="utf-8")
         # Esquece itens que sairam da pagina ha muito tempo, para o estado nao crescer sem fim.

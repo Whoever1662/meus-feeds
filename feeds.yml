@@ -23,6 +23,7 @@
 #                          seguinte (muda sozinho na virada do ano)
 #   data_no_texto          true: usa como data do item a primeira data dd/mm/aaaa
 #                          (e hora, se houver) que aparece junto dele no site
+#   tipo: dou              feed especial do Diario Oficial da Uniao (nao usa seletor)
 #   arquivo                nome do .xml gerado (opcional)
 #
 # Os filtros ignoram maiusculas e acentos: "educacao fisica" tambem pega
@@ -68,6 +69,18 @@ feeds:
     contexto: auto
     data_no_texto: true
     arquivo: "cnpq-noticias"
+
+  # ==================== Diário Oficial da União ====================
+
+  # Le todo dia a Secao 3 do DOU (editais) pela pagina publica, sem cadastro.
+  # Entra: ato de universidade ou instituto federal sobre concurso ou selecao
+  # de professor que cite a area de Fisica, desde que o trecho sobre Fisica
+  # cite licenciatura ou nao exija bacharelado. Cobre todo o Brasil.
+  - nome: "DOU - Concursos de Física"
+    grupo: "Diário Oficial da União"
+    tipo: dou
+    url: "https://www.in.gov.br/leiturajornal"
+    arquivo: "dou-concursos-fisica"
 
   # ==================== ICTi Itaú ====================
 

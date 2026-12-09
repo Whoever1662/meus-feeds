@@ -1,5 +1,392 @@
 {
  "_avisos": [],
+ "_conteudo": {
+  "http://cmop.ufs.br/conteudo/80671": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": false,
+   "quando": 1796838114.6623926,
+   "trecho": ""
+  },
+  "https://ccv.ufc.br/criterios-de-avaliacao-concurso-para-professor-do-magisterio-do-ensino-basico-tecnico-e-tecnologico-da-universidade-federal-do-ceara-ufc-edital-no-50-2026-ccv-ufc/": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": false,
+   "quando": 1796838116.8998356,
+   "trecho": ""
+  },
+  "https://ccv.ufc.br/criterios-de-avaliacao-concurso-para-professor-do-magisterio-superior-da-universidade-federal-do-ceara-ufc-edital-no-48-2026-ccv-ufc/": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": true,
+   "quando": 1796838148.0499058,
+   "trecho": "...tat\u00edstica e Matem\u00e1tica Aplicada Estat\u00edstica e Matem\u00e1tica Aplicada Escrita subjetiva; Did\u00e1tica; Defesa de projeto de pesquisa; Avalia\u00e7\u00e3o de t\u00edtulos Departamento de F\u00edsica F\u00edsica do Estado S\u00f3lido Experimental Escrita subjetiva; Did\u00e1tica; Defesa de projeto de pesquisa; Avalia\u00e7\u00e3o de t\u00edtulos Departamento de Geologia Arte Rupestre e..."
+  },
+  "https://ccv.ufc.br/criterios-de-avaliacao-concurso-para-professor-do-magisterio-superior-da-universidade-federal-do-ceara-ufc-edital-no-52-2026-ccv-ufc/": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": false,
+   "quando": 1796838122.8286145,
+   "trecho": ""
+  },
+  "https://cmop.ufs.br/conteudo/78645": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": true,
+   "quando": 1796838208.8054817,
+   "trecho": "...\u00eancias Atuariais Demografia I, Demografia II 01 Geografia Ensino de Geografia 01 Aracaju Medicina Psiquiatria Cl\u00ednica 01 Itabaiana F\u00edsica F\u00edsica 1, Laborat\u00f3rio de F\u00edsica 1 01 Vagas para Pessoas Quilombolas (Lei n\u00ba 15.142/2025) Campus Depto./N\u00facleo \u00c1reas do Conhecimento N\u00ba de Vagas S\u00e3o Crist\u00f3v\u00e3o Engenharia Agron\u00f4mica Solos 01* *..."
+  },
+  "https://cmop.ufs.br/conteudo/78813": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": true,
+   "quando": 1796838196.383191,
+   "trecho": "...(PCD) ser\u00e1 analisada por comiss\u00e3o espec\u00edfica, conforme previsto no edital e em conformidade com a legisla\u00e7\u00e3o vigente. \u00c1rea: CAMPUS S\u00c3O CRIST\u00d3V\u00c3O - DEPARTAMENTO DE F\u00cdSICA - DOCENTE SUBSTITUTO - (ME) F\u00cdSICA GERAL E EDUCACIONAL CPF Situa\u00e7\u00e3o Pretos e Pardos* Ind\u00edgena* Quilombola* PCD* Sem candidatos com os status informados para es..."
+  },
+  "https://cmop.ufs.br/conteudo/78949": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": false,
+   "quando": 1796838191.0702467,
+   "trecho": ""
+  },
+  "https://cmop.ufs.br/conteudo/79077": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": false,
+   "quando": 1796838187.626003,
+   "trecho": ""
+  },
+  "https://cmop.ufs.br/conteudo/79213": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": false,
+   "quando": 1796838178.9759614,
+   "trecho": ""
+  },
+  "https://cmop.ufs.br/conteudo/79331": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": false,
+   "quando": 1796838172.7722783,
+   "trecho": ""
+  },
+  "https://cmop.ufs.br/conteudo/79372": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": false,
+   "quando": 1796838161.3066244,
+   "trecho": ""
+  },
+  "https://cmop.ufs.br/conteudo/79778": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": true,
+   "quando": 1796838155.6250033,
+   "trecho": "...Did\u00e1tica: \u00b7 Bioqu\u00edmica da vida: \u00e1gua, biomol\u00e9culas e enzimas, com \u00eanfase na rela\u00e7\u00e3o entre estrutura molecular e fun\u00e7\u00e3o biol\u00f3gica; \u00b7 No\u00e7\u00f5es b\u00e1sicas de Qu\u00edmica e F\u00edsica aplicadas \u00e0 Biologia: subst\u00e2ncias, rea\u00e7\u00f5es qu\u00edmicas, pH, energia, press\u00e3o, fluxo e transforma\u00e7\u00f5es f\u00edsicas e qu\u00edmicas em sistemas biol\u00f3gicos; \u00b7 Metabolismo energ\u00e9tico: f..."
+  },
+  "https://cmop.ufs.br/conteudo/80481": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": false,
+   "quando": 1796838128.9062104,
+   "trecho": ""
+  },
+  "https://concursos.ifpb.edu.br/processos_seletivos/concurso/3e01afd1-0a43-4889-ad34-19845583154f/": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": false,
+   "quando": 1796838145.1279697,
+   "trecho": ""
+  },
+  "https://concursos.ifpb.edu.br/processos_seletivos/concurso/5c910444-3e0d-40be-bf4e-47a9f3c321f6/": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": false,
+   "quando": 1796838173.56979,
+   "trecho": ""
+  },
+  "https://concursos.ifpb.edu.br/processos_seletivos/concurso/5f2dc447-4d9c-42cd-88be-c16728d70bd7/": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": false,
+   "quando": 1796838161.8318067,
+   "trecho": ""
+  },
+  "https://concursos.ifpb.edu.br/processos_seletivos/concurso/6e44a9f7-1e7a-4ee1-8b83-b70a96472762/": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": false,
+   "quando": 1796838117.6975958,
+   "trecho": ""
+  },
+  "https://concursos.ifpb.edu.br/processos_seletivos/concurso/8f714bab-8b5c-4b42-8f06-af3c11a568b9/": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": false,
+   "quando": 1796838156.3832798,
+   "trecho": ""
+  },
+  "https://concursos.ifpb.edu.br/processos_seletivos/concurso/92ce8d29-7ba8-452c-aa35-355292dd84f1/": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": false,
+   "quando": 1796838102.9269361,
+   "trecho": ""
+  },
+  "https://concursos.ifpb.edu.br/processos_seletivos/concurso/c4127b96-d3d4-4a2e-b261-25c686cc5145/": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": false,
+   "quando": 1796838148.833445,
+   "trecho": ""
+  },
+  "https://concursos.ifpb.edu.br/processos_seletivos/concurso/d8e60c7f-2504-4719-94ba-e2bab4ed2b5d/": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": false,
+   "quando": 1796838140.7047572,
+   "trecho": ""
+  },
+  "https://concursos.ifpb.edu.br/processos_seletivos/concurso/ee9e6a8c-3f49-4708-a5b9-d871a87ea9c4/": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": false,
+   "quando": 1796838179.5323489,
+   "trecho": ""
+  },
+  "https://concursos.ufape.edu.br/concurso/19": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": true,
+   "quando": 1796838112.846774,
+   "trecho": "...s A; Mat\u00e9rias Primas Aliment\u00edcias; Projeto Interdisciplinar II; - Fitotecnia/Cultivo de Plantas Aliment\u00edcias e Cultivo org\u00e2nico de Plantas Aliment\u00edcias; - Solos/F\u00edsica do Solo; Manejo e Conserva\u00e7\u00e3o do Solo; G\u00eanese, Morfologia e Classifica\u00e7\u00e3o do Solo. Avisos A\u00e7\u00f5es Whatsapp Facebook Twitter Datas importantes Inscri\u00e7\u00f5es entre 13..."
+  },
+  "https://concursos.ufape.edu.br/concurso/22": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": false,
+   "quando": 1796838115.628504,
+   "trecho": ""
+  },
+  "https://valorfinal.com.br/concursos/edital/fundacao-de-apoio-da-universidade-federal-do-rio-grande-do-sul__14-2026": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": false,
+   "quando": 1796838119.473727,
+   "trecho": ""
+  },
+  "https://valorfinal.com.br/concursos/edital/fundacao-de-apoio-da-universidade-federal-do-rio-grande-do-sul__15-2026": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": false,
+   "quando": 1796838106.129951,
+   "trecho": ""
+  },
+  "https://valorfinal.com.br/concursos/edital/fundacao-universidade-federal-do-amapa__10-2026": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": false,
+   "quando": 1796838097.1191638,
+   "trecho": ""
+  },
+  "https://valorfinal.com.br/concursos/edital/fundacao-universidade-federal-do-amapa__11-2026": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": false,
+   "quando": 1796838103.3965971,
+   "trecho": ""
+  },
+  "https://valorfinal.com.br/concursos/edital/fundacao-universidade-federal-do-pampa__351-2026": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": false,
+   "quando": 1796838102.1154902,
+   "trecho": ""
+  },
+  "https://valorfinal.com.br/concursos/edital/pro-reitoria-de-gestao-de-pessoas__23-2026": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": true,
+   "quando": 1796838101.376519,
+   "trecho": "...ia com habilita\u00e7\u00e3o em doc\u00eancia nos Anos Iniciais do Ensino Fundamental. Professor/a de Espanhol Licenciatura em Letras com habilita\u00e7\u00e3o em Espanhol. Professor/a de F\u00edsica Licenciatura ou Licenciatura Plena em F\u00edsica. Professor/a de Hist\u00f3ria Licenciatura ou Licenciatura Plena em Hist\u00f3ria. Professor/a de Ingl\u00eas Licenciatura em Let..."
+  },
+  "https://valorfinal.com.br/concursos/edital/universidade-da-integracao-internacional-da-lusofonia-afro-brasileira__14-2026": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": false,
+   "quando": 1796838097.9505622,
+   "trecho": ""
+  },
+  "https://valorfinal.com.br/concursos/edital/universidade-da-integracao-internacional-da-lusofonia-afro-brasileira__15-2026": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": false,
+   "quando": 1796838098.771103,
+   "trecho": ""
+  },
+  "https://valorfinal.com.br/concursos/edital/universidade-federal-da-integracao-latino-americana__204-2026": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": false,
+   "quando": 1796838190.5116823,
+   "trecho": ""
+  },
+  "https://valorfinal.com.br/concursos/edital/universidade-federal-da-integracao-latino-americana__220-2026": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": false,
+   "quando": 1796838188.8287647,
+   "trecho": ""
+  },
+  "https://valorfinal.com.br/concursos/edital/universidade-federal-da-integracao-latino-americana__222-2026": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": false,
+   "quando": 1796838187.948733,
+   "trecho": ""
+  },
+  "https://valorfinal.com.br/concursos/edital/universidade-federal-da-integracao-latino-americana__228-2026": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": false,
+   "quando": 1796838145.5641708,
+   "trecho": ""
+  },
+  "https://valorfinal.com.br/concursos/edital/universidade-federal-da-integracao-latino-americana__230-2026": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": false,
+   "quando": 1796838179.9090798,
+   "trecho": ""
+  },
+  "https://valorfinal.com.br/concursos/edital/universidade-federal-da-integracao-latino-americana__231-2026": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": false,
+   "quando": 1796838174.0251055,
+   "trecho": ""
+  },
+  "https://valorfinal.com.br/concursos/edital/universidade-federal-da-integracao-latino-americana__233-2026": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": false,
+   "quando": 1796838162.1849103,
+   "trecho": ""
+  },
+  "https://valorfinal.com.br/concursos/edital/universidade-federal-da-integracao-latino-americana__240-2026": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": false,
+   "quando": 1796838119.026051,
+   "trecho": ""
+  },
+  "https://valorfinal.com.br/concursos/edital/universidade-federal-de-itajuba__61-2026": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": false,
+   "quando": 1796838099.2421572,
+   "trecho": ""
+  },
+  "https://valorfinal.com.br/concursos/edital/universidade-federal-do-oeste-da-bahia__17-2026": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": false,
+   "quando": 1796838104.0241873,
+   "trecho": ""
+  },
+  "https://valorfinal.com.br/concursos/edital/universidade-federal-do-sul-e-sudeste-do-para__50-2026": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": true,
+   "quando": 1796838100.5233016,
+   "trecho": "..., habilidades acad\u00eamicas, lazer e trabalho. f) Defici\u00eancia m\u00faltipla: a associa\u00e7\u00e3o, no mesmo indiv\u00edduo, de duas ou mais defici\u00eancias (intelectual/visual/auditiva/ f\u00edsica), com comprometimentos que acarretam consequ\u00eancias no seu desenvolvimento global e na sua capacidade adaptativa. g) Transtorno do espectro autista: pessoa com..."
+  },
+  "https://valorfinal.com.br/concursos/edital/universidade-federal-do-sul-e-sudeste-do-para__51-2026": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": true,
+   "quando": 1796838118.211319,
+   "trecho": "..., habilidades acad\u00eamicas, lazer e trabalho. f) Defici\u00eancia m\u00faltipla: a associa\u00e7\u00e3o, no mesmo indiv\u00edduo, de duas ou mais defici\u00eancias (intelectual/visual/auditiva/ f\u00edsica), com comprometimentos que acarretam consequ\u00eancias no seu desenvolvimento global e na sua capacidade adaptativa. g) Transtorno do espectro autista: pessoa com..."
+  },
+  "https://valorfinal.com.br/concursos/edital/universidade-federal-do-sul-e-sudeste-do-para__52-2026": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": false,
+   "quando": 1796838104.827349,
+   "trecho": ""
+  },
+  "https://valorfinal.com.br/concursos/edital/universidade-tecnologica-federal-do-parana__73-2026": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": true,
+   "quando": 1796838189.5285287,
+   "trecho": "...s Toledo, localizado na R. Cristo Rei, 19 - Vila Becker, Toledo - PR, 85902-490, para a carreira de Professor do Magist\u00e9rio Federal Substituto, na \u00e1rea/sub\u00e1rea de F\u00edsica/F\u00edsica Geral, nos termos do Edital n\u00ba 003/2026-PS-TD e do Edital de Condi\u00e7\u00f5es Gerais, dispon\u00edvel em https://sei.utfpr.edu.br/sei/publicacoes/controlador_public..."
+  },
+  "https://valorfinal.com.br/concursos/edital/universidade-tecnologica-federal-do-parana__75-2026": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": false,
+   "quando": 1796838100.6067195,
+   "trecho": ""
+  },
+  "https://valorfinal.com.br/concursos/edital/universidade-tecnologica-federal-do-parana__76-2026": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": false,
+   "quando": 1796838156.8413863,
+   "trecho": ""
+  },
+  "https://valorfinal.com.br/concursos/edital/universidade-tecnologica-federal-do-parana__77-2026": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": false,
+   "quando": 1796838149.1986687,
+   "trecho": ""
+  },
+  "https://valorfinal.com.br/concursos/edital/universidade-tecnologica-federal-do-parana__80-2026": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": false,
+   "quando": 1796838141.074528,
+   "trecho": ""
+  },
+  "https://valorfinal.com.br/concursos/edital/universidade-tecnologica-federal-do-parana__83-2026": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": true,
+   "quando": 1796838105.4383411,
+   "trecho": "...til Chueire, 330 - Jardim Carvalho, CEP 84017-220, Ponta Grossa,PR, para a carreira de Professor do Magist\u00e9rio Federal Substituto, na \u00e1rea/sub\u00e1rea de Astronomia/F\u00edsica, nos termos do Edital n\u00ba 002/2026-PS-PG e do Edital de Condi\u00e7\u00f5es Gerais, dispon\u00edvel em https://sei.utfpr.edu.br/sei/publicacoes/controlador_publicacoes.php?aca..."
+  },
+  "https://vejahistoria1.blogspot.com/p/fapesp-selecao-de-bolsitas-para.html": {
+   "assinatura": "32cba4068c",
+   "destaque": false,
+   "ok": false,
+   "quando": 1796838232.988061,
+   "trecho": ""
+  },
+  "https://www.progep.ufpb.br/editais": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": false,
+   "quando": 1796838102.0891006,
+   "trecho": ""
+  },
+  "https://www.progep.ufpb.br/edital/edital-no-110-2025-concurso-publico-de-provas-e-titulos-para-professor-do-magisterio-superior/": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": true,
+   "quando": 1796838144.329293,
+   "trecho": "...e Ingresso N\u00b0 de Vagas AC PP I Q PCD Qu\u00edmica Dedica\u00e7\u00e3o Exclusiva Classe A - Assistente - 1 - - - Requisitos M\u00ednimos Exigidos: Doutorado em Qu\u00edmica ou Doutorado em F\u00edsica ou Doutorado em Engenharias ou Doutorado em Biologia ou \u00c1reas afins. Datas de realiza\u00e7\u00e3o das provas em publica\u00e7\u00e3o complementar \u00c1rea de Conhecimento Regime de T..."
+  },
+  "https://www.progep.ufpb.br/edital/edital-no-32-2024-concurso-publico-de-provas-e-titulos-para-professor-do-magisterio-superior/": {
+   "assinatura": "318d109176",
+   "destaque": false,
+   "ok": true,
+   "quando": 1796838140.0719643,
+   "trecho": "...Almeida, Reitora da UFMG e Jaime Arturo Ram\u00edrez, Presidente da Fundep. Data de assinatura: 27/11/2025. INSTITUTO DE CI\u00caNCIAS EXATAS BIBLIOTECA DO DEPARTAMENTO DE F\u00cdSICA EXTRATO DE DOA\u00c7\u00c3O Termo de doa\u00e7\u00e3o n\u00ba 08/2025. Doadora: M\u00e1rcia Dias Diniz Costa. Donat\u00e1rio: Instituto de Ci\u00eancias Exatas (ICEx/UFMG), CNPJ n\u00ba 17.217.985/0004-57..."
+  }
+ },
  "_dou": {
   "contagem": {
    "06-12-2026": 0,
@@ -100,7 +487,20 @@
    "https://gov.br/cnpq/pt-br/assuntos/noticias/premios/cnpq-divulga-vencedores-do-19deg-premio-mercosul-de-ciencia-tecnologia-e-inovacao": "7e63ec62c10bb906",
    "https://gov.br/cnpq/pt-br/assuntos/noticias/premios/premio-de-fotografia-ciencia-arte-16a-edicao-distribuira-r-30-mil-em-cada-uma-das-duas-categorias-inscricoes-vao-ate-27-de-janeiro": "99fb7ca2dbef60dd"
   },
-  "dou-concursos-fisica": {},
+  "dou-concursos-fisica": {
+   "https://valorfinal.com.br/concursos/edital/pro-reitoria-de-gestao-de-pessoas__23-2026": "13d73340f3faef2e",
+   "https://valorfinal.com.br/concursos/edital/universidade-federal-do-sul-e-sudeste-do-para__50-2026": "d9aa05162490ba51",
+   "https://valorfinal.com.br/concursos/edital/universidade-federal-do-sul-e-sudeste-do-para__51-2026": "5e00b389cccfa131",
+   "https://valorfinal.com.br/concursos/edital/universidade-tecnologica-federal-do-parana__73-2026": "c52be2c410403d12",
+   "https://valorfinal.com.br/concursos/edital/universidade-tecnologica-federal-do-parana__83-2026": "18185a17bdb268c4",
+   "ufape|1|2026": "e710e278dce16c17",
+   "ufc|48|2026": "be07900644670db3",
+   "ufpb|110|2025": "a4c8ede384eb62ba",
+   "ufpb|32|2024": "c0fd7ffa94fbf68f",
+   "ufs|1|2026": "b524f9f8128560c2",
+   "ufs|2|2026": "871b9d0f46876082",
+   "ufs|8|2026": "d9c1e0987c6536da"
+  },
   "icti-bolsas-doutores": {
    "https://iel.pandape.infojobs.com.br/Detail/2857998": "94beff4332b87962",
    "https://iel.pandape.infojobs.com.br/Detail/2858198": "e3491b164f8fe5ba",
@@ -292,9 +692,35 @@
    "https://pciconcursos.com.br/noticias/unifal-mg-publica-editais-com-vagas-para-professores-visitantes": "f3dddd0cd196ba4c",
    "https://pciconcursos.com.br/noticias/usp-abre-cinco-processos-seletivos-para-docentes-no-instituto-de-quimica": "d84acc81ee389f03",
    "https://pciconcursos.com.br/noticias/usp-sp-publica-editais-de-concursos-com-remuneracao-de-ate-11334": "1f4f84563785ced7"
-  }
+  },
+  "posdoc-fisica": {}
  },
  "_resumos": {
+  "https://ccv.ufc.br/criterios-de-avaliacao-concurso-para-professor-do-magisterio-superior-da-universidade-federal-do-ceara-ufc-edital-no-48-2026-ccv-ufc/": {
+   "html": "<ul><li><b>Institui\u00e7\u00e3o:</b> Universidade Federal do Cear\u00e1 - UFC</li><li><b>Do que se trata:</b> Crit\u00e9rios de avalia\u00e7\u00e3o \u2013 concurso para Professor do Magist\u00e9rio Superior da Universidade Federal do Cear\u00e1 \u2013 UFC (Edital n\u00ba 48/2026/CCV/UFC)</li><li><b>Titula\u00e7\u00e3o exigida:</b> tema e adequa\u00e7\u00e3o conceitual para alunos de gradua\u00e7\u00e3o em</li><li><b>Regime:</b> dedica\u00e7\u00e3o exclusiva, 40 h semanais, 20 h semanais</li><li><b>Etapas:</b> prova escrita, prova did\u00e1tica, prova pr\u00e1tica, defesa de projeto/memorial, t\u00edtulos, an\u00e1lise de curr\u00edculo</li><li><b>Data da prova:</b> 31 de janeiro de 2020</li><li><b>Local da prova:</b> CENTRO DE CI\u00caNCIAS / CAMPUS DE FORTALEZA</li><li><b>Temas da prova:</b> r. 1,00 II - APRESENTA\u00c7\u00c3O ORAL (pontua\u00e7\u00e3o m\u00e1xima do item: 4,; Pontua\u00e7\u00e3o individual m\u00e1xima; Dom\u00ednio e seguran\u00e7a do conte\u00fado na exposi\u00e7\u00e3o; Estrutura\u00e7\u00e3o da aula evidenciando introdu\u00e7\u00e3o, desenvolvimento e conclus\u00e3o, com sequ\u00eancia l\u00f3gica entre as ideias apresentadas, e uso adequado e per\ufffdnente do uso do(s) recurso(s) did\u00e1\ufffdcos e/ou audiovisuais; Comunica\u00e7\u00e3o, clareza, per\ufffdn\u00eancia, obje\ufffdvidade e uso adequado da linguagem grama\ufffdcal e cien\ufffdfica; Adequa\u00e7\u00e3o do conte\u00fado ao tempo dispon\u00edvel (m\u00edn. 45 min; m\u00e1x. 50 min.). 4,00 III...</li></ul><p><i>Extra\u00eddo automaticamente de: p\u00e1gina, PDF do edital. <a href=\"https://ccv.ufc.br/wp-content/uploads/2026/09/barema-cc-compressed.pdf\">[PDF 1]</a> <a href=\"https://ccv.ufc.br/wp-content/uploads/2026/09/barema-cca-compressed.pdf\">[PDF 2]</a> <a href=\"https://ccv.ufc.br/wp-content/uploads/2026/09/barema-ch-compressed.pdf\">[PDF 3]</a> <a href=\"https://ccv.ufc.br/wp-content/uploads/2026/09/barema-ct-2-compressed.pdf\">[PDF 4]</a> <a href=\"https://ccv.ufc.br/wp-content/uploads/2026/09/barema-facdir-compressed.pdf\">[PDF 5]</a> <a href=\"https://ccv.ufc.br/wp-content/uploads/2026/09/barema-feaac-compressed.pdf\">[PDF 6]</a> <a href=\"https://ccv.ufc.br/wp-content/uploads/2026/09/barema-faced-compressed.pdf\">[PDF 7]</a> <a href=\"https://ccv.ufc.br/wp-content/uploads/2026/09/barema-ffoe-28-09-26-compressed.pdf\">[PDF 8]</a> <a href=\"https://ccv.ufc.br/wp-content/uploads/2026/09/barema-famed-compressed.pdf\">[PDF 9]</a> <a href=\"https://ccv.ufc.br/wp-content/uploads/2026/09/barema-labomar-compressed.pdf\">[PDF 10]</a> Confira sempre no edital.</i></p>",
+   "quando": 1796838209.334917,
+   "versao": 4
+  },
+  "https://cmop.ufs.br/conteudo/78645": {
+   "html": "<ul><li><b>Institui\u00e7\u00e3o:</b> Secretaria Municipal de Sa\u00fade, refor\u00e7a a preven\u00e7\u00e3o de zoonoses e a pol\u00edtica de Sa\u00fade \u00danica</li><li><b>Do que se trata:</b> A\u00e7\u00e3o conduzida pela Diacom, em parceria com a Secretaria Municipal de Sa\u00fade, refor\u00e7a a preven\u00e7\u00e3o de zoonoses e a pol\u00edtica de Sa\u00fade \u00danica na UFS</li><li><b>Cargo e vagas:</b> Itabaiana F\u00edsica F\u00edsica 1, Laborat\u00f3rio de F\u00edsica 1 01 Vagas para Pessoas Quilombolas (Lei n\u00ba 15.142/2025)</li><li><b>Titula\u00e7\u00e3o exigida:</b> Para fins de comprova\u00e7\u00e3o do requisito de titula\u00e7\u00e3o, somente ser\u00e1 aceito diploma de conclus\u00e3o de curso, n\u00e3o sendo admitido, portanto,</li><li><b>Regime:</b> 40 h semanais, 20 h semanais</li><li><b>Inscri\u00e7\u00f5es:</b> 21/01/26</li><li><b>Isen\u00e7\u00e3o da taxa:</b> 2 de outubro de 2008</li><li><b>Etapas:</b> prova did\u00e1tica, t\u00edtulos, an\u00e1lise de curr\u00edculo</li><li><b>Data da prova:</b> 21/01/26</li><li><b>Local da prova:</b> UFS realiza campanha de vacina\u00e7\u00e3o para gatos comunit\u00e1rios do Campus de S\u00e3o Crist\u00f3v\u00e3o</li><li><b>Resultado final:</b> 21/01/26</li><li><b>Temas da prova:</b> R N\u00ba 01 AO EDITAL N\u00ba 001/2026 PARA DISTRIBUI\u00c7\u00c3O DAS VAGAS NAS COTAS DE PROCESSO SELETIVO PARA CONTRATA\u00c7\u00c3O DE PROFESSOR SUBSTITUTO A Universidade Federal de Sergipe, atrav\u00e9s da Pr\u00f3-Reitoria de Gest\u00e3o de Pessoas, torna p\u00fablico o RESULTADO da distribui\u00e7\u00e3o das vagas que ser\u00e3o providas pelas cotas da Lei n\u00ba 15.142/2025 e do Decreto n\u00ba 9.508/2018, conforme o item 3 do Edital n\u00ba 001/2026, extrato publicado no DOU em 21/01/2026, se\u00e7\u00e3o 3, p\u00e1gina; Distribui\u00e7\u00e3o das vagas do Edital Ampla Concorr\u00eancia Cotas Pretos e Pardos...</li></ul><p><i>Extra\u00eddo automaticamente de: p\u00e1gina, PDF do edital. <a href=\"https://cmop.ufs.br/uploads/content_attach/path/42707/Edital_Complementar_Cotas_Ed_001-2026_Assinado.pdf\">[PDF 1]</a> <a href=\"https://cmop.ufs.br/uploads/content_attach/path/42708/Edital_001_2026_-_PCD.pdf\">[PDF 2]</a> <a href=\"https://cmop.ufs.br/uploads/content_attach/path/42709/Edital_001_2026_-_PQ.pdf\">[PDF 3]</a> <a href=\"https://cmop.ufs.br/uploads/content_attach/path/42710/Edital_001_2026_-_PI.pdf\">[PDF 4]</a> <a href=\"https://cmop.ufs.br/uploads/content_attach/path/42711/Edital_001_2026_-_PPP.pdf\">[PDF 5]</a> <a href=\"https://cmop.ufs.br/uploads/content_attach/path/42712/Edital_001_2026_-_Rela__o_Definitiva_de_Inscritos.pdf\">[PDF 6]</a> <a href=\"https://cmop.ufs.br/uploads/content_attach/path/42665/Edital_001_2026_-_Rela__o_Preliminar_de_Inscritos.pdf\">[PDF 7]</a> <a href=\"https://cmop.ufs.br/uploads/content_attach/path/42590/Edital_001_2026_Rela__o_de_isentos.pdf\">[PDF 8]</a> <a href=\"https://cmop.ufs.br/uploads/content_attach/path/42554/Edital_n__001_2026_Substituto_-_site.pdf\">[PDF 9]</a> <a href=\"https://cmop.ufs.br/uploads/content_attach/path/42555/Edital_n__001_2026_CALENDARIO.pdf\">[PDF 10]</a> Confira sempre no edital.</i></p>",
+   "quando": 1796838209.5403144,
+   "versao": 4
+  },
+  "https://cmop.ufs.br/conteudo/78813": {
+   "html": "<ul><li><b>Institui\u00e7\u00e3o:</b> Secretaria Municipal de Sa\u00fade, refor\u00e7a a preven\u00e7\u00e3o de zoonoses e a pol\u00edtica de Sa\u00fade \u00danica</li><li><b>Do que se trata:</b> A\u00e7\u00e3o conduzida pela Diacom, em parceria com a Secretaria Municipal de Sa\u00fade, refor\u00e7a a preven\u00e7\u00e3o de zoonoses e a pol\u00edtica de Sa\u00fade \u00danica na UFS</li><li><b>Cargo e vagas:</b> S\u00e3o Crist\u00f3v\u00e3o Computa\u00e7\u00e3o Linguagem de Programa\u00e7\u00e3o 01 Vagas para Pessoas Quilombolas (Lei n\u00ba 15.142/2025)</li><li><b>Titula\u00e7\u00e3o exigida:</b> Para fins de comprova\u00e7\u00e3o do requisito de titula\u00e7\u00e3o, somente ser\u00e1 aceito diploma de conclus\u00e3o de curso, n\u00e3o sendo admitido, portanto, atas,</li><li><b>Regime:</b> 40 h semanais, 20 h semanais</li><li><b>Inscri\u00e7\u00f5es:</b> 09/12/1993</li><li><b>Isen\u00e7\u00e3o da taxa:</b> 2 de outubro de 2008</li><li><b>Etapas:</b> prova did\u00e1tica, t\u00edtulos, an\u00e1lise de curr\u00edculo</li><li><b>Local da prova:</b> UFS realiza campanha de vacina\u00e7\u00e3o para gatos comunit\u00e1rios do Campus de S\u00e3o Crist\u00f3v\u00e3o</li><li><b>Temas da prova:</b> R N\u00ba 01 AO EDITAL N\u00ba 002/2026 PARA DISTRIBUI\u00c7\u00c3O DAS VAGAS NAS COTAS DE PROCESSO SELETIVO PARA CONTRATA\u00c7\u00c3O DE PROFESSOR SUBSTITUTO A Universidade Federal de Sergipe, atrav\u00e9s da Pr\u00f3-Reitoria de Gest\u00e3o de Pessoas, torna p\u00fablico o RESULTADO da distribui\u00e7\u00e3o das vagas que ser\u00e3o providas pelas cotas da Lei n\u00ba 15.142/2025 e do Decreto n\u00ba 9.508/2018, conforme o item 3 do Edital n\u00ba 002/2026, extrato publicado no DOU em 13/02/2026, se\u00e7\u00e3o 3, p\u00e1gina 174. Distribui\u00e7\u00e3o das vagas do Edital Ampla Concorr\u00eancia Cotas Pretos e Pardos...</li></ul><p><i>Extra\u00eddo automaticamente de: p\u00e1gina, PDF do edital. <a href=\"https://cmop.ufs.br/uploads/content_attach/path/42923/Edital_Complementar_Cotas_Ed_002-2026_-_Assinado.pdf\">[PDF 1]</a> <a href=\"https://cmop.ufs.br/uploads/content_attach/path/42924/Edital_002_2026_-_PCD.pdf\">[PDF 2]</a> <a href=\"https://cmop.ufs.br/uploads/content_attach/path/42925/Edital_002_2026_-_PQ.pdf\">[PDF 3]</a> <a href=\"https://cmop.ufs.br/uploads/content_attach/path/42926/Edital_002_2026_-_PI.pdf\">[PDF 4]</a> <a href=\"https://cmop.ufs.br/uploads/content_attach/path/42927/Edital_002_2026_-_PPP.pdf\">[PDF 5]</a> <a href=\"https://cmop.ufs.br/uploads/content_attach/path/42928/Edital_002_2026_-_Rela__o_Definitiva_de_Inscritos.pdf\">[PDF 6]</a> <a href=\"https://cmop.ufs.br/uploads/content_attach/path/42764/Edital_002_2026_Rela__o_de_isentos.pdf\">[PDF 7]</a> <a href=\"https://cmop.ufs.br/uploads/content_attach/path/42716/Edital_n__002_2026_Substituto_-_site.pdf\">[PDF 8]</a> <a href=\"https://cmop.ufs.br/uploads/content_attach/path/42717/Edital_n__002_2026_CALENDARIO.pdf\">[PDF 9]</a> <a href=\"https://cmop.ufs.br/uploads/content_attach/path/42929/EDITAL_RESULTADO_CE_Ed._002-2026_-_Assinado.pdf\">[PDF 10]</a> Confira sempre no edital.</i></p>",
+   "quando": 1796838209.6211717,
+   "versao": 4
+  },
+  "https://cmop.ufs.br/conteudo/79778": {
+   "html": "<ul><li><b>Institui\u00e7\u00e3o:</b> Secretaria Municipal de Sa\u00fade, refor\u00e7a a preven\u00e7\u00e3o de zoonoses e a pol\u00edtica de Sa\u00fade \u00danica</li><li><b>Do que se trata:</b> A\u00e7\u00e3o conduzida pela Diacom, em parceria com a Secretaria Municipal de Sa\u00fade, refor\u00e7a a preven\u00e7\u00e3o de zoonoses e a pol\u00edtica de Sa\u00fade \u00danica na UFS</li><li><b>Cargo e vagas:</b> (cinco) e a cada intervalo de 20 (vinte) vagas a partir da 1\u00aa vaga</li><li><b>Titula\u00e7\u00e3o exigida:</b> N\u00edveis e \u00e1reas de titula\u00e7\u00e3o exigidos: Gradua\u00e7\u00e3o em Ci\u00eancias Sociais, Educa\u00e7\u00e3o F\u00edsica, Enfermagem, Farm\u00e1cia, Filosofia,</li><li><b>Regime:</b> dedica\u00e7\u00e3o exclusiva, 40 h semanais</li><li><b>Inscri\u00e7\u00f5es:</b> 20/07/2026 a 18/08/2026</li><li><b>Isen\u00e7\u00e3o da taxa:</b> 20/07/2026 a 29/07/2026</li><li><b>Etapas:</b> prova escrita, prova did\u00e1tica, t\u00edtulos, an\u00e1lise de curr\u00edculo</li><li><b>Data da prova:</b> 21/09/2026</li><li><b>Local da prova:</b> Recomenda-se que os candidatos compare\u00e7am aos locais de realiza\u00e7\u00e3o das provas e atividades com, no m\u00ednimo, 01 hora</li><li><b>Resultado final:</b> 28 de mar\u00e7o de 2019</li><li><b>Temas da prova:</b> e Did\u00e1tica: Transforma\u00e7\u00e3o Digital, Sistemas de Controle e Evidencia\u00e7\u00e3o Cont\u00e1bil.&quot; leia-se: &quot;\u00c1rea do Projeto de Pesquisa: Transforma\u00e7\u00e3o Digital, Sistemas de Controle e Evidencia\u00e7\u00e3o Cont\u00e1bil.&quot; Ficando os demais itens ratificados. JAILTON DE JESUS COSTA Pr\u00f3-Reitor de Gest\u00e3o de Pessoas EXTRATO DE REGISTRO DE PRE\u00c7OS Processo n\u00ba 23113.034582/2025-12; UASG: 154050; Preg\u00e3o Eletr\u00f4nico (SRP) n\u00ba 90016/2026; Objeto: Registro de Pre\u00e7os para a eventual aquisi\u00e7\u00e3o de equipamentos necess\u00e1rios para a efetiva\u00e7\u00e3o do Cine Caju UFS....</li></ul><p><i>Extra\u00eddo automaticamente de: p\u00e1gina, PDF do edital. <a href=\"https://cmop.ufs.br/uploads/content_attach/path/44308/Edital_008_2026_-_PCD.pdf\">[PDF 1]</a> <a href=\"https://cmop.ufs.br/uploads/content_attach/path/44309/Edital_008_2026_-_PQ.pdf\">[PDF 2]</a> <a href=\"https://cmop.ufs.br/uploads/content_attach/path/44310/Edital_008_2026_-_PI.pdf\">[PDF 3]</a> <a href=\"https://cmop.ufs.br/uploads/content_attach/path/44311/Edital_008_2026_-_PPP.pdf\">[PDF 4]</a> <a href=\"https://cmop.ufs.br/uploads/content_attach/path/44300/Edital_008_2026_-_Rela__o_Preliminar_de_Inscritos.pdf\">[PDF 5]</a> <a href=\"https://cmop.ufs.br/uploads/content_attach/path/44220/Edital_008_2026_Rela__o_de_isentos.pdf\">[PDF 6]</a> <a href=\"https://cmop.ufs.br/uploads/content_attach/path/44105/Edital_n__008_2026_CALENDARIO.pdf\">[PDF 7]</a> <a href=\"https://cmop.ufs.br/uploads/content_attach/path/44866/Edital_008_2026_-_Rela__o_Definitiva_de_Inscritos_Ret_03.pdf\">[PDF 8]</a> <a href=\"https://cmop.ufs.br/uploads/content_attach/path/44131/Edital_de_Retifica__o_n__01_Edital_008-2026_DCC.pdf\">[PDF 9]</a> <a href=\"https://cmop.ufs.br/uploads/content_attach/path/44165/Edital_n__008_2026_Efetivo_-_site_Ret_01.pdf\">[PDF 10]</a> Confira sempre no edital.</i></p>",
+   "quando": 1796838209.4233384,
+   "versao": 4
+  },
+  "https://concursos.ufape.edu.br/concurso/19": {
+   "html": "<ul><li><b>Institui\u00e7\u00e3o:</b> Minist\u00e9rio da Educa\u00e7\u00e3o/Universidade Federal do Agreste de Pernambuco</li><li><b>Do que se trata:</b> Essa Sele\u00e7\u00e3o Simplificada para Professor Substituto da UFAPE se refere a tr\u00eas vagas para as seguintes \u00e1reas:</li><li><b>Cargo e vagas:</b> defici\u00eancia ser\u00e1 convocado para ocupar a 5\u00aa (quinta) vaga e, havendo reserva superior a 1 (uma) vaga, os</li><li><b>Titula\u00e7\u00e3o exigida:</b> apresentar documenta\u00e7\u00e3o que comprove a forma\u00e7\u00e3o exigida pelo edital</li><li><b>Regime:</b> 20 h semanais</li><li><b>Inscri\u00e7\u00f5es:</b> 13/04 a 20/04/2026</li><li><b>Isen\u00e7\u00e3o da taxa:</b> 18/04/2026</li><li><b>Taxa:</b> R$ 75,00</li><li><b>Etapas:</b> prova did\u00e1tica, t\u00edtulos, an\u00e1lise de curr\u00edculo</li><li><b>Data da prova:</b> 13 a 15/05/2026</li><li><b>Local da prova:</b> Divulga\u00e7\u00e3o das bancas examinadoras e locais de prova</li><li><b>Resultado final:</b> 10/04/2026</li><li><b>Temas da prova:</b> Fatores e processos de forma\u00e7\u00e3o do solo; Morfologia do solo como ferramenta de interpreta\u00e7\u00e3o pedogen\u00e9tica e avalia\u00e7\u00e3o da qualidade do solo; Sistema Brasileiro de Classifica\u00e7\u00e3o de Solos (SiBCS): fundamentos, crit\u00e9rios e aplica\u00e7\u00f5es agron\u00f4micas; Qualidade f\u00edsica do solo para fins agron\u00f4micos; Fra\u00e7\u00e3o s\u00f3lida do solo: distribui\u00e7\u00e3o de part\u00edculas por tamanho e classifica\u00e7\u00e3o textural; principais argilominerais e seus atributos; superf\u00edcie espec\u00edfica e rela\u00e7\u00f5es massa-volume dos constituintes do solo; \u00c1gua no solo:...</li></ul><p><i>Extra\u00eddo automaticamente de: p\u00e1gina, PDF do edital. <a href=\"https://concursos.ufape.edu.br/storage/concursos/19/edital_geral.pdf\">[PDF 1]</a> <a href=\"https://concursos.ufape.edu.br/storage/concursos/19/edital_especifico.pdf\">[PDF 2]</a> <a href=\"https://concursos.ufape.edu.br/storage/concursos/19/declaracao_de_veracidade.pdf\">[PDF 3]</a> Confira sempre no edital.</i></p>",
+   "quando": 1796838208.942617,
+   "versao": 4
+  },
   "https://iel.pandape.infojobs.com.br/Detail/2857998": {
    "html": "<ul><li><b>Do que se trata:</b> Projeto de inova\u00e7\u00e3o do INSTITUTO ITA\u00da DE CI\u00caNCIA, TECNOLOGIA E INOVA\u00c7\u00c3O em parceria com o Inova Talentos.</li><li><b>Titula\u00e7\u00e3o exigida:</b> Pr\u00e9-Requisitos:</li><li><b>Remunera\u00e7\u00e3o:</b> R$ 11.000,00 (aux\u00edlio)</li><li><b>Regime:</b> 40 h semanais</li></ul><p><i>Extra\u00eddo automaticamente de: p\u00e1gina. Confira sempre no edital.</i></p>",
    "quando": 1796836889.0473545,
@@ -429,6 +855,31 @@
   "https://iel.pandape.infojobs.com.br/Detail?id=3960953": {
    "html": "<ul><li><b>Do que se trata:</b> Cursos:Ci\u00eancia da Computa\u00e7\u00e3o, Engenharia da Computa\u00e7\u00e3o, Engenharia de Software, Sistemas de Informa\u00e7\u00e3o, Matem\u00e1tica, Estat\u00edstica, Engenharias ou \u00e1reas correlatas</li><li><b>Titula\u00e7\u00e3o exigida:</b> princ\u00edpios, taxonomias, n\u00edveis de prote\u00e7\u00e3o e requisitos m\u00ednimos de tratamento</li><li><b>Remunera\u00e7\u00e3o:</b> R$ 11.000,00 (aux\u00edlio)</li><li><b>Regime:</b> 40 h semanais</li></ul><p><i>Extra\u00eddo automaticamente de: p\u00e1gina. Confira sempre no edital.</i></p>",
    "quando": 1796836888.3576243,
+   "versao": 4
+  },
+  "https://valorfinal.com.br/concursos/edital/pro-reitoria-de-gestao-de-pessoas__23-2026": {
+   "html": "<ul><li><b>Institui\u00e7\u00e3o:</b> Col\u00e9gio Pedro</li><li><b>Do que se trata:</b> O Col\u00e9gio Pedro II (Col\u00e9gio Pedro II) abriu processo seletivo pelo edital 23/2026, com forma\u00e7\u00e3o de cadastro de reserva, sem n\u00famero de vagas imediatas. A exig\u00eancia de escolaridade \u00e9 n\u00edvel superior. O texto oficial capturado n\u00e3o traz a data de inscri\u00e7\u00e3o de forma que a leitura autom\u00e1tica consiga...</li><li><b>Cargo e vagas:</b> 1 vaga \u00b7 n\u00edvel superior \u00b7 inscri\u00e7\u00f5es at\u00e9 09/12/2026</li><li><b>Titula\u00e7\u00e3o exigida:</b> Licenciatura ou Licenciatura Plena em F\u00edsica</li><li><b>Regime:</b> 40 h semanais</li><li><b>Inscri\u00e7\u00f5es:</b> 06/10/26 a 22/10/26</li><li><b>Taxa:</b> R$ 110,00</li><li><b>Etapas:</b> prova did\u00e1tica, t\u00edtulos, entrevista</li><li><b>Local da prova:</b> Guarde o comprovante e acompanhe as publica\u00e7\u00f5es seguintes: homologa\u00e7\u00e3o das inscri\u00e7\u00f5es, locais de prova e resultado saem no mesmo Di\u00e1rio Oficial, e aparecem na linha do tempo desta p\u00e1gina</li><li><b>Temas da prova:</b> \u00e9 longo. Tipos de concurso p\u00fablico A diferen\u00e7a entre concurso efetivo, processo seletivo e tempor\u00e1rio. Todos os simulados s\u00e3o gratuitos, com gabarito comentado e cron\u00f4metro. Nenhum deles substitui o conte\u00fado program\u00e1tico do edital. Perguntas frequentes Onde encontrar o edital do processo seletivo Col\u00e9gio Pedro II 2026? O edital n\u00ba 23/2026 saiu na Se\u00e7\u00e3o 3 do Di\u00e1rio Oficial da Uni\u00e3o em 6 de outubro de 2026, na forma de extrato, que est\u00e1 reproduzido no fim desta p\u00e1gina. O edital completo, com o conte\u00fado program\u00e1tico...</li></ul><p><i>Extra\u00eddo automaticamente de: p\u00e1gina. Confira sempre no edital.</i></p>",
+   "quando": 1796838208.8279707,
+   "versao": 4
+  },
+  "https://valorfinal.com.br/concursos/edital/universidade-federal-do-sul-e-sudeste-do-para__50-2026": {
+   "html": "<ul><li><b>Institui\u00e7\u00e3o:</b> Universidade Federal do Sul e Sudeste do Par\u00e1</li><li><b>Do que se trata:</b> A Universidade Federal do Sul e Sudeste do Par\u00e1 (UNIFESSPA) abriu processo seletivo pelo edital 50/2026, com 1.330 vagas imediatas. H\u00e1 cargos de n\u00edvel superior e ensino m\u00e9dio. As inscri\u00e7\u00f5es come\u00e7am em 11/12/2026. A inscri\u00e7\u00e3o \u00e9 gratuita: o edital n\u00e3o cobra taxa.</li><li><b>Cargo e vagas:</b> 330 vagas imediatas</li><li><b>Titula\u00e7\u00e3o exigida:</b> Qual escolaridade \u00e9 exigida no processo seletivo UNIFESSPA 2026?</li><li><b>Remunera\u00e7\u00e3o:</b> R$ 8.340 (at\u00e9) + R$ 13.753 (at\u00e9) + R$ 6.526 (at\u00e9) + R$ 5.215 (at\u00e9)</li><li><b>Inscri\u00e7\u00f5es:</b> 02 de dezembro</li><li><b>Taxa:</b> gratuita</li><li><b>Etapas:</b> entrevista</li><li><b>Local da prova:</b> Guarde o comprovante e acompanhe as publica\u00e7\u00f5es seguintes: homologa\u00e7\u00e3o das inscri\u00e7\u00f5es, locais de prova e resultado saem no mesmo Di\u00e1rio Oficial, e aparecem na linha do tempo desta p\u00e1gina</li><li><b>Temas da prova:</b> Simulado de Portugu\u00eas Est\u00e1 no conte\u00fado da maioria dos concursos p\u00fablicos, qualquer que seja o cargo. Simulado de Racioc\u00ednio L\u00f3gico Est\u00e1 no conte\u00fado da maioria dos concursos p\u00fablicos, qualquer que seja o cargo. Simulado de Inform\u00e1tica Est\u00e1 no conte\u00fado da maioria dos concursos p\u00fablicos, qualquer que seja o cargo. Como ler o edital de concurso O que procurar no documento oficial antes de decidir se inscrever. Mat\u00e9rias que mais caem em concursos Por onde come\u00e7ar quando o conte\u00fado program\u00e1tico \u00e9 longo. Quanto ganha...</li></ul><p><i>Extra\u00eddo automaticamente de: p\u00e1gina. Confira sempre no edital.</i></p>",
+   "quando": 1796838209.7887335,
+   "versao": 4
+  },
+  "https://valorfinal.com.br/concursos/edital/universidade-federal-do-sul-e-sudeste-do-para__51-2026": {
+   "html": "<ul><li><b>Institui\u00e7\u00e3o:</b> Universidade Federal do Sul e Sudeste do Par\u00e1</li><li><b>Do que se trata:</b> A Universidade Federal do Sul e Sudeste do Par\u00e1 (UNIFESSPA) abriu processo seletivo pelo edital 51/2026, com 2 vagas imediatas. H\u00e1 cargos de n\u00edvel superior e ensino m\u00e9dio. As inscri\u00e7\u00f5es come\u00e7am em 16/12/2026. A inscri\u00e7\u00e3o \u00e9 gratuita: o edital n\u00e3o cobra taxa.</li><li><b>Cargo e vagas:</b> A Universidade Federal do Sul e Sudeste do Par\u00e1 (UNIFESSPA) abriu processo seletivo pelo edital 51/2026, com 2 vagas imediatas</li><li><b>Titula\u00e7\u00e3o exigida:</b> Portaria n\u00ba 391, de 7 de fevereiro de 2002 , que estabelece que o estudante n\u00e3o pode zerar prova de reda\u00e7\u00e3o para poder ingressar em curso de gradua\u00e7\u00e3o de institui\u00e7\u00e3o de ensino superior p\u00fablica ou privada, bem como demais dispositivos legais pertinentes em...</li><li><b>Remunera\u00e7\u00e3o:</b> R$ 8.340 (at\u00e9) + R$ 13.753 (at\u00e9) + R$ 6.526 (at\u00e9) + R$ 5.215 (at\u00e9)</li><li><b>Inscri\u00e7\u00f5es:</b> 02 de dezembro</li><li><b>Taxa:</b> gratuita</li><li><b>Etapas:</b> entrevista</li><li><b>Local da prova:</b> Guarde o comprovante e acompanhe as publica\u00e7\u00f5es seguintes: homologa\u00e7\u00e3o das inscri\u00e7\u00f5es, locais de prova e resultado saem no mesmo Di\u00e1rio Oficial, e aparecem na linha do tempo desta p\u00e1gina</li><li><b>Temas da prova:</b> Simulado de Portugu\u00eas Est\u00e1 no conte\u00fado da maioria dos concursos p\u00fablicos, qualquer que seja o cargo. Simulado de Racioc\u00ednio L\u00f3gico Est\u00e1 no conte\u00fado da maioria dos concursos p\u00fablicos, qualquer que seja o cargo. Simulado de Inform\u00e1tica Est\u00e1 no conte\u00fado da maioria dos concursos p\u00fablicos, qualquer que seja o cargo. Como ler o edital de concurso O que procurar no documento oficial antes de decidir se inscrever. Mat\u00e9rias que mais caem em concursos Por onde come\u00e7ar quando o conte\u00fado program\u00e1tico \u00e9 longo. Quanto ganha...</li></ul><p><i>Extra\u00eddo automaticamente de: p\u00e1gina. Confira sempre no edital.</i></p>",
+   "quando": 1796838209.1464226,
+   "versao": 4
+  },
+  "https://valorfinal.com.br/concursos/edital/universidade-tecnologica-federal-do-parana__73-2026": {
+   "html": "<ul><li><b>Institui\u00e7\u00e3o:</b> Universidade Tecnol\u00f3gica Federal do Paran\u00e1</li><li><b>Do que se trata:</b> A Universidade Tecnol\u00f3gica Federal do Paran\u00e1 (UTFPR) abriu processo seletivo pelo edital 73/2026, com 1 vaga imediata. A exig\u00eancia de escolaridade \u00e9 n\u00edvel superior. A remunera\u00e7\u00e3o chega a R$ 8.058,29, conforme o cargo, o regime de trabalho e a titula\u00e7\u00e3o. O prazo de inscri\u00e7\u00e3o foi at\u00e9 07/09/2026. A...</li><li><b>Cargo e vagas:</b> A Universidade Tecnol\u00f3gica Federal do Paran\u00e1 (UTFPR) abriu processo seletivo pelo edital 73/2026, com 1 vaga imediata</li><li><b>Titula\u00e7\u00e3o exigida:</b> A exig\u00eancia de escolaridade \u00e9 n\u00edvel superior</li><li><b>Remunera\u00e7\u00e3o:</b> R$ 8.058,29 (remunera\u00e7\u00e3o) + R$ 4.326,60 (vencimento) + R$ 8.340 (at\u00e9)</li><li><b>Regime:</b> 40 h semanais</li><li><b>Inscri\u00e7\u00f5es:</b> 17/08/2026 a 07/09/2026</li><li><b>Taxa:</b> R$ 99,00</li><li><b>Local da prova:</b> As publica\u00e7\u00f5es seguintes deste certame - homologa\u00e7\u00e3o das inscri\u00e7\u00f5es, locais de prova, gabarito e resultado - saem no mesmo Di\u00e1rio Oficial e aparecem na linha do tempo desta p\u00e1gina</li><li><b>Resultado final:</b> 11 de agosto de 2026</li><li><b>Temas da prova:</b> do edital. Perguntas frequentes Quantas vagas tem o processo seletivo UTFPR 2026? O edital n\u00ba 73/2026 publicado no Di\u00e1rio Oficial da Uni\u00e3o em 11 de agosto de 2026 oferece 1 vaga. O n\u00famero sai do texto do pr\u00f3prio edital, reproduzido no fim desta p\u00e1gina. Qual \u00e9 o sal\u00e1rio do processo seletivo UTFPR 2026? A remunera\u00e7\u00e3o prevista no edital \u00e9 de R$ 8.058,; O valor corresponde ao que o edital informa e pode ser somado a aux\u00edlios previstos em lei, como aux\u00edlio-alimenta\u00e7\u00e3o, que n\u00e3o entram nesta conta. At\u00e9 quando d\u00e1 para se...</li></ul><p><i>Extra\u00eddo automaticamente de: p\u00e1gina. Confira sempre no edital.</i></p>",
+   "quando": 1796838209.5526192,
+   "versao": 4
+  },
+  "https://valorfinal.com.br/concursos/edital/universidade-tecnologica-federal-do-parana__83-2026": {
+   "html": "<ul><li><b>Institui\u00e7\u00e3o:</b> Universidade Tecnol\u00f3gica Federal do Paran\u00e1</li><li><b>Do que se trata:</b> A Universidade Tecnol\u00f3gica Federal do Paran\u00e1 (UTFPR) abriu processo seletivo pelo edital 83/2026, com 1 vaga imediata. A exig\u00eancia de escolaridade \u00e9 n\u00edvel superior. A remunera\u00e7\u00e3o chega a R$ 8.340,33, conforme o cargo, o regime de trabalho e a titula\u00e7\u00e3o. O prazo de inscri\u00e7\u00e3o foi at\u00e9 22/10/2026. A...</li><li><b>Cargo e vagas:</b> A Universidade Tecnol\u00f3gica Federal do Paran\u00e1 (UTFPR) abriu processo seletivo pelo edital 83/2026, com 1 vaga imediata</li><li><b>Titula\u00e7\u00e3o exigida:</b> A exig\u00eancia de escolaridade \u00e9 n\u00edvel superior</li><li><b>Remunera\u00e7\u00e3o:</b> R$ 8.340,33 (remunera\u00e7\u00e3o) + R$ 4.478,03 (vencimento) + R$ 8.340 (at\u00e9) + R$ 8.058 (at\u00e9)</li><li><b>Regime:</b> 40 h semanais</li><li><b>Inscri\u00e7\u00f5es:</b> 01/10/2026 a 22/10/2026</li><li><b>Taxa:</b> R$ 118,00</li><li><b>Local da prova:</b> As publica\u00e7\u00f5es seguintes deste certame - homologa\u00e7\u00e3o das inscri\u00e7\u00f5es, locais de prova, gabarito e resultado - saem no mesmo Di\u00e1rio Oficial e aparecem na linha do tempo desta p\u00e1gina</li><li><b>Temas da prova:</b> do edital. Perguntas frequentes Quantas vagas tem o processo seletivo UTFPR 2026? O edital n\u00ba 83/2026 publicado no Di\u00e1rio Oficial da Uni\u00e3o em 1 de outubro de 2026 oferece 1 vaga. O n\u00famero sai do texto do pr\u00f3prio edital, reproduzido no fim desta p\u00e1gina. Qual \u00e9 o sal\u00e1rio do processo seletivo UTFPR 2026? A remunera\u00e7\u00e3o prevista no edital \u00e9 de R$ 8.340,; O valor corresponde ao que o edital informa e pode ser somado a aux\u00edlios previstos em lei, como aux\u00edlio-alimenta\u00e7\u00e3o, que n\u00e3o entram nesta conta. At\u00e9 quando d\u00e1 para se...</li></ul><p><i>Extra\u00eddo automaticamente de: p\u00e1gina. Confira sempre no edital.</i></p>",
+   "quando": 1796838208.9137423,
    "versao": 4
   },
   "https://vejahistoria1.blogspot.com/": {
@@ -1341,17 +1792,28 @@
    "html": "<ul><li><b>Institui\u00e7\u00e3o:</b> Universidade de S\u00e3o Paulo</li><li><b>Do que se trata:</b> Oportunidades abrangem cargos de n\u00edvel fundamental, m\u00e9dio/t\u00e9cnico e superior com jornada de 24 ou 40 horas semanais. A sele\u00e7\u00e3o inclui vagas para especialistas em laborat\u00f3rio, t\u00e9cnicos, fonoaudi\u00f3logos e diversas outras \u00e1reas.</li><li><b>Cargo e vagas:</b> F\u00edsico (Especialidade: F\u00edsica Experimental com \u00eanfase em F\u00edsica da Mat\u00e9ria Condensada e T\u00e9cnicas de Caracteriza\u00e7\u00e3o de Materiais) (1 vaga) - S\u00e3o Paulo</li><li><b>Remunera\u00e7\u00e3o:</b> R$ 11.334,47 (at\u00e9) + R$ 3.318,05 (remunera\u00e7\u00e3o)</li><li><b>Regime:</b> 40 h semanais</li><li><b>Inscri\u00e7\u00f5es:</b> 8 de julho de 2026</li><li><b>Etapas:</b> prova objetiva, prova pr\u00e1tica, memorial</li><li><b>Banca:</b> OBJETIVA</li></ul><p><i>Extra\u00eddo automaticamente de: p\u00e1gina. Confira sempre no edital.</i></p>",
    "quando": 1796836979.8460078,
    "versao": 4
+  },
+  "https://www.progep.ufpb.br/edital/edital-no-110-2025-concurso-publico-de-provas-e-titulos-para-professor-do-magisterio-superior/": {
+   "html": "<ul><li><b>Do que se trata:</b> Edital n\u00ba 110/2025 \u2013 Concurso P\u00fablico de Provas e T\u00edtulos para Professor do Magist\u00e9rio Superior</li><li><b>Cargo e vagas:</b> Conforme sorteio p\u00fablico realizado no dia 18/12/2025, e divulgado atrav\u00e9s da Chamada P\u00fablica do dia 16/12/2025, ser\u00e3o destinadas \u00e0s pessoas com defici\u00eancia 2 (duas) vagas</li><li><b>Titula\u00e7\u00e3o exigida:</b> Requisitos M\u00ednimos Exigidos: Doutorado em Qu\u00edmica ou Doutorado em F\u00edsica ou Doutorado em Engenharias ou Doutorado em Biologia ou \u00c1reas afins</li><li><b>Remunera\u00e7\u00e3o:</b> R$ \n380.000,00 (at\u00e9) + R$ 144.000,00 (at\u00e9)</li><li><b>Regime:</b> dedica\u00e7\u00e3o exclusiva, 40 h semanais, 20 h semanais, 30 h semanais</li><li><b>Inscri\u00e7\u00f5es:</b> 2 de mar\u00e7o de 2026</li><li><b>Isen\u00e7\u00e3o da taxa:</b> 02 a 04 de fevereiro de 2026</li><li><b>Taxa:</b> R$ 60,00</li><li><b>Etapas:</b> prova escrita, prova did\u00e1tica, defesa de projeto/memorial, t\u00edtulos, curso de forma\u00e7\u00e3o</li><li><b>Data da prova:</b> 24 de dezembro de 2025</li><li><b>Local da prova:</b> especifica\u00e7\u00f5es estabelecidas no plano de trabalho em anexo a ser executado no campus</li><li><b>Resultado final:</b> 24 de dezembro de 2025</li></ul><p><i>Extra\u00eddo automaticamente de: p\u00e1gina, PDF do edital. <a href=\"https://www.progep.ufpb.br/wp-content/uploads/sites/142/sites/142/2026/07/Edital110concursopublicodeprovasetitulosparaprofessordomagisteriosuperior.pdf\">[PDF 1]</a> <a href=\"https://www.progep.ufpb.br/wp-content/uploads/sites/142/sites/142/2026/07/edital-110-dou-concurso-publico-de-provas-e-titulos-para-professor-do-magisterio-superior-1.pdf\">[PDF 2]</a> <a href=\"https://www.progep.ufpb.br/wp-content/uploads/sites/142/sites/142/2026/07/edital_110_2025_completo-retificado-concurso-publico-de-provas-e-titulos-para-professor-do-magisterio-superior-1.pdf\">[PDF 3]</a> <a href=\"https://www.progep.ufpb.br/wp-content/uploads/sites/142/sites/142/2026/07/RETIFICAOIEDITAL26.2026ITEM3.1ITEM4SUBITEM4.1.1ANEXOI1.pdf\">[PDF 4]</a> <a href=\"https://www.progep.ufpb.br/wp-content/uploads/sites/142/sites/142/2026/07/retificacao_II_DOU_Edital_110.2025.pdf\">[PDF 5]</a> <a href=\"https://www.progep.ufpb.br/wp-content/uploads/sites/142/sites/142/2026/07/RETIFICAOIIIEDITAL110.2025alteraonosrequisitosexigidosparaareaNutrioemSadeColetiva.pdf\">[PDF 6]</a> <a href=\"https://www.progep.ufpb.br/wp-content/uploads/sites/142/sites/142/2026/07/retificacao_iv_dou_edital_110_2025-1.pdf\">[PDF 7]</a> <a href=\"https://www.progep.ufpb.br/wp-content/uploads/sites/142/sites/142/2026/07/HOMOLOGAOEDITALCI1.2026DSCMECATRNICA.pdf\">[PDF 8]</a> <a href=\"https://www.progep.ufpb.br/wp-content/uploads/sites/142/sites/142/2026/07/Homologacao-Edital_01_2026_DL-CCAE_Libras.pdf\">[PDF 9]</a> <a href=\"https://www.progep.ufpb.br/wp-content/uploads/sites/142/sites/142/2026/07/Homologacao-Edital_1_2026_DM-CCTA_CantoPopular.pdf\">[PDF 10]</a> Confira sempre no edital.</i></p>",
+   "quando": 1796838209.7886784,
+   "versao": 4
+  },
+  "https://www.progep.ufpb.br/edital/edital-no-32-2024-concurso-publico-de-provas-e-titulos-para-professor-do-magisterio-superior/": {
+   "html": "<ul><li><b>Institui\u00e7\u00e3o:</b> Instituto de Ci\u00eancias Exatas</li><li><b>Do que se trata:</b> Edital N\u00ba 32/2024 \u2013 Concurso P\u00fablico de Provas e T\u00edtulos para Professor do Magist\u00e9rio Superior</li><li><b>Vagas de F\u00edsica (2 \u00e1reas):</b> <ul><li>Atividade F\u00edsica e Sa\u00fade | temas: \u00e7\u00e3o e avalia\u00e7\u00e3o de programas de promo\u00e7\u00e3o da atividade f\u00edsica; Efetividade, efic\u00e1cia e efici\u00eancia de interven\u00e7\u00f5es para promo\u00e7\u00e3o da atividade f\u00edsica e sa\u00fade; Pol\u00edticas p\u00fablicas de promo\u00e7\u00e3o da atividade f\u00edsica e sa\u00fade; Interrela\u00e7\u00f5es entre atividade f\u00edsica, exerc\u00edcio f\u00edsico e doen\u00e7as cr\u00f4nicas n\u00e3o transmiss\u00edveis; Forma\u00e7\u00e3o e perfil profissional em educa\u00e7\u00e3o f\u00edsica para atua\u00e7\u00e3o em pol\u00edticas p\u00fablicas e programas de promo\u00e7\u00e3o da atividade f\u00edsica</li><li>Atividade F\u00edsica e Sa\u00fade Coletiva | temas: Educa\u00e7\u00e3o F\u00edsica, Sa\u00fade Coletiva e Reforma Sanit\u00e1ria;; Est\u00e1gio Supervisionado em Educa\u00e7\u00e3o F\u00edsica na sa\u00fade coletiva: rela\u00e7\u00f5es ensino-servi\u00e7ocomunidade;; Educa\u00e7\u00e3o F\u00edsica na Aten\u00e7\u00e3o Primaria \u00e0 Sa\u00fade: Territ\u00f3rio e sa\u00fade;; Educa\u00e7\u00e3o F\u00edsica e a Cl\u00ednica Ampliada no cuidado em sa\u00fade;; Educa\u00e7\u00e3o F\u00edsica e as pr\u00e1ticas corporais no processo de trabalho em sa\u00fade;; Educa\u00e7\u00e3o F\u00edsica e racionalidades m\u00e9dicas em...</li></ul></li><li><b>Remunera\u00e7\u00e3o:</b> R$ 3.412,63 (vencimento) + r$ 3.133,14 (bolsa) + r$ 10.000,00 (bolsa) + R$ 56,85 (at\u00e9)</li><li><b>Regime:</b> dedica\u00e7\u00e3o exclusiva, 40 h semanais, 20 h semanais, 30 h semanais</li><li><b>Inscri\u00e7\u00f5es:</b> 23/11/2026 a 22/01/2027</li><li><b>Isen\u00e7\u00e3o da taxa:</b> 20 e 24 de maio de 2024</li><li><b>Taxa:</b> R$ 60,00</li><li><b>Etapas:</b> prova escrita, prova did\u00e1tica, defesa de projeto/memorial, t\u00edtulos</li><li><b>Data da prova:</b> 22/07/2024</li><li><b>Resultado final:</b> 03/05/2022</li></ul><p><i>Extra\u00eddo automaticamente de: p\u00e1gina, PDF do edital. <a href=\"https://www.progep.ufpb.br/wp-content/uploads/sites/142/sites/142/2026/11/edital-58-suspensao-concurso-publico-magisterio-superior.pdf\">[PDF 1]</a> <a href=\"https://www.progep.ufpb.br/wp-content/uploads/sites/142/sites/142/2026/11/edital-no-32-de-30-de-abril-de-2024-versao-dou.pdf\">[PDF 2]</a> <a href=\"https://www.progep.ufpb.br/wp-content/uploads/sites/142/sites/142/2026/11/retificacao-i-edital-no-32.pdf\">[PDF 3]</a> <a href=\"https://www.progep.ufpb.br/wp-content/uploads/sites/142/sites/142/2026/11/edital-ce-3-homologacao-ce-dme-linguagens-e-ensino.pdf\">[PDF 4]</a> <a href=\"https://www.progep.ufpb.br/wp-content/uploads/sites/142/sites/142/2026/11/edital-70-dou-retificacao-edital-32-data-das-provas.pdf\">[PDF 5]</a> <a href=\"https://www.progep.ufpb.br/wp-content/uploads/sites/142/sites/142/2026/11/edital-68-dou-retificacao-edital-32-retomada-inscricoes.pdf\">[PDF 6]</a> <a href=\"https://www.progep.ufpb.br/wp-content/uploads/sites/142/sites/142/2026/11/edital-32-retificado-concurso-publico-de-provas-e-titulos-para-professor-do-magisterio-superior.pdf\">[PDF 7]</a> <a href=\"https://www.progep.ufpb.br/wp-content/uploads/sites/142/sites/142/2026/11/NOVAHOMOLOGAOEDITALCCS6.2025DESCSADECOLETIVA.pdf\">[PDF 8]</a> <a href=\"https://www.progep.ufpb.br/wp-content/uploads/sites/142/sites/142/2026/11/PRORROGACAO-CCS-DESC-SAUDE-COLETIVA-1.pdf\">[PDF 9]</a> <a href=\"https://www.progep.ufpb.br/wp-content/uploads/sites/142/sites/142/2026/11/prorrogacao-ccae-dema-zoologia.pdf\">[PDF 10]</a> Confira sempre no edital.</i></p>",
+   "quando": 1796838209.815357,
+   "versao": 4
   }
  },
  "_saude": {
   "capes-editais": 0,
   "cev-uece-seduc-2026": 0,
   "cnpq-noticias": 0,
-  "dou-concursos-fisica": 1,
+  "dou-concursos-fisica": 0,
   "icti-bolsas-doutores": 0,
   "oportunidades-docentes": 0,
   "pci-farmacia": 0,
-  "pci-fisica": 0
+  "pci-fisica": 0,
+  "posdoc-fisica": 0
  },
  "capes-editais": {
   "03021410dcb338de": 1796836823.2326245,
@@ -1439,7 +1901,20 @@
   "f4cb714b91ae0092": 1796836830.9191098,
   "f79ceb48f3411d76": 1796836834.9191098
  },
- "dou-concursos-fisica": {},
+ "dou-concursos-fisica": {
+  "13d73340f3faef2e": 1796838208.8157678,
+  "18185a17bdb268c4": 1796838206.8157678,
+  "5e00b389cccfa131": 1796838204.8157678,
+  "871b9d0f46876082": 1796838200.8157678,
+  "a4c8ede384eb62ba": 1796838202.8157678,
+  "b524f9f8128560c2": 1796838199.8157678,
+  "be07900644670db3": 1796838203.8157678,
+  "c0fd7ffa94fbf68f": 1796838205.8157678,
+  "c52be2c410403d12": 1796838198.8157678,
+  "d9aa05162490ba51": 1796838209.8157678,
+  "d9c1e0987c6536da": 1796838201.8157678,
+  "e710e278dce16c17": 1796838207.8157678
+ },
  "icti-bolsas-doutores": {
   "0433fa111a798973": 1796836871.0926905,
   "0531d633b05baeb1": 1796836881.0926905,
@@ -1631,5 +2106,6 @@
   "f0c965573d6285e1": 1796836965.4225078,
   "f3dddd0cd196ba4c": 1796836987.4225078,
   "fa488bf46f0341e8": 1796836973.4225078
- }
+ },
+ "posdoc-fisica": {}
 }

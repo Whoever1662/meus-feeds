@@ -15,7 +15,7 @@
       <outline type="rss" text="CNPq - Notícias" title="CNPq - Notícias" xmlUrl="https://whoever1662.github.io/meus-feeds/cnpq-noticias.xml?v=2" htmlUrl="https://www.gov.br/cnpq/pt-br/assuntos/noticias"/>
     </outline>
     <outline text="Diário Oficial da União" title="Diário Oficial da União">
-      <outline type="rss" text="DOU - Concursos de Física" title="DOU - Concursos de Física" xmlUrl="https://whoever1662.github.io/meus-feeds/dou-concursos-fisica.xml?v=2" htmlUrl="https://www.in.gov.br/leiturajornal"/>
+      <outline type="rss" text="DOU - Concursos de Física" title="DOU - Concursos de Física" xmlUrl="https://whoever1662.github.io/meus-feeds/dou-concursos-fisica.xml?v=2" htmlUrl="https://valorfinal.com.br/concursos/estado/ac"/>
     </outline>
     <outline text="ICTi Itaú" title="ICTi Itaú">
       <outline type="rss" text="ICTi Itaú - Bolsas para doutores" title="ICTi Itaú - Bolsas para doutores" xmlUrl="https://whoever1662.github.io/meus-feeds/icti-bolsas-doutores.xml?v=2" htmlUrl="https://www.icti.org.br/quem-somos/bolsistas/"/>
@@ -26,6 +26,9 @@
     <outline text="PCI Concursos" title="PCI Concursos">
       <outline type="rss" text="PCI - Farmácia" title="PCI - Farmácia" xmlUrl="https://whoever1662.github.io/meus-feeds/pci-farmacia.xml?v=2" htmlUrl="https://www.pciconcursos.com.br/vagas/farmaceutico"/>
       <outline type="rss" text="PCI - Física" title="PCI - Física" xmlUrl="https://whoever1662.github.io/meus-feeds/pci-fisica.xml?v=2" htmlUrl="https://www.pciconcursos.com.br/vagas/fisica"/>
+    </outline>
+    <outline text="Pós-doutorado" title="Pós-doutorado">
+      <outline type="rss" text="Pós-doc em Física (Brasil)" title="Pós-doc em Física (Brasil)" xmlUrl="https://whoever1662.github.io/meus-feeds/posdoc-fisica.xml?v=2" htmlUrl="https://oportunidades.fapesp.br/"/>
     </outline>
   </body>
 </opml>

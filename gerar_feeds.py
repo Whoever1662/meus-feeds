@@ -24,6 +24,8 @@ import requests
 import yaml
 from bs4 import BeautifulSoup
 
+import resumir
+
 RAIZ = Path(__file__).resolve().parent
 SAIDA = RAIZ / "docs"
 ARQ_ESTADO = SAIDA / "estado.json"
@@ -242,7 +244,9 @@ def montar_rss(cfg, itens, estado_feed):
             f'<guid isPermaLink="false">{guid}</guid>',
             f"<pubDate>{email.utils.formatdate(quando, usegmt=True)}</pubDate>",
         ]
-        if it["descricao"]:
+        if it.get("descricao_html"):
+            partes.append(f"<description>{escape(it['descricao_html'])}</description>")
+        elif it["descricao"]:
             partes.append(f"<description>{escape(it['descricao'])}</description>")
         partes.append("</item>")
     partes.append("</channel></rss>")
@@ -350,6 +354,132 @@ def escrever_avisos(avisos):
         ]
     partes.append("</channel></rss>")
     (SAIDA / "avisos.xml").write_text("\n".join(partes) + "\n", encoding="utf-8")
+
+
+# ======================= Resumo das paginas de detalhe =======================
+# Abre a pagina de cada item (noticia do PCI, vaga do ICTi, edital do DOU) e
+# separa as frases que falam de requisitos, remuneracao, inscricoes, datas,
+# pontos da prova e banca. Funciona por palavras-chave, entao serve para sites
+# com formatos diferentes, mas pode trazer uma frase a mais ou a menos.
+
+MAX_DETALHES_POR_EXECUCAO = 20   # paginas de detalhe abertas por execucao, no total
+MESES = ("janeiro|fevereiro|marco|abril|maio|junho|julho|agosto|setembro|"
+         "outubro|novembro|dezembro")
+TEM_DATA_RE = re.compile(rf"\b\d{{1,2}}/\d{{1,2}}(/\d{{2,4}})?\b|\b\d{{1,2}}(º|o)? de ({MESES})\b")
+TEM_DINHEIRO_RE = re.compile(r"r\$\s*\d")
+
+CATEGORIAS_RESUMO = [
+    # (rotulo, palavras que a frase precisa ter, palavras que tiram a frase, maximo)
+    ("Vagas", ["vaga"], ["taxa"], 2),
+    ("Requisitos", ["requisit", "exig", "formacao", "graduacao em", "titulacao", "licenciatura",
+                    "bacharel", "doutorado em", "mestrado em", "escolaridade", "diploma"],
+     ["taxa", "isencao"], 3),
+    ("Remuneração", ["remunera", "salari", "vencimento", "bolsa", "retribuicao", "subsidio",
+                     "ganhos", "valor mensal", "ate r$"], ["taxa"], 2),
+    ("Inscrições", ["inscri"], [], 2),
+    ("Datas e etapas", ["prova", "etapa", "fase", "resultado", "cronograma", "homolog",
+                        "entrevista", "defesa", "apresentacao"], [], 3),
+    ("Pontos da prova", ["pontos", "conteudo programatico", "programa da prova", "temas da prova",
+                         "bibliografia"], [], 2),
+    ("Banca/organização", ["organizad", "banca organizadora", "executad", "responsavel pela"], [], 1),
+]
+
+
+def texto_principal(sopa):
+    """Texto do conteudo principal da pagina, sem menus e barras laterais."""
+    for lixo in sopa(["script", "style", "noscript", "nav", "header", "footer", "aside", "form"]):
+        lixo.decompose()
+    for seletor in (".texto-dou", "article", "main", "#noticia", ".noticia", "#conteudo",
+                    ".conteudo", ".job-description", ".content"):
+        el = sopa.select_one(seletor)
+        if el and len(el.get_text(" ", strip=True)) > 300:
+            return el.get_text("\n")
+    # Sem um container conhecido: usa o bloco com mais texto em paragrafos.
+    melhor, maior = sopa, 0
+    for bloco in sopa.find_all(["div", "section"]):
+        tamanho = sum(len(p.get_text(" ", strip=True)) for p in bloco.find_all("p", recursive=False))
+        if tamanho > maior:
+            melhor, maior = bloco, tamanho
+    return melhor.get_text("\n")
+
+
+def frases(texto):
+    pedacos = re.split(r"(?<=[.;!?])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9])|\n+", texto or "")
+    saida = []
+    for p in pedacos:
+        p = limpar(p)
+        if 25 <= len(p) <= 600:
+            saida.append(p)
+        elif len(p) > 600:
+            saida.append(p[:580].rsplit(" ", 1)[0] + "...")
+    return saida
+
+
+def extrair_resumo(texto):
+    """Devolve o resumo em HTML (ou "" se nada relevante foi achado)."""
+    lista = frases(texto)
+    usadas, secoes = set(), []
+    for rotulo, precisa, exclui, maximo in CATEGORIAS_RESUMO:
+        candidatas = []
+        for i, f in enumerate(lista):
+            n = sem_acento(f)
+            if i in usadas or not any(p in n for p in precisa) or any(e in n for e in exclui):
+                continue
+            pontos = 0
+            if TEM_DATA_RE.search(n):
+                pontos += 2 if rotulo in ("Inscrições", "Datas e etapas") else 0
+            if TEM_DINHEIRO_RE.search(n):
+                pontos += 3 if rotulo == "Remuneração" else 0
+                pontos -= 2 if rotulo not in ("Remuneração", "Inscrições") else 0
+            if rotulo == "Remuneração" and not TEM_DINHEIRO_RE.search(n):
+                continue
+            if rotulo == "Datas e etapas" and not TEM_DATA_RE.search(n) and "a ser divulgad" not in n:
+                continue
+            candidatas.append((pontos, i, f))
+        # As melhores, mantidas na ordem em que aparecem no texto.
+        escolhidas = sorted(sorted(candidatas, key=lambda c: (-c[0], c[1]))[:maximo], key=lambda c: c[1])
+        if rotulo == "Pontos da prova" and escolhidas:
+            # Junta a frase que anuncia os pontos com as linhas seguintes (a lista em si).
+            i0 = escolhidas[0][1]
+            trecho = " ".join(lista[i0:i0 + 6])
+            escolhidas = [(0, i0, trecho[:700] + ("..." if len(trecho) > 700 else ""))]
+        if escolhidas:
+            usadas.update(c[1] for c in escolhidas)
+            itens = "".join(f"<li>{escape(c[2])}</li>" for c in escolhidas)
+            secoes.append(f"<p><b>{rotulo}</b></p><ul>{itens}</ul>")
+    return "".join(secoes)
+
+
+def resumo_da_pagina(link):
+    """Baixa a pagina do item e devolve o resumo em HTML (pode ser "")."""
+    resp = requests.get(link, headers=CABECALHOS, timeout=40)
+    resp.raise_for_status()
+    resp.encoding = resp.apparent_encoding or resp.encoding
+    if "pdf" in resp.headers.get("Content-Type", "").lower():
+        return ""
+    return extrair_resumo(texto_principal(BeautifulSoup(resp.text, "html.parser")))
+
+
+def anexar_detalhes(itens, estado, orcamento):
+    """Coloca em cada item o resumo da sua pagina, usando o cache quando possivel.
+
+    'orcamento' e uma lista com um numero (quantas paginas ainda podem ser
+    abertas nesta execucao); compartilhada entre os feeds.
+    """
+    cache = estado.setdefault("_detalhes", {})
+    for it in itens:
+        guardado = cache.get(it["link"])
+        if guardado is None and orcamento[0] > 0:
+            orcamento[0] -= 1
+            try:
+                time.sleep(1.5)
+                guardado = {"resumo": resumo_da_pagina(it["link"]), "quando": time.time()}
+            except Exception as exc:
+                print(f"[AVISO] não consegui abrir {it['link']} ({str(exc)[:80]}); tento depois")
+                continue
+            cache[it["link"]] = guardado
+        if guardado and guardado.get("resumo"):
+            it["resumo_html"] = guardado["resumo"]
 
 
 # ============================ Diario Oficial da Uniao ============================
@@ -564,6 +694,11 @@ def main():
         elif not itens:
             print(f"[AVISO] {cfg['nome']}: nenhum item passou pelos filtros; "
                   f"confira o seletor {cfg.get('item')!r} e os filtros")
+        if cfg.get("resumir") and itens:
+            try:
+                resumir.enriquecer(itens, cfg, estado)
+            except Exception as exc:  # resumo nunca derruba o feed
+                print(f"[RESUMO] falhou em {cfg['nome']}: {exc}")
         estado_feed = estado.setdefault(slug, {})
         (SAIDA / f"{slug}.xml").write_text(montar_rss(cfg, itens, estado_feed), encoding="utf-8")
         # Esquece itens que sairam da pagina ha muito tempo, para o estado nao crescer sem fim.

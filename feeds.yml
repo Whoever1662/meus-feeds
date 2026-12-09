@@ -24,6 +24,10 @@
 #   data_no_texto          true: usa como data do item a primeira data dd/mm/aaaa
 #                          (e hora, se houver) que aparece junto dele no site
 #   tipo: dou              feed especial do Diario Oficial da Uniao (nao usa seletor)
+#   resumir: true          abre a pagina de cada item novo (e o PDF do edital, se
+#                          houver) e poe no feed: cargo, requisitos, remuneracao,
+#                          datas principais e prova. Usa a IA gratuita do GitHub
+#                          e, se ela nao estiver disponivel, regras simples
 #   arquivo                nome do .xml gerado (opcional)
 #
 # Os filtros ignoram maiusculas e acentos: "educacao fisica" tambem pega
@@ -43,6 +47,7 @@ feeds:
     grupo: "CAPES"
     url: "https://www.gov.br/capes/pt-br/assuntos/editais-e-resultados-capes"
     item: ["#content-core a", "#content a", "main a"]
+    resumir: true
     arquivo: "capes-editais"
 
   # ==================== CEV/UECE ====================
@@ -80,6 +85,7 @@ feeds:
     grupo: "Diário Oficial da União"
     tipo: dou
     url: "https://www.in.gov.br/leiturajornal"
+    resumir: true
     arquivo: "dou-concursos-fisica"
 
   # ==================== ICTi Itaú ====================
@@ -91,6 +97,7 @@ feeds:
     item: "a[href*='pandape.infojobs.com.br/Detail']"
     contem: ["doutor"]
     nao_contem: ["doutorando"]
+    resumir: true
     arquivo: "icti-bolsas-doutores"
 
   # ==================== Oportunidades Docentes ====================
@@ -102,6 +109,7 @@ feeds:
     nao_contem: ["mestrado", "doutorado", "prefeitura"]
     # pós-doutorado continua entrando, mesmo com "doutorado" na lista acima
     ignorar: ["pós-doutorado", "pós doutorado", "pósdoutorado", "pós-doutoramento"]
+    resumir: true
     arquivo: "oportunidades-docentes"
 
   # ==================== PCI Concursos (ordem alfabética) ====================
@@ -114,6 +122,7 @@ feeds:
     contexto: auto
     nao_contem: ["prefeitura", "consórcio"]
     ano_atual_ou_seguinte: true
+    resumir: true
     arquivo: "pci-farmaceutico"
 
   - nome: "PCI - Farmacêutico Bioquímico"
@@ -124,6 +133,7 @@ feeds:
     contexto: auto
     nao_contem: ["prefeitura", "consórcio"]
     ano_atual_ou_seguinte: true
+    resumir: true
     arquivo: "pci-farmaceutico-bioquimico"
 
   - nome: "PCI - Farmácia"
@@ -134,6 +144,7 @@ feeds:
     contexto: auto
     nao_contem: ["prefeitura", "consórcio"]
     ano_atual_ou_seguinte: true
+    resumir: true
     arquivo: "pci-farmacia"
 
   - nome: "PCI - Física"
@@ -149,6 +160,7 @@ feeds:
       - termo: "ed. física"
         salvo_se_tiver: ["física", "físico"]
     ano_atual_ou_seguinte: true
+    resumir: true
     arquivo: "pci-fisica"
 
   - nome: "PCI - Físico"
@@ -164,6 +176,7 @@ feeds:
       - termo: "ed. física"
         salvo_se_tiver: ["física", "físico"]
     ano_atual_ou_seguinte: true
+    resumir: true
     arquivo: "pci-fisico"
 
   - nome: "PCI - Professor Adjunto de Física"
@@ -179,6 +192,7 @@ feeds:
       - termo: "ed. física"
         salvo_se_tiver: ["física", "físico"]
     ano_atual_ou_seguinte: true
+    resumir: true
     arquivo: "pci-professor-adjunto-fisica"
 
   - nome: "PCI - Professor de Física"
@@ -194,6 +208,7 @@ feeds:
       - termo: "ed. física"
         salvo_se_tiver: ["física", "físico"]
     ano_atual_ou_seguinte: true
+    resumir: true
     arquivo: "pci-professor-fisica"
 
   - nome: "PCI - Professor Visitante de Física"
@@ -209,6 +224,7 @@ feeds:
       - termo: "ed. física"
         salvo_se_tiver: ["física", "físico"]
     ano_atual_ou_seguinte: true
+    resumir: true
     arquivo: "pci-professor-visitante-fisica"
 
   - nome: "PCI - Técnico em Farmácia"
@@ -219,4 +235,5 @@ feeds:
     contexto: auto
     nao_contem: ["prefeitura", "consórcio"]
     ano_atual_ou_seguinte: true
+    resumir: true
     arquivo: "pci-tecnico-em-farmacia"

@@ -2,9 +2,9 @@ name: Atualizar feeds
 
 on:
   schedule:
-    # Horarios em UTC. Em Brasilia (UTC-3): 7h47, 12h47, 17h47 e 22h47,
-    # logo depois dos picos de publicacao de editais (17h e 22h) e da
-    # retomada da manha.
+    # Horarios em UTC. Em Brasilia (UTC-3): 8h47, 12h47, 17h47 e 22h47.
+    # 8h47 ja pega a edicao do DOU (publicada ate as 8h); 17h47 e 22h47 vem
+    # logo depois dos picos de publicacao de editais.
     - cron: "47 1,11,15,20 * * *"
   workflow_dispatch:          # botao "Run workflow" para rodar na hora
 
@@ -19,6 +19,7 @@ concurrency:
 jobs:
   gerar:
     runs-on: ubuntu-latest
+    timeout-minutes: 30   # se algo travar, a execucao para sozinha
     steps:
       - uses: actions/checkout@v6
 

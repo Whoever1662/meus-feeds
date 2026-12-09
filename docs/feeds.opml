@@ -20,7 +20,9 @@
       <outline type="rss" text="PCI - Farmácia" title="PCI - Farmácia" xmlUrl="https://whoever1662.github.io/meus-feeds/pci-farmacia.xml" htmlUrl="https://www.pciconcursos.com.br/vagas/farmacia"/>
       <outline type="rss" text="PCI - Física" title="PCI - Física" xmlUrl="https://whoever1662.github.io/meus-feeds/pci-fisica.xml" htmlUrl="https://www.pciconcursos.com.br/vagas/fisica"/>
       <outline type="rss" text="PCI - Físico" title="PCI - Físico" xmlUrl="https://whoever1662.github.io/meus-feeds/pci-fisico.xml" htmlUrl="https://www.pciconcursos.com.br/vagas/fisico"/>
+      <outline type="rss" text="PCI - Professor Adjunto de Física" title="PCI - Professor Adjunto de Física" xmlUrl="https://whoever1662.github.io/meus-feeds/pci-professor-adjunto-fisica.xml" htmlUrl="https://www.pciconcursos.com.br/vagas/professor-adjunto-fisica"/>
       <outline type="rss" text="PCI - Professor de Física" title="PCI - Professor de Física" xmlUrl="https://whoever1662.github.io/meus-feeds/pci-professor-fisica.xml" htmlUrl="https://www.pciconcursos.com.br/vagas/professor-fisica"/>
+      <outline type="rss" text="PCI - Professor Visitante de Física" title="PCI - Professor Visitante de Física" xmlUrl="https://whoever1662.github.io/meus-feeds/pci-professor-visitante-fisica.xml" htmlUrl="https://www.pciconcursos.com.br/vagas/professor-visitante-fisica"/>
       <outline type="rss" text="PCI - Técnico em Farmácia" title="PCI - Técnico em Farmácia" xmlUrl="https://whoever1662.github.io/meus-feeds/pci-tecnico-em-farmacia.xml" htmlUrl="https://www.pciconcursos.com.br/vagas/tecnico-em-farmacia"/>
     </outline>
   </body>

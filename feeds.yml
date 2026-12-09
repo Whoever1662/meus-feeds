@@ -12,6 +12,7 @@
 #                          nos filtros e na descricao do item
 #   contem                 so inclui itens com pelo menos uma destas palavras
 #   nao_contem             exclui itens com qualquer uma destas palavras
+#   titulo_nao_contem      igual a nao_contem, mas olha so o titulo do item
 #   ignorar                trechos desconsiderados antes de aplicar nao_contem
 #                          (ex.: "pós-doutorado" para nao ser barrado por "doutorado")
 #   ano_atual_ou_seguinte  true: so inclui itens que mencionam o ano atual ou o
@@ -32,6 +33,20 @@ feeds:
     url: "https://www.gov.br/capes/pt-br/assuntos/editais-e-resultados-capes"
     item: ["#content-core a", "#content a", "main a"]
     arquivo: "capes-editais"
+
+  # ==================== CEV/UECE ====================
+
+  - nome: "CEV/UECE - Concurso Professor SEDUC 2026"
+    grupo: "CEV/UECE"
+    url: "https://www.cev.uece.br/concursoseduc2026/"
+    # links de PDFs (comunicados, edital, cronograma) e das paginas de resultado
+    item: "a[href*='/wp-content/uploads/'], a[href*='/concs/']"
+    contexto: auto
+    # sublinks de servico que se repetem em varias entradas
+    titulo_nao_contem: ["recurso", "consulta individual", "solicitação de",
+                        "envio da documentação", "reimpressão", "alteração de dados",
+                        "recuperação de"]
+    arquivo: "cev-uece-seduc-2026"
 
   # ==================== CNPq ====================
 

@@ -160,6 +160,8 @@ def extrair_itens(html, cfg):
             titulo = ""
         if not passa_filtros(f"{titulo} {contexto} {descricao}", cfg):
             continue
+        if any(sem_acento(p) in sem_acento(titulo) for p in como_lista(cfg.get("titulo_nao_contem"))):
+            continue
 
         anterior = por_link.get(link)
         if anterior is None or len(titulo) > len(anterior["titulo"]):

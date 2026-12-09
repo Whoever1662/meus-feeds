@@ -13,6 +13,10 @@
 #   contem                 so inclui itens com pelo menos uma destas palavras
 #   nao_contem             exclui itens com qualquer uma destas palavras
 #   titulo_nao_contem      igual a nao_contem, mas olha so o titulo do item
+#   excluir_se_apenas      exclui so quando o termo e o unico motivo do item; ex.:
+#                          termo "educação física" com salvo_se_tiver ["física"]
+#                          descarta vagas so de Educacao Fisica, mas mantem editais
+#                          que tambem tem vaga de Fisica
 #   ignorar                trechos desconsiderados antes de aplicar nao_contem
 #                          (ex.: "pós-doutorado" para nao ser barrado por "doutorado")
 #   ano_atual_ou_seguinte  true: so inclui itens que mencionam o ano atual ou o
@@ -25,6 +29,10 @@
 # "Educação Física".
 #
 # A ordem aqui e a ordem da pagina Meus feeds e do OPML.
+#
+# Avisos: se um feed passar 6 execucoes seguidas sem conseguir ler a pagina
+# (erro ou site com layout novo), aparece um item no feed "Avisos do sistema".
+# Quando ele volta ao normal, sai outro aviso.
 
 feeds:
 
@@ -121,7 +129,12 @@ feeds:
     item: "a[href*='/noticias/']"
     titulo_atributo: "title"
     contexto: auto
-    nao_contem: ["educação física", "prefeitura"]
+    nao_contem: ["prefeitura"]
+    excluir_se_apenas:
+      - termo: "educação física"
+        salvo_se_tiver: ["física", "físico"]
+      - termo: "ed. física"
+        salvo_se_tiver: ["física", "físico"]
     ano_atual_ou_seguinte: true
     arquivo: "pci-fisica"
 
@@ -131,7 +144,12 @@ feeds:
     item: "a[href*='/noticias/']"
     titulo_atributo: "title"
     contexto: auto
-    nao_contem: ["educação física", "prefeitura"]
+    nao_contem: ["prefeitura"]
+    excluir_se_apenas:
+      - termo: "educação física"
+        salvo_se_tiver: ["física", "físico"]
+      - termo: "ed. física"
+        salvo_se_tiver: ["física", "físico"]
     ano_atual_ou_seguinte: true
     arquivo: "pci-fisico"
 
@@ -141,7 +159,12 @@ feeds:
     item: "a[href*='/noticias/']"
     titulo_atributo: "title"
     contexto: auto
-    nao_contem: ["educação física", "prefeitura"]
+    nao_contem: ["prefeitura"]
+    excluir_se_apenas:
+      - termo: "educação física"
+        salvo_se_tiver: ["física", "físico"]
+      - termo: "ed. física"
+        salvo_se_tiver: ["física", "físico"]
     ano_atual_ou_seguinte: true
     arquivo: "pci-professor-adjunto-fisica"
 
@@ -151,7 +174,12 @@ feeds:
     item: "a[href*='/noticias/']"
     titulo_atributo: "title"
     contexto: auto
-    nao_contem: ["educação física", "prefeitura"]
+    nao_contem: ["prefeitura"]
+    excluir_se_apenas:
+      - termo: "educação física"
+        salvo_se_tiver: ["física", "físico"]
+      - termo: "ed. física"
+        salvo_se_tiver: ["física", "físico"]
     ano_atual_ou_seguinte: true
     arquivo: "pci-professor-fisica"
 
@@ -161,7 +189,12 @@ feeds:
     item: "a[href*='/noticias/']"
     titulo_atributo: "title"
     contexto: auto
-    nao_contem: ["educação física", "prefeitura"]
+    nao_contem: ["prefeitura"]
+    excluir_se_apenas:
+      - termo: "educação física"
+        salvo_se_tiver: ["física", "físico"]
+      - termo: "ed. física"
+        salvo_se_tiver: ["física", "físico"]
     ano_atual_ou_seguinte: true
     arquivo: "pci-professor-visitante-fisica"
 

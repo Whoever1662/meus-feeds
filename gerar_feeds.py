@@ -28,6 +28,8 @@ RAIZ = Path(__file__).resolve().parent
 SAIDA = RAIZ / "docs"
 ARQ_ESTADO = SAIDA / "estado.json"
 MAX_ITENS = 60
+FALHAS_PARA_ALERTA = 6   # execucoes seguidas sem dados antes de avisar
+ARQ_ALERTA = RAIZ / "alerta.txt"   # fora de docs/: so serve para o workflow avisar
 CABECALHOS = {
     "User-Agent": (
         "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
@@ -127,6 +129,15 @@ def passa_filtros(texto, cfg):
         t_excl = t_excl.replace(sem_acento(termo), " ")
     if any(sem_acento(p) in t_excl for p in como_lista(cfg.get("nao_contem"))):
         return False
+    # "excluir_se_apenas": exclui o item so se, tirando o termo, nao sobrar
+    # nenhuma das palavras de "salvo_se_tiver". Ex.: descarta "Educacao Fisica"
+    # sozinha, mas mantem "Professor de Fisica e de Educacao Fisica".
+    for regra in como_lista(cfg.get("excluir_se_apenas")):
+        termo = sem_acento(regra["termo"])
+        if termo in t:
+            resto = t.replace(termo, " ")
+            if not any(sem_acento(s) in resto for s in como_lista(regra.get("salvo_se_tiver"))):
+                return False
     if cfg.get("ano_atual_ou_seguinte"):
         ano = datetime.date.today().year
         if not re.search(rf"\b({ano}|{ano + 1})\b", t):
@@ -285,11 +296,71 @@ def escrever_opml(gerados, base):
         encoding="utf-8",
     )
 
+def repo_url():
+    repo = os.environ.get("GITHUB_REPOSITORY", "")
+    return f"https://github.com/{repo}" if repo else ""
+
+
+def registrar_saude(cfg, slug, problema, saude, avisos, novos_alertas):
+    """Conta execucoes seguidas com problema e gera avisos na hora certa.
+
+    Avisa uma vez quando o feed chega a FALHAS_PARA_ALERTA execucoes seguidas
+    com problema, e de novo quando ele volta a funcionar.
+    """
+    agora = time.time()
+    falhas = saude.get(slug, 0)
+    if problema:
+        falhas += 1
+        saude[slug] = falhas
+        if falhas == FALHAS_PARA_ALERTA:
+            msg = (f"{cfg['nome']}: {FALHAS_PARA_ALERTA} execuções seguidas sem dados; "
+                   f"{problema}.")
+            avisos.append({"quando": agora, "titulo": f"Problema: {cfg['nome']}",
+                           "descricao": msg + f" Página: {cfg['url']}", "link": cfg["url"]})
+            novos_alertas.append(msg)
+    else:
+        if falhas >= FALHAS_PARA_ALERTA:
+            avisos.append({"quando": agora, "titulo": f"Voltou a funcionar: {cfg['nome']}",
+                           "descricao": f"{cfg['nome']} voltou a trazer dados normalmente.",
+                           "link": cfg["url"]})
+        saude[slug] = 0
+
+
+def escrever_avisos(avisos):
+    """Feed docs/avisos.xml com os avisos de problema e recuperacao."""
+    agora = time.time()
+    partes = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<rss version="2.0"><channel>',
+        "<title>Avisos do sistema</title>",
+        f"<link>{escape(repo_url() or 'https://github.com')}</link>",
+        "<description>Avisa quando algum feed para de funcionar ou volta ao normal</description>",
+        f"<lastBuildDate>{email.utils.formatdate(agora, usegmt=True)}</lastBuildDate>",
+    ]
+    for av in sorted(avisos, key=lambda a: a["quando"], reverse=True):
+        guid = hashlib.sha1(f'{av["titulo"]}|{av["quando"]}'.encode()).hexdigest()[:16]
+        partes += [
+            "<item>",
+            f"<title>{escape(av['titulo'])}</title>",
+            f"<link>{escape(av.get('link', ''))}</link>",
+            f'<guid isPermaLink="false">{guid}</guid>',
+            f"<pubDate>{email.utils.formatdate(av['quando'], usegmt=True)}</pubDate>",
+            f"<description>{escape(av['descricao'])}</description>",
+            "</item>",
+        ]
+    partes.append("</channel></rss>")
+    (SAIDA / "avisos.xml").write_text("\n".join(partes) + "\n", encoding="utf-8")
+
+
 def main():
     config = yaml.safe_load((RAIZ / "feeds.yml").read_text(encoding="utf-8"))
     estado = json.loads(ARQ_ESTADO.read_text()) if ARQ_ESTADO.exists() else {}
     SAIDA.mkdir(exist_ok=True)
     gerados, erros = [], 0
+
+    saude = estado.setdefault("_saude", {})
+    avisos = estado.setdefault("_avisos", [])
+    novos_alertas = []
 
     for cfg in config["feeds"]:
         slug = cfg.get("arquivo") or slugify(cfg["nome"])
@@ -298,9 +369,18 @@ def main():
             resp.raise_for_status()
             resp.encoding = resp.apparent_encoding or resp.encoding
             itens = extrair_itens(resp.text, cfg)
+            # Quantos elementos o seletor achou ANTES dos filtros. Zero aqui
+            # indica que o site mudou ou bloqueou; zero depois dos filtros e normal.
+            brutos = len(selecionar(BeautifulSoup(resp.text, "html.parser"), cfg))
+            problema = None if brutos else "a página não tem mais os itens esperados (o site pode ter mudado de layout)"
         except Exception as exc:  # uma pagina com problema nao derruba as outras
             print(f"[ERRO] {cfg['nome']}: {exc}", file=sys.stderr)
             erros += 1
+            itens, problema = None, f"erro ao acessar a página ({str(exc)[:150]})"
+
+        registrar_saude(cfg, slug, problema, saude, avisos, novos_alertas)
+
+        if itens is None:
             if (SAIDA / f"{slug}.xml").exists():
                 gerados.append((cfg["nome"], slug, cfg["url"], cfg.get("grupo", "Outros")))  # mantem o feed anterior
             continue
@@ -317,6 +397,21 @@ def main():
         gerados.append((cfg["nome"], slug, cfg["url"], cfg.get("grupo", "Outros")))
         print(f"[OK] {cfg['nome']}: {len(itens)} itens -> docs/{slug}.xml")
         time.sleep(2)  # educacao com os servidores (varias paginas do mesmo site)
+
+    # Remove do controle de saude feeds que sairam do feeds.yml.
+    ativos = {cfg.get("arquivo") or slugify(cfg["nome"]) for cfg in config["feeds"]}
+    for slug in list(saude):
+        if slug not in ativos:
+            del saude[slug]
+    del avisos[:-30]   # guarda so os 30 avisos mais recentes
+    escrever_avisos(avisos)
+    gerados.insert(0, ("Avisos do sistema", "avisos", repo_url(), "Sistema"))
+    if novos_alertas:
+        ARQ_ALERTA.write_text("\n".join(novos_alertas) + "\n", encoding="utf-8")
+        for linha in novos_alertas:
+            print(f"[ALERTA] {linha}")
+    elif ARQ_ALERTA.exists():
+        ARQ_ALERTA.unlink()
 
     ARQ_ESTADO.write_text(json.dumps(estado, indent=1, sort_keys=True))
     base = endereco_do_site(config)

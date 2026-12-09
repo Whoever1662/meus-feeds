@@ -141,8 +141,11 @@ def passa_filtros(texto, cfg):
             if not any(sem_acento(s) in resto for s in como_lista(regra.get("salvo_se_tiver"))):
                 return False
     if cfg.get("ano_atual_ou_seguinte"):
-        ano = datetime.date.today().year
-        if not re.search(rf"\b({ano}|{ano + 1})\b", t):
+        hoje = datetime.date.today()
+        anos = [hoje.year, hoje.year + 1] + ([hoje.year - 1] if hoje.month <= 2 else [])
+        # Em janeiro e fevereiro ainda valem editais do ano anterior (ex.: edital
+        # 52/2026 com inscricoes em janeiro de 2027).
+        if not re.search(r"\b(" + "|".join(map(str, anos)) + r")\b", t):
             return False
     return True
 
@@ -240,7 +243,10 @@ def atribuir_guids(itens, slug, estado):
     vistos = estado.get(slug, {})
     novos = set()
     for it in itens:
-        chave = normalizar_link(it["link"])
+        # Em feeds que juntam fontes rotuladas, o mesmo edital pode vir ora do
+        # DOU, ora da pagina da universidade: o identificador segue o edital,
+        # nao o link, para o leitor nao receber o mesmo concurso duas vezes.
+        chave = (it.get("_origem") and chave_edital(it)) or normalizar_link(it["link"])
         guid = mapa.get(chave)
         if guid is None:
             antigo = id_item(it)
@@ -399,132 +405,6 @@ def escrever_avisos(avisos):
         ]
     partes.append("</channel></rss>")
     (SAIDA / "avisos.xml").write_text("\n".join(partes) + "\n", encoding="utf-8")
-
-
-# ======================= Resumo das paginas de detalhe =======================
-# Abre a pagina de cada item (noticia do PCI, vaga do ICTi, edital do DOU) e
-# separa as frases que falam de requisitos, remuneracao, inscricoes, datas,
-# pontos da prova e banca. Funciona por palavras-chave, entao serve para sites
-# com formatos diferentes, mas pode trazer uma frase a mais ou a menos.
-
-MAX_DETALHES_POR_EXECUCAO = 20   # paginas de detalhe abertas por execucao, no total
-MESES = ("janeiro|fevereiro|marco|abril|maio|junho|julho|agosto|setembro|"
-         "outubro|novembro|dezembro")
-TEM_DATA_RE = re.compile(rf"\b\d{{1,2}}/\d{{1,2}}(/\d{{2,4}})?\b|\b\d{{1,2}}(º|o)? de ({MESES})\b")
-TEM_DINHEIRO_RE = re.compile(r"r\$\s*\d")
-
-CATEGORIAS_RESUMO = [
-    # (rotulo, palavras que a frase precisa ter, palavras que tiram a frase, maximo)
-    ("Vagas", ["vaga"], ["taxa"], 2),
-    ("Requisitos", ["requisit", "exig", "formacao", "graduacao em", "titulacao", "licenciatura",
-                    "bacharel", "doutorado em", "mestrado em", "escolaridade", "diploma"],
-     ["taxa", "isencao"], 3),
-    ("Remuneração", ["remunera", "salari", "vencimento", "bolsa", "retribuicao", "subsidio",
-                     "ganhos", "valor mensal", "ate r$"], ["taxa"], 2),
-    ("Inscrições", ["inscri"], [], 2),
-    ("Datas e etapas", ["prova", "etapa", "fase", "resultado", "cronograma", "homolog",
-                        "entrevista", "defesa", "apresentacao"], [], 3),
-    ("Pontos da prova", ["pontos", "conteudo programatico", "programa da prova", "temas da prova",
-                         "bibliografia"], [], 2),
-    ("Banca/organização", ["organizad", "banca organizadora", "executad", "responsavel pela"], [], 1),
-]
-
-
-def texto_principal(sopa):
-    """Texto do conteudo principal da pagina, sem menus e barras laterais."""
-    for lixo in sopa(["script", "style", "noscript", "nav", "header", "footer", "aside", "form"]):
-        lixo.decompose()
-    for seletor in (".texto-dou", "article", "main", "#noticia", ".noticia", "#conteudo",
-                    ".conteudo", ".job-description", ".content"):
-        el = sopa.select_one(seletor)
-        if el and len(el.get_text(" ", strip=True)) > 300:
-            return el.get_text("\n")
-    # Sem um container conhecido: usa o bloco com mais texto em paragrafos.
-    melhor, maior = sopa, 0
-    for bloco in sopa.find_all(["div", "section"]):
-        tamanho = sum(len(p.get_text(" ", strip=True)) for p in bloco.find_all("p", recursive=False))
-        if tamanho > maior:
-            melhor, maior = bloco, tamanho
-    return melhor.get_text("\n")
-
-
-def frases(texto):
-    pedacos = re.split(r"(?<=[.;!?])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9])|\n+", texto or "")
-    saida = []
-    for p in pedacos:
-        p = limpar(p)
-        if 25 <= len(p) <= 600:
-            saida.append(p)
-        elif len(p) > 600:
-            saida.append(p[:580].rsplit(" ", 1)[0] + "...")
-    return saida
-
-
-def extrair_resumo(texto):
-    """Devolve o resumo em HTML (ou "" se nada relevante foi achado)."""
-    lista = frases(texto)
-    usadas, secoes = set(), []
-    for rotulo, precisa, exclui, maximo in CATEGORIAS_RESUMO:
-        candidatas = []
-        for i, f in enumerate(lista):
-            n = sem_acento(f)
-            if i in usadas or not any(p in n for p in precisa) or any(e in n for e in exclui):
-                continue
-            pontos = 0
-            if TEM_DATA_RE.search(n):
-                pontos += 2 if rotulo in ("Inscrições", "Datas e etapas") else 0
-            if TEM_DINHEIRO_RE.search(n):
-                pontos += 3 if rotulo == "Remuneração" else 0
-                pontos -= 2 if rotulo not in ("Remuneração", "Inscrições") else 0
-            if rotulo == "Remuneração" and not TEM_DINHEIRO_RE.search(n):
-                continue
-            if rotulo == "Datas e etapas" and not TEM_DATA_RE.search(n) and "a ser divulgad" not in n:
-                continue
-            candidatas.append((pontos, i, f))
-        # As melhores, mantidas na ordem em que aparecem no texto.
-        escolhidas = sorted(sorted(candidatas, key=lambda c: (-c[0], c[1]))[:maximo], key=lambda c: c[1])
-        if rotulo == "Pontos da prova" and escolhidas:
-            # Junta a frase que anuncia os pontos com as linhas seguintes (a lista em si).
-            i0 = escolhidas[0][1]
-            trecho = " ".join(lista[i0:i0 + 6])
-            escolhidas = [(0, i0, trecho[:700] + ("..." if len(trecho) > 700 else ""))]
-        if escolhidas:
-            usadas.update(c[1] for c in escolhidas)
-            itens = "".join(f"<li>{escape(c[2])}</li>" for c in escolhidas)
-            secoes.append(f"<p><b>{rotulo}</b></p><ul>{itens}</ul>")
-    return "".join(secoes)
-
-
-def resumo_da_pagina(link):
-    """Baixa a pagina do item e devolve o resumo em HTML (pode ser "")."""
-    resp = requests.get(link, headers=CABECALHOS, timeout=40)
-    resp.raise_for_status()
-    resp.encoding = resp.apparent_encoding or resp.encoding
-    if "pdf" in resp.headers.get("Content-Type", "").lower():
-        return ""
-    return extrair_resumo(texto_principal(BeautifulSoup(resp.text, "html.parser")))
-
-
-def anexar_detalhes(itens, estado, orcamento):
-    """Coloca em cada item o resumo da sua pagina, usando o cache quando possivel.
-
-    'orcamento' e uma lista com um numero (quantas paginas ainda podem ser
-    abertas nesta execucao); compartilhada entre os feeds.
-    """
-    cache = estado.setdefault("_detalhes", {})
-    for it in itens:
-        guardado = cache.get(it["link"])
-        if guardado is None and orcamento[0] > 0:
-            orcamento[0] -= 1
-            try:
-                time.sleep(1.5)
-                guardado = {"resumo": resumo_da_pagina(it["link"]), "quando": time.time()}
-            except Exception as exc:
-                print(f"[AVISO] não consegui abrir {it['link']} ({str(exc)[:80]}); tento depois")
-                continue
-            cache[it["link"]] = guardado
-        if guardado and guardado.get("resumo"):
-            it["resumo_html"] = guardado["resumo"]
 
 
 # ============================ Diario Oficial da Uniao ============================
@@ -814,6 +694,41 @@ def processar_dou(cfg, estado):
 MAX_ITENS_COMBINADO = 120   # teto de itens de um feed que junta varias paginas
 
 
+_ULTIMO_ACESSO = {}
+
+
+def esperar_vez(url):
+    """Espera 2 s entre pedidos ao MESMO site; sites diferentes nao esperam."""
+    from urllib.parse import urlsplit
+    host = urlsplit(url).netloc.lower().removeprefix("www.")
+    falta = 2 - (time.time() - _ULTIMO_ACESSO.get(host, 0))
+    if falta > 0:
+        time.sleep(falta)
+    _ULTIMO_ACESSO[host] = time.time()
+
+
+UFS_BR = set("ac al am ap ba ce df es go ma mg ms mt pa pb pe pi pr rj rn ro rr rs sc se sp to".split())
+
+
+def chave_edital(it):
+    """(instituicao, numero, ano) do edital, para achar o mesmo edital vindo de
+    fontes diferentes (ex.: DOU e pagina da propria universidade). None se nao
+    der para saber com seguranca."""
+    titulo = sem_acento(re.sub(r"^\[[^\]]*\]\s*", "", it.get("titulo", "")))
+    origem = sem_acento(it.get("_origem", ""))
+    if origem and origem not in UFS_BR:
+        inst = origem                                  # rotulo da pagina oficial
+    else:
+        m = re.match(r"\s*([a-z0-9\-]{2,15})\s*\u00b7", titulo)   # "ufc · universidade..."
+        if not m:
+            return None
+        inst = m.group(1)
+    m = re.search(r"edital\s*(?:n[o\u00ba\u00b0.]*\s*)?(\d{1,4})\s*(?:/|,? de [^/]{0,40}?)\s*(20\d\d)", titulo)
+    if not m:
+        return None
+    return f"{inst}|{int(m.group(1))}|{m.group(2)}"
+
+
 def endereco_principal(cfg):
     if cfg.get("url"):
         return cfg["url"]
@@ -838,31 +753,32 @@ def ler_paginas(cfg):
         url = ajustes["url"]
         rotulo = ajustes.pop("rotulo", None)
         sub = dict(cfg, **ajustes)
+        esperar_vez(url)
         try:
             resp = requests.get(url, headers=CABECALHOS, timeout=40)
             resp.raise_for_status()
             resp.encoding = resp.apparent_encoding or resp.encoding
             achados = extrair_itens(resp.text, sub)
-            if rotulo:
-                for it in achados:
+            for it in achados:
+                it["_origem"] = rotulo or ""
+                if rotulo:
                     it["titulo"] = f"[{rotulo}] {it['titulo']}"
             listas.append(achados)
             brutos += len(selecionar(BeautifulSoup(resp.text, "html.parser"), sub))
         except Exception as exc:
             falhas.append(f"{url}: {exc}")
             print(f"[ERRO] {cfg['nome']} ({url}): {exc}", file=sys.stderr)
-        if len(urls) > 1:
-            time.sleep(2)
     if len(falhas) == len(urls):
         raise RuntimeError("; ".join(falhas)[:300])
     itens, vistos = [], set()
     for posicao in range(max((len(l) for l in listas), default=0)):
         for lista in listas:
             if posicao < len(lista):
-                chave = normalizar_link(lista[posicao]["link"])
-                if chave not in vistos:
-                    vistos.add(chave)
-                    itens.append(lista[posicao])
+                it = lista[posicao]
+                chaves = {normalizar_link(it["link"])} | ({chave_edital(it)} - {None})
+                if not chaves & vistos:     # mesmo link ou mesmo edital de outra fonte
+                    vistos |= chaves
+                    itens.append(it)
     teto = cfg.get("max_itens") or (MAX_ITENS_COMBINADO if len(urls) > 1 else MAX_ITENS)
     return itens[:teto], brutos
 
@@ -929,8 +845,15 @@ def main():
         if cfg.get("verificar_conteudo") and itens:
             try:
                 itens = resumir.verificar_conteudo(itens, cfg, estado)
-            except Exception as exc:   # na duvida, o feed sai sem a checagem
-                print(f"[CONTEUDO] falhou em {cfg['nome']}: {exc}")
+            except Exception as exc:
+                # Sem a checagem, o feed encheria de editais sem Fisica (e o leitor
+                # nunca os apagaria). Mantem o feed anterior e conta como falha.
+                print(f"[CONTEUDO] falhou em {cfg['nome']}: {exc}; feed anterior mantido")
+                registrar_saude(cfg, slug, f"não consegui conferir os editais ({str(exc)[:120]})",
+                                saude, avisos, novos_alertas)
+                if (SAIDA / f"{slug}.xml").exists():
+                    gerados.append((cfg["nome"], slug, endereco_principal(cfg), cfg.get("grupo", "Outros")))
+                continue
         primeira_vez = not estado.get(slug) and not estado.get("_guids", {}).get(slug)
         novos = atribuir_guids(itens, slug, estado)
         if cfg.get("resumir") and itens:
@@ -949,7 +872,7 @@ def main():
         estado["_guids"][slug] = {k: v for k, v in mapa.items() if v in estado[slug]}
         gerados.append((cfg["nome"], slug, endereco_principal(cfg), cfg.get("grupo", "Outros")))
         print(f"[OK] {cfg['nome']}: {len(itens)} itens -> docs/{slug}.xml")
-        time.sleep(2)  # educacao com os servidores (varias paginas do mesmo site)
+        resumir._FONTES.clear()
 
     # Remove do controle de saude feeds que sairam do feeds.yml.
     ativos = {cfg.get("arquivo") or slugify(cfg["nome"]) for cfg in config["feeds"]}

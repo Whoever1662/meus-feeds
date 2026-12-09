@@ -31,6 +31,7 @@
 #   verificar_conteudo     abre cada item (pagina e, se preciso, PDFs) e so mantem
 #                          os que tem Fisica (fisica: true) ou algum dos "termos";
 #                          os que tem algum termo de "destacar" ganham o prefixo_destaque
+#   max_pdfs               maximo de PDFs lidos por item (padrao 10)
 #   resumir: true          abre a pagina de cada item novo (e o PDF do edital, se
 #                          houver) e poe no feed: cargo, requisitos, remuneracao,
 #                          datas principais e prova. Usa a IA gratuita do GitHub
@@ -61,6 +62,7 @@ feeds:
     url: "https://www.gov.br/capes/pt-br/assuntos/editais-e-resultados-capes"
     item: ["#content-core a", "#content a", "main a"]
     resumir: true
+    max_pdfs: 3           # as páginas da CAPES têm muitos PDFs; lê só os 3 primeiros (edital antes)
     arquivo: "capes-editais"
 
   # ==================== CEV/UECE ====================
@@ -94,8 +96,10 @@ feeds:
   # o DOU é lido pelo ValorFinal, que publica cada ato na íntegra, por estado,
   # com o link do ato oficial. Somam-se as páginas oficiais de concursos que
   # dá para ler automaticamente (algumas publicam antes do DOU).
-  # Entra: edital de universidade ou instituto federal com vaga de Física, desde
-  # que o trecho sobre Física cite licenciatura ou não exija bacharelado.
+  # Entra: edital de universidade ou instituto federal com vaga de Física. Só fica
+  # de fora quando o requisito da própria vaga de Física é "Bacharelado em Física"
+  # sem licenciatura por perto ("Bacharelado em Química" na linha vizinha não conta).
+  # O mesmo edital vindo do DOU e da página da universidade aparece uma vez só.
   - nome: "DOU - Concursos de Física"
     grupo: "Diário Oficial da União"
     urls:

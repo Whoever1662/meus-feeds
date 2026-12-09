@@ -12,8 +12,10 @@ Cada link e resumido uma vez (cache em docs/estado.json). Quando as regras
 melhoram, VERSAO sobe e os resumos antigos sao refeitos aos poucos.
 """
 
+import hashlib
 import html
 import io
+import json
 import re
 import time
 import unicodedata
@@ -28,6 +30,7 @@ RESUMOS_PRIMEIRA_VEZ = 30   # na 1a geracao de um feed, resume so os 30 mais nov
 MAX_PDF_BYTES = 25 * 1024 * 1024
 MAX_PDF_PAGINAS = 120
 MAX_PDFS = 10               # le todos os PDFs da pagina do item (edital primeiro), ate 10
+REGRA_VERSAO = 2            # mude para checar de novo todos os itens
 EM_PARALELO = 4             # itens resumidos ao mesmo tempo (downloads em paralelo)
 CABECALHOS = {
     "User-Agent": ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
@@ -159,6 +162,7 @@ def links_de_pdf(html_pagina, base, texto_pagina=""):
 
 def texto_do_pdf(url):
     from pypdf import PdfReader
+    _pausa_por_site(url)
     resp = requests.get(url, headers=CABECALHOS, timeout=60, stream=True)
     resp.raise_for_status()
     conteudo = io.BytesIO()
@@ -175,22 +179,49 @@ def texto_do_pdf(url):
     return "\n".join(partes)
 
 
-def reunir(link):
+_FONTES = {}   # paginas ja abertas nesta execucao (checagem e resumo usam a mesma)
+_TRAVA = __import__("threading").Lock()
+_ULTIMO = {}
+
+
+def _pausa_por_site(url, intervalo=0.7):
+    """Mesmo com downloads em paralelo, no maximo ~1,5 pedido por segundo ao mesmo site."""
+    from urllib.parse import urlsplit
+    host = urlsplit(url).netloc.lower()
+    with _TRAVA:
+        agora = time.time()
+        vez = max(agora, _ULTIMO.get(host, 0) + intervalo)
+        _ULTIMO[host] = vez
+    if vez > agora:
+        time.sleep(vez - agora)
+
+
+def reunir(link, max_pdfs=None):
     """Abre a pagina do item. Devolve o texto dela e a lista de PDFs citados,
-    ainda sem ler os PDFs (eles so sao lidos se a pagina nao bastar)."""
+    ainda sem ler os PDFs (eles so sao lidos se a pagina nao bastar).
+    A mesma pagina nao e baixada duas vezes na mesma execucao."""
+    if link in _FONTES:
+        return _FONTES[link]
+    _pausa_por_site(link)
     resp = requests.get(link, headers=CABECALHOS, timeout=40)
     resp.raise_for_status()
     tipo = (getattr(resp, "headers", None) or {}).get("Content-Type", "")
     if link.lower().split("?")[0].endswith(".pdf") or "pdf" in tipo:
-        return {"pagina": "", "pdf": texto_do_pdf(link), "pdfs": [link], "pdfs_citados": [link]}
-    resp.encoding = resp.apparent_encoding or resp.encoding
-    pagina = texto_da_pagina(resp.text)
-    return {"pagina": pagina, "pdf": "", "pdfs": [],
-            "pdfs_citados": links_de_pdf(resp.text, link, pagina)}
+        fonte = {"pagina": "", "pdf": texto_do_pdf(link), "pdfs": [link], "pdfs_citados": [link]}
+    else:
+        resp.encoding = resp.apparent_encoding or resp.encoding
+        pagina = texto_da_pagina(resp.text)
+        fonte = {"pagina": pagina, "pdf": "", "pdfs": [],
+                 "pdfs_citados": links_de_pdf(resp.text, link, pagina)[:max_pdfs or MAX_PDFS]}
+    _FONTES[link] = fonte
+    return fonte
 
 
 def ler_pdfs(fonte):
     """Le os PDFs citados (edital primeiro) e junta o texto em fonte["pdf"]."""
+    if fonte.get("pdfs_lidos"):
+        return                   # ja lidos nesta execucao
+    fonte["pdfs_lidos"] = True
     textos, lidos = [], []
     for url in fonte["pdfs_citados"]:
         try:
@@ -198,7 +229,6 @@ def ler_pdfs(fonte):
             lidos.append(url)
         except Exception as exc:
             print(f"[RESUMO] não consegui ler o PDF {url}: {exc}")
-        time.sleep(1)
     fonte["pdf"], fonte["pdfs"] = "\n".join(textos), lidos
 
 
@@ -605,6 +635,8 @@ def enriquecer(itens, cfg, estado, novos=frozenset(), primeira_vez=False):
     """
     cache = estado.setdefault("_resumos", {})
     estado.pop("_ia", None)   # resto da versao com IA
+    for it in itens:
+        it["_max_pdfs"] = cfg.get("max_pdfs")
     ordem = sorted(itens, key=lambda it: it.get("link") not in novos)   # novos primeiro
     nome = cfg.get("nome")
     # 1) decide quem sera resumido agora (na 1a geracao, so os mais novos)
@@ -665,6 +697,21 @@ def _tem(texto, termos):
     return any(t in texto for t in termos)
 
 
+# "Bacharelado em Fisica", "Bacharel em Fisica", "Fisica (Bacharelado)".
+BACH_FISICA_RE = re.compile(r"bachar\w*[\s():,\-\u2013]*(?:(?:em|de)\s+)?fisica|"
+                            r"fisica[\s,\-\u2013]*\(?\s*bachar")
+
+
+def _so_bacharelado(norm, m):
+    """True so quando o proprio requisito de Fisica e "bacharelado em Fisica"
+    e nao ha licenciatura por perto. "Bacharelado em Quimica" na linha vizinha
+    da tabela nao conta mais (antes, qualquer "bachar" a 300 caracteres contava)."""
+    perto = norm[max(0, m.start() - 60): m.end() + 40]
+    if not BACH_FISICA_RE.search(perto):
+        return False
+    return "licenciatura" not in norm[max(0, m.start() - 300): m.end() + 300]
+
+
 def _avaliar_texto(texto, regra):
     """Devolve (ok, destaque, trecho). Com "licenciatura", a mencao a Fisica so
     vale se o trecho em volta (300 caracteres) citar licenciatura ou nao exigir
@@ -675,8 +722,7 @@ def _avaliar_texto(texto, regra):
     trecho, ok = "", False
     if regra.get("fisica"):
         for m in FISICA_RE.finditer(norm):
-            janela = norm[max(0, m.start() - 300): m.end() + 300]
-            if regra.get("licenciatura") and "licenciatura" not in janela and "bachar" in janela:
+            if regra.get("licenciatura") and _so_bacharelado(norm, m):
                 continue
             ok = True
             ini, fim = max(0, m.start() - 160), m.end() + 160
@@ -690,9 +736,12 @@ def _avaliar_texto(texto, regra):
 
 def _checar_link(item, regra):
     """Abre a pagina (e, se ela nao bastar, os PDFs) e diz se o item interessa."""
-    fonte = reunir(item["link"])
+    fonte = reunir(item["link"], item.get("_max_pdfs"))
+    if len(fonte["pagina"]) < 200 and not fonte["pdfs_citados"] and not fonte["pdf"]:
+        # pagina em branco ou de bloqueio: nao conclui nada, tenta de novo depois
+        raise ValueError("página sem conteúdo legível")
     ok, destaque, trecho = _avaliar_texto(item.get("titulo", "") + "\n" + fonte["pagina"], regra)
-    if (not ok or not destaque) and fonte["pdfs_citados"] and not fonte["pdf"]:
+    if (not ok or not destaque) and fonte["pdfs_citados"]:
         ler_pdfs(fonte)
     if fonte["pdf"]:
         ok2, dest2, trecho2 = _avaliar_texto(fonte["pdf"], regra)
@@ -709,8 +758,14 @@ def verificar_conteudo(itens, cfg, estado):
     casam com "destacar" ganham uma estrela no titulo.
     """
     regra = cfg["verificar_conteudo"]
+    # Se a regra mudar (no codigo ou no feeds.yml), os itens sao checados de novo.
+    assinatura = hashlib.sha1(json.dumps([REGRA_VERSAO, regra], sort_keys=True,
+                                         ensure_ascii=False).encode()).hexdigest()[:10]
     cache = estado.setdefault("_conteudo", {})
-    faltam = [it for it in itens if it["link"] not in cache]
+    for it in itens:
+        it["_max_pdfs"] = cfg.get("max_pdfs")
+    faltam = [it for it in itens
+              if cache.get(it["link"], {}).get("assinatura") != assinatura]
     if faltam:
         from concurrent.futures import ThreadPoolExecutor
 
@@ -720,10 +775,21 @@ def verificar_conteudo(itens, cfg, estado):
             except Exception as exc:
                 print(f"[CONTEUDO] não consegui abrir {it['link']}: {exc}")
                 return None     # tenta de novo na proxima execucao
+        falhas = 0
         with ThreadPoolExecutor(max_workers=EM_PARALELO) as pool:
             for it, res in zip(faltam, pool.map(seguro, faltam)):
-                if res is not None:
+                if res is None:
+                    falhas += 1
+                    cache.pop(it["link"], None)
+                else:
+                    res["assinatura"] = assinatura
                     cache[it["link"]] = res
+                    if not res["ok"]:
+                        _FONTES.pop(it["link"], None)   # libera memoria
+        if falhas == len(faltam) and falhas >= 3:
+            # nenhum edital abriu: site fora do ar ou bloqueando. Melhor manter
+            # o feed anterior do que publicar um feed vazio ou incompleto.
+            raise RuntimeError(f"nenhum dos {falhas} itens abriu")
     mantidos = []
     for it in itens:
         res = cache.get(it["link"])
@@ -753,7 +819,7 @@ def _resumir_seguro(item):
 def resumir_link(item):
     link, titulo = item["link"], item.get("titulo", "")
     try:
-        fonte = reunir(link)
+        fonte = reunir(link, item.get("_max_pdfs"))
     except Exception as exc:
         print(f"[RESUMO] não consegui abrir {link}: {exc}")
         codigo = getattr(getattr(exc, "response", None), "status_code", None)
@@ -763,7 +829,7 @@ def resumir_link(item):
                      "encerrado ou removido.</i></p>").format(codigo)
         return {"html": aviso, "quando": time.time(), "versao": VERSAO, "erro": str(exc)[:200]}
     campos = extrair(fonte, titulo, item.get("descricao", ""))
-    if fonte["pdfs_citados"] and not fonte["pdf"] and not pagina_basta(campos, fonte, titulo):
+    if fonte["pdfs_citados"] and not fonte.get("pdfs_lidos") and not pagina_basta(campos, fonte, titulo):
         ler_pdfs(fonte)          # a pagina nao tinha o essencial: agora le os PDFs
         if fonte["pdf"]:
             campos = extrair(fonte, titulo, item.get("descricao", ""))

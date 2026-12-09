@@ -1,4 +1,21 @@
 {
+ "_avisos": [],
+ "_saude": {
+  "capes-editais": 0,
+  "cev-uece-seduc-2026": 0,
+  "cnpq-noticias": 0,
+  "icti-bolsas-doutores": 0,
+  "oportunidades-docentes": 0,
+  "pci-farmaceutico": 0,
+  "pci-farmaceutico-bioquimico": 0,
+  "pci-farmacia": 0,
+  "pci-fisica": 0,
+  "pci-fisico": 0,
+  "pci-professor-adjunto-fisica": 0,
+  "pci-professor-fisica": 0,
+  "pci-professor-visitante-fisica": 0,
+  "pci-tecnico-em-farmacia": 0
+ },
  "capes-editais": {
   "0115cc25ec23e6b2": 1796776136.5361667,
   "060a00ce7184877a": 1796776136.5361667,

@@ -2,6 +2,9 @@
 <opml version="2.0">
   <head><title>Meus feeds</title></head>
   <body>
+    <outline text="Sistema" title="Sistema">
+      <outline type="rss" text="Avisos do sistema" title="Avisos do sistema" xmlUrl="https://whoever1662.github.io/meus-feeds/avisos.xml" htmlUrl="https://github.com/Whoever1662/meus-feeds"/>
+    </outline>
     <outline text="CAPES" title="CAPES">
       <outline type="rss" text="CAPES - Editais abertos" title="CAPES - Editais abertos" xmlUrl="https://whoever1662.github.io/meus-feeds/capes-editais.xml" htmlUrl="https://www.gov.br/capes/pt-br/assuntos/editais-e-resultados-capes"/>
     </outline>

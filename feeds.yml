@@ -53,6 +53,19 @@
 # a baixar tudo de novo, troque o numero, reimporte o OPML e apague os antigos.
 versao_feeds: 2
 
+
+# Termos que identificam o Nordeste (palavra inteira: "UFS" não casa com "UFSC").
+# Usado pelo feed de pós-doc nas fontes de todo o Brasil.
+nordeste: &nordeste
+  [pernambuco, paraíba, "rio grande do norte", ceará, bahia, alagoas, sergipe, piauí, maranhão,
+   nordeste, recife, "joão pessoa", "campina grande", fortaleza, salvador, maceió, aracaju,
+   teresina, "são luís", "natal/rn", "natal-rn", "natal (rn)", "natal, rn", mossoró, petrolina,
+   caruaru, juazeiro, "feira de santana", "vitória da conquista", ilhéus, sobral, parnaíba,
+   ufpe, ufrpe, ufape, upe, ufpb, ufcg, uepb, ufrn, ufersa, uern, ufc, uece, ufca, unilab,
+   urca, ufba, ufrb, ufsb, ufob, uesc, uefs, uesb, uneb, ufal, uneal, uncisal, ufs, ufpi,
+   ufdpar, uespi, ufma, uema, univasf, ifpe, ifpb, ifrn, ifce, ifba, ifal, ifs, ifpi, ifma,
+   "if sertão", "if baiano", cetene, "crcn-ne"]
+
 feeds:
 
   # ==================== CAPES ====================
@@ -229,28 +242,63 @@ feeds:
     resumir: true
     arquivo: "pci-fisica"
 
-  # ==================== Pós-doc em Física ====================
-  - nome: "Pós-doc em Física (Brasil)"
+  # ==================== Pós-doc em Física (Nordeste) ====================
+  # Sociedades e INCTs (todo o Brasil): entra só vaga de Física (ou magnetismo,
+  # spintrônica, neuromórfica...) que cite instituição ou cidade do Nordeste.
+  # FAPs do Nordeste: entram os editais de fixação de doutores / pós-doc
+  # (PROFIX, BFP, DCR...), de qualquer área, pois valem para Física também.
+  - nome: "Pós-doc em Física (Nordeste)"
     grupo: "Pós-doutorado"
     urls:
-      - url: "https://oportunidades.fapesp.br/"
-        rotulo: "FAPESP"
-        item: "a[href*='oportunidades.fapesp.br/']"
-        contem: ["bolsa de pd", "pós-doutorado", "pós-doc", "postdoc", "post-doc"]
+      - url: "https://www.sbpmat.org.br/pt/category/oportunidades/"
+        rotulo: "SBPMat"
+        item: "a[href*='sbpmat.org.br/pt/']"
+        contem: &posdoc ["pós-doutorado", "pós doutorado", "pós-doc", "pos-doc", "postdoc",
+                         "post-doc", "postdoctoral", "bolsa de pd", "pdj", "pds", "pesquisador visitante"]
+        exigir: *nordeste
       - url: "https://www.oportunidadesdocentes.com/"
         rotulo: "Oport. Docentes"
         item: "a[href*='blogspot.com']"
-        contem: ["pós-doutorado", "pós doutorado", "pós-doc", "posdoc", "pós-doutoramento"]
+        contem: *posdoc
+        exigir: *nordeste
+      - {url: "https://sites.ifi.unicamp.br/inct-mqa/", rotulo: "INCT Materiais Quânticos",
+         item: "a", contem: *posdoc, exigir: *nordeste}
+      - {url: "https://sites.ifi.unicamp.br/inctiq/", rotulo: "INCT Informação Quântica",
+         item: "a", contem: *posdoc, exigir: *nordeste}
+      - {url: "https://inct-fna.if.uff.br/categoria/oportunidades/", rotulo: "INCT Física Nuclear",
+         item: "a", contem: *posdoc, exigir: *nordeste}
+      - {url: "https://inct-mi.pesquisa.ufabc.edu.br/", rotulo: "INCT Informática de Materiais",
+         item: "a", contem: *posdoc, exigir: *nordeste}
+      # FAPs dos 9 estados (endereços a confirmar no 1º log; página que falhar só gera [ERRO])
+      - &fap
+        url: "https://www.facepe.br/editais/"
+        rotulo: "FACEPE"
+        item: "a"
+        contem: &fixacao ["profix", "fixação", "fixacao", "pós-doutorado", "pós-doc", "pdj",
+                          "bfp", "dcr", "desenvolvimento científico regional", "jovens pesquisadores",
+                          "jovem pesquisador", "pesquisador visitante", "conhecimento brasil",
+                          "atração de", "pesquisadores doutores"]
+        ano_atual_ou_seguinte: true
+        checar: false     # edital de FAP vale para qualquer área: não exige "Física"
+      - {<<: *fap, url: "http://www.fapesq.rpp.br/", rotulo: "FAPESQ"}
+      - {<<: *fap, url: "https://fapern.rn.gov.br/", rotulo: "FAPERN"}
+      - {<<: *fap, url: "https://www.ce.gov.br/funcap/", rotulo: "FUNCAP"}
+      - {<<: *fap, url: "https://www.fapesb.ba.gov.br/category/edital/", rotulo: "FAPESB"}
+      - {<<: *fap, url: "https://www.fapeal.br/", rotulo: "FAPEAL"}
+      - {<<: *fap, url: "https://fapitec.se.gov.br/", rotulo: "FAPITEC"}
+      - {<<: *fap, url: "https://www.fapepi.pi.gov.br/editais-fapepi/", rotulo: "FAPEPI"}
+      - {<<: *fap, url: "https://www.fapema.br/", rotulo: "FAPEMA"}
     verificar_conteudo:
       fisica: true
       # também entram vagas sem a palavra "física", mas destes temas
-      termos: ["magnetismo", "magnético", "magnética", "spintrônica", "spintronics", "spin",
+      termos: ["magnetismo", "magnético", "magnética", "spintrônica", "spintronics", "spin ",
                "neuromórfic", "neuromorphic", "matéria condensada", "condensed matter",
-               "magnon", "materiais quânticos", "quantum materials"]
+               "magnon", "materiais quânticos", "quantum materials", "nanomateriais", "fotônica"]
       # estes ganham uma estrela no título
       destacar: ["magnetismo", "magnétic", "magnetic", "spintrôn", "spintron", "spin ",
                  "neuromórf", "neuromorph", "magnon", "skyrmion", "memristor",
                  "ferromagn", "antiferromagn", "magnetorresist", "magnetoimped"]
       prefixo_destaque: "⭐ "
     resumir: true
+    max_pdfs: 4
     arquivo: "posdoc-fisica"

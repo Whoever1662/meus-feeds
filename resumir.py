@@ -30,7 +30,7 @@ RESUMOS_PRIMEIRA_VEZ = 30   # na 1a geracao de um feed, resume so os 30 mais nov
 MAX_PDF_BYTES = 25 * 1024 * 1024
 MAX_PDF_PAGINAS = 120
 MAX_PDFS = 10               # le todos os PDFs da pagina do item (edital primeiro), ate 10
-REGRA_VERSAO = 2            # mude para checar de novo todos os itens
+REGRA_VERSAO = 3            # mude para checar de novo todos os itens
 EM_PARALELO = 4             # itens resumidos ao mesmo tempo (downloads em paralelo)
 CABECALHOS = {
     "User-Agent": ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
@@ -712,10 +712,18 @@ def _so_bacharelado(norm, m):
     return "licenciatura" not in norm[max(0, m.start() - 300): m.end() + 300]
 
 
+def _exigido(texto_norm, termos):
+    """Algum dos termos aparece como palavra inteira (UFS nao casa com UFSC)."""
+    for termo in termos:
+        if re.search(r"(?<![a-z0-9])" + re.escape(sem_acento(termo)) + r"(?![a-z0-9])", texto_norm):
+            return True
+    return False
+
+
 def _avaliar_texto(texto, regra):
-    """Devolve (ok, destaque, trecho). Com "licenciatura", a mencao a Fisica so
-    vale se o trecho em volta (300 caracteres) citar licenciatura ou nao exigir
-    bacharelado, a mesma regra do antigo feed do DOU."""
+    """Devolve dict com: fisica (area ok), regiao (termo exigido achado),
+    destaque e trecho. "licenciatura": a mencao a Fisica nao vale quando o
+    requisito da propria vaga e so "bacharelado em Fisica"."""
     orig, norm = preparar(texto or "")
     norm = FALSOS_FISICA_RE.sub(lambda m: " " * len(m.group(0)), norm)
     t = re.sub(r"\s+", " ", norm)
@@ -730,8 +738,12 @@ def _avaliar_texto(texto, regra):
             break
     if not ok and _tem(t, [sem_acento(x) for x in regra.get("termos", [])]):
         ok = True
-    destaque = _tem(t, [sem_acento(x) for x in regra.get("destacar", [])])
-    return ok, destaque, trecho
+    if not regra.get("fisica") and not regra.get("termos"):
+        ok = True                       # sem regra de area: qualquer item serve
+    exigir = regra.get("exigir") or []
+    return {"fisica": ok, "regiao": (not exigir) or _exigido(t, exigir),
+            "destaque": _tem(t, [sem_acento(x) for x in regra.get("destacar", [])]),
+            "trecho": trecho}
 
 
 def _checar_link(item, regra):
@@ -740,15 +752,18 @@ def _checar_link(item, regra):
     if len(fonte["pagina"]) < 200 and not fonte["pdfs_citados"] and not fonte["pdf"]:
         # pagina em branco ou de bloqueio: nao conclui nada, tenta de novo depois
         raise ValueError("página sem conteúdo legível")
-    ok, destaque, trecho = _avaliar_texto(item.get("titulo", "") + "\n" + fonte["pagina"], regra)
-    if (not ok or not destaque) and fonte["pdfs_citados"]:
+    r = _avaliar_texto(item.get("titulo", "") + "\n" + fonte["pagina"], regra)
+    falta = not (r["fisica"] and r["regiao"] and (r["destaque"] or not regra.get("destacar")))
+    if falta and fonte["pdfs_citados"]:
         ler_pdfs(fonte)
     if fonte["pdf"]:
-        ok2, dest2, trecho2 = _avaliar_texto(fonte["pdf"], regra)
-        if ok2 and not ok:
-            trecho = trecho2
-        ok, destaque = ok or ok2, destaque or dest2
-    return {"ok": ok, "destaque": destaque, "trecho": trecho, "quando": time.time()}
+        r2 = _avaliar_texto(fonte["pdf"], regra)
+        if r2["fisica"] and not r["fisica"]:
+            r["trecho"] = r2["trecho"]
+        for k in ("fisica", "regiao", "destaque"):
+            r[k] = r[k] or r2[k]
+    return {"ok": r["fisica"] and r["regiao"], "destaque": r["destaque"],
+            "trecho": r["trecho"], "quando": time.time()}
 
 
 def verificar_conteudo(itens, cfg, estado):
@@ -757,21 +772,28 @@ def verificar_conteudo(itens, cfg, estado):
     Cada link e aberto uma unica vez; o resultado fica guardado. Itens que
     casam com "destacar" ganham uma estrela no titulo.
     """
-    regra = cfg["verificar_conteudo"]
-    # Se a regra mudar (no codigo ou no feeds.yml), os itens sao checados de novo.
-    assinatura = hashlib.sha1(json.dumps([REGRA_VERSAO, regra], sort_keys=True,
-                                         ensure_ascii=False).encode()).hexdigest()[:10]
+    base = cfg["verificar_conteudo"]
+
+    def regra_de(it):
+        # Cada pagina do feed pode exigir termos proprios (ex.: so Nordeste).
+        return dict(base, exigir=it.get("_exigir") or base.get("exigir") or [])
+
+    def assinatura_de(it):
+        # Se a regra mudar (no codigo ou no feeds.yml), o item e checado de novo.
+        return hashlib.sha1(json.dumps([REGRA_VERSAO, regra_de(it)], sort_keys=True,
+                                       ensure_ascii=False).encode()).hexdigest()[:10]
+    regra = base
     cache = estado.setdefault("_conteudo", {})
     for it in itens:
         it["_max_pdfs"] = cfg.get("max_pdfs")
-    faltam = [it for it in itens
-              if cache.get(it["link"], {}).get("assinatura") != assinatura]
+    faltam = [it for it in itens if not it.get("_sem_checagem")
+              and cache.get(it["link"], {}).get("assinatura") != assinatura_de(it)]
     if faltam:
         from concurrent.futures import ThreadPoolExecutor
 
         def seguro(it):
             try:
-                return _checar_link(it, regra)
+                return _checar_link(it, regra_de(it))
             except Exception as exc:
                 print(f"[CONTEUDO] não consegui abrir {it['link']}: {exc}")
                 return None     # tenta de novo na proxima execucao
@@ -782,7 +804,7 @@ def verificar_conteudo(itens, cfg, estado):
                     falhas += 1
                     cache.pop(it["link"], None)
                 else:
-                    res["assinatura"] = assinatura
+                    res["assinatura"] = assinatura_de(it)
                     cache[it["link"]] = res
                     if not res["ok"]:
                         _FONTES.pop(it["link"], None)   # libera memoria
@@ -792,6 +814,9 @@ def verificar_conteudo(itens, cfg, estado):
             raise RuntimeError(f"nenhum dos {falhas} itens abriu")
     mantidos = []
     for it in itens:
+        if it.get("_sem_checagem"):
+            mantidos.append(it)         # fonte ja filtrada (ex.: edital de FAP)
+            continue
         res = cache.get(it["link"])
         if not res or not res["ok"]:
             continue

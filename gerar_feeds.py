@@ -761,6 +761,8 @@ def ler_paginas(cfg):
             achados = extrair_itens(resp.text, sub)
             for it in achados:
                 it["_origem"] = rotulo or ""
+                it["_exigir"] = sub.get("exigir")
+                it["_sem_checagem"] = sub.get("checar") is False
                 if rotulo:
                     it["titulo"] = f"[{rotulo}] {it['titulo']}"
             listas.append(achados)

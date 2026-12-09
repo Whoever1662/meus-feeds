@@ -14,6 +14,9 @@
     <outline text="CNPq" title="CNPq">
       <outline type="rss" text="CNPq - Notícias" title="CNPq - Notícias" xmlUrl="https://whoever1662.github.io/meus-feeds/cnpq-noticias.xml" htmlUrl="https://www.gov.br/cnpq/pt-br/assuntos/noticias"/>
     </outline>
+    <outline text="Diário Oficial da União" title="Diário Oficial da União">
+      <outline type="rss" text="DOU - Concursos de Física" title="DOU - Concursos de Física" xmlUrl="https://whoever1662.github.io/meus-feeds/dou-concursos-fisica.xml" htmlUrl="https://www.in.gov.br/leiturajornal"/>
+    </outline>
     <outline text="ICTi Itaú" title="ICTi Itaú">
       <outline type="rss" text="ICTi Itaú - Bolsas para doutores" title="ICTi Itaú - Bolsas para doutores" xmlUrl="https://whoever1662.github.io/meus-feeds/icti-bolsas-doutores.xml" htmlUrl="https://www.icti.org.br/quem-somos/bolsistas/"/>
     </outline>

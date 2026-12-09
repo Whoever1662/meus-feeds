@@ -1,9 +1,18 @@
 {
  "_avisos": [],
+ "_dou": {
+  "datas": [
+   "05-12-2026",
+   "06-12-2026"
+  ],
+  "itens": [],
+  "vistos": {}
+ },
  "_saude": {
   "capes-editais": 0,
   "cev-uece-seduc-2026": 0,
   "cnpq-noticias": 0,
+  "dou-concursos-fisica": 1,
   "icti-bolsas-doutores": 0,
   "oportunidades-docentes": 0,
   "pci-farmaceutico": 0,
@@ -102,6 +111,7 @@
   "f90e3c9aea524556": 1796776139.3244448,
   "fb4a7f312efe84c3": 1796776139.3244448
  },
+ "dou-concursos-fisica": {},
  "icti-bolsas-doutores": {
   "0427e0824610b7e0": 1796781723.6753135,
   "0536c8efba23d8d6": 1796781723.6753135,

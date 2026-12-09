@@ -28,6 +28,7 @@ RESUMOS_PRIMEIRA_VEZ = 30   # na 1a geracao de um feed, resume so os 30 mais nov
 MAX_PDF_BYTES = 25 * 1024 * 1024
 MAX_PDF_PAGINAS = 120
 MAX_PDFS = 10               # le todos os PDFs da pagina do item (edital primeiro), ate 10
+EM_PARALELO = 4             # itens resumidos ao mesmo tempo (downloads em paralelo)
 CABECALHOS = {
     "User-Agent": ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
                    "(KHTML, like Gecko) Chrome/124.0 Safari/537.36"),
@@ -175,23 +176,49 @@ def texto_do_pdf(url):
 
 
 def reunir(link):
-    """Devolve dict com o texto da pagina, o dos PDFs e a lista de PDFs lidos."""
+    """Abre a pagina do item. Devolve o texto dela e a lista de PDFs citados,
+    ainda sem ler os PDFs (eles so sao lidos se a pagina nao bastar)."""
     resp = requests.get(link, headers=CABECALHOS, timeout=40)
     resp.raise_for_status()
     tipo = (getattr(resp, "headers", None) or {}).get("Content-Type", "")
     if link.lower().split("?")[0].endswith(".pdf") or "pdf" in tipo:
-        return {"pagina": "", "pdf": texto_do_pdf(link), "pdfs": [link]}
+        return {"pagina": "", "pdf": texto_do_pdf(link), "pdfs": [link], "pdfs_citados": [link]}
     resp.encoding = resp.apparent_encoding or resp.encoding
     pagina = texto_da_pagina(resp.text)
+    return {"pagina": pagina, "pdf": "", "pdfs": [],
+            "pdfs_citados": links_de_pdf(resp.text, link, pagina)}
+
+
+def ler_pdfs(fonte):
+    """Le os PDFs citados (edital primeiro) e junta o texto em fonte["pdf"]."""
     textos, lidos = [], []
-    for url in links_de_pdf(resp.text, link, pagina):
+    for url in fonte["pdfs_citados"]:
         try:
             textos.append(texto_do_pdf(url))
             lidos.append(url)
         except Exception as exc:
             print(f"[RESUMO] não consegui ler o PDF {url}: {exc}")
         time.sleep(1)
-    return {"pagina": pagina, "pdf": "\n".join(textos), "pdfs": lidos}
+    fonte["pdf"], fonte["pdfs"] = "\n".join(textos), lidos
+
+
+# Campos que contam como "informacao relevante" para decidir se a pagina basta.
+CAMPOS_RELEVANTES = {"Cargo e vagas", "Titulação exigida", "Remuneração", "Inscrições",
+                     "Taxa", "Data da prova"}
+
+
+def pagina_basta(campos, fonte, titulo):
+    """A pagina sozinha basta se tem o periodo de inscricao e pelo menos mais
+    2 dos campos relevantes. Em concurso de Fisica, tambem precisa dos temas."""
+    achados = {r for r, _ in campos}
+    if "Inscrições" not in achados or len(achados & CAMPOS_RELEVANTES) < 3:
+        return False
+    texto = sem_acento((titulo or "") + " " + (fonte["pagina"] or "")[:3000])
+    concurso_fisica = "fisica" in texto and any(k in texto for k in ("concurso", "docente", "professor"))
+    if concurso_fisica and not any(r == "Temas da prova" or r.startswith("Vagas de Física")
+                                   for r in achados):
+        return False
+    return True
 
 
 # ------------------------------------------------------------ extracao
@@ -555,9 +582,10 @@ def para_html(campos, fonte):
             return "<ul>" + "".join(f"<li>{html.escape(str(x))}</li>" for x in v) + "</ul>"
         return html.escape(str(v))
     itens = "".join(f"<li><b>{html.escape(r)}:</b> {valor(v)}</li>" for r, v in campos)
-    origem = ["página"] + (["PDF do edital"] if fonte.get("pdfs") else [])
+    origem = (["página"] if fonte.get("pagina") else []) + (["PDF do edital"] if fonte.get("pdfs") else [])
+    todos = fonte.get("pdfs_citados") or fonte.get("pdfs", [])
     links = "".join(f' <a href="{html.escape(u)}">[PDF {i}]</a>'
-                    for i, u in enumerate(fonte.get("pdfs", []), 1))
+                    for i, u in enumerate(todos, 1))
     return (f"<ul>{itens}</ul><p><i>Extraído automaticamente de: {', '.join(origem)}."
             f"{links} Confira sempre no edital.</i></p>")
 
@@ -567,7 +595,7 @@ def para_html(campos, fonte):
 
 
 def enriquecer(itens, cfg, estado, novos=frozenset(), primeira_vez=False):
-    """Resume os itens do feed (pagina + todos os PDFs de cada um).
+    """Resume os itens do feed (pagina; PDFs so quando a pagina nao basta).
 
     - Na primeira geracao do feed: so os RESUMOS_PRIMEIRA_VEZ mais novos; os
       outros entram sem resumo e ficam assim (o leitor nao atualizaria depois).
@@ -579,21 +607,29 @@ def enriquecer(itens, cfg, estado, novos=frozenset(), primeira_vez=False):
     estado.pop("_ia", None)   # resto da versao com IA
     ordem = sorted(itens, key=lambda it: it.get("link") not in novos)   # novos primeiro
     nome = cfg.get("nome")
-    feitos, sem_resumo = 0, 0
+    # 1) decide quem sera resumido agora (na 1a geracao, so os mais novos)
+    fila, sem_resumo, ja_na_fila = [], 0, set()
     for it in ordem:
         link = it.get("link")
-        if not link:
+        if not link or link in cache or link in ja_na_fila:
             continue
-        registro = cache.get(link)
-        if registro is None:
-            if primeira_vez and feitos >= RESUMOS_PRIMEIRA_VEZ:
-                registro = {"html": "", "quando": time.time(), "sem_resumo": True}
-                sem_resumo += 1
-            else:
-                feitos += 1
-                registro = resumir_link(it)
-            cache[link] = registro
-        if registro.get("html"):
+        if primeira_vez and len(fila) >= RESUMOS_PRIMEIRA_VEZ:
+            cache[link] = {"html": "", "quando": time.time(), "sem_resumo": True}
+            sem_resumo += 1
+        else:
+            fila.append(it)
+            ja_na_fila.add(link)
+    # 2) resume em paralelo: o tempo e quase todo de download de paginas e PDFs
+    if fila:
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=EM_PARALELO) as pool:
+            for it, registro in zip(fila, pool.map(_resumir_seguro, fila)):
+                cache[it["link"]] = registro
+    # 3) poe o resumo na descricao
+    for it in ordem:
+        link = it.get("link")
+        registro = cache.get(link) if link else None
+        if registro and registro.get("html"):
             original = it.get("descricao") or ""
             it["descricao_html"] = registro["html"] + (
                 f"<p><b>Da listagem:</b> {html.escape(original)}</p>" if original else "")
@@ -605,6 +641,14 @@ def enriquecer(itens, cfg, estado, novos=frozenset(), primeira_vez=False):
     for link in [k for k, v in cache.items() if v.get("quando", 0) < limite]:
         del cache[link]
     return {it.get("link") for it in itens}
+
+
+def _resumir_seguro(item):
+    try:
+        return resumir_link(item)
+    except Exception as exc:   # um item com problema nao derruba os outros
+        print(f"[RESUMO] erro inesperado em {item.get('link')}: {exc}")
+        return {"html": "", "quando": time.time(), "erro": str(exc)[:200]}
 
 
 def resumir_link(item):
@@ -619,10 +663,14 @@ def resumir_link(item):
             aviso = ("<p><i>Link fora do ar (erro {}): a vaga ou o edital pode ter sido "
                      "encerrado ou removido.</i></p>").format(codigo)
         return {"html": aviso, "quando": time.time(), "versao": VERSAO, "erro": str(exc)[:200]}
+    campos = extrair(fonte, titulo, item.get("descricao", ""))
+    if fonte["pdfs_citados"] and not fonte["pdf"] and not pagina_basta(campos, fonte, titulo):
+        ler_pdfs(fonte)          # a pagina nao tinha o essencial: agora le os PDFs
+        if fonte["pdf"]:
+            campos = extrair(fonte, titulo, item.get("descricao", ""))
     if len((fonte["pagina"] or "") + (fonte["pdf"] or "")) < 150:
         print(f"[RESUMO] página sem texto legível: {cortar(titulo, 70)}")
         return {"html": "", "quando": time.time(), "versao": VERSAO, "erro": "sem texto"}
-    campos = extrair(fonte, titulo, item.get("descricao", ""))
     print(f"[RESUMO] {len(campos)} campos ({'com PDF' if fonte['pdfs'] else 'só página'}): "
           f"{cortar(titulo, 70)}")
     return {"html": para_html(campos, fonte), "quando": time.time(), "versao": VERSAO}

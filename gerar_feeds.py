@@ -707,7 +707,8 @@ def diagnostico_dou(html_pagina):
             if titulo else f"{len(html_pagina or '')} caracteres, sem título")
 
 
-DOU_ENDERECO = {"indice": None}   # endereco que funcionou nesta execucao
+# Endereco que funcionou nesta execucao e os que falharam (nao sao tentados de novo).
+DOU_ENDERECO = {"indice": None, "falhos": set()}
 
 
 def baixar_indice_dou(dia, secao):
@@ -716,16 +717,20 @@ def baixar_indice_dou(dia, secao):
         [i for i in range(len(DOU_INDICES)) if i != DOU_ENDERECO["indice"]]
     tentados, pagina_ultima = [], ""
     for i in ordem:
+        if i in DOU_ENDERECO["falhos"]:
+            continue          # ja falhou nesta execucao: nao perde tempo de novo
         url = DOU_INDICES[i].format(data=dia, secao=secao)
         try:
-            resp = requests.get(url, headers=CABECALHOS, timeout=60)
+            resp = requests.get(url, headers=CABECALHOS, timeout=20)
         except Exception as exc:
             tentados.append(f"{url} -> erro {str(exc)[:80]}")
+            DOU_ENDERECO["falhos"].add(i)
             continue
         final = getattr(resp, "url", url)
         caminho = url if final == url else f"{url} -> {final}"
         if getattr(resp, "status_code", 200) >= 400:
             tentados.append(f"{caminho} (HTTP {resp.status_code})")
+            DOU_ENDERECO["falhos"].add(i)
             continue
         atos = extrair_json_array(resp.text)
         if atos is not None:
@@ -734,8 +739,11 @@ def baixar_indice_dou(dia, secao):
             DOU_ENDERECO["indice"] = i
             return atos, resp.text, caminho
         tentados.append(caminho)
+        DOU_ENDERECO["falhos"].add(i)
         pagina_ultima = resp.text
         time.sleep(1)
+    if not tentados:
+        tentados = ["todos os endereços já tinham falhado nesta execução"]
     return None, pagina_ultima, "\n      " + "\n      ".join(tentados)
 
 

@@ -23,7 +23,8 @@ import requests
 from bs4 import BeautifulSoup
 
 VERSAO = 4                  # suba quando mudar as regras, para refazer os resumos
-RESUMOS_POR_EXECUCAO = 40   # teto por execucao, para nao sobrecarregar os sites
+RESUMOS_POR_FEED = 15       # resumos novos por feed em cada execucao
+RESUMOS_POR_EXECUCAO = 300  # trava de seguranca geral (na pratica vale o limite por feed)
 MAX_PDF_BYTES = 25 * 1024 * 1024
 MAX_PDF_PAGINAS = 120
 MAX_PDFS = 2
@@ -563,7 +564,7 @@ def para_html(campos, fonte):
 
 # ------------------------------------------------------------ orquestracao
 
-EXECUCAO = {"resumos": 0}
+EXECUCAO = {"resumos": 0, "por_feed": {}}
 
 
 def enriquecer(itens, cfg, estado):
@@ -576,11 +577,13 @@ def enriquecer(itens, cfg, estado):
             continue
         registro = cache.get(link)
         if registro is None or registro.get("versao") != VERSAO:
-            if EXECUCAO["resumos"] >= RESUMOS_POR_EXECUCAO:
+            do_feed = EXECUCAO["por_feed"].get(cfg.get("nome"), 0)
+            if EXECUCAO["resumos"] >= RESUMOS_POR_EXECUCAO or do_feed >= RESUMOS_POR_FEED:
                 if registro is None:
                     continue          # fica para a proxima execucao
             else:
                 EXECUCAO["resumos"] += 1
+                EXECUCAO["por_feed"][cfg.get("nome")] = do_feed + 1
                 registro = resumir_link(it)
                 cache[link] = registro
         if registro.get("html"):
@@ -599,7 +602,12 @@ def resumir_link(item):
         fonte = reunir(link)
     except Exception as exc:
         print(f"[RESUMO] não consegui abrir {link}: {exc}")
-        return {"html": "", "quando": time.time(), "versao": VERSAO, "erro": str(exc)[:200]}
+        codigo = getattr(getattr(exc, "response", None), "status_code", None)
+        aviso = ""
+        if codigo in (404, 410):
+            aviso = ("<p><i>Link fora do ar (erro {}): a vaga ou o edital pode ter sido "
+                     "encerrado ou removido.</i></p>").format(codigo)
+        return {"html": aviso, "quando": time.time(), "versao": VERSAO, "erro": str(exc)[:200]}
     if len((fonte["pagina"] or "") + (fonte["pdf"] or "")) < 150:
         print(f"[RESUMO] página sem texto legível: {cortar(titulo, 70)}")
         return {"html": "", "quando": time.time(), "versao": VERSAO, "erro": "sem texto"}

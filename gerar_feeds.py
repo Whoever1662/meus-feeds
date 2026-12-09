@@ -486,7 +486,16 @@ def anexar_detalhes(itens, estado, orcamento):
 # Le o indice publico do DOU (in.gov.br/leiturajornal), que traz embutida no HTML
 # a lista de todos os atos da secao do dia, sem precisar de cadastro.
 
-DOU_INDICE = "https://www.in.gov.br/leiturajornal?data={data}&secao={secao}"
+# A leitura do jornal esta migrando para o gov.br; tenta os enderecos conhecidos,
+# na ordem, e guarda o primeiro que trouxer a lista de atos.
+DOU_INDICES = [
+    "https://www.in.gov.br/leiturajornal?data={data}&secao={secao}",
+    "https://in.gov.br/leiturajornal?data={data}&secao={secao}",
+    "https://imprensanacional.gov.br/leiturajornal?data={data}&secao={secao}",
+    "https://www.imprensanacional.gov.br/leiturajornal?data={data}&secao={secao}",
+    "https://www.in.gov.br/web/dou/leiturajornal?data={data}&secao={secao}",
+]
+DOU_INDICE = DOU_INDICES[0]
 DOU_ATO = "https://www.in.gov.br/web/dou/-/{url_title}"
 # Feriados nacionais fixos (dd-mm): sem edicao normal do DOU.
 FERIADOS_FIXOS = {"01-01", "21-04", "01-05", "07-09", "12-10", "02-11", "15-11", "20-11", "25-12"}
@@ -653,12 +662,36 @@ def diagnostico_dou(html_pagina):
             if titulo else f"{len(html_pagina or '')} caracteres, sem título")
 
 
+DOU_ENDERECO = {"indice": None}   # endereco que funcionou nesta execucao
+
+
 def baixar_indice_dou(dia, secao):
-    url = DOU_INDICE.format(data=dia, secao=secao)
-    resp = requests.get(url, headers=CABECALHOS, timeout=60)
-    resp.raise_for_status()
-    atos = extrair_json_array(resp.text)
-    return atos, resp.text, url
+    """Tenta os enderecos do indice; devolve (atos, pagina, descricao do caminho)."""
+    ordem = ([DOU_ENDERECO["indice"]] if DOU_ENDERECO["indice"] is not None else []) + \
+        [i for i in range(len(DOU_INDICES)) if i != DOU_ENDERECO["indice"]]
+    tentados, pagina_ultima = [], ""
+    for i in ordem:
+        url = DOU_INDICES[i].format(data=dia, secao=secao)
+        try:
+            resp = requests.get(url, headers=CABECALHOS, timeout=60)
+        except Exception as exc:
+            tentados.append(f"{url} -> erro {str(exc)[:80]}")
+            continue
+        final = getattr(resp, "url", url)
+        caminho = url if final == url else f"{url} -> {final}"
+        if getattr(resp, "status_code", 200) >= 400:
+            tentados.append(f"{caminho} (HTTP {resp.status_code})")
+            continue
+        atos = extrair_json_array(resp.text)
+        if atos is not None:
+            if DOU_ENDERECO["indice"] != i:
+                print(f"[DOU] usando o endereço {DOU_INDICES[i].split('?')[0]}")
+            DOU_ENDERECO["indice"] = i
+            return atos, resp.text, caminho
+        tentados.append(caminho)
+        pagina_ultima = resp.text
+        time.sleep(1)
+    return None, pagina_ultima, "\n      " + "\n      ".join(tentados)
 
 
 def processar_dou(cfg, estado):

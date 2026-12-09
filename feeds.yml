@@ -103,7 +103,12 @@ feeds:
     data_no_texto: true
     arquivo: "cnpq-noticias"
 
-  # ==================== DOU: concursos de Física (Brasil) ====================
+  # ==================== Concursos de Física (feed único) ====================
+  # Junta quatro fontes num feed só:
+  #  1. DOU (todas as federais e IFs do Brasil), lido pelo ValorFinal, por estado;
+  #  2. páginas oficiais de concursos do Nordeste;
+  #  3. PCI Concursos (Física, Físico, Professor de Física, Adjunto, Visitante);
+  #  4. busca do Google Notícias.
   # Toda universidade federal e todo IF publica o edital docente no DOU, Seção 3.
   # O GitHub não consegue ler o in.gov.br direto (é desviado para o portal), então
   # o DOU é lido pelo ValorFinal, que publica cada ato na íntegra, por estado,
@@ -112,9 +117,11 @@ feeds:
   # Entra: edital de universidade ou instituto federal com vaga de Física. Só fica
   # de fora quando o requisito da própria vaga de Física é "Bacharelado em Física"
   # sem licenciatura por perto ("Bacharelado em Química" na linha vizinha não conta).
-  # O mesmo edital vindo do DOU e da página da universidade aparece uma vez só.
-  - nome: "DOU - Concursos de Física"
-    grupo: "Diário Oficial da União"
+  # Regra do edital vale para DOU e páginas oficiais. O mesmo edital vindo do DOU e
+  # da página da universidade aparece uma vez só (PCI e Google podem repetir um
+  # concurso que também veio do DOU, porque não trazem o número do edital).
+  - nome: "Concursos de Física"
+    grupo: "Concursos"
     urls:
       - &dou_estado
         url: "https://valorfinal.com.br/concursos/estado/ac"
@@ -151,14 +158,39 @@ feeds:
       - {<<: *dou_estado, url: "https://valorfinal.com.br/concursos/estado/sp", rotulo: "SP"}
       - {<<: *dou_estado, url: "https://valorfinal.com.br/concursos/estado/to", rotulo: "TO"}
       # páginas oficiais (rótulo = instituição)
-      - {url: "https://ccv.ufc.br/concursos/em-andamento/", rotulo: "UFC"}
-      - {url: "https://www.progep.ufpb.br/editais/concurso-docentes-magisterio-superior/", rotulo: "UFPB"}
-      - {url: "https://www.progep.ufpb.br/editais/concurso-docentes-ebtt/", rotulo: "UFPB"}
-      - {url: "https://www.ufpe.br/progepe/concursos/concursos-em-andamento", rotulo: "UFPE"}
-      - {url: "https://concursos.ufape.edu.br/", rotulo: "UFAPE"}
-      - {url: "http://cmop.ufs.br/pagina/33060-editais-concursos-e-selecoes-docentes-2026", rotulo: "UFS"}
-      - {url: "https://concursos.ifpb.edu.br/", rotulo: "IFPB"}
-      - {url: "https://www.ifpb.edu.br/concursopublico/professor", rotulo: "IFPB"}
+      - {url: "https://ccv.ufc.br/concursos/em-andamento/", rotulo: "UFC", rotulo_e_instituicao: true}
+      - {url: "https://www.progep.ufpb.br/editais/concurso-docentes-magisterio-superior/", rotulo: "UFPB", rotulo_e_instituicao: true}
+      - {url: "https://www.progep.ufpb.br/editais/concurso-docentes-ebtt/", rotulo: "UFPB", rotulo_e_instituicao: true}
+      - {url: "https://www.ufpe.br/progepe/concursos/concursos-em-andamento", rotulo: "UFPE", rotulo_e_instituicao: true}
+      - {url: "https://concursos.ufape.edu.br/", rotulo: "UFAPE", rotulo_e_instituicao: true}
+      - {url: "http://cmop.ufs.br/pagina/33060-editais-concursos-e-selecoes-docentes-2026", rotulo: "UFS", rotulo_e_instituicao: true}
+      - {url: "https://concursos.ifpb.edu.br/", rotulo: "IFPB", rotulo_e_instituicao: true}
+      - {url: "https://www.ifpb.edu.br/concursopublico/professor", rotulo: "IFPB", rotulo_e_instituicao: true}
+      # PCI Concursos: já vem filtrado por Física; não passa pela checagem do edital
+      - &pci_fisica
+        url: "https://www.pciconcursos.com.br/vagas/fisica"
+        rotulo: "PCI"
+        item: "a[href*='/noticias/']"
+        titulo_atributo: "title"
+        contexto: auto
+        contem: []
+        nao_contem: ["prefeitura", "consórcio", "municipa", "vereadores", "semed"]
+        excluir_se_apenas:
+          - {termo: "educação física", salvo_se_tiver: ["física", "físico"]}
+          - {termo: "ed. física", salvo_se_tiver: ["física", "físico"]}
+        checar: false
+      - {<<: *pci_fisica, url: "https://www.pciconcursos.com.br/vagas/fisico"}
+      - {<<: *pci_fisica, url: "https://www.pciconcursos.com.br/vagas/professor-fisica"}
+      - {<<: *pci_fisica, url: "https://www.pciconcursos.com.br/vagas/professor-adjunto-fisica"}
+      - {<<: *pci_fisica, url: "https://www.pciconcursos.com.br/vagas/professor-visitante-fisica"}
+      # Google Notícias (o link só abre no navegador: sem checagem e sem resumo)
+      - url: "https://news.google.com/rss/search?hl=pt-BR&gl=BR&ceid=BR:pt-419&q=%22concurso%20p%C3%BAblico%22%20%28%22professor%20de%20f%C3%ADsica%22%20OR%20%28%28professor%20OR%20docente%20OR%20%22t%C3%A9cnico%20de%20laborat%C3%B3rio%22%20OR%20%22assistente%20em%20laborat%C3%B3rio%22%29%20f%C3%ADsica%29%29%20%28edital%20OR%20aberto%20OR%20inscri%C3%A7%C3%B5es%29%20-%22educa%C3%A7%C3%A3o%20f%C3%ADsica%22%20-prefeitura%20-municipal%20-municipais%20-cons%C3%B3rcio%20-vereadores%20-semed%20-%22secretaria%20municipal%22"
+        rotulo: "Notícias"
+        rss: true
+        contem: []
+        nao_contem: ["prefeitura", "municipa", "consórcio", "vereadores", "semed", "educação física"]
+        ano_atual_ou_seguinte: false
+        checar: false
     # regras das páginas oficiais (as do DOU por estado estão no bloco acima)
     item: "a"
     contexto: auto
@@ -167,13 +199,13 @@ feeds:
                  "discente", "estudant", "vestibular", "monitoria", "psct", "pscs", "ingresso",
                  "aferição", "heteroidentifica"]
     ano_atual_ou_seguinte: true
-    max_itens: 600        # muitas páginas; a checagem de Física filtra depois
+    max_itens: 800        # muitas páginas; a checagem de Física filtra depois
     verificar_conteudo:
       fisica: true
       licenciatura: true
       mostrar_trecho: true
     resumir: true
-    arquivo: "dou-concursos-fisica"
+    arquivo: "concursos-fisica"
 
   # ==================== ICTi Itaú ====================
 
@@ -188,59 +220,48 @@ feeds:
     arquivo: "icti-bolsas-doutores"
 
   # ==================== Oportunidades Docentes ====================
-
+  # Entram: concursos e seleções de professor (superior, EBTT, substituto,
+  # visitante, educação básica estadual), seleção de pesquisadores, bolsas para
+  # doutores e trabalhos extras pagos (elaborador de questões do Inep, avaliador
+  # do MEC, professor formador). Saem: cursos, especializações, Libras, estágio,
+  # mestrado/doutorado, tutor EaD, técnico-administrativo e concursos não docentes.
   - nome: "Oportunidades Docentes"
     grupo: "Oportunidades Docentes"
     url: "https://www.oportunidadesdocentes.com/"
     item: "a[href*='blogspot.com']"
-    nao_contem: ["mestrado", "doutorado", "prefeitura", "consórcio", "municipa", "município", "vereadores", "semed"]
-    # pós-doutorado continua entrando, mesmo com "doutorado" na lista acima
-    ignorar: ["pós-doutorado", "pós doutorado", "pósdoutorado", "pós-doutoramento"]
+    contem: ["professor", "docente", "magistério", "pesquisador", "pesquisadores", "bolsa", "bolsas",
+             "pós-doutorado", "pós-doc", "avaliador", "elaborar", "elaboração", "questões",
+             "formador", "visitante", "consultor", "prêmio", "doutores"]
+    nao_contem: ["libras", "especialização", "graduação ead", "pós-graduação ead", "estágio", "estagio",
+                 "jovem aprendiz", "carteirinha", "carteira nacional", "abaixo-assinado", "proficiência",
+                 "idiomas", "toefl", "técnico-administrativ", "técnicos-administrativ", "tutor",
+                 "mestrado", "doutorado", "prefeitura", "consórcio", "municipa", "vereadores", "semed"]
+    nao_contem_palavras: ["curso", "cursos", "minicurso"]     # palavra inteira: "concurso" continua
+    manter_se_tiver: ["pós-doutorado", "pós doutorado", "pós-doc", "pesquisadores", "doutores"]
     resumir: true
     arquivo: "oportunidades-docentes"
 
-  # ==================== PCI Concursos ====================
-  # Cada feed junta varias paginas do PCI: os itens sao intercalados e os
-  # concursos repetidos entre paginas aparecem uma vez so.
-
-  - nome: "PCI - Farmácia"
-    grupo: "PCI Concursos"
-    url: "https://www.pciconcursos.com.br/vagas/farmaceutico"
+  # ==================== Farmácia ====================
+  # PCI Concursos (todo o Brasil) + busca do Google Notícias (só Nordeste).
+  - nome: "Concursos de Farmácia"
+    grupo: "Concursos"
     urls:
       - "https://www.pciconcursos.com.br/vagas/farmaceutico"
       - "https://www.pciconcursos.com.br/vagas/farmaceutico-bioquimico"
       - "https://www.pciconcursos.com.br/vagas/farmacia"
       - "https://www.pciconcursos.com.br/vagas/tecnico-em-farmacia"
-      - "https://www.pciconcursos.com.br/vagas/professor-farmacia"      # professor de Farmácia (universidades e escolas técnicas)
+      - "https://www.pciconcursos.com.br/vagas/professor-farmacia"
+      - url: "https://news.google.com/rss/search?hl=pt-BR&gl=BR&ceid=BR:pt-419&q=%22concurso%20p%C3%BAblico%22%20%28%22farmac%C3%AAutico%22%20OR%20%22farmac%C3%AAutico%20bioqu%C3%ADmico%22%20OR%20%22farm%C3%A1cia%22%29%20%28edital%20OR%20%22aberto%22%20OR%20%22inscri%C3%A7%C3%B5es%22%29%20%28Nordeste%20OR%20Bahia%20OR%20Alagoas%20OR%20Pernambuco%20OR%20Sergipe%20OR%20Para%C3%ADba%20OR%20Cear%C3%A1%20OR%20Maranh%C3%A3o%20OR%20Piau%C3%AD%20OR%20%22Rio%20Grande%20do%20Norte%22%29"
+        rotulo: "Notícias"
+        rss: true
+        ano_atual_ou_seguinte: false
     item: "a[href*='/noticias/']"
     titulo_atributo: "title"
     contexto: auto
-    nao_contem: ["prefeitura", "consórcio", "municipa", "município", "vereadores", "semed"]
+    nao_contem: ["prefeitura", "consórcio", "municipa", "vereadores", "semed"]
     ano_atual_ou_seguinte: true
     resumir: true
     arquivo: "pci-farmacia"
-
-  - nome: "PCI - Física"
-    grupo: "PCI Concursos"
-    url: "https://www.pciconcursos.com.br/vagas/fisica"
-    urls:
-      - "https://www.pciconcursos.com.br/vagas/fisica"
-      - "https://www.pciconcursos.com.br/vagas/fisico"
-      - "https://www.pciconcursos.com.br/vagas/professor-fisica"
-      - "https://www.pciconcursos.com.br/vagas/professor-adjunto-fisica"
-      - "https://www.pciconcursos.com.br/vagas/professor-visitante-fisica"
-    item: "a[href*='/noticias/']"
-    titulo_atributo: "title"
-    contexto: auto
-    nao_contem: ["prefeitura", "consórcio", "municipa", "município", "vereadores", "semed"]
-    excluir_se_apenas:
-      - termo: "educação física"
-        salvo_se_tiver: ["física", "físico"]
-      - termo: "ed. física"
-        salvo_se_tiver: ["física", "físico"]
-    ano_atual_ou_seguinte: true
-    resumir: true
-    arquivo: "pci-fisica"
 
   # ==================== Pós-doc em Física (Nordeste) ====================
   # Sociedades e INCTs (todo o Brasil): entra só vaga de Física (ou magnetismo,
@@ -288,6 +309,13 @@ feeds:
       - {<<: *fap, url: "https://fapitec.se.gov.br/", rotulo: "FAPITEC"}
       - {<<: *fap, url: "https://www.fapepi.pi.gov.br/editais-fapepi/", rotulo: "FAPEPI"}
       - {<<: *fap, url: "https://www.fapema.br/", rotulo: "FAPEMA"}
+      # Google Notícias, uma busca só: pós-doc em Física no Nordeste OU editais de
+      # fixação/pós-doc das 9 FAPs. O link só abre no navegador: sem checagem nem resumo.
+      - url: "https://news.google.com/rss/search?hl=pt-BR&gl=BR&ceid=BR:pt-419&q=%28%28%22p%C3%B3s-doutorado%22%20OR%20%22p%C3%B3s-doc%22%20OR%20PDJ%20OR%20%22bolsa%20de%20p%C3%B3s%22%29%20f%C3%ADsica%20%28Pernambuco%20OR%20Para%C3%ADba%20OR%20Cear%C3%A1%20OR%20Bahia%20OR%20%22Rio%20Grande%20do%20Norte%22%20OR%20Alagoas%20OR%20Sergipe%20OR%20Piau%C3%AD%20OR%20Maranh%C3%A3o%20OR%20Nordeste%29%20-%22educa%C3%A7%C3%A3o%20f%C3%ADsica%22%29%20OR%20%28%28FACEPE%20OR%20FAPESQ%20OR%20FAPERN%20OR%20FUNCAP%20OR%20FAPESB%20OR%20FAPEAL%20OR%20FAPITEC%20OR%20FAPEPI%20OR%20FAPEMA%29%20%28edital%20OR%20chamada%29%20%28doutores%20OR%20doutor%20OR%20%22p%C3%B3s-doutorado%22%20OR%20fixa%C3%A7%C3%A3o%20OR%20PROFIX%20OR%20BFP%20OR%20DCR%20OR%20%22jovens%20pesquisadores%22%29%29%20when%3A60d"
+        rotulo: "Notícias"
+        rss: true
+        checar: false
+        nao_contem: ["educação física"]
     verificar_conteudo:
       fisica: true
       # também entram vagas sem a palavra "física", mas destes temas

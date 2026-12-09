@@ -643,7 +643,7 @@ def enriquecer(itens, cfg, estado, novos=frozenset(), primeira_vez=False):
     fila, sem_resumo, ja_na_fila = [], 0, set()
     for it in ordem:
         link = it.get("link")
-        if not link or link in cache or link in ja_na_fila:
+        if not link or link in cache or link in ja_na_fila or it.get("_sem_resumo"):
             continue
         if primeira_vez and len(fila) >= RESUMOS_PRIMEIRA_VEZ:
             cache[link] = {"html": "", "quando": time.time(), "sem_resumo": True}

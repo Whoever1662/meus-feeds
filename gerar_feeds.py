@@ -126,10 +126,19 @@ def passa_filtros(texto, cfg):
         return False
     # Termos em "ignorar" sao apagados antes de aplicar "nao_contem"; assim
     # "pos-doutorado" nao e barrado por "doutorado".
+    if any(sem_acento(p) in t for p in como_lista(cfg.get("sempre_manter"))):
+        return _passa_ano(t, cfg)       # ex.: pos-doutorado entra mesmo citando mestrado
     t_excl = t
     for termo in como_lista(cfg.get("ignorar")):
         t_excl = t_excl.replace(sem_acento(termo), " ")
-    if any(sem_acento(p) in t_excl for p in como_lista(cfg.get("nao_contem"))):
+    # "manter_se_tiver": estes termos salvam o item de qualquer exclusao abaixo
+    # (ex.: "pos-doutorado" num post que tambem fala de mestrado).
+    salvo = any(sem_acento(p) in t for p in como_lista(cfg.get("manter_se_tiver")))
+    if not salvo and any(sem_acento(p) in t_excl for p in como_lista(cfg.get("nao_contem"))):
+        return False
+    # "nao_contem_palavras": exclui so a palavra inteira ("curso" nao pega "concurso")
+    if not salvo and any(re.search(r"(?<![a-z0-9])" + re.escape(sem_acento(p)) + r"(?![a-z0-9])", t_excl)
+                         for p in como_lista(cfg.get("nao_contem_palavras"))):
         return False
     # "excluir_se_apenas": exclui o item so se, tirando o termo, nao sobrar
     # nenhuma das palavras de "salvo_se_tiver". Ex.: descarta "Educacao Fisica"
@@ -140,6 +149,10 @@ def passa_filtros(texto, cfg):
             resto = t.replace(termo, " ")
             if not any(sem_acento(s) in resto for s in como_lista(regra.get("salvo_se_tiver"))):
                 return False
+    return _passa_ano(t, cfg)
+
+
+def _passa_ano(t, cfg):
     if cfg.get("ano_atual_ou_seguinte"):
         hoje = datetime.date.today()
         anos = [hoje.year, hoje.year + 1] + ([hoje.year - 1] if hoje.month <= 2 else [])
@@ -246,7 +259,7 @@ def atribuir_guids(itens, slug, estado):
         # Em feeds que juntam fontes rotuladas, o mesmo edital pode vir ora do
         # DOU, ora da pagina da universidade: o identificador segue o edital,
         # nao o link, para o leitor nao receber o mesmo concurso duas vezes.
-        chave = (it.get("_origem") and chave_edital(it)) or normalizar_link(it["link"])
+        chave = chave_edital(it) or normalizar_link(it["link"])
         guid = mapa.get(chave)
         if guid is None:
             antigo = id_item(it)
@@ -707,16 +720,13 @@ def esperar_vez(url):
     _ULTIMO_ACESSO[host] = time.time()
 
 
-UFS_BR = set("ac al am ap ba ce df es go ma mg ms mt pa pb pe pi pr rj rn ro rr rs sc se sp to".split())
-
-
 def chave_edital(it):
     """(instituicao, numero, ano) do edital, para achar o mesmo edital vindo de
     fontes diferentes (ex.: DOU e pagina da propria universidade). None se nao
     der para saber com seguranca."""
     titulo = sem_acento(re.sub(r"^\[[^\]]*\]\s*", "", it.get("titulo", "")))
-    origem = sem_acento(it.get("_origem", ""))
-    if origem and origem not in UFS_BR:
+    origem = sem_acento(it.get("_inst", ""))
+    if origem:
         inst = origem                                  # rotulo da pagina oficial
     else:
         m = re.match(r"\s*([a-z0-9\-]{2,15})\s*\u00b7", titulo)   # "ufc · universidade..."
@@ -727,6 +737,27 @@ def chave_edital(it):
     if not m:
         return None
     return f"{inst}|{int(m.group(1))}|{m.group(2)}"
+
+
+def itens_de_rss(conteudo, cfg):
+    """Le um feed RSS (ex.: busca do Google Noticias) e aplica os filtros."""
+    import email.utils
+    import xml.etree.ElementTree as ET
+    raiz = ET.fromstring(conteudo)
+    itens = []
+    for el in raiz.iter("item"):
+        titulo = limpar(el.findtext("title") or "")
+        link = (el.findtext("link") or "").strip()
+        descricao = limpar(BeautifulSoup(el.findtext("description") or "", "html.parser").get_text(" "))
+        if not titulo or not link or not passa_filtros(titulo, cfg):
+            continue
+        data = None
+        try:
+            data = email.utils.parsedate_to_datetime(el.findtext("pubDate")).timestamp()
+        except Exception:
+            pass
+        itens.append({"titulo": titulo, "link": link, "descricao": descricao[:300], "data": data})
+    return itens[:MAX_ITENS]
 
 
 def endereco_principal(cfg):
@@ -758,15 +789,20 @@ def ler_paginas(cfg):
             resp = requests.get(url, headers=CABECALHOS, timeout=40)
             resp.raise_for_status()
             resp.encoding = resp.apparent_encoding or resp.encoding
-            achados = extrair_itens(resp.text, sub)
+            achados = (itens_de_rss(resp.content, sub) if sub.get("rss")
+                       else extrair_itens(resp.text, sub))
             for it in achados:
                 it["_origem"] = rotulo or ""
+                # rotulo que e o nome da instituicao (ex.: UFC); "PCI" ou "AC" nao sao
+                it["_inst"] = (rotulo or "") if sub.get("rotulo_e_instituicao") else ""
                 it["_exigir"] = sub.get("exigir")
                 it["_sem_checagem"] = sub.get("checar") is False
+                it["_sem_resumo"] = bool(sub.get("rss"))   # link do Google Noticias nao abre sem navegador
                 if rotulo:
                     it["titulo"] = f"[{rotulo}] {it['titulo']}"
             listas.append(achados)
-            brutos += len(selecionar(BeautifulSoup(resp.text, "html.parser"), sub))
+            brutos += (len(achados) or 1) if sub.get("rss") else \
+                len(selecionar(BeautifulSoup(resp.text, "html.parser"), sub))
         except Exception as exc:
             falhas.append(f"{url}: {exc}")
             print(f"[ERRO] {cfg['nome']} ({url}): {exc}", file=sys.stderr)

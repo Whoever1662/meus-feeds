@@ -161,7 +161,6 @@ feeds:
       - {url: "https://ccv.ufc.br/concursos/em-andamento/", rotulo: "UFC", rotulo_e_instituicao: true}
       - {url: "https://www.progep.ufpb.br/editais/concurso-docentes-magisterio-superior/", rotulo: "UFPB", rotulo_e_instituicao: true}
       - {url: "https://www.progep.ufpb.br/editais/concurso-docentes-ebtt/", rotulo: "UFPB", rotulo_e_instituicao: true}
-      - {url: "https://www.ufpe.br/progepe/concursos/concursos-em-andamento", rotulo: "UFPE", rotulo_e_instituicao: true}
       - {url: "https://concursos.ufape.edu.br/", rotulo: "UFAPE", rotulo_e_instituicao: true}
       - {url: "http://cmop.ufs.br/pagina/33060-editais-concursos-e-selecoes-docentes-2026", rotulo: "UFS", rotulo_e_instituicao: true}
       - {url: "https://concursos.ifpb.edu.br/", rotulo: "IFPB", rotulo_e_instituicao: true}
@@ -284,16 +283,14 @@ feeds:
         exigir: *nordeste
       - {url: "https://sites.ifi.unicamp.br/inct-mqa/", rotulo: "INCT Materiais Quânticos",
          item: "a", contem: *posdoc, exigir: *nordeste}
-      - {url: "https://sites.ifi.unicamp.br/inctiq/", rotulo: "INCT Informação Quântica",
-         item: "a", contem: *posdoc, exigir: *nordeste}
       - {url: "https://inct-fna.if.uff.br/categoria/oportunidades/", rotulo: "INCT Física Nuclear",
          item: "a", contem: *posdoc, exigir: *nordeste}
-      - {url: "https://inct-mi.pesquisa.ufabc.edu.br/", rotulo: "INCT Informática de Materiais",
-         item: "a", contem: *posdoc, exigir: *nordeste}
-      # FAPs dos 9 estados (endereços a confirmar no 1º log; página que falhar só gera [ERRO])
+      # FAPs cuja página o GitHub consegue ler. Ficaram de fora, cobertas pela busca
+      # do Google Notícias: FACEPE e FUNCAP (certificado de segurança do site mal
+      # configurado) e FAPESQ, FAPERN e FAPITEC (não respondem a acesso de fora do Brasil).
       - &fap
-        url: "https://www.facepe.br/editais/"
-        rotulo: "FACEPE"
+        url: "https://www.fapepi.pi.gov.br/editais-fapepi/"
+        rotulo: "FAPEPI"
         item: "a"
         contem: &fixacao ["profix", "fixação", "fixacao", "pós-doutorado", "pós-doc", "pdj",
                           "bfp", "dcr", "desenvolvimento científico regional", "jovens pesquisadores",
@@ -301,13 +298,8 @@ feeds:
                           "atração de", "pesquisadores doutores"]
         ano_atual_ou_seguinte: true
         checar: false     # edital de FAP vale para qualquer área: não exige "Física"
-      - {<<: *fap, url: "http://www.fapesq.rpp.br/", rotulo: "FAPESQ"}
-      - {<<: *fap, url: "https://fapern.rn.gov.br/", rotulo: "FAPERN"}
-      - {<<: *fap, url: "https://www.ce.gov.br/funcap/", rotulo: "FUNCAP"}
-      - {<<: *fap, url: "https://www.fapesb.ba.gov.br/category/edital/", rotulo: "FAPESB"}
+      - {<<: *fap, url: "https://www.ba.gov.br/fapesb/", rotulo: "FAPESB"}   # o site mudou para ba.gov.br
       - {<<: *fap, url: "https://www.fapeal.br/", rotulo: "FAPEAL"}
-      - {<<: *fap, url: "https://fapitec.se.gov.br/", rotulo: "FAPITEC"}
-      - {<<: *fap, url: "https://www.fapepi.pi.gov.br/editais-fapepi/", rotulo: "FAPEPI"}
       - {<<: *fap, url: "https://www.fapema.br/", rotulo: "FAPEMA"}
       # Google Notícias, uma busca só: pós-doc em Física no Nordeste OU editais de
       # fixação/pós-doc das 9 FAPs. O link só abre no navegador: sem checagem nem resumo.

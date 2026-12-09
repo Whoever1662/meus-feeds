@@ -739,6 +739,20 @@ def chave_edital(it):
     return f"{inst}|{int(m.group(1))}|{m.group(2)}"
 
 
+def baixar_listagem(url):
+    """Baixa a pagina de listagem.
+    - desiste em 10 s se o site nem responde (sites que bloqueiam acesso de
+      fora do Brasil travavam 40 s cada);
+    - se o site pedir calma (HTTP 429, comum no Google Noticias), espera 30 s
+      e tenta uma segunda vez."""
+    resp = requests.get(url, headers=CABECALHOS, timeout=(10, 40))
+    if resp.status_code == 429:
+        print(f"[AVISO] {url[:70]}... pediu para esperar (429); nova tentativa em 30 s")
+        time.sleep(30)
+        resp = requests.get(url, headers=CABECALHOS, timeout=(10, 40))
+    return resp
+
+
 def itens_de_rss(conteudo, cfg):
     """Le um feed RSS (ex.: busca do Google Noticias) e aplica os filtros."""
     import email.utils
@@ -786,7 +800,7 @@ def ler_paginas(cfg):
         sub = dict(cfg, **ajustes)
         esperar_vez(url)
         try:
-            resp = requests.get(url, headers=CABECALHOS, timeout=40)
+            resp = baixar_listagem(url)
             resp.raise_for_status()
             resp.encoding = resp.apparent_encoding or resp.encoding
             achados = (itens_de_rss(resp.content, sub) if sub.get("rss")

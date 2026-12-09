@@ -119,6 +119,16 @@ feeds:
     ano_atual_ou_seguinte: true
     arquivo: "pci-fisico"
 
+  - nome: "PCI - Professor Adjunto de Física"
+    grupo: "PCI Concursos"
+    url: "https://www.pciconcursos.com.br/vagas/professor-adjunto-fisica"
+    item: "a[href*='/noticias/']"
+    titulo_atributo: "title"
+    contexto: auto
+    nao_contem: ["educação física", "prefeitura"]
+    ano_atual_ou_seguinte: true
+    arquivo: "pci-professor-adjunto-fisica"
+
   - nome: "PCI - Professor de Física"
     grupo: "PCI Concursos"
     url: "https://www.pciconcursos.com.br/vagas/professor-fisica"
@@ -128,6 +138,16 @@ feeds:
     nao_contem: ["educação física", "prefeitura"]
     ano_atual_ou_seguinte: true
     arquivo: "pci-professor-fisica"
+
+  - nome: "PCI - Professor Visitante de Física"
+    grupo: "PCI Concursos"
+    url: "https://www.pciconcursos.com.br/vagas/professor-visitante-fisica"
+    item: "a[href*='/noticias/']"
+    titulo_atributo: "title"
+    contexto: auto
+    nao_contem: ["educação física", "prefeitura"]
+    ano_atual_ou_seguinte: true
+    arquivo: "pci-professor-visitante-fisica"
 
   - nome: "PCI - Técnico em Farmácia"
     grupo: "PCI Concursos"

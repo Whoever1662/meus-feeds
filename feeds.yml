@@ -17,6 +17,8 @@
 #                          (ex.: "pós-doutorado" para nao ser barrado por "doutorado")
 #   ano_atual_ou_seguinte  true: so inclui itens que mencionam o ano atual ou o
 #                          seguinte (muda sozinho na virada do ano)
+#   data_no_texto          true: usa como data do item a primeira data dd/mm/aaaa
+#                          (e hora, se houver) que aparece junto dele no site
 #   arquivo                nome do .xml gerado (opcional)
 #
 # Os filtros ignoram maiusculas e acentos: "educacao fisica" tambem pega
@@ -46,6 +48,7 @@ feeds:
     titulo_nao_contem: ["recurso", "consulta individual", "solicitação de",
                         "envio da documentação", "reimpressão", "alteração de dados",
                         "recuperação de"]
+    data_no_texto: true
     arquivo: "cev-uece-seduc-2026"
 
   # ==================== CNPq ====================
@@ -54,6 +57,8 @@ feeds:
     grupo: "CNPq"
     url: "https://www.gov.br/cnpq/pt-br/assuntos/noticias"
     item: ["h2 a[href*='/noticias/']", "article a[href*='/noticias/']"]
+    contexto: auto
+    data_no_texto: true
     arquivo: "cnpq-noticias"
 
   # ==================== ICTi Itaú ====================

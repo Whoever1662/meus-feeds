@@ -35,7 +35,7 @@ CABECALHOS = {
     ),
     "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8",
 }
-DATA_RE = re.compile(r"\b\d{1,2}/\d{1,2}(/\d{2,4})?\b")
+DATA_RE = re.compile(r"\b\d{1,2}/\d{1,2}/\d{2,4}\b")
 
 
 def sem_acento(texto):
@@ -67,6 +67,31 @@ def resolver_link(href, base):
         if alvo:
             link = alvo[0]
     return link
+
+
+DATA_COMPLETA_RE = re.compile(
+    r"\b(\d{1,2})/(\d{1,2})/(\d{4})(?:\D{0,5}?(\d{1,2})[:h](\d{2}))?"
+)
+FUSO_BRASILIA = datetime.timezone(datetime.timedelta(hours=-3))
+
+
+def data_no_texto(texto):
+    """Primeira data dd/mm/aaaa (com hora opcional) do texto, como timestamp.
+
+    Sem hora, usa meio-dia, para o dia nao mudar por causa de fuso no leitor.
+    """
+    for m in DATA_COMPLETA_RE.finditer(texto or ""):
+        dia, mes, ano, hora, minuto = m.groups()
+        try:
+            quando = datetime.datetime(
+                int(ano), int(mes), int(dia),
+                int(hora) if hora else 12, int(minuto) if minuto else 0,
+                tzinfo=FUSO_BRASILIA,
+            )
+        except ValueError:
+            continue
+        return quando.timestamp()
+    return None
 
 
 def texto_contexto(el, modo):
@@ -165,7 +190,8 @@ def extrair_itens(html, cfg):
 
         anterior = por_link.get(link)
         if anterior is None or len(titulo) > len(anterior["titulo"]):
-            por_link[link] = {"titulo": titulo, "link": link, "descricao": descricao}
+            data = data_no_texto(contexto) if cfg.get("data_no_texto") else None
+            por_link[link] = {"titulo": titulo, "link": link, "descricao": descricao, "data": data}
 
     itens = [it for it in por_link.values() if it["titulo"]]
     return itens[:MAX_ITENS]
@@ -178,9 +204,14 @@ def id_item(it):
 def montar_rss(cfg, itens, estado_feed):
     agora = time.time()
     entradas = []
-    for it in itens:
+    for ordem, it in enumerate(itens):
         guid = id_item(it)
-        primeira_vez = estado_feed.setdefault(guid, agora)
+        # Itens novos na mesma execucao recebem segundos decrescentes, para o
+        # leitor manter a ordem da pagina (o primeiro da pagina e o mais novo).
+        primeira_vez = estado_feed.setdefault(guid, agora - ordem)
+        if it.get("data"):
+            # data publicada no proprio site; nao pode ser no futuro
+            primeira_vez = min(it["data"], agora)
         entradas.append((primeira_vez, guid, it))
     entradas.sort(key=lambda e: e[0], reverse=True)
 

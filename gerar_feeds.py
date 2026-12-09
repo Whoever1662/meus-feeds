@@ -939,9 +939,14 @@ def main():
         + "\n</ul>"
         for grupo, feeds in agrupar(gerados).items()
     )
+    # Horario de Brasilia (UTC-3; o Brasil nao tem horario de verao desde 2019).
+    agora_br = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3)))
+    atualizado = agora_br.strftime("%d/%m/%Y às %Hh%M")
     (SAIDA / "index.html").write_text(
         "<!DOCTYPE html><html lang='pt-BR'><meta charset='utf-8'>"
         "<title>Meus feeds</title><h1>Meus feeds</h1>"
+        f"<p><strong>Última atualização:</strong> {atualizado} (horário de Brasília). "
+        "Atualiza todo dia às 8h47, 12h47, 17h47 e 22h47.</p>"
         "<p><a href='feeds.opml' download='meus-feeds.opml'>"
         "Baixar todos os feeds (OPML)</a>, para importar de uma vez no leitor de RSS.</p>"
         f"\n{secoes}\n</html>\n",

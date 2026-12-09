@@ -19,7 +19,7 @@ concurrency:
 jobs:
   gerar:
     runs-on: ubuntu-latest
-    timeout-minutes: 30   # se algo travar, a execucao para sozinha
+    timeout-minutes: 45   # se algo travar, a execucao para sozinha
     steps:
       - uses: actions/checkout@v6
 

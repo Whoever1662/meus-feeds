@@ -34,7 +34,7 @@ jobs:
       - name: Gerar feeds
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python gerar_feeds.py
+        run: python -u gerar_feeds.py
 
       - name: Publicar alteracoes
         run: |

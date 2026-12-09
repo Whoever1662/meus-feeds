@@ -23,8 +23,8 @@ import requests
 from bs4 import BeautifulSoup
 
 VERSAO = 4                  # suba quando mudar as regras, para refazer os resumos
-RESUMOS_POR_FEED = 15       # itens ANTIGOS (fila) resumidos por feed em cada execucao;
-                            # itens que acabaram de aparecer sao sempre resumidos na hora
+RESUMOS_POR_FEED = 20       # resumos por feed em cada execucao, dos mais novos para os
+                            # mais antigos; o que passar entra no feed sem resumo, de vez
 RESUMOS_POR_EXECUCAO = 300  # trava de seguranca geral (na pratica vale o limite por feed)
 MAX_PDF_BYTES = 25 * 1024 * 1024
 MAX_PDF_PAGINAS = 120
@@ -569,37 +569,46 @@ EXECUCAO = {"resumos": 0, "por_feed": {}}
 
 
 def enriquecer(itens, cfg, estado, novos=frozenset()):
-    """Acrescenta o resumo a descricao dos itens (in-place).
+    """Resume ate RESUMOS_POR_FEED itens do feed, os mais novos primeiro.
 
-    `novos`: links que acabaram de aparecer no feed. Eles sao resumidos
-    nesta execucao mesmo que o limite por feed ja tenha sido atingido.
+    Os que passarem do limite entram no feed sem resumo e ficam assim: o
+    leitor de RSS nao atualiza um item que ja recebeu, entao resumir depois
+    nao adiantaria. Cada link e decidido uma unica vez (fica no cache).
+    `novos`: links que acabaram de aparecer no feed; vem antes dos demais.
+    Na primeira execucao de um feed vale a ordem da pagina (o topo e o mais novo).
     """
     cache = estado.setdefault("_resumos", {})
     estado.pop("_ia", None)   # resto da versao com IA
-    for it in itens:
+    ordem = sorted(itens, key=lambda it: it.get("link") not in novos)   # novos primeiro
+    nome = cfg.get("nome")
+    sem_resumo = 0
+    for it in ordem:
         link = it.get("link")
         if not link:
             continue
         registro = cache.get(link)
-        if registro is None or registro.get("versao") != VERSAO:
-            do_feed = EXECUCAO["por_feed"].get(cfg.get("nome"), 0)
-            limite_feed = do_feed >= RESUMOS_POR_FEED and link not in novos
-            if EXECUCAO["resumos"] >= RESUMOS_POR_EXECUCAO or limite_feed:
-                if registro is None:
-                    continue          # fica para a proxima execucao
+        if registro is None:
+            feitos = EXECUCAO["por_feed"].get(nome, 0)
+            if feitos >= RESUMOS_POR_FEED or EXECUCAO["resumos"] >= RESUMOS_POR_EXECUCAO:
+                registro = {"html": "", "quando": time.time(), "sem_resumo": True}
+                sem_resumo += 1
             else:
                 EXECUCAO["resumos"] += 1
-                EXECUCAO["por_feed"][cfg.get("nome")] = do_feed + 1
+                EXECUCAO["por_feed"][nome] = feitos + 1
                 registro = resumir_link(it)
-                cache[link] = registro
+            cache[link] = registro
         if registro.get("html"):
             original = it.get("descricao") or ""
             it["descricao_html"] = registro["html"] + (
                 f"<p><b>Da listagem:</b> {html.escape(original)}</p>" if original else "")
+    if sem_resumo:
+        print(f"[RESUMO] {nome}: {sem_resumo} itens além do limite de {RESUMOS_POR_FEED} "
+              "entraram sem resumo")
 
     limite = time.time() - 120 * 86400
     for link in [k for k, v in cache.items() if v.get("quando", 0) < limite]:
         del cache[link]
+    return {it.get("link") for it in itens}
 
 
 def resumir_link(item):

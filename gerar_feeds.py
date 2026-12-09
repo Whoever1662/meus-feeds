@@ -222,22 +222,35 @@ def endereco_do_site(config):
     return ""
 
 
+def agrupar(gerados):
+    """Junta os feeds por grupo, mantendo a ordem em que aparecem no feeds.yml."""
+    grupos = {}
+    for nome, slug, url, grupo in gerados:
+        grupos.setdefault(grupo, []).append((nome, slug, url))
+    return grupos
+
+
 def escrever_opml(gerados, base):
-    """Grava docs/feeds.opml com todos os feeds, para importar no leitor."""
-    linhas = [
-        f'    <outline type="rss" text={quoteattr(nome)} title={quoteattr(nome)} '
-        f'xmlUrl={quoteattr(base + slug + ".xml")} htmlUrl={quoteattr(url)}/>'
-        for nome, slug, url in gerados
-    ]
+    """Grava docs/feeds.opml com todos os feeds, uma pasta por grupo."""
+    blocos = []
+    for grupo, feeds in agrupar(gerados).items():
+        linhas = [
+            f'      <outline type="rss" text={quoteattr(nome)} title={quoteattr(nome)} '
+            f'xmlUrl={quoteattr(base + slug + ".xml")} htmlUrl={quoteattr(url)}/>'
+            for nome, slug, url in feeds
+        ]
+        blocos.append(
+            f"    <outline text={quoteattr(grupo)} title={quoteattr(grupo)}>\n"
+            + "\n".join(linhas)
+            + "\n    </outline>"
+        )
     (SAIDA / "feeds.opml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<opml version="2.0">\n'
         "  <head><title>Meus feeds</title></head>\n  <body>\n"
-        '  <outline text="Meus feeds" title="Meus feeds">\n'
-        + "\n".join(linhas)
-        + "\n  </outline>\n  </body>\n</opml>\n",
+        + "\n".join(blocos)
+        + "\n  </body>\n</opml>\n",
         encoding="utf-8",
     )
-
 
 def main():
     config = yaml.safe_load((RAIZ / "feeds.yml").read_text(encoding="utf-8"))
@@ -256,7 +269,7 @@ def main():
             print(f"[ERRO] {cfg['nome']}: {exc}", file=sys.stderr)
             erros += 1
             if (SAIDA / f"{slug}.xml").exists():
-                gerados.append((cfg["nome"], slug, cfg["url"]))  # mantem o feed anterior
+                gerados.append((cfg["nome"], slug, cfg["url"], cfg.get("grupo", "Outros")))  # mantem o feed anterior
             continue
 
         if not itens:
@@ -268,22 +281,25 @@ def main():
         atuais = {id_item(it) for it in itens}
         limite = time.time() - 90 * 86400
         estado[slug] = {k: v for k, v in estado_feed.items() if k in atuais or v > limite}
-        gerados.append((cfg["nome"], slug, cfg["url"]))
+        gerados.append((cfg["nome"], slug, cfg["url"], cfg.get("grupo", "Outros")))
         print(f"[OK] {cfg['nome']}: {len(itens)} itens -> docs/{slug}.xml")
         time.sleep(2)  # educacao com os servidores (varias paginas do mesmo site)
 
     ARQ_ESTADO.write_text(json.dumps(estado, indent=1, sort_keys=True))
     base = endereco_do_site(config)
     escrever_opml(gerados, base)
-    linhas = "\n".join(
-        f'<li><a href="{slug}.xml">{escape(nome)}</a></li>' for nome, slug, _ in gerados
+    secoes = "\n".join(
+        f"<h2>{escape(grupo)}</h2>\n<ul>\n"
+        + "\n".join(f'<li><a href="{slug}.xml">{escape(nome)}</a></li>' for nome, slug, _ in feeds)
+        + "\n</ul>"
+        for grupo, feeds in agrupar(gerados).items()
     )
     (SAIDA / "index.html").write_text(
         "<!DOCTYPE html><html lang='pt-BR'><meta charset='utf-8'>"
         "<title>Meus feeds</title><h1>Meus feeds</h1>"
         "<p><a href='feeds.opml' download='meus-feeds.opml'>"
         "Baixar todos os feeds (OPML)</a>, para importar de uma vez no leitor de RSS.</p>"
-        f"<ul>\n{linhas}\n</ul></html>\n",
+        f"\n{secoes}\n</html>\n",
         encoding="utf-8",
     )
     # Falha o job so se TODAS as paginas falharem (assim o GitHub avisa por e-mail).

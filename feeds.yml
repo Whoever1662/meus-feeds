@@ -2,6 +2,8 @@
 #
 # Campos de cada entrada:
 #   nome                   nome do feed (aparece no leitor de RSS)
+#   grupo                  site ou categoria; vira um titulo na pagina Meus feeds
+#                          e uma pasta no leitor quando voce importa o OPML
 #   url                    endereco da pagina
 #   item                   seletor CSS de cada item; pode ser uma lista de seletores,
 #                          e o primeiro que encontrar algo e usado
@@ -18,53 +20,31 @@
 #
 # Os filtros ignoram maiusculas e acentos: "educacao fisica" tambem pega
 # "Educação Física".
+#
+# A ordem aqui e a ordem da pagina Meus feeds e do OPML.
 
 feeds:
 
-  # ---------- Fomento ----------
+  # ==================== CAPES ====================
 
   - nome: "CAPES - Editais abertos"
+    grupo: "CAPES"
     url: "https://www.gov.br/capes/pt-br/assuntos/editais-e-resultados-capes"
     item: ["#content-core a", "#content a", "main a"]
     arquivo: "capes-editais"
 
+  # ==================== CNPq ====================
+
   - nome: "CNPq - Notícias"
+    grupo: "CNPq"
     url: "https://www.gov.br/cnpq/pt-br/assuntos/noticias"
     item: ["h2 a[href*='/noticias/']", "article a[href*='/noticias/']"]
     arquivo: "cnpq-noticias"
 
-  # ---------- Física (PCI Concursos) ----------
-
-  - nome: "PCI - Física"
-    url: "https://www.pciconcursos.com.br/vagas/fisica"
-    item: "a[href*='/noticias/']"
-    titulo_atributo: "title"
-    contexto: auto
-    nao_contem: ["educação física", "prefeitura"]
-    ano_atual_ou_seguinte: true
-    arquivo: "pci-fisica"
-
-  - nome: "PCI - Professor de Física"
-    url: "https://www.pciconcursos.com.br/vagas/professor-fisica"
-    item: "a[href*='/noticias/']"
-    titulo_atributo: "title"
-    contexto: auto
-    nao_contem: ["educação física", "prefeitura"]
-    ano_atual_ou_seguinte: true
-    arquivo: "pci-professor-fisica"
-
-  - nome: "PCI - Físico"
-    url: "https://www.pciconcursos.com.br/vagas/fisico"
-    item: "a[href*='/noticias/']"
-    titulo_atributo: "title"
-    contexto: auto
-    nao_contem: ["educação física", "prefeitura"]
-    ano_atual_ou_seguinte: true
-    arquivo: "pci-fisico"
-
-  # ---------- Docência ----------
+  # ==================== Oportunidades Docentes ====================
 
   - nome: "Oportunidades Docentes"
+    grupo: "Oportunidades Docentes"
     url: "https://www.oportunidadesdocentes.com/"
     item: "a[href*='blogspot.com']"
     nao_contem: ["mestrado", "doutorado", "prefeitura"]
@@ -72,9 +52,10 @@ feeds:
     ignorar: ["pós-doutorado", "pós doutorado", "pósdoutorado", "pós-doutoramento"]
     arquivo: "oportunidades-docentes"
 
-  # ---------- Farmácia (PCI Concursos) ----------
+  # ==================== PCI Concursos (ordem alfabética) ====================
 
   - nome: "PCI - Farmacêutico"
+    grupo: "PCI Concursos"
     url: "https://www.pciconcursos.com.br/vagas/farmaceutico"
     item: "a[href*='/noticias/']"
     titulo_atributo: "title"
@@ -84,6 +65,7 @@ feeds:
     arquivo: "pci-farmaceutico"
 
   - nome: "PCI - Farmacêutico Bioquímico"
+    grupo: "PCI Concursos"
     url: "https://www.pciconcursos.com.br/vagas/farmaceutico-bioquimico"
     item: "a[href*='/noticias/']"
     titulo_atributo: "title"
@@ -92,16 +74,8 @@ feeds:
     ano_atual_ou_seguinte: true
     arquivo: "pci-farmaceutico-bioquimico"
 
-  - nome: "PCI - Técnico em Farmácia"
-    url: "https://www.pciconcursos.com.br/vagas/tecnico-em-farmacia"
-    item: "a[href*='/noticias/']"
-    titulo_atributo: "title"
-    contexto: auto
-    nao_contem: ["prefeitura", "consórcio"]
-    ano_atual_ou_seguinte: true
-    arquivo: "pci-tecnico-em-farmacia"
-
   - nome: "PCI - Farmácia"
+    grupo: "PCI Concursos"
     url: "https://www.pciconcursos.com.br/vagas/farmacia"
     item: "a[href*='/noticias/']"
     titulo_atributo: "title"
@@ -109,3 +83,43 @@ feeds:
     nao_contem: ["prefeitura", "consórcio"]
     ano_atual_ou_seguinte: true
     arquivo: "pci-farmacia"
+
+  - nome: "PCI - Física"
+    grupo: "PCI Concursos"
+    url: "https://www.pciconcursos.com.br/vagas/fisica"
+    item: "a[href*='/noticias/']"
+    titulo_atributo: "title"
+    contexto: auto
+    nao_contem: ["educação física", "prefeitura"]
+    ano_atual_ou_seguinte: true
+    arquivo: "pci-fisica"
+
+  - nome: "PCI - Físico"
+    grupo: "PCI Concursos"
+    url: "https://www.pciconcursos.com.br/vagas/fisico"
+    item: "a[href*='/noticias/']"
+    titulo_atributo: "title"
+    contexto: auto
+    nao_contem: ["educação física", "prefeitura"]
+    ano_atual_ou_seguinte: true
+    arquivo: "pci-fisico"
+
+  - nome: "PCI - Professor de Física"
+    grupo: "PCI Concursos"
+    url: "https://www.pciconcursos.com.br/vagas/professor-fisica"
+    item: "a[href*='/noticias/']"
+    titulo_atributo: "title"
+    contexto: auto
+    nao_contem: ["educação física", "prefeitura"]
+    ano_atual_ou_seguinte: true
+    arquivo: "pci-professor-fisica"
+
+  - nome: "PCI - Técnico em Farmácia"
+    grupo: "PCI Concursos"
+    url: "https://www.pciconcursos.com.br/vagas/tecnico-em-farmacia"
+    item: "a[href*='/noticias/']"
+    titulo_atributo: "title"
+    contexto: auto
+    nao_contem: ["prefeitura", "consórcio"]
+    ano_atual_ou_seguinte: true
+    arquivo: "pci-tecnico-em-farmacia"

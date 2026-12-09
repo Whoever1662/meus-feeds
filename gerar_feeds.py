@@ -1,0 +1,173 @@
+#!/usr/bin/env python3
+"""Gera feeds RSS a partir de paginas web usando seletores CSS.
+
+Le a lista de paginas em feeds.yml, extrai os itens de cada uma e grava
+um arquivo RSS por pagina em docs/, alem de um docs/index.html com os links.
+Guarda em docs/estado.json a data em que cada item foi visto pela primeira
+vez, para que o leitor de RSS mostre os itens novos na ordem certa.
+"""
+
+import email.utils
+import hashlib
+import json
+import re
+import sys
+import time
+from pathlib import Path
+from urllib.parse import urljoin
+from xml.sax.saxutils import escape
+
+import requests
+import yaml
+from bs4 import BeautifulSoup
+
+RAIZ = Path(__file__).resolve().parent
+SAIDA = RAIZ / "docs"
+ARQ_ESTADO = SAIDA / "estado.json"
+MAX_ITENS = 50
+CABECALHOS = {
+    "User-Agent": (
+        "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+        "(KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+    ),
+    "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8",
+}
+
+
+def slugify(texto):
+    texto = texto.lower()
+    trocas = str.maketrans("áàâãäéèêëíìîïóòôõöúùûüç", "aaaaaeeeeiiiiooooouuuuc")
+    texto = texto.translate(trocas)
+    return re.sub(r"[^a-z0-9]+", "-", texto).strip("-") or "feed"
+
+
+def limpar(texto):
+    return re.sub(r"\s+", " ", texto or "").strip()
+
+
+def extrair_itens(html, cfg):
+    """Devolve lista de dicts {titulo, link, descricao} segundo os seletores."""
+    sopa = BeautifulSoup(html, "html.parser")
+    itens = []
+    for bloco in sopa.select(cfg["item"]):
+        # Link: seletor proprio, ou o proprio bloco se for <a>, ou o primeiro <a> dentro.
+        if cfg.get("link"):
+            el_link = bloco.select_one(cfg["link"])
+        elif bloco.name == "a":
+            el_link = bloco
+        else:
+            el_link = bloco.find("a", href=True)
+        href = el_link.get("href") if el_link else None
+        link = urljoin(cfg["url"], href) if href else cfg["url"]
+
+        if cfg.get("titulo"):
+            el_tit = bloco.select_one(cfg["titulo"])
+            titulo = limpar(el_tit.get_text(" ")) if el_tit else ""
+        else:
+            titulo = limpar((el_link or bloco).get_text(" "))
+
+        descricao = ""
+        if cfg.get("descricao"):
+            el_desc = bloco.select_one(cfg["descricao"])
+            descricao = limpar(el_desc.get_text(" ")) if el_desc else ""
+
+        filtro = cfg.get("contem")
+        if filtro and filtro.lower() not in (titulo + " " + descricao).lower():
+            continue
+        if titulo or href:
+            itens.append({"titulo": titulo or link, "link": link, "descricao": descricao})
+
+    # Remove repetidos mantendo a ordem da pagina.
+    vistos, unicos = set(), []
+    for it in itens:
+        chave = (it["link"], it["titulo"])
+        if chave not in vistos:
+            vistos.add(chave)
+            unicos.append(it)
+    return unicos[:MAX_ITENS]
+
+
+def id_item(it):
+    return hashlib.sha1(f'{it["link"]}|{it["titulo"]}'.encode()).hexdigest()[:16]
+
+
+def montar_rss(cfg, itens, estado_feed):
+    agora = time.time()
+    entradas = []
+    for it in itens:
+        guid = id_item(it)
+        primeira_vez = estado_feed.setdefault(guid, agora)
+        entradas.append((primeira_vez, guid, it))
+    entradas.sort(key=lambda e: e[0], reverse=True)
+
+    partes = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<rss version="2.0"><channel>',
+        f"<title>{escape(cfg['nome'])}</title>",
+        f"<link>{escape(cfg['url'])}</link>",
+        f"<description>{escape(cfg.get('descricao_feed', 'Feed gerado de ' + cfg['url']))}</description>",
+        f"<lastBuildDate>{email.utils.formatdate(agora, usegmt=True)}</lastBuildDate>",
+    ]
+    for quando, guid, it in entradas:
+        partes += [
+            "<item>",
+            f"<title>{escape(it['titulo'])}</title>",
+            f"<link>{escape(it['link'])}</link>",
+            f'<guid isPermaLink="false">{guid}</guid>',
+            f"<pubDate>{email.utils.formatdate(quando, usegmt=True)}</pubDate>",
+        ]
+        if it["descricao"]:
+            partes.append(f"<description>{escape(it['descricao'])}</description>")
+        partes.append("</item>")
+    partes.append("</channel></rss>")
+    return "\n".join(partes) + "\n"
+
+
+def main():
+    config = yaml.safe_load((RAIZ / "feeds.yml").read_text(encoding="utf-8"))
+    estado = json.loads(ARQ_ESTADO.read_text()) if ARQ_ESTADO.exists() else {}
+    SAIDA.mkdir(exist_ok=True)
+    gerados, erros = [], 0
+
+    for cfg in config["feeds"]:
+        slug = cfg.get("arquivo") or slugify(cfg["nome"])
+        try:
+            resp = requests.get(cfg["url"], headers=CABECALHOS, timeout=30)
+            resp.raise_for_status()
+            resp.encoding = resp.apparent_encoding or resp.encoding
+            itens = extrair_itens(resp.text, cfg)
+        except Exception as exc:  # uma pagina com problema nao derruba as outras
+            print(f"[ERRO] {cfg['nome']}: {exc}", file=sys.stderr)
+            erros += 1
+            if (SAIDA / f"{slug}.xml").exists():
+                gerados.append((cfg["nome"], slug))  # mantem o feed anterior
+            continue
+
+        if not itens:
+            print(f"[AVISO] {cfg['nome']}: nenhum item encontrado; confira o seletor '{cfg['item']}'")
+        estado_feed = estado.setdefault(slug, {})
+        (SAIDA / f"{slug}.xml").write_text(montar_rss(cfg, itens, estado_feed), encoding="utf-8")
+        # Esquece itens que sairam da pagina ha muito tempo, para o estado nao crescer sem fim.
+        atuais = {id_item(it) for it in itens}
+        limite = time.time() - 90 * 86400
+        estado[slug] = {k: v for k, v in estado_feed.items() if k in atuais or v > limite}
+        gerados.append((cfg["nome"], slug))
+        print(f"[OK] {cfg['nome']}: {len(itens)} itens -> docs/{slug}.xml")
+
+    ARQ_ESTADO.write_text(json.dumps(estado, indent=1, sort_keys=True))
+    linhas = "\n".join(
+        f'<li><a href="{slug}.xml">{escape(nome)}</a></li>' for nome, slug in gerados
+    )
+    (SAIDA / "index.html").write_text(
+        "<!DOCTYPE html><html lang='pt-BR'><meta charset='utf-8'>"
+        "<title>Meus feeds</title><h1>Meus feeds</h1>"
+        f"<ul>\n{linhas}\n</ul></html>\n",
+        encoding="utf-8",
+    )
+    # Falha o job so se TODAS as paginas falharem (assim o GitHub avisa por e-mail).
+    if gerados == [] and erros:
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

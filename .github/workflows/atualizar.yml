@@ -2,14 +2,18 @@ name: Atualizar feeds
 
 on:
   schedule:
-    - cron: "47 1,10,12,14,17,19,20,22 * * *"
+    # Horarios em UTC. Em Brasilia (UTC-3): 7h47, 12h47, 17h47 e 22h47,
+    # logo depois dos picos de publicacao de editais (17h e 22h) e da
+    # retomada da manha.
+    - cron: "47 1,10,15,20 * * *"
   workflow_dispatch:          # botao "Run workflow" para rodar na hora
 
 permissions:
   contents: write
+  models: read   # libera a IA gratuita do GitHub para os resumos
 
 concurrency:
-  group: feedsa
+  group: feeds
   cancel-in-progress: false
 
 jobs:
@@ -27,6 +31,8 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Gerar feeds
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python gerar_feeds.py
 
       - name: Publicar alteracoes

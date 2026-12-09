@@ -198,10 +198,8 @@ class SemCota(Exception):
     """A cota gratuita da IA acabou ou o servico recusou."""
 
 
-def resumo_por_ia(trechos, titulo):
+def _chamar_ia(trechos, titulo, json_estrito):
     token = os.environ.get("GITHUB_TOKEN")
-    if not token:
-        raise SemCota("sem GITHUB_TOKEN (rodando fora do GitHub Actions?)")
     corpo = {
         "model": MODELO_IA,
         "messages": [
@@ -210,22 +208,77 @@ def resumo_por_ia(trechos, titulo):
         ],
         "temperature": 0,
         "max_tokens": 800,
-        "response_format": {"type": "json_object"},
     }
-    resp = requests.post(URL_IA, json=corpo, timeout=90, headers={
+    if json_estrito:
+        corpo["response_format"] = {"type": "json_object"}
+    return requests.post(URL_IA, json=corpo, timeout=90, headers={
         "Authorization": f"Bearer {token}",
         "Content-Type": "application/json",
         "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
     })
-    if resp.status_code in (401, 403, 429):
-        raise SemCota(f"IA respondeu {resp.status_code}")
-    resp.raise_for_status()
-    texto = resp.json()["choices"][0]["message"]["content"]
-    texto = texto.strip().removeprefix("```json").removeprefix("```").removesuffix("```")
-    dados = json.loads(texto)
+
+
+def _conteudo_da_resposta(resp):
+    """Extrai o texto da resposta da IA, explicando no erro o que veio de verdade."""
+    bruto = getattr(resp, "text", "") or ""
+    tipo = (getattr(resp, "headers", None) or {}).get("Content-Type", "?")
+    try:
+        dados = resp.json()
+    except ValueError:
+        raise ValueError(f"resposta não-JSON (código {resp.status_code}, tipo {tipo}): "
+                         f"{bruto[:300]!r}") from None
+    try:
+        conteudo = dados["choices"][0]["message"].get("content")
+    except (KeyError, IndexError, TypeError, AttributeError):
+        raise ValueError(f"formato inesperado: {json.dumps(dados)[:300]}") from None
+    if not conteudo:
+        raise ValueError(f"IA devolveu conteúdo vazio: {json.dumps(dados)[:300]}")
+    return conteudo
+
+
+def _ler_json(texto):
+    texto = (texto or "").strip()
+    texto = texto.removeprefix("```json").removeprefix("```").removesuffix("```").strip()
+    inicio, fim = texto.find("{"), texto.rfind("}")
+    if inicio < 0 or fim < 0:
+        raise ValueError("a resposta da IA não contém JSON")
+    dados = json.loads(texto[inicio:fim + 1])
     if not isinstance(dados, dict):
         raise ValueError("resposta da IA não é um objeto JSON")
     return dados
+
+
+def resumo_por_ia(trechos, titulo):
+    if not os.environ.get("GITHUB_TOKEN"):
+        raise SemCota("sem GITHUB_TOKEN: falta o bloco env na etapa Gerar feeds do workflow")
+    json_estrito = True
+    for tentativa in range(3):
+        resp = _chamar_ia(trechos, titulo, json_estrito)
+        detalhe = (getattr(resp, "text", "") or "")[:300].replace("\n", " ")
+        if resp.status_code in (401, 403):
+            raise SemCota(f"IA respondeu {resp.status_code} (falta 'models: read' no workflow?): {detalhe}")
+        if resp.status_code == 429:
+            raise SemCota(f"IA respondeu 429, cota esgotada: {detalhe}")
+        if resp.status_code == 413 or "tokens_limit" in detalhe or "too large" in detalhe.lower():
+            trechos = trechos[: len(trechos) // 2]   # texto grande demais: manda a metade
+            print(f"[RESUMO] texto grande demais para a IA; tentando com {len(trechos)} caracteres")
+            continue
+        if resp.status_code == 400 and json_estrito:
+            json_estrito = False                       # alguns modelos recusam o modo JSON
+            print(f"[RESUMO] IA recusou o modo JSON ({detalhe}); tentando sem ele")
+            continue
+        if resp.status_code >= 400:
+            raise ValueError(f"IA respondeu {resp.status_code}: {detalhe}")
+        try:
+            return _ler_json(_conteudo_da_resposta(resp))
+        except ValueError as exc:
+            if json_estrito:
+                json_estrito = False   # tenta uma vez sem o modo JSON antes de desistir
+                print(f"[RESUMO] resposta da IA não aproveitável ({exc}); tentando sem modo JSON")
+                continue
+            raise
+    raise ValueError("IA recusou o pedido mesmo após as novas tentativas")
 
 
 # ---------------------------------------------------------------- regras
@@ -316,7 +369,8 @@ def para_html(dados, metodo, fontes):
 # ------------------------------------------------------------ orquestracao
 
 # Contadores desta execucao (cada execucao do GitHub e um processo novo).
-EXECUCAO = {"usadas": 0, "sem_cota": False, "resumos": 0}
+EXECUCAO = {"usadas": 0, "sem_cota": False, "resumos": 0, "falhas_seguidas": 0}
+FALHAS_PARA_DESLIGAR = 3
 
 
 def enriquecer(itens, cfg, estado):
@@ -333,8 +387,11 @@ def enriquecer(itens, cfg, estado):
         if not link:
             continue
         registro = cache.get(link)
+        ia_ok = tem_token and not EXECUCAO["sem_cota"] and cota["usadas"] < IA_POR_DIA
+        # Resumo feito por regras porque a IA estava fora: refaz com IA quando ela voltar.
+        if registro and registro.get("ia_pendente") and ia_ok:
+            registro = None
         if registro is None:
-            ia_ok = tem_token and not EXECUCAO["sem_cota"] and cota["usadas"] < IA_POR_DIA
             if EXECUCAO["resumos"] >= RESUMOS_POR_EXECUCAO or (
                     ia_ok and EXECUCAO["usadas"] >= IA_POR_EXECUCAO):
                 continue  # limite desta execucao: o item e resumido na proxima
@@ -362,18 +419,26 @@ def resumir_link(link, titulo, pode_ia, cota):
         return {"html": "", "quando": time.time(), "erro": "página sem texto legível"}
     dados, metodo = None, "regras"
     if pode_ia:
+        cota["usadas"] += 1          # tentativas tambem contam, para nunca estourar a cota
+        EXECUCAO["usadas"] += 1
         try:
             time.sleep(PAUSA_IA)
             dados = resumo_por_ia(selecionar_trechos(texto), titulo)
             metodo = "ia"
-            cota["usadas"] += 1
-            EXECUCAO["usadas"] += 1
+            EXECUCAO["falhas_seguidas"] = 0
         except SemCota as exc:
             print(f"[RESUMO] IA indisponível ({exc}); usando regras")
             EXECUCAO["sem_cota"] = True
         except Exception as exc:
+            EXECUCAO["falhas_seguidas"] += 1
             print(f"[RESUMO] IA falhou para {link} ({exc}); usando regras")
+            if EXECUCAO["falhas_seguidas"] >= FALHAS_PARA_DESLIGAR:
+                print(f"[RESUMO] IA desligada nesta execução após {FALHAS_PARA_DESLIGAR} "
+                      "falhas seguidas; o resto vai por regras e será refeito depois")
+                EXECUCAO["sem_cota"] = True
     if dados is None:
         dados = resumo_por_regras(texto)
     print(f"[RESUMO] {metodo}: {cortar(titulo, 80)}")
-    return {"html": para_html(dados, metodo, fontes), "quando": time.time(), "metodo": metodo}
+    return {"html": para_html(dados, metodo, fontes), "quando": time.time(), "metodo": metodo,
+            # Se caiu nas regras sem a IA ter sido tentada com sucesso, tenta de novo depois.
+            "ia_pendente": metodo != "ia"}

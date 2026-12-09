@@ -23,12 +23,11 @@ import requests
 from bs4 import BeautifulSoup
 
 VERSAO = 4                  # suba quando mudar as regras, para refazer os resumos
-RESUMOS_POR_FEED = 20       # resumos por feed em cada execucao, dos mais novos para os
-                            # mais antigos; o que passar entra no feed sem resumo, de vez
-RESUMOS_POR_EXECUCAO = 300  # trava de seguranca geral (na pratica vale o limite por feed)
+RESUMOS_PRIMEIRA_VEZ = 30   # na 1a geracao de um feed, resume so os 30 mais novos;
+                            # depois disso, todo item novo e resumido, sem limite
 MAX_PDF_BYTES = 25 * 1024 * 1024
 MAX_PDF_PAGINAS = 120
-MAX_PDFS = 2
+MAX_PDFS = 10               # le todos os PDFs da pagina do item (edital primeiro), ate 10
 CABECALHOS = {
     "User-Agent": ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
                    "(KHTML, like Gecko) Chrome/124.0 Safari/537.36"),
@@ -565,36 +564,33 @@ def para_html(campos, fonte):
 
 # ------------------------------------------------------------ orquestracao
 
-EXECUCAO = {"resumos": 0, "por_feed": {}}
 
 
-def enriquecer(itens, cfg, estado, novos=frozenset()):
-    """Resume ate RESUMOS_POR_FEED itens do feed, os mais novos primeiro.
+def enriquecer(itens, cfg, estado, novos=frozenset(), primeira_vez=False):
+    """Resume os itens do feed (pagina + todos os PDFs de cada um).
 
-    Os que passarem do limite entram no feed sem resumo e ficam assim: o
-    leitor de RSS nao atualiza um item que ja recebeu, entao resumir depois
-    nao adiantaria. Cada link e decidido uma unica vez (fica no cache).
+    - Na primeira geracao do feed: so os RESUMOS_PRIMEIRA_VEZ mais novos; os
+      outros entram sem resumo e ficam assim (o leitor nao atualizaria depois).
+    - Depois: todo item que ainda nao tem resumo e resumido, sem limite.
+    Cada link e resumido uma unica vez (cache), mesmo que apareca em varios feeds.
     `novos`: links que acabaram de aparecer no feed; vem antes dos demais.
-    Na primeira execucao de um feed vale a ordem da pagina (o topo e o mais novo).
     """
     cache = estado.setdefault("_resumos", {})
     estado.pop("_ia", None)   # resto da versao com IA
     ordem = sorted(itens, key=lambda it: it.get("link") not in novos)   # novos primeiro
     nome = cfg.get("nome")
-    sem_resumo = 0
+    feitos, sem_resumo = 0, 0
     for it in ordem:
         link = it.get("link")
         if not link:
             continue
         registro = cache.get(link)
         if registro is None:
-            feitos = EXECUCAO["por_feed"].get(nome, 0)
-            if feitos >= RESUMOS_POR_FEED or EXECUCAO["resumos"] >= RESUMOS_POR_EXECUCAO:
+            if primeira_vez and feitos >= RESUMOS_PRIMEIRA_VEZ:
                 registro = {"html": "", "quando": time.time(), "sem_resumo": True}
                 sem_resumo += 1
             else:
-                EXECUCAO["resumos"] += 1
-                EXECUCAO["por_feed"][nome] = feitos + 1
+                feitos += 1
                 registro = resumir_link(it)
             cache[link] = registro
         if registro.get("html"):
@@ -602,8 +598,8 @@ def enriquecer(itens, cfg, estado, novos=frozenset()):
             it["descricao_html"] = registro["html"] + (
                 f"<p><b>Da listagem:</b> {html.escape(original)}</p>" if original else "")
     if sem_resumo:
-        print(f"[RESUMO] {nome}: {sem_resumo} itens além do limite de {RESUMOS_POR_FEED} "
-              "entraram sem resumo")
+        print(f"[RESUMO] {nome}: primeira geração do feed; {sem_resumo} itens além dos "
+              f"{RESUMOS_PRIMEIRA_VEZ} mais novos entraram sem resumo")
 
     limite = time.time() - 120 * 86400
     for link in [k for k, v in cache.items() if v.get("quando", 0) < limite]:

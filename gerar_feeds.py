@@ -201,24 +201,65 @@ def extrair_itens(html, cfg):
         if any(sem_acento(p) in sem_acento(titulo) for p in como_lista(cfg.get("titulo_nao_contem"))):
             continue
 
-        anterior = por_link.get(link)
+        chave = normalizar_link(link)
+        anterior = por_link.get(chave)
         if anterior is None or len(titulo) > len(anterior["titulo"]):
             data = data_no_texto(contexto) if cfg.get("data_no_texto") else None
-            por_link[link] = {"titulo": titulo, "link": link, "descricao": descricao, "data": data}
+            por_link[chave] = {"titulo": titulo, "link": link, "descricao": descricao, "data": data}
 
     itens = [it for it in por_link.values() if it["titulo"]]
     return itens[:MAX_ITENS]
 
 
 def id_item(it):
+    """Identificador antigo (link + titulo). Mantido so para reconhecer itens ja publicados."""
     return hashlib.sha1(f'{it["link"]}|{it["titulo"]}'.encode()).hexdigest()[:16]
+
+
+def normalizar_link(link):
+    """Mesma pagina, mesmo texto: sem www, sempre https, sem #ancora, sem
+    parametros de rastreamento (utm_*, fbclid...) e sem barra final."""
+    from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+    partes = urlsplit((link or "").strip())
+    host = partes.netloc.lower().removeprefix("www.")
+    consulta = urlencode([(k, v) for k, v in parse_qsl(partes.query, keep_blank_values=True)
+                          if not k.lower().startswith(("utm_", "fbclid", "gclid", "mc_"))])
+    caminho = partes.path.rstrip("/") or "/"
+    return urlunsplit(("https", host, caminho, consulta, ""))
+
+
+def atribuir_guids(itens, slug, estado):
+    """Da a cada item um identificador fixo, ligado so ao link (normalizado).
+
+    Assim, se o site mudar o titulo de uma noticia ja publicada, o leitor de
+    RSS nao recebe o item de novo. Itens publicados com o identificador antigo
+    (link + titulo) continuam com ele, para nao gerar duplicatas na troca.
+    Devolve o conjunto de links que o feed ainda nao conhecia.
+    """
+    mapa = estado.setdefault("_guids", {}).setdefault(slug, {})
+    vistos = estado.get(slug, {})
+    novos = set()
+    for it in itens:
+        chave = normalizar_link(it["link"])
+        guid = mapa.get(chave)
+        if guid is None:
+            antigo = id_item(it)
+            if antigo in vistos:
+                guid = antigo                       # ja publicado antes da mudanca
+            else:
+                guid = hashlib.sha1(chave.encode()).hexdigest()[:16]
+                if vistos or mapa:
+                    novos.add(it["link"])
+            mapa[chave] = guid
+        it["guid"] = guid
+    return novos
 
 
 def montar_rss(cfg, itens, estado_feed):
     agora = time.time()
     entradas = []
     for ordem, it in enumerate(itens):
-        guid = id_item(it)
+        guid = it.get("guid") or id_item(it)
         # Itens novos na mesma execucao recebem segundos decrescentes, para o
         # leitor manter a ordem da pagina (o primeiro da pagina e o mais novo).
         primeira_vez = estado_feed.setdefault(guid, agora - ordem)
@@ -278,13 +319,17 @@ def agrupar(gerados):
     return grupos
 
 
+VERSAO_ENDERECO = {"sufixo": ""}   # "?v=N" vindo de versao_feeds no feeds.yml
+
+
 def escrever_opml(gerados, base):
     """Grava docs/feeds.opml com todos os feeds, uma pasta por grupo."""
     blocos = []
     for grupo, feeds in agrupar(gerados).items():
         linhas = [
             f'      <outline type="rss" text={quoteattr(nome)} title={quoteattr(nome)} '
-            f'xmlUrl={quoteattr(base + slug + ".xml")} htmlUrl={quoteattr(url)}/>'
+            f'xmlUrl={quoteattr(base + slug + ".xml" + VERSAO_ENDERECO["sufixo"])} '
+            f'htmlUrl={quoteattr(url)}/>'
             for nome, slug, url in feeds
         ]
         blocos.append(
@@ -758,8 +803,69 @@ def processar_dou(cfg, estado):
     return [dict(i) for i in itens], problema
 
 
+MAX_ITENS_COMBINADO = 120   # teto de itens de um feed que junta varias paginas
+
+
+def ler_paginas(cfg):
+    """Le a pagina do feed ou, com "urls", varias paginas, e junta os itens.
+
+    Com varias paginas, os itens sao intercalados (1o de cada pagina, depois o
+    2o de cada...), para nenhuma pagina dominar o topo do feed, e os repetidos
+    (mesmo link) aparecem uma vez so. Uma pagina com erro nao derruba as outras;
+    so da erro se todas falharem.
+    """
+    urls = como_lista(cfg.get("urls")) or [cfg["url"]]
+    listas, brutos, falhas = [], 0, []
+    for url in urls:
+        sub = dict(cfg, url=url)
+        try:
+            resp = requests.get(url, headers=CABECALHOS, timeout=40)
+            resp.raise_for_status()
+            resp.encoding = resp.apparent_encoding or resp.encoding
+            listas.append(extrair_itens(resp.text, sub))
+            brutos += len(selecionar(BeautifulSoup(resp.text, "html.parser"), sub))
+        except Exception as exc:
+            falhas.append(f"{url}: {exc}")
+            print(f"[ERRO] {cfg['nome']} ({url}): {exc}", file=sys.stderr)
+        if len(urls) > 1:
+            time.sleep(2)
+    if len(falhas) == len(urls):
+        raise RuntimeError("; ".join(falhas)[:300])
+    itens, vistos = [], set()
+    for posicao in range(max((len(l) for l in listas), default=0)):
+        for lista in listas:
+            if posicao < len(lista):
+                chave = normalizar_link(lista[posicao]["link"])
+                if chave not in vistos:
+                    vistos.add(chave)
+                    itens.append(lista[posicao])
+    return itens[: (MAX_ITENS_COMBINADO if len(urls) > 1 else MAX_ITENS)], brutos
+
+
+def apagar_feeds_antigos(config):
+    """Apaga de docs/ os .xml de feeds que sairam do feeds.yml."""
+    ativos = {cfg.get("arquivo") or slugify(cfg["nome"]) for cfg in config["feeds"]} | {"avisos"}
+    for arquivo in SAIDA.glob("*.xml"):
+        if arquivo.stem not in ativos:
+            arquivo.unlink()
+            print(f"[OK] feed removido do site: {arquivo.name}")
+
+
+def limpar_diagnostico():
+    """Apaga as copias de diagnostico da execucao anterior.
+
+    So reaparecem se algo falhar nesta execucao; quando tudo funciona, a pasta
+    some do site e do repositorio no proximo commit.
+    """
+    import shutil
+    pasta = SAIDA / "diagnostico"
+    if pasta.exists():
+        shutil.rmtree(pasta, ignore_errors=True)
+
+
 def main():
     config = yaml.safe_load((RAIZ / "feeds.yml").read_text(encoding="utf-8"))
+    limpar_diagnostico()
     estado = json.loads(ARQ_ESTADO.read_text()) if ARQ_ESTADO.exists() else {}
     SAIDA.mkdir(exist_ok=True)
     gerados, erros = [], 0
@@ -774,13 +880,9 @@ def main():
             if cfg.get("tipo") == "dou":
                 itens, problema = processar_dou(cfg, estado)
             else:
-                resp = requests.get(cfg["url"], headers=CABECALHOS, timeout=40)
-                resp.raise_for_status()
-                resp.encoding = resp.apparent_encoding or resp.encoding
-                itens = extrair_itens(resp.text, cfg)
+                itens, brutos = ler_paginas(cfg)
                 # Quantos elementos o seletor achou ANTES dos filtros. Zero aqui
                 # indica que o site mudou ou bloqueou; zero depois dos filtros e normal.
-                brutos = len(selecionar(BeautifulSoup(resp.text, "html.parser"), cfg))
                 problema = None if brutos else "a página não tem mais os itens esperados (o site pode ter mudado de layout)"
         except Exception as exc:  # uma pagina com problema nao derruba as outras
             print(f"[ERRO] {cfg['nome']}: {exc}", file=sys.stderr)
@@ -799,22 +901,22 @@ def main():
         elif not itens:
             print(f"[AVISO] {cfg['nome']}: nenhum item passou pelos filtros; "
                   f"confira o seletor {cfg.get('item')!r} e os filtros")
+        primeira_vez = not estado.get(slug) and not estado.get("_guids", {}).get(slug)
+        novos = atribuir_guids(itens, slug, estado)
         if cfg.get("resumir") and itens:
             try:
-                # Itens que este feed ainda nao tinha: sao resumidos ja, sem limite por feed,
-                # porque muitos leitores nao atualizam um item depois de recebe-lo.
-                vistos = estado.get(slug, {})
-                novos = ({it["link"] for it in itens if id_item(it) not in vistos}
-                         if vistos else set())
-                resumir.enriquecer(itens, cfg, estado, novos)
+                # Itens que este feed ainda nao tinha vem primeiro na fila do resumo.
+                resumir.enriquecer(itens, cfg, estado, novos, primeira_vez)
             except Exception as exc:  # resumo nunca derruba o feed
                 print(f"[RESUMO] falhou em {cfg['nome']}: {exc}")
         estado_feed = estado.setdefault(slug, {})
         (SAIDA / f"{slug}.xml").write_text(montar_rss(cfg, itens, estado_feed), encoding="utf-8")
         # Esquece itens que sairam da pagina ha muito tempo, para o estado nao crescer sem fim.
-        atuais = {id_item(it) for it in itens}
+        atuais = {it["guid"] for it in itens}
         limite = time.time() - 90 * 86400
         estado[slug] = {k: v for k, v in estado_feed.items() if k in atuais or v > limite}
+        mapa = estado["_guids"][slug]
+        estado["_guids"][slug] = {k: v for k, v in mapa.items() if v in estado[slug]}
         gerados.append((cfg["nome"], slug, cfg["url"], cfg.get("grupo", "Outros")))
         print(f"[OK] {cfg['nome']}: {len(itens)} itens -> docs/{slug}.xml")
         time.sleep(2)  # educacao com os servidores (varias paginas do mesmo site)
@@ -834,12 +936,15 @@ def main():
     elif ARQ_ALERTA.exists():
         ARQ_ALERTA.unlink()
 
+    apagar_feeds_antigos(config)
     ARQ_ESTADO.write_text(json.dumps(estado, indent=1, sort_keys=True))
+    if config.get("versao_feeds"):
+        VERSAO_ENDERECO["sufixo"] = f"?v={config['versao_feeds']}"
     base = endereco_do_site(config)
     escrever_opml(gerados, base)
     secoes = "\n".join(
         f"<h2>{escape(grupo)}</h2>\n<ul>\n"
-        + "\n".join(f'<li><a href="{slug}.xml">{escape(nome)}</a></li>' for nome, slug, _ in feeds)
+        + "\n".join(f'<li><a href="{slug}.xml{VERSAO_ENDERECO["sufixo"]}">{escape(nome)}</a></li>' for nome, slug, _ in feeds)
         + "\n</ul>"
         for grupo, feeds in agrupar(gerados).items()
     )

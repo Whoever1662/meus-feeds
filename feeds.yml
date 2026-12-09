@@ -4,7 +4,8 @@
 #   nome                   nome do feed (aparece no leitor de RSS)
 #   grupo                  site ou categoria; vira um titulo na pagina Meus feeds
 #                          e uma pasta no leitor quando voce importa o OPML
-#   url                    endereco da pagina
+#   url                    endereco da pagina (num feed com varias paginas, a principal)
+#   urls                   lista de paginas juntadas num feed so (opcional)
 #   item                   seletor CSS de cada item; pode ser uma lista de seletores,
 #                          e o primeiro que encontrar algo e usado
 #   titulo_atributo        usa este atributo do link como titulo (ex.: title)
@@ -39,6 +40,12 @@
 # Avisos: se um feed passar 6 execucoes seguidas sem conseguir ler a pagina
 # (erro ou site com layout novo), aparece um item no feed "Avisos do sistema".
 # Quando ele volta ao normal, sai outro aviso.
+
+# Versao dos enderecos dos feeds: o OPML e a pagina Meus feeds usam
+# "arquivo.xml?v=N". O site entrega o mesmo arquivo com ou sem o ?v=, mas para o
+# CommaFeed cada versao e um feed novo, baixado do zero. Para forcar o CommaFeed
+# a baixar tudo de novo, troque o numero, reimporte o OPML e apague os antigos.
+versao_feeds: 2
 
 feeds:
 
@@ -113,33 +120,19 @@ feeds:
     resumir: true
     arquivo: "oportunidades-docentes"
 
-  # ==================== PCI Concursos (ordem alfabética) ====================
-
-  - nome: "PCI - Farmacêutico"
-    grupo: "PCI Concursos"
-    url: "https://www.pciconcursos.com.br/vagas/farmaceutico"
-    item: "a[href*='/noticias/']"
-    titulo_atributo: "title"
-    contexto: auto
-    nao_contem: ["prefeitura", "consórcio", "municipa", "município", "vereadores", "semed"]
-    ano_atual_ou_seguinte: true
-    resumir: true
-    arquivo: "pci-farmaceutico"
-
-  - nome: "PCI - Farmacêutico Bioquímico"
-    grupo: "PCI Concursos"
-    url: "https://www.pciconcursos.com.br/vagas/farmaceutico-bioquimico"
-    item: "a[href*='/noticias/']"
-    titulo_atributo: "title"
-    contexto: auto
-    nao_contem: ["prefeitura", "consórcio", "municipa", "município", "vereadores", "semed"]
-    ano_atual_ou_seguinte: true
-    resumir: true
-    arquivo: "pci-farmaceutico-bioquimico"
+  # ==================== PCI Concursos ====================
+  # Cada feed junta varias paginas do PCI: os itens sao intercalados e os
+  # concursos repetidos entre paginas aparecem uma vez so.
 
   - nome: "PCI - Farmácia"
     grupo: "PCI Concursos"
-    url: "https://www.pciconcursos.com.br/vagas/farmacia"
+    url: "https://www.pciconcursos.com.br/vagas/farmaceutico"
+    urls:
+      - "https://www.pciconcursos.com.br/vagas/farmaceutico"
+      - "https://www.pciconcursos.com.br/vagas/farmaceutico-bioquimico"
+      - "https://www.pciconcursos.com.br/vagas/farmacia"
+      - "https://www.pciconcursos.com.br/vagas/tecnico-em-farmacia"
+      - "https://www.pciconcursos.com.br/vagas/professor-farmacia"      # professor de Farmácia (universidades e escolas técnicas)
     item: "a[href*='/noticias/']"
     titulo_atributo: "title"
     contexto: auto
@@ -151,6 +144,12 @@ feeds:
   - nome: "PCI - Física"
     grupo: "PCI Concursos"
     url: "https://www.pciconcursos.com.br/vagas/fisica"
+    urls:
+      - "https://www.pciconcursos.com.br/vagas/fisica"
+      - "https://www.pciconcursos.com.br/vagas/fisico"
+      - "https://www.pciconcursos.com.br/vagas/professor-fisica"
+      - "https://www.pciconcursos.com.br/vagas/professor-adjunto-fisica"
+      - "https://www.pciconcursos.com.br/vagas/professor-visitante-fisica"
     item: "a[href*='/noticias/']"
     titulo_atributo: "title"
     contexto: auto
@@ -163,78 +162,3 @@ feeds:
     ano_atual_ou_seguinte: true
     resumir: true
     arquivo: "pci-fisica"
-
-  - nome: "PCI - Físico"
-    grupo: "PCI Concursos"
-    url: "https://www.pciconcursos.com.br/vagas/fisico"
-    item: "a[href*='/noticias/']"
-    titulo_atributo: "title"
-    contexto: auto
-    nao_contem: ["prefeitura", "consórcio", "municipa", "município", "vereadores", "semed"]
-    excluir_se_apenas:
-      - termo: "educação física"
-        salvo_se_tiver: ["física", "físico"]
-      - termo: "ed. física"
-        salvo_se_tiver: ["física", "físico"]
-    ano_atual_ou_seguinte: true
-    resumir: true
-    arquivo: "pci-fisico"
-
-  - nome: "PCI - Professor Adjunto de Física"
-    grupo: "PCI Concursos"
-    url: "https://www.pciconcursos.com.br/vagas/professor-adjunto-fisica"
-    item: "a[href*='/noticias/']"
-    titulo_atributo: "title"
-    contexto: auto
-    nao_contem: ["prefeitura", "consórcio", "municipa", "município", "vereadores", "semed"]
-    excluir_se_apenas:
-      - termo: "educação física"
-        salvo_se_tiver: ["física", "físico"]
-      - termo: "ed. física"
-        salvo_se_tiver: ["física", "físico"]
-    ano_atual_ou_seguinte: true
-    resumir: true
-    arquivo: "pci-professor-adjunto-fisica"
-
-  - nome: "PCI - Professor de Física"
-    grupo: "PCI Concursos"
-    url: "https://www.pciconcursos.com.br/vagas/professor-fisica"
-    item: "a[href*='/noticias/']"
-    titulo_atributo: "title"
-    contexto: auto
-    nao_contem: ["prefeitura", "consórcio", "municipa", "município", "vereadores", "semed"]
-    excluir_se_apenas:
-      - termo: "educação física"
-        salvo_se_tiver: ["física", "físico"]
-      - termo: "ed. física"
-        salvo_se_tiver: ["física", "físico"]
-    ano_atual_ou_seguinte: true
-    resumir: true
-    arquivo: "pci-professor-fisica"
-
-  - nome: "PCI - Professor Visitante de Física"
-    grupo: "PCI Concursos"
-    url: "https://www.pciconcursos.com.br/vagas/professor-visitante-fisica"
-    item: "a[href*='/noticias/']"
-    titulo_atributo: "title"
-    contexto: auto
-    nao_contem: ["prefeitura", "consórcio", "municipa", "município", "vereadores", "semed"]
-    excluir_se_apenas:
-      - termo: "educação física"
-        salvo_se_tiver: ["física", "físico"]
-      - termo: "ed. física"
-        salvo_se_tiver: ["física", "físico"]
-    ano_atual_ou_seguinte: true
-    resumir: true
-    arquivo: "pci-professor-visitante-fisica"
-
-  - nome: "PCI - Técnico em Farmácia"
-    grupo: "PCI Concursos"
-    url: "https://www.pciconcursos.com.br/vagas/tecnico-em-farmacia"
-    item: "a[href*='/noticias/']"
-    titulo_atributo: "title"
-    contexto: auto
-    nao_contem: ["prefeitura", "consórcio", "municipa", "município", "vereadores", "semed"]
-    ano_atual_ou_seguinte: true
-    resumir: true
-    arquivo: "pci-tecnico-em-farmacia"

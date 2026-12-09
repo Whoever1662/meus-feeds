@@ -25,8 +25,11 @@ from urllib.parse import urljoin
 import requests
 from bs4 import BeautifulSoup
 
-URL_IA = "https://models.github.ai/inference/chat/completions"
-MODELO_IA = "openai/gpt-4o-mini"
+# Endereco atual do GitHub Models e o antigo (Azure), usado se o atual nao responder direito.
+ENDERECOS_IA = [
+    ("https://models.github.ai/inference/chat/completions", "openai/gpt-4o-mini"),
+    ("https://models.inference.ai.azure.com/chat/completions", "gpt-4o-mini"),
+]
 IA_POR_EXECUCAO = 20        # resumos com IA em cada execucao
 IA_POR_DIA = 120            # o plano gratuito permite cerca de 150 por dia
 RESUMOS_POR_EXECUCAO = 30   # teto geral (IA + regras), para nao sobrecarregar os sites
@@ -199,9 +202,15 @@ class SemCota(Exception):
 
 
 def _chamar_ia(trechos, titulo, json_estrito):
+    """POST para a IA sem seguir redirecionamentos automaticamente.
+
+    O requests transforma um POST redirecionado num GET vazio, e o servidor
+    responde so "OK". Aqui o redirecionamento e seguido a mao, mantendo o POST.
+    """
     token = os.environ.get("GITHUB_TOKEN")
+    url, modelo = ENDERECOS_IA[EXECUCAO["endereco"]]
     corpo = {
-        "model": MODELO_IA,
+        "model": modelo,
         "messages": [
             {"role": "system", "content": PROMPT},
             {"role": "user", "content": f"Título do item: {titulo}\n\nTrechos:\n{trechos}"},
@@ -211,12 +220,23 @@ def _chamar_ia(trechos, titulo, json_estrito):
     }
     if json_estrito:
         corpo["response_format"] = {"type": "json_object"}
-    return requests.post(URL_IA, json=corpo, timeout=90, headers={
+    cabecalhos = {
         "Authorization": f"Bearer {token}",
         "Content-Type": "application/json",
         "Accept": "application/vnd.github+json",
         "X-GitHub-Api-Version": "2022-11-28",
-    })
+    }
+    for _ in range(4):
+        resp = requests.post(url, json=corpo, timeout=90, headers=cabecalhos,
+                             allow_redirects=False)
+        if resp.status_code in (301, 302, 303, 307, 308) and resp.headers.get("Location"):
+            novo = urljoin(url, resp.headers["Location"])
+            print(f"[RESUMO] IA redirecionou {url} -> {novo}; repetindo o POST no novo endereço")
+            url = novo
+            continue
+        resp.url_final = url
+        return resp
+    return resp
 
 
 def _conteudo_da_resposta(resp):
@@ -226,8 +246,8 @@ def _conteudo_da_resposta(resp):
     try:
         dados = resp.json()
     except ValueError:
-        raise ValueError(f"resposta não-JSON (código {resp.status_code}, tipo {tipo}): "
-                         f"{bruto[:300]!r}") from None
+        raise ValueError(f"resposta não-JSON de {getattr(resp, 'url_final', '?')} "
+                         f"(código {resp.status_code}, tipo {tipo}): {bruto[:300]!r}") from None
     try:
         conteudo = dados["choices"][0]["message"].get("content")
     except (KeyError, IndexError, TypeError, AttributeError):
@@ -253,7 +273,7 @@ def resumo_por_ia(trechos, titulo):
     if not os.environ.get("GITHUB_TOKEN"):
         raise SemCota("sem GITHUB_TOKEN: falta o bloco env na etapa Gerar feeds do workflow")
     json_estrito = True
-    for tentativa in range(3):
+    for tentativa in range(5):
         resp = _chamar_ia(trechos, titulo, json_estrito)
         detalhe = (getattr(resp, "text", "") or "")[:300].replace("\n", " ")
         if resp.status_code in (401, 403):
@@ -273,8 +293,13 @@ def resumo_por_ia(trechos, titulo):
         try:
             return _ler_json(_conteudo_da_resposta(resp))
         except ValueError as exc:
+            if "não-JSON" in str(exc) and EXECUCAO["endereco"] + 1 < len(ENDERECOS_IA):
+                EXECUCAO["endereco"] += 1   # endereco atual respondeu algo estranho: tenta o outro
+                print(f"[RESUMO] {exc}; tentando o endereço alternativo "
+                      f"{ENDERECOS_IA[EXECUCAO['endereco']][0]}")
+                continue
             if json_estrito:
-                json_estrito = False   # tenta uma vez sem o modo JSON antes de desistir
+                json_estrito = False   # tenta sem o modo JSON antes de desistir
                 print(f"[RESUMO] resposta da IA não aproveitável ({exc}); tentando sem modo JSON")
                 continue
             raise
@@ -369,7 +394,7 @@ def para_html(dados, metodo, fontes):
 # ------------------------------------------------------------ orquestracao
 
 # Contadores desta execucao (cada execucao do GitHub e um processo novo).
-EXECUCAO = {"usadas": 0, "sem_cota": False, "resumos": 0, "falhas_seguidas": 0}
+EXECUCAO = {"usadas": 0, "sem_cota": False, "resumos": 0, "falhas_seguidas": 0, "endereco": 0}
 FALHAS_PARA_DESLIGAR = 3
 
 

@@ -488,6 +488,8 @@ def anexar_detalhes(itens, estado, orcamento):
 
 DOU_INDICE = "https://www.in.gov.br/leiturajornal?data={data}&secao={secao}"
 DOU_ATO = "https://www.in.gov.br/web/dou/-/{url_title}"
+# Feriados nacionais fixos (dd-mm): sem edicao normal do DOU.
+FERIADOS_FIXOS = {"01-01", "21-04", "01-05", "07-09", "12-10", "02-11", "15-11", "20-11", "25-12"}
 DOU_ORGAOS = ["universidade", "instituto federal", "centro federal de educacao tecnologica",
               "colegio pedro ii", "instituto nacional de educacao de surdos",
               "instituto benjamin constant"]
@@ -605,29 +607,52 @@ def avaliar_ato(ato, dou):
     }
 
 
+def diagnostico_dou(html_pagina):
+    """Resumo do que veio na pagina do DOU, para o log."""
+    titulo = re.search(r"<title>(.*?)</title>", html_pagina or "", re.S | re.I)
+    return (f"{len(html_pagina or '')} caracteres, título {limpar(titulo.group(1))[:80]!r}"
+            if titulo else f"{len(html_pagina or '')} caracteres, sem título")
+
+
+def baixar_indice_dou(dia, secao):
+    url = DOU_INDICE.format(data=dia, secao=secao)
+    resp = requests.get(url, headers=CABECALHOS, timeout=60)
+    resp.raise_for_status()
+    atos = extrair_json_array(resp.text)
+    return atos, resp.text, url
+
+
 def processar_dou(cfg, estado):
     """Le as edicoes recentes da Secao 3 e devolve (itens, problema)."""
     dou = estado.setdefault("_dou", {"datas": [], "vistos": {}, "itens": []})
+    contagem = dou.setdefault("contagem", {})
+    # Dias uteis marcados como lidos sem nenhum ato (defeito da versao anterior): reler.
+    for dia in list(dou["datas"]):
+        d = datetime.datetime.strptime(dia, "%d-%m-%Y")
+        if d.weekday() < 5 and dia[:5] not in FERIADOS_FIXOS and contagem.get(dia, 0) == 0:
+            dou["datas"].remove(dia)
     agora = datetime.datetime.now(FUSO_BRASILIA)
     problema = None
     for atras in range(3, -1, -1):           # hoje e os 3 dias anteriores, se faltarem
         data_dia = agora - datetime.timedelta(days=atras)
         dia = data_dia.strftime("%d-%m-%Y")
-        dia_util = data_dia.weekday() < 5
+        dia_util = data_dia.weekday() < 5 and dia[:5] not in FERIADOS_FIXOS
         if dia in dou["datas"] or (atras == 0 and agora.hour < 7):
             continue
-        # Edicoes extras (do3e) saem ao longo do dia: so sao lidas no dia seguinte.
-        secoes = ["do3"] if atras == 0 else ["do3", "do3e"]
         total, completo = 0, True
-        for secao in secoes:
-            resp = requests.get(DOU_INDICE.format(data=dia, secao=secao),
-                                headers=CABECALHOS, timeout=60)
-            resp.raise_for_status()
-            atos = extrair_json_array(resp.text)
-            if atos is None:
-                if secao == "do3" and dia_util:
-                    problema = "a página do DOU não trouxe a lista de atos (o site pode ter mudado)"
-                    completo = False
+        # Normal: "do3" (nome atual) e "dou3" (nome antigo), se o primeiro vier vazio.
+        # Extra: "do3e", so lida no dia seguinte, porque sai ao longo do dia.
+        grupos = [["do3", "dou3"]] + ([] if atras == 0 else [["do3e"]])
+        for nomes in grupos:
+            for secao in nomes:
+                atos, pagina, url = baixar_indice_dou(dia, secao)
+                if atos:
+                    break
+                if dia_util and secao in ("do3", "dou3"):
+                    print(f"[DOU] {dia} {secao}: {'lista vazia' if atos == [] else 'sem lista de atos'}"
+                          f" em {url} ({diagnostico_dou(pagina)})")
+                time.sleep(2)
+            if not atos:
                 continue
             total += len(atos)
             for ato in atos:
@@ -641,11 +666,18 @@ def processar_dou(cfg, estado):
                     dou["itens"].append(item)
                     print(f"[DOU] {item['titulo']}")
             time.sleep(2)
-        # Dia passado sem edicao (fim de semana, feriado) tambem conta como lido.
-        if completo and (total > 0 or atras > 0):
+        contagem[dia] = total
+        if dia_util and total == 0:
+            if atras > 0:   # hoje pode ainda nao ter saido; dia util passado sem atos e suspeito
+                problema = "o DOU veio sem nenhum ato num dia útil (a página pode ter mudado)"
+            completo = False
+        if completo:
             dou["datas"].append(dia)
         print(f"[DOU] {dia}: {total} atos lidos")
     dou["datas"] = dou["datas"][-20:]
+    for dia in list(contagem):
+        if dia not in dou["datas"] and len(contagem) > 30:
+            del contagem[dia]
     limite = time.time() - 60 * 86400
     dou["itens"] = [i for i in dou["itens"] if i["data"] > limite]
     dou["vistos"] = {k: v for k, v in dou["vistos"].items() if v > time.time() - 10 * 86400}

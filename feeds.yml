@@ -12,6 +12,7 @@
 #                          nos filtros e na descricao do item
 #   contem                 so inclui itens com pelo menos uma destas palavras
 #   nao_contem             exclui itens com qualquer uma destas palavras
+#                          ("municipa" pega municipal, municipais e intermunicipal)
 #   titulo_nao_contem      igual a nao_contem, mas olha so o titulo do item
 #   excluir_se_apenas      exclui so quando o termo e o unico motivo do item; ex.:
 #                          termo "educação física" com salvo_se_tiver ["física"]
@@ -106,7 +107,7 @@ feeds:
     grupo: "Oportunidades Docentes"
     url: "https://www.oportunidadesdocentes.com/"
     item: "a[href*='blogspot.com']"
-    nao_contem: ["mestrado", "doutorado", "prefeitura"]
+    nao_contem: ["mestrado", "doutorado", "prefeitura", "consórcio", "municipa", "município", "vereadores", "semed"]
     # pós-doutorado continua entrando, mesmo com "doutorado" na lista acima
     ignorar: ["pós-doutorado", "pós doutorado", "pósdoutorado", "pós-doutoramento"]
     resumir: true
@@ -120,7 +121,7 @@ feeds:
     item: "a[href*='/noticias/']"
     titulo_atributo: "title"
     contexto: auto
-    nao_contem: ["prefeitura", "consórcio"]
+    nao_contem: ["prefeitura", "consórcio", "municipa", "município", "vereadores", "semed"]
     ano_atual_ou_seguinte: true
     resumir: true
     arquivo: "pci-farmaceutico"
@@ -131,7 +132,7 @@ feeds:
     item: "a[href*='/noticias/']"
     titulo_atributo: "title"
     contexto: auto
-    nao_contem: ["prefeitura", "consórcio"]
+    nao_contem: ["prefeitura", "consórcio", "municipa", "município", "vereadores", "semed"]
     ano_atual_ou_seguinte: true
     resumir: true
     arquivo: "pci-farmaceutico-bioquimico"
@@ -142,7 +143,7 @@ feeds:
     item: "a[href*='/noticias/']"
     titulo_atributo: "title"
     contexto: auto
-    nao_contem: ["prefeitura", "consórcio"]
+    nao_contem: ["prefeitura", "consórcio", "municipa", "município", "vereadores", "semed"]
     ano_atual_ou_seguinte: true
     resumir: true
     arquivo: "pci-farmacia"
@@ -153,7 +154,7 @@ feeds:
     item: "a[href*='/noticias/']"
     titulo_atributo: "title"
     contexto: auto
-    nao_contem: ["prefeitura"]
+    nao_contem: ["prefeitura", "consórcio", "municipa", "município", "vereadores", "semed"]
     excluir_se_apenas:
       - termo: "educação física"
         salvo_se_tiver: ["física", "físico"]
@@ -169,7 +170,7 @@ feeds:
     item: "a[href*='/noticias/']"
     titulo_atributo: "title"
     contexto: auto
-    nao_contem: ["prefeitura"]
+    nao_contem: ["prefeitura", "consórcio", "municipa", "município", "vereadores", "semed"]
     excluir_se_apenas:
       - termo: "educação física"
         salvo_se_tiver: ["física", "físico"]
@@ -185,7 +186,7 @@ feeds:
     item: "a[href*='/noticias/']"
     titulo_atributo: "title"
     contexto: auto
-    nao_contem: ["prefeitura"]
+    nao_contem: ["prefeitura", "consórcio", "municipa", "município", "vereadores", "semed"]
     excluir_se_apenas:
       - termo: "educação física"
         salvo_se_tiver: ["física", "físico"]
@@ -201,7 +202,7 @@ feeds:
     item: "a[href*='/noticias/']"
     titulo_atributo: "title"
     contexto: auto
-    nao_contem: ["prefeitura"]
+    nao_contem: ["prefeitura", "consórcio", "municipa", "município", "vereadores", "semed"]
     excluir_se_apenas:
       - termo: "educação física"
         salvo_se_tiver: ["física", "físico"]
@@ -217,7 +218,7 @@ feeds:
     item: "a[href*='/noticias/']"
     titulo_atributo: "title"
     contexto: auto
-    nao_contem: ["prefeitura"]
+    nao_contem: ["prefeitura", "consórcio", "municipa", "município", "vereadores", "semed"]
     excluir_se_apenas:
       - termo: "educação física"
         salvo_se_tiver: ["física", "físico"]
@@ -233,7 +234,7 @@ feeds:
     item: "a[href*='/noticias/']"
     titulo_atributo: "title"
     contexto: auto
-    nao_contem: ["prefeitura", "consórcio"]
+    nao_contem: ["prefeitura", "consórcio", "municipa", "município", "vereadores", "semed"]
     ano_atual_ou_seguinte: true
     resumir: true
     arquivo: "pci-tecnico-em-farmacia"

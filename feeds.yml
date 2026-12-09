@@ -56,6 +56,17 @@ feeds:
     item: ["h2 a[href*='/noticias/']", "article a[href*='/noticias/']"]
     arquivo: "cnpq-noticias"
 
+  # ==================== ICTi Itaú ====================
+
+  - nome: "ICTi Itaú - Bolsas para doutores"
+    grupo: "ICTi Itaú"
+    url: "https://www.icti.org.br/quem-somos/bolsistas/"
+    # cada vaga e um link para o portal de vagas do IEL (pandape.infojobs)
+    item: "a[href*='pandape.infojobs.com.br/Detail']"
+    contem: ["doutor"]
+    nao_contem: ["doutorando"]
+    arquivo: "icti-bolsas-doutores"
+
   # ==================== Oportunidades Docentes ====================
 
   - nome: "Oportunidades Docentes"

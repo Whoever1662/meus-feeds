@@ -7,14 +7,16 @@ Guarda em docs/estado.json a data em que cada item foi visto pela primeira
 vez, para que o leitor de RSS mostre os itens novos na ordem certa.
 """
 
+import datetime
 import email.utils
 import hashlib
 import json
 import re
 import sys
 import time
+import unicodedata
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import parse_qs, urljoin, urlparse
 from xml.sax.saxutils import escape
 
 import requests
@@ -24,7 +26,7 @@ from bs4 import BeautifulSoup
 RAIZ = Path(__file__).resolve().parent
 SAIDA = RAIZ / "docs"
 ARQ_ESTADO = SAIDA / "estado.json"
-MAX_ITENS = 50
+MAX_ITENS = 60
 CABECALHOS = {
     "User-Agent": (
         "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
@@ -32,25 +34,97 @@ CABECALHOS = {
     ),
     "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8",
 }
+DATA_RE = re.compile(r"\b\d{1,2}/\d{1,2}(/\d{2,4})?\b")
+
+
+def sem_acento(texto):
+    """Minusculas e sem acentos, para comparar 'Educação Física' com 'educacao fisica'."""
+    nfkd = unicodedata.normalize("NFKD", texto or "")
+    return "".join(c for c in nfkd if not unicodedata.combining(c)).lower()
 
 
 def slugify(texto):
-    texto = texto.lower()
-    trocas = str.maketrans("áàâãäéèêëíìîïóòôõöúùûüç", "aaaaaeeeeiiiiooooouuuuc")
-    texto = texto.translate(trocas)
-    return re.sub(r"[^a-z0-9]+", "-", texto).strip("-") or "feed"
+    return re.sub(r"[^a-z0-9]+", "-", sem_acento(texto)).strip("-") or "feed"
 
 
 def limpar(texto):
     return re.sub(r"\s+", " ", texto or "").strip()
 
 
+def como_lista(valor):
+    if valor is None:
+        return []
+    return [valor] if isinstance(valor, str) else list(valor)
+
+
+def resolver_link(href, base):
+    """Junta links relativos e desfaz redirecionamentos do Google (google.com/url?q=...)."""
+    link = urljoin(base, href)
+    partes = urlparse(link)
+    if partes.netloc.endswith("google.com") and partes.path == "/url":
+        alvo = parse_qs(partes.query).get("q") or parse_qs(partes.query).get("url")
+        if alvo:
+            link = alvo[0]
+    return link
+
+
+def texto_contexto(el, modo):
+    """Texto usado nos filtros e na descricao.
+
+    modo 'auto': sobe ate 4 niveis a partir do item e usa o primeiro bloco que
+    contem uma data (dd/mm ou dd/mm/aaaa). Serve para listas em que o link fica
+    num bloco junto com estado, vagas e datas, como no PCI Concursos.
+    """
+    if modo != "auto":
+        return limpar(el.get_text(" "))
+    atual = el
+    for _ in range(4):
+        if atual.parent is None or atual.parent.name in ("body", "html", "[document]"):
+            break
+        atual = atual.parent
+        texto = limpar(atual.get_text(" "))
+        if DATA_RE.search(texto):
+            # Evita pegar um bloco grande demais (a pagina inteira, por exemplo).
+            return texto if len(texto) < 1500 else limpar(el.get_text(" "))
+    return limpar(el.get_text(" "))
+
+
+def passa_filtros(texto, cfg):
+    t = sem_acento(texto)
+    contem = [sem_acento(p) for p in como_lista(cfg.get("contem"))]
+    if contem and not any(p in t for p in contem):
+        return False
+    # Termos em "ignorar" sao apagados antes de aplicar "nao_contem"; assim
+    # "pos-doutorado" nao e barrado por "doutorado".
+    t_excl = t
+    for termo in como_lista(cfg.get("ignorar")):
+        t_excl = t_excl.replace(sem_acento(termo), " ")
+    if any(sem_acento(p) in t_excl for p in como_lista(cfg.get("nao_contem"))):
+        return False
+    if cfg.get("ano_atual_ou_seguinte"):
+        ano = datetime.date.today().year
+        if not re.search(rf"\b({ano}|{ano + 1})\b", t):
+            return False
+    return True
+
+
+def selecionar(sopa, cfg):
+    """Aceita um seletor ou uma lista; usa o primeiro que encontrar algo."""
+    for seletor in como_lista(cfg["item"]):
+        blocos = sopa.select(seletor)
+        if blocos:
+            return blocos
+    return []
+
+
 def extrair_itens(html, cfg):
-    """Devolve lista de dicts {titulo, link, descricao} segundo os seletores."""
+    """Devolve lista de dicts {titulo, link, descricao} segundo a configuracao."""
     sopa = BeautifulSoup(html, "html.parser")
-    itens = []
-    for bloco in sopa.select(cfg["item"]):
-        # Link: seletor proprio, ou o proprio bloco se for <a>, ou o primeiro <a> dentro.
+    for lixo in sopa(["script", "style", "noscript"]):
+        lixo.decompose()
+
+    por_link = {}
+    for bloco in selecionar(sopa, cfg):
         if cfg.get("link"):
             el_link = bloco.select_one(cfg["link"])
         elif bloco.name == "a":
@@ -58,33 +132,40 @@ def extrair_itens(html, cfg):
         else:
             el_link = bloco.find("a", href=True)
         href = el_link.get("href") if el_link else None
-        link = urljoin(cfg["url"], href) if href else cfg["url"]
+        if href and href.startswith(("#", "javascript:", "mailto:")):
+            continue
+        link = resolver_link(href, cfg["url"]) if href else cfg["url"]
 
+        titulo = ""
         if cfg.get("titulo"):
             el_tit = bloco.select_one(cfg["titulo"])
             titulo = limpar(el_tit.get_text(" ")) if el_tit else ""
-        else:
+        if not titulo and el_link is not None and cfg.get("titulo_atributo"):
+            titulo = limpar(el_link.get(cfg["titulo_atributo"], ""))
+        if not titulo:
             titulo = limpar((el_link or bloco).get_text(" "))
 
-        descricao = ""
+        contexto = texto_contexto(bloco, cfg.get("contexto"))
         if cfg.get("descricao"):
             el_desc = bloco.select_one(cfg["descricao"])
             descricao = limpar(el_desc.get_text(" ")) if el_desc else ""
+        elif cfg.get("contexto") == "auto" and contexto != titulo:
+            descricao = contexto
+        else:
+            descricao = ""
 
-        filtro = cfg.get("contem")
-        if filtro and filtro.lower() not in (titulo + " " + descricao).lower():
+        if not titulo or len(titulo) < 4:
+            # Links sem texto (imagens) so servem se outro link igual trouxer o titulo.
+            titulo = ""
+        if not passa_filtros(f"{titulo} {contexto} {descricao}", cfg):
             continue
-        if titulo or href:
-            itens.append({"titulo": titulo or link, "link": link, "descricao": descricao})
 
-    # Remove repetidos mantendo a ordem da pagina.
-    vistos, unicos = set(), []
-    for it in itens:
-        chave = (it["link"], it["titulo"])
-        if chave not in vistos:
-            vistos.add(chave)
-            unicos.append(it)
-    return unicos[:MAX_ITENS]
+        anterior = por_link.get(link)
+        if anterior is None or len(titulo) > len(anterior["titulo"]):
+            por_link[link] = {"titulo": titulo, "link": link, "descricao": descricao}
+
+    itens = [it for it in por_link.values() if it["titulo"]]
+    return itens[:MAX_ITENS]
 
 
 def id_item(it):
@@ -132,7 +213,7 @@ def main():
     for cfg in config["feeds"]:
         slug = cfg.get("arquivo") or slugify(cfg["nome"])
         try:
-            resp = requests.get(cfg["url"], headers=CABECALHOS, timeout=30)
+            resp = requests.get(cfg["url"], headers=CABECALHOS, timeout=40)
             resp.raise_for_status()
             resp.encoding = resp.apparent_encoding or resp.encoding
             itens = extrair_itens(resp.text, cfg)
@@ -144,7 +225,8 @@ def main():
             continue
 
         if not itens:
-            print(f"[AVISO] {cfg['nome']}: nenhum item encontrado; confira o seletor '{cfg['item']}'")
+            print(f"[AVISO] {cfg['nome']}: nenhum item passou pelos filtros; "
+                  f"confira o seletor {cfg['item']!r} e os filtros")
         estado_feed = estado.setdefault(slug, {})
         (SAIDA / f"{slug}.xml").write_text(montar_rss(cfg, itens, estado_feed), encoding="utf-8")
         # Esquece itens que sairam da pagina ha muito tempo, para o estado nao crescer sem fim.
@@ -153,6 +235,7 @@ def main():
         estado[slug] = {k: v for k, v in estado_feed.items() if k in atuais or v > limite}
         gerados.append((cfg["nome"], slug))
         print(f"[OK] {cfg['nome']}: {len(itens)} itens -> docs/{slug}.xml")
+        time.sleep(2)  # educacao com os servidores (varias paginas do mesmo site)
 
     ARQ_ESTADO.write_text(json.dumps(estado, indent=1, sort_keys=True))
     linhas = "\n".join(

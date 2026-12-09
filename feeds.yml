@@ -1,30 +1,111 @@
-# Uma entrada por pagina que voce quer transformar em feed.
+# Lista de paginas transformadas em feed.
 #
-# Campos:
-#   nome       nome do feed (aparece no leitor de RSS)
-#   url        endereco da pagina
-#   item       seletor CSS de cada item da lista (obrigatorio)
-#   titulo     seletor CSS do titulo dentro do item (opcional; padrao: texto do link)
-#   link       seletor CSS do link dentro do item (opcional; padrao: primeiro <a>)
-#   descricao  seletor CSS de um resumo dentro do item (opcional)
-#   contem     so inclui itens cujo texto contenha esta palavra (opcional)
-#   arquivo    nome do arquivo .xml gerado (opcional; padrao: derivado do nome)
+# Campos de cada entrada:
+#   nome                   nome do feed (aparece no leitor de RSS)
+#   url                    endereco da pagina
+#   item                   seletor CSS de cada item; pode ser uma lista de seletores,
+#                          e o primeiro que encontrar algo e usado
+#   titulo_atributo        usa este atributo do link como titulo (ex.: title)
+#   contexto: auto         usa o bloco em volta do link (com datas, vagas etc.)
+#                          nos filtros e na descricao do item
+#   contem                 so inclui itens com pelo menos uma destas palavras
+#   nao_contem             exclui itens com qualquer uma destas palavras
+#   ignorar                trechos desconsiderados antes de aplicar nao_contem
+#                          (ex.: "pós-doutorado" para nao ser barrado por "doutorado")
+#   ano_atual_ou_seguinte  true: so inclui itens que mencionam o ano atual ou o
+#                          seguinte (muda sozinho na virada do ano)
+#   arquivo                nome do .xml gerado (opcional)
 #
-# Para descobrir o seletor: abra a pagina no navegador, clique com o botao
-# direito num item da lista > Inspecionar, e veja a tag e a classe dele.
-
-# ATENCAO: os dois exemplos abaixo sao ilustrativos. Troque url e seletores
-# pelos das paginas que voce realmente acompanha.
+# Os filtros ignoram maiusculas e acentos: "educacao fisica" tambem pega
+# "Educação Física".
 
 feeds:
-  # Exemplo 1: uma lista de noticias em que cada item e um <article>
-  - nome: "Noticias do DF-UFPE"
-    url: "https://www.ufpe.br/df"
-    item: "article"
-    titulo: "h2, h3"
 
-  # Exemplo 2: pagina de concursos, so com itens que mencionam "Física"
-  - nome: "Concursos UFPE - Física"
-    url: "https://www.ufpe.br/progepe/concursos"
-    item: "a"
-    contem: "Física"
+  # ---------- Fomento ----------
+
+  - nome: "CAPES - Editais abertos"
+    url: "https://www.gov.br/capes/pt-br/assuntos/editais-e-resultados-capes"
+    item: ["#content-core a", "#content a", "main a"]
+    arquivo: "capes-editais"
+
+  - nome: "CNPq - Notícias"
+    url: "https://www.gov.br/cnpq/pt-br/assuntos/noticias"
+    item: ["h2 a[href*='/noticias/']", "article a[href*='/noticias/']"]
+    arquivo: "cnpq-noticias"
+
+  # ---------- Física (PCI Concursos) ----------
+
+  - nome: "PCI - Física"
+    url: "https://www.pciconcursos.com.br/vagas/fisica"
+    item: "a[href*='/noticias/']"
+    titulo_atributo: "title"
+    contexto: auto
+    nao_contem: ["educação física", "prefeitura"]
+    ano_atual_ou_seguinte: true
+    arquivo: "pci-fisica"
+
+  - nome: "PCI - Professor de Física"
+    url: "https://www.pciconcursos.com.br/vagas/professor-fisica"
+    item: "a[href*='/noticias/']"
+    titulo_atributo: "title"
+    contexto: auto
+    nao_contem: ["educação física", "prefeitura"]
+    ano_atual_ou_seguinte: true
+    arquivo: "pci-professor-fisica"
+
+  - nome: "PCI - Físico"
+    url: "https://www.pciconcursos.com.br/vagas/fisico"
+    item: "a[href*='/noticias/']"
+    titulo_atributo: "title"
+    contexto: auto
+    nao_contem: ["educação física", "prefeitura"]
+    ano_atual_ou_seguinte: true
+    arquivo: "pci-fisico"
+
+  # ---------- Docência ----------
+
+  - nome: "Oportunidades Docentes"
+    url: "https://www.oportunidadesdocentes.com/"
+    item: "a[href*='blogspot.com']"
+    nao_contem: ["mestrado", "doutorado", "prefeitura"]
+    # pós-doutorado continua entrando, mesmo com "doutorado" na lista acima
+    ignorar: ["pós-doutorado", "pós doutorado", "pósdoutorado", "pós-doutoramento"]
+    arquivo: "oportunidades-docentes"
+
+  # ---------- Farmácia (PCI Concursos) ----------
+
+  - nome: "PCI - Farmacêutico"
+    url: "https://www.pciconcursos.com.br/vagas/farmaceutico"
+    item: "a[href*='/noticias/']"
+    titulo_atributo: "title"
+    contexto: auto
+    nao_contem: ["prefeitura", "consórcio"]
+    ano_atual_ou_seguinte: true
+    arquivo: "pci-farmaceutico"
+
+  - nome: "PCI - Farmacêutico Bioquímico"
+    url: "https://www.pciconcursos.com.br/vagas/farmaceutico-bioquimico"
+    item: "a[href*='/noticias/']"
+    titulo_atributo: "title"
+    contexto: auto
+    nao_contem: ["prefeitura", "consórcio"]
+    ano_atual_ou_seguinte: true
+    arquivo: "pci-farmaceutico-bioquimico"
+
+  - nome: "PCI - Técnico em Farmácia"
+    url: "https://www.pciconcursos.com.br/vagas/tecnico-em-farmacia"
+    item: "a[href*='/noticias/']"
+    titulo_atributo: "title"
+    contexto: auto
+    nao_contem: ["prefeitura", "consórcio"]
+    ano_atual_ou_seguinte: true
+    arquivo: "pci-tecnico-em-farmacia"
+
+  - nome: "PCI - Farmácia"
+    url: "https://www.pciconcursos.com.br/vagas/farmacia"
+    item: "a[href*='/noticias/']"
+    titulo_atributo: "title"
+    contexto: auto
+    nao_contem: ["prefeitura", "consórcio"]
+    ano_atual_ou_seguinte: true
+    arquivo: "pci-farmacia"

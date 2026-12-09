@@ -11,13 +11,14 @@ import datetime
 import email.utils
 import hashlib
 import json
+import os
 import re
 import sys
 import time
 import unicodedata
 from pathlib import Path
 from urllib.parse import parse_qs, urljoin, urlparse
-from xml.sax.saxutils import escape
+from xml.sax.saxutils import escape, quoteattr
 
 import requests
 import yaml
@@ -204,6 +205,40 @@ def montar_rss(cfg, itens, estado_feed):
     return "\n".join(partes) + "\n"
 
 
+def endereco_do_site(config):
+    """Endereco publico do site, usado no OPML.
+
+    Usa 'site_url' do feeds.yml, se existir; senao, deduz o endereco do
+    GitHub Pages a partir das variaveis que o GitHub Actions fornece.
+    """
+    if config.get("site_url"):
+        return config["site_url"].rstrip("/") + "/"
+    repo = os.environ.get("GITHUB_REPOSITORY", "")  # ex.: usuario/meus-feeds
+    if "/" in repo:
+        dono, nome = repo.split("/", 1)
+        if nome.lower() == f"{dono.lower()}.github.io":
+            return f"https://{dono.lower()}.github.io/"
+        return f"https://{dono.lower()}.github.io/{nome}/"
+    return ""
+
+
+def escrever_opml(gerados, base):
+    """Grava docs/feeds.opml com todos os feeds, para importar no leitor."""
+    linhas = [
+        f'    <outline type="rss" text={quoteattr(nome)} title={quoteattr(nome)} '
+        f'xmlUrl={quoteattr(base + slug + ".xml")} htmlUrl={quoteattr(url)}/>'
+        for nome, slug, url in gerados
+    ]
+    (SAIDA / "feeds.opml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<opml version="2.0">\n'
+        "  <head><title>Meus feeds</title></head>\n  <body>\n"
+        '  <outline text="Meus feeds" title="Meus feeds">\n'
+        + "\n".join(linhas)
+        + "\n  </outline>\n  </body>\n</opml>\n",
+        encoding="utf-8",
+    )
+
+
 def main():
     config = yaml.safe_load((RAIZ / "feeds.yml").read_text(encoding="utf-8"))
     estado = json.loads(ARQ_ESTADO.read_text()) if ARQ_ESTADO.exists() else {}
@@ -221,7 +256,7 @@ def main():
             print(f"[ERRO] {cfg['nome']}: {exc}", file=sys.stderr)
             erros += 1
             if (SAIDA / f"{slug}.xml").exists():
-                gerados.append((cfg["nome"], slug))  # mantem o feed anterior
+                gerados.append((cfg["nome"], slug, cfg["url"]))  # mantem o feed anterior
             continue
 
         if not itens:
@@ -233,17 +268,21 @@ def main():
         atuais = {id_item(it) for it in itens}
         limite = time.time() - 90 * 86400
         estado[slug] = {k: v for k, v in estado_feed.items() if k in atuais or v > limite}
-        gerados.append((cfg["nome"], slug))
+        gerados.append((cfg["nome"], slug, cfg["url"]))
         print(f"[OK] {cfg['nome']}: {len(itens)} itens -> docs/{slug}.xml")
         time.sleep(2)  # educacao com os servidores (varias paginas do mesmo site)
 
     ARQ_ESTADO.write_text(json.dumps(estado, indent=1, sort_keys=True))
+    base = endereco_do_site(config)
+    escrever_opml(gerados, base)
     linhas = "\n".join(
-        f'<li><a href="{slug}.xml">{escape(nome)}</a></li>' for nome, slug in gerados
+        f'<li><a href="{slug}.xml">{escape(nome)}</a></li>' for nome, slug, _ in gerados
     )
     (SAIDA / "index.html").write_text(
         "<!DOCTYPE html><html lang='pt-BR'><meta charset='utf-8'>"
         "<title>Meus feeds</title><h1>Meus feeds</h1>"
+        "<p><a href='feeds.opml' download='meus-feeds.opml'>"
+        "Baixar todos os feeds (OPML)</a>, para importar de uma vez no leitor de RSS.</p>"
         f"<ul>\n{linhas}\n</ul></html>\n",
         encoding="utf-8",
     )

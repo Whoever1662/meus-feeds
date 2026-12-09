@@ -801,7 +801,12 @@ def main():
                   f"confira o seletor {cfg.get('item')!r} e os filtros")
         if cfg.get("resumir") and itens:
             try:
-                resumir.enriquecer(itens, cfg, estado)
+                # Itens que este feed ainda nao tinha: sao resumidos ja, sem limite por feed,
+                # porque muitos leitores nao atualizam um item depois de recebe-lo.
+                vistos = estado.get(slug, {})
+                novos = ({it["link"] for it in itens if id_item(it) not in vistos}
+                         if vistos else set())
+                resumir.enriquecer(itens, cfg, estado, novos)
             except Exception as exc:  # resumo nunca derruba o feed
                 print(f"[RESUMO] falhou em {cfg['nome']}: {exc}")
         estado_feed = estado.setdefault(slug, {})

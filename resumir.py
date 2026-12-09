@@ -23,7 +23,8 @@ import requests
 from bs4 import BeautifulSoup
 
 VERSAO = 4                  # suba quando mudar as regras, para refazer os resumos
-RESUMOS_POR_FEED = 15       # resumos novos por feed em cada execucao
+RESUMOS_POR_FEED = 15       # itens ANTIGOS (fila) resumidos por feed em cada execucao;
+                            # itens que acabaram de aparecer sao sempre resumidos na hora
 RESUMOS_POR_EXECUCAO = 300  # trava de seguranca geral (na pratica vale o limite por feed)
 MAX_PDF_BYTES = 25 * 1024 * 1024
 MAX_PDF_PAGINAS = 120
@@ -567,8 +568,12 @@ def para_html(campos, fonte):
 EXECUCAO = {"resumos": 0, "por_feed": {}}
 
 
-def enriquecer(itens, cfg, estado):
-    """Acrescenta o resumo a descricao dos itens (in-place)."""
+def enriquecer(itens, cfg, estado, novos=frozenset()):
+    """Acrescenta o resumo a descricao dos itens (in-place).
+
+    `novos`: links que acabaram de aparecer no feed. Eles sao resumidos
+    nesta execucao mesmo que o limite por feed ja tenha sido atingido.
+    """
     cache = estado.setdefault("_resumos", {})
     estado.pop("_ia", None)   # resto da versao com IA
     for it in itens:
@@ -578,7 +583,8 @@ def enriquecer(itens, cfg, estado):
         registro = cache.get(link)
         if registro is None or registro.get("versao") != VERSAO:
             do_feed = EXECUCAO["por_feed"].get(cfg.get("nome"), 0)
-            if EXECUCAO["resumos"] >= RESUMOS_POR_EXECUCAO or do_feed >= RESUMOS_POR_FEED:
+            limite_feed = do_feed >= RESUMOS_POR_FEED and link not in novos
+            if EXECUCAO["resumos"] >= RESUMOS_POR_EXECUCAO or limite_feed:
                 if registro is None:
                     continue          # fica para a proxima execucao
             else:

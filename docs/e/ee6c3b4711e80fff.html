@@ -1,26 +1,40 @@
 <!DOCTYPE html><html lang='pt-BR'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><meta name='color-scheme' content='light dark'><title>Programa de Desenvolvimento da Pós-Graduação (PDPG) – Formação Profissional de Nutricionistas</title><style>
 :root{--bg:#f6f5f1;--sup:#fff;--tinta:#1b1e27;--sub:#6a6f7d;--borda:#e6e3dc;--acento:#3451c6;
 --acento2:#edf0fc;--ouro:#e3a008;--verm:#c62828;--verm2:#fdeeee;--verde:#1f7a44;--verde2:#e8f6ee;
---novo:#0b8f73;--novo2:#e5f7f2;--cinza2:#f0efeb;--azul2:#e9f1fd;--azul:#1f5fbf}
+--novo:#0b8f73;--novo2:#e5f7f2;--s5:#d99a00;--s5bg:#fff4d6;--s4:#f0b93a;--s4bg:#fffaeb;--s3:#8fa7e6;--s2:#cfd3dc;--cinza2:#f0efeb;--azul2:#e9f1fd;--azul:#1f5fbf}
 @media (prefers-color-scheme:dark){:root{--bg:#121419;--sup:#1b1e26;--tinta:#e8e9ee;--sub:#9aa0ae;
 --borda:#2b2f3a;--acento:#8ea4ff;--acento2:#23293d;--verm:#ff8a80;--verm2:#3a2224;--verde:#7bd89c;
---verde2:#1d3226;--novo:#5fd6b8;--novo2:#173229;--cinza2:#242833;--azul2:#1e2a40;--azul:#8fb6ff}}
+--verde2:#1d3226;--novo:#5fd6b8;--novo2:#173229;--s5:#ffc53d;--s5bg:#3a2f12;--s4:#d9a43a;--s4bg:#2a2414;--s3:#6f86c9;--s2:#3a404d;--cinza2:#242833;--azul2:#1e2a40;--azul:#8fb6ff}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tinta);
 font:15.5px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--acento);text-decoration:none}a:hover{text-decoration:underline}
 .serif{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
-header.barra-topo{background:var(--sup);border-bottom:1px solid var(--borda);position:sticky;top:0;z-index:5}
-.topo-in{max-width:1040px;margin:auto;padding:14px 18px 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
-.marca{font-size:1.45rem;font-weight:700;letter-spacing:-.01em;color:var(--tinta)}
-.marca:hover{text-decoration:none}
-.quando{color:var(--sub);font-size:.85rem;margin-left:auto}
-nav.abas{max-width:1040px;margin:auto;padding:0 10px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
-nav.abas a{padding:12px 10px 11px;color:var(--sub);font-weight:600;font-size:.93rem;white-space:nowrap;
-border-bottom:2.5px solid transparent}
-nav.abas a:hover{color:var(--tinta);text-decoration:none}
-nav.abas a.ativa{color:var(--tinta);border-bottom-color:var(--acento)}
-nav.abas .n{font-weight:500;color:var(--sub);font-size:.8rem;margin-left:3px}
+header.topo{background:radial-gradient(1200px 300px at 85% -40%,rgba(255,205,80,.35),transparent 60%),
+linear-gradient(120deg,#16215a 0%,#2d47b5 55%,#127c86 100%);color:#fff}
+.topo-in{max-width:1040px;margin:auto;padding:20px 18px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.marca{display:flex;align-items:center;gap:12px;color:#fff}.marca:hover{text-decoration:none}
+.logo{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:1.35rem;
+background:linear-gradient(145deg,#ffd76a,#e8a400);color:#3b2a00;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.marca b{display:block;font-size:1.45rem;letter-spacing:-.01em;line-height:1.1}
+.marca small{display:block;font-size:.82rem;opacity:.8;font-family:ui-sans-serif,system-ui,sans-serif}
+.quando{margin-left:auto;text-align:right;font-size:.82rem;line-height:1.35;opacity:.92}
+.quando b{font-size:.9rem}.pulso{display:inline-block;width:8px;height:8px;border-radius:50%;background:#5df2c2;
+margin-right:6px;box-shadow:0 0 0 0 rgba(93,242,194,.7);animation:pulso 2.4s infinite}
+@keyframes pulso{70%{box-shadow:0 0 0 8px rgba(93,242,194,0)}100%{box-shadow:0 0 0 0 rgba(93,242,194,0)}}
+nav.abas-faixa{position:sticky;top:0;z-index:5;background:#16215a;background:linear-gradient(120deg,#16215a,#2d47b5 55%,#127c86);
+box-shadow:0 4px 14px rgba(10,20,60,.18)}
+nav.abas-faixa .abas{max-width:1040px;margin:auto;padding:8px 12px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav.abas-faixa a{padding:7px 13px;border-radius:999px;color:rgba(255,255,255,.82);font-weight:600;font-size:.9rem;
+white-space:nowrap;transition:background .15s}
+nav.abas-faixa a:hover{background:rgba(255,255,255,.12);color:#fff;text-decoration:none}
+nav.abas-faixa a.ativa{background:#fff;color:#16215a}
+nav.abas-faixa .n{display:inline-block;min-width:20px;margin-left:6px;padding:0 6px;border-radius:999px;font-size:.72rem;
+text-align:center;background:rgba(255,255,255,.18);color:#fff;font-weight:700;line-height:18px}
+nav.abas-faixa .n:empty{display:none}
+nav.abas-faixa a.ativa .n{background:#16215a;color:#fff}
+@media (max-width:760px){.topo-in{padding:14px 12px 12px}.quando{margin-left:0;text-align:left;width:100%}
+.marca b{font-size:1.25rem}.logo{width:36px;height:36px}}
 main{max-width:1040px;margin:auto;padding:20px 18px 48px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:20px}
 .stat{background:var(--sup);border:1px solid var(--borda);border-radius:14px;padding:12px 14px}
@@ -31,14 +45,14 @@ main{max-width:1040px;margin:auto;padding:20px 18px 48px}
 .chip{border:1px solid var(--borda);background:var(--sup);color:var(--tinta);border-radius:999px;
 padding:5px 12px;font:inherit;font-size:.84rem;cursor:pointer}
 .chip .n{color:var(--sub);margin-left:3px}
-.chip.ativo{background:var(--tinta);border-color:var(--tinta);color:var(--sup)}.chip.ativo .n{color:var(--sup);opacity:.7}
+.chip.zerado{opacity:.55}.chip.ativo{background:var(--tinta);border-color:var(--tinta);color:var(--sup)}.chip.ativo .n{color:var(--sup);opacity:.7}
 .ferramentas input,.ferramentas select{font:inherit;font-size:.88rem;padding:7px 11px;border-radius:10px;
 border:1px solid var(--borda);background:var(--sup);color:var(--tinta)}
 .ferramentas input{flex:1;min-width:180px}
 .card{background:var(--sup);border:1px solid var(--borda);border-radius:14px;padding:14px 18px;margin-bottom:10px;
 transition:border-color .15s,box-shadow .15s;position:relative}
 .card:hover{border-color:#c9cfe8;box-shadow:0 4px 18px rgba(30,40,80,.07)}
-.card.novo{border-left:4px solid var(--novo);background:linear-gradient(90deg,var(--novo2),var(--sup) 38%)}
+.card.novo h3 a::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--novo);margin-right:7px;vertical-align:2px}.card.s5{border-left:6px solid var(--s5);background:linear-gradient(90deg,var(--s5bg),var(--sup) 60%);box-shadow:0 0 0 1px var(--s5),0 6px 22px rgba(217,154,0,.18)}.card.s4{border-left:5px solid var(--s4);background:linear-gradient(90deg,var(--s4bg),var(--sup) 45%)}.card.s3{border-left:4px solid var(--s3)}.card.s2{border-left:4px solid var(--s2)}.card.s1{border-left:4px solid transparent}.card.s1 h3 a{color:var(--sub)}.destaque{background:var(--s5);color:#fff;border-radius:5px;padding:1px 7px;font-weight:700;font-size:.7rem;letter-spacing:.04em}.card.s5 .estrelas{font-size:1.05rem}
 .linha1{display:flex;align-items:center;gap:10px;font-size:.8rem;color:var(--sub)}
 .estrelas{color:var(--ouro);letter-spacing:1.5px;font-size:.95rem}
 .selo-novo{background:var(--novo);color:#fff;border-radius:5px;padding:1px 7px;font-weight:700;font-size:.7rem;letter-spacing:.04em}
@@ -50,9 +64,10 @@ transition:border-color .15s,box-shadow .15s;position:relative}
 .prazo.ok{background:var(--verde2);color:var(--verde)}
 .prazo.urgente{background:var(--verm2);color:var(--verm)}
 .prazo.nd{background:var(--cinza2);color:var(--sub);font-weight:400}
-.card.lido{opacity:.55;background:var(--sup)}.card.lido:hover{opacity:.9}.card.lido h3{font-weight:500}.card.lido.novo{border-left-color:var(--borda)}.marca-lido{position:absolute;top:10px;right:12px;border:1px solid var(--borda);background:var(--sup);color:var(--sub);border-radius:8px;font:inherit;font-size:.75rem;padding:2px 8px;cursor:pointer}.marca-lido:hover{color:var(--tinta);border-color:var(--sub)}.selo-lido{color:var(--sub);font-size:.72rem}.acao{border:0;background:none;color:var(--acento);font:inherit;font-size:.84rem;cursor:pointer;padding:5px 6px}.hoje-topo h1{font-size:1.7rem;margin:4px 0 2px;letter-spacing:-.01em}.hoje-topo p{color:var(--sub);margin:0 0 16px}.bloco{margin:22px 0 8px}.bloco-topo{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}.bloco-topo h2{font-size:1.05rem;margin:0}.bloco-topo .qtd{color:var(--novo);font-weight:700;font-size:.85rem}.bloco-topo a{margin-left:auto;font-size:.85rem}.linhas{background:var(--sup);border:1px solid var(--borda);border-radius:14px;padding:4px 16px}.linha{display:flex;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--borda);font-size:.92rem}.linha:last-child{border-bottom:0}.linha .quando2{color:var(--sub);font-size:.8rem;min-width:84px}.linha a{color:var(--tinta);flex:1}.linha .prazo,.linha .tag{font-size:.75rem;white-space:nowrap}.nada{color:var(--sub);background:var(--sup);border:1px dashed var(--borda);border-radius:14px;padding:14px 16px;font-size:.9rem}.lista-compacta{background:var(--sup);border:1px solid var(--borda);border-radius:14px;overflow:hidden}.card.compacto{display:flex;align-items:center;gap:12px;border:0;border-bottom:1px solid var(--borda);border-radius:0;margin:0;padding:10px 14px}.card.compacto:last-child{border-bottom:0}.card.compacto:hover{box-shadow:none;background:var(--bg)}.card.compacto.novo{border-left:3px solid var(--novo);background:var(--sup)}.card.compacto .estrelas{font-size:.8rem;letter-spacing:0;white-space:nowrap}.card.compacto h3{margin:0;flex:1;font-size:.93rem;font-weight:600;min-width:0}.card.compacto .meta{flex-wrap:nowrap}.card.compacto .marca-lido{position:static;white-space:nowrap}@media (max-width:760px){.card.compacto{flex-wrap:wrap;gap:4px 10px}.card.compacto h3{flex-basis:100%;order:2}.card.compacto .meta{order:3;flex-wrap:wrap}.card.compacto .marca-lido{order:1;margin-left:auto}}.motivos{font-size:.78rem;color:var(--sub);margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card.lido{opacity:.55;background:var(--sup)}.card.lido:hover{opacity:.9}.card.lido h3{font-weight:500}.card.lido{box-shadow:none}.card.lido.s5,.card.lido.s4{background:var(--sup)}.marca-lido{position:absolute;top:10px;right:12px;border:1px solid var(--borda);background:var(--sup);color:var(--sub);border-radius:8px;font:inherit;font-size:.75rem;padding:2px 8px;cursor:pointer}.marca-lido:hover{color:var(--tinta);border-color:var(--sub)}.selo-lido{color:var(--sub);font-size:.72rem}.acao{border:0;background:none;color:var(--acento);font:inherit;font-size:.84rem;cursor:pointer;padding:5px 6px}.hoje-topo h1{font-size:1.7rem;margin:4px 0 2px;letter-spacing:-.01em}.hoje-topo p{color:var(--sub);margin:0 0 16px}.bloco{margin:22px 0 8px}.bloco-topo{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}.bloco-topo h2{font-size:1.05rem;margin:0}.bloco-topo .qtd{color:var(--novo);font-weight:700;font-size:.85rem}.bloco-topo a{margin-left:auto;font-size:.85rem}.linhas{background:var(--sup);border:1px solid var(--borda);border-radius:14px;padding:4px 16px}.linha{display:flex;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--borda);font-size:.92rem}.linha:last-child{border-bottom:0}.linha .quando2{color:var(--sub);font-size:.8rem;min-width:84px}.linha a{color:var(--tinta);flex:1}.linha .prazo,.linha .tag{font-size:.75rem}.nada{color:var(--sub);background:var(--sup);border:1px dashed var(--borda);border-radius:14px;padding:14px 16px;font-size:.9rem}.lista-compacta{background:var(--sup);border:1px solid var(--borda);border-radius:14px;overflow:hidden}.card.compacto{display:flex;align-items:center;gap:12px;border:0;border-bottom:1px solid var(--borda);border-radius:0;margin:0;padding:10px 14px}.card.compacto:last-child{border-bottom:0}.card.compacto:hover{box-shadow:none;background:var(--bg)}.card.compacto.s5{border-left:6px solid var(--s5);background:var(--s5bg);box-shadow:none}.card.compacto.s4{border-left:5px solid var(--s4);background:var(--s4bg)}.card.compacto.s3{border-left:4px solid var(--s3)}.card.compacto.s2{border-left:4px solid var(--s2)}.card.compacto.s1{border-left:4px solid transparent}.card.compacto .estrelas{font-size:.8rem;letter-spacing:0;white-space:nowrap}.card.compacto h3{margin:0;flex:1;font-size:.93rem;font-weight:600;min-width:0}.card.compacto .meta{flex-wrap:nowrap}.card.compacto .marca-lido{position:static;white-space:nowrap}@media (max-width:760px){.card.compacto{flex-wrap:wrap;gap:4px 10px}.card.compacto h3{flex-basis:100%;order:2}.card.compacto .meta{order:3;flex-wrap:wrap}.card.compacto .marca-lido{order:1;margin-left:auto}}.motivos{font-size:.78rem;color:var(--sub);margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vazio{color:var(--sub);padding:30px;text-align:center;background:var(--sup);border:1px dashed var(--borda);border-radius:14px}
-.legenda{color:var(--sub);font-size:.8rem;margin-top:24px;text-align:center}
+.chave-s{display:inline-block;width:14px;height:10px;border-radius:2px;margin:0 3px 0 8px;vertical-align:0}
+.intro{color:var(--sub);font-size:.9rem;margin:0 0 12px}.legenda{color:var(--sub);font-size:.8rem;margin-top:24px;text-align:center}
 .secao{background:var(--sup);border:1px solid var(--borda);border-radius:14px;padding:16px 20px;margin-bottom:14px}
 .secao h2{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--sub);margin:0 0 12px;font-weight:700}
 .secao ul{margin:0;padding-left:20px}
@@ -69,8 +84,8 @@ padding:9px 14px;font-weight:600;font-size:.9rem;margin-top:8px}
 .ficha-topo{padding:6px 0 18px}
 .ficha-topo h1{font-size:1.55rem;line-height:1.25;margin:6px 0 8px;letter-spacing:-.01em}
 .voltar{font-size:.88rem}
-.grade{display:grid;grid-template-columns:1fr 300px;gap:14px;align-items:start}
-.lateral{position:sticky;top:110px}
+.grade{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;align-items:start}.grade>*{min-width:0}main{overflow-wrap:anywhere}@media (max-width:900px){.grade{grid-template-columns:minmax(0,1fr)}.lateral{position:static}}
+.lateral{position:sticky;top:70px}
 .grande{font-size:1.05rem}
 .temas li{margin:4px 0}
 /* calendario */
@@ -84,16 +99,55 @@ padding:9px 14px;font-weight:600;font-size:.9rem;margin-top:8px}
 .cal .num{font-weight:700;color:var(--sub);font-size:.75rem}
 .ev{display:block;border-radius:4px;padding:1px 4px;margin-top:3px;line-height:1.25;color:var(--tinta);
 overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ev:hover{text-decoration:none;filter:brightness(.96)}
+.ev.s5{font-weight:700;box-shadow:inset 3px 0 0 var(--s5)}.ev.s4{box-shadow:inset 3px 0 0 var(--s4)}.ev:hover{text-decoration:none;filter:brightness(.96)}
 .ev.insc{background:var(--verm2)}.ev.prova{background:var(--azul2)}.ev.res{background:var(--verde2)}.ev.isen{background:var(--cinza2)}
+.cal-lista{background:var(--sup);border:1px solid var(--borda);border-radius:14px;overflow:hidden}
+.cal-mes{padding:14px 18px 8px;font-size:1.15rem;font-weight:700;border-bottom:1px solid var(--borda);background:var(--bg)}
+.cal-dia{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;padding:10px 18px;border-bottom:1px solid var(--borda)}
+.cal-dia:last-child{border-bottom:0}
+.cal-dia.vazio-dia{padding:3px 18px;color:var(--sub);font-size:.8rem}.cal-dia.vazio-dia .cal-data b{font-weight:500}
+.cal-dia.fds{background:color-mix(in srgb,var(--bg) 55%,var(--sup))}
+.cal-dia.hoje{box-shadow:inset 4px 0 0 var(--acento)}.cal-dia.hoje .cal-data{color:var(--acento)}
+.cal-data{display:flex;flex-direction:column;line-height:1.2}.cal-data span{font-size:.75rem;color:var(--sub)}
+.cal-dia.vazio-dia .cal-data{flex-direction:row;gap:6px;align-items:baseline}
+.cal-evs{display:flex;flex-direction:column;gap:5px;min-width:0}
+.cal-evs .ev{display:flex;gap:8px;align-items:baseline;white-space:normal;padding:6px 10px;margin:0;font-size:.9rem;border-radius:8px}
+.ev-tipo{font-weight:700;font-size:.75rem;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;min-width:120px}
+.cal-evs .estrelas{font-size:.75rem;letter-spacing:0;white-space:nowrap}.ev-tit{min-width:0}
+@media (max-width:760px){.cal-dia{grid-template-columns:64px minmax(0,1fr);padding:9px 12px}
+.cal-evs .ev{flex-wrap:wrap;gap:2px 8px}.ev-tipo{min-width:0}.ev-tit{flex-basis:100%}}
 .chave{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 5px 0 12px;vertical-align:-2px;border:1px solid var(--borda)}
 .lista-cal{display:none}
 .lista-cal h3{font-size:.9rem;margin:16px 0 6px;color:var(--sub)}
 .lista-cal .ev{white-space:normal;padding:6px 8px;font-size:.88rem;margin-top:5px}
-@media (max-width:760px){.stats{grid-template-columns:repeat(4,1fr);gap:6px}.stat{padding:8px}.stat b{font-size:1.15rem}.stat span{font-size:.7rem;line-height:1.2;display:block}.grade{grid-template-columns:1fr}.lateral{position:static}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(120px);background:var(--tinta);
+color:var(--sup);border-radius:12px;padding:10px 14px;font-size:.88rem;display:flex;gap:12px;align-items:center;
+box-shadow:0 8px 30px rgba(0,0,0,.25);transition:transform .25s;z-index:20;max-width:calc(100vw - 24px)}
+.toast.mostra{transform:translateX(-50%) translateY(0)}
+.toast button{background:none;border:0;color:var(--ouro);font:inherit;font-weight:700;cursor:pointer;padding:0}
+.auto-lido{display:flex;align-items:center;gap:6px;color:var(--sub);font-size:.84rem;margin:0 0 4px}
+.bloco-topo .marcar-secao{margin-left:0;font-size:.8rem;color:var(--sub);background:none;border:0;cursor:pointer;font:inherit;padding:0}
+.bloco-topo .marcar-secao:hover{color:var(--acento)}
+.bloco.tudo-lido .lista-compacta,.bloco.tudo-lido .lista{display:none}
+.bloco.tudo-lido.aberto .lista-compacta,.bloco.tudo-lido.aberto .lista{display:block}
+.tudo-lido-aviso{display:none;color:var(--sub);font-size:.88rem;background:var(--sup);border:1px dashed var(--borda);
+border-radius:12px;padding:10px 14px}
+.bloco.tudo-lido .tudo-lido-aviso{display:block}.bloco.tudo-lido.aberto .tudo-lido-aviso{display:none}
+.meta .prazo,.linha .prazo{white-space:nowrap}
+@media (max-width:760px){.meta .prazo,.linha .prazo{white-space:normal}
+.bloco-topo{flex-wrap:wrap}.bloco-topo a{margin-left:auto}
+.linha{flex-wrap:wrap;gap:2px 8px}.linha a{flex-basis:100%;order:2}.linha .estrelas,.linha .quando2{order:1}
+.linha .prazo,.linha .tag{order:3;white-space:normal}
+.ferramentas select{flex:1}.ferramentas .acao{width:100%;text-align:left;padding-left:2px}
+.card{padding:12px 14px}.card h3{font-size:.98rem;padding-right:0}
+.card .marca-lido{position:static;float:right;margin:-2px 0 4px 8px}
+.ficha-topo h1{font-size:1.3rem}table.datas td:first-child{width:40%}
+.hoje-topo h1{font-size:1.4rem}main{padding:16px 12px 70px}
+.cal .dia{min-height:60px}}
+@media (max-width:760px){.stats{grid-template-columns:repeat(4,1fr);gap:6px}.stat{padding:8px}.stat b{font-size:1.15rem}.stat span{font-size:.7rem;line-height:1.2;display:block}
 .cal-grade{display:none}.lista-cal{display:block}dl{grid-template-columns:1fr;gap:2px}
-dt{font-weight:600;color:var(--tinta);margin-top:8px}.quando{margin-left:0;width:100%}}
-</style></head><body><header class='barra-topo'><div class='topo-in'><a class='marca serif' href='../index.html'>Meus feeds</a><span class='quando'>Atualizado em 10/12/2026 às 17h27</span></div><nav class='abas'><a href='../index.html#hoje' data-aba='hoje'>Hoje</a><a href='../index.html#concursos' data-aba='concursos'>Física<span class='n'>50</span></a><a href='../index.html#farmacia' data-aba='farmacia'>Farmácia<span class='n'>62</span></a><a href='../index.html#editais' data-aba='editais' class=ativa>Editais<span class='n'>23</span></a><a href='../index.html#posdocs' data-aba='posdocs'>Pós-docs<span class='n'>21</span></a><a href='../index.html#artigos' data-aba='artigos'>Artigos<span class='n'>15</span></a><a href='../calendario.html'>Calendário</a><a href='../index.html#feeds' data-aba='feeds'>Feeds</a></nav></header><main><div class='ficha-topo'><a class='voltar' href='../index.html#editais'>← CAPES</a><h1 class='serif'>Programa de Desenvolvimento da Pós-Graduação (PDPG) – Formação Profissional de Nutricionistas</h1><div class='linha1'><span class='estrelas'>★☆☆☆☆</span><span>Afinidade muito baixa · -5 pontos</span></div></div><div class='grade'><div><div class='secao'><h2>Datas importantes</h2><table class='datas'><tr><td>Resultado final</td><td>18 de dezembro de 2026<br><span class="prazo ok" data-fim="1797638340" data-txt="até 18/12/2026" data-passou="encerrado">até 18/12/2026 · faltam 8 dias</span></td></tr></table></div><div class='secao'><h2>Sobre a vaga</h2><dl><dt>Instituição</dt><dd>CAPES</dd><dt>Do que se trata</dt><dd>O Programa de Desenvolvimento da Pós-Graduação (PDPG) Formação Profissional de Nutricionistas tem como objetivo principal fomentar a qualificação de nutricionistas por meio da oferta de turmas de mestrado profissional em programas de pós-graduação stricto sensu, apoiando o desenvolvimento de soluções...</dd><dt>Cargo e vagas</dt><dd>I - até 30 (trinta) vagas destinadas a propostas vinculadas a Programas de Pós-</dd><dt>Titulação exigida</dt><dd>Programa, desde que atenda aos seguintes requisitos: I - ser orientador(a) docente permanente ou orientador(a) docente colaborador(a) de um Programa de Pós-Graduação stricto sensu recomendado pela CAPES</dd><dt>Remuneração</dt><dd>R$ 1.200.000,00 (até)</dd></dl></div><p class='legenda'>Extraído automaticamente da página e dos PDFs do edital. Confira sempre no edital oficial.</p></div><aside class='lateral'><div class='secao'><h2>Prazo</h2><div class='grande'><span class='prazo nd'>não identificado</span></div><a class='botao' href='https://www.gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/bolsas/programas-estrategicos/formacao-de-recursos-humanos-em-areas-estrategicas/programa-de-desenvolvimento-da-pos-graduacao-pdpg-formacao-profissional-de-nutricionistas'>Abrir página do edital</a><a class='botao' href='https://inscricao.capes.gov.br/individual'>Inscrição: https://inscricao.capes.gov.br/individual</a></div><div class='secao'><h2>Por que 1 estrela</h2><div class='meta'><span class='tag'>fora do seu perfil (-5)</span></div></div><div class='secao'><h2>Documentos</h2><ul><li><a href='https://www.gov.br/capes/pt-br/centrais-de-conteudo/editais/edital_2888100_sei_2886868_edital_conjunto_n__4_2026___alteracao.pdf/@@display-file/file'>edital 2888100 sei 2886868 edital conjunto n  4 2026   alteracao (PDF)</a></li><li><a href='https://www.gov.br/capes/pt-br/centrais-de-conteudo/documentos/edital_2863852_sei_2863595_edital_conjunto_n__4_2026___prorrogacao.pdf/@@display-file/file'>edital 2863852 sei 2863595 edital conjunto n  4 2026   prorrogacao (PDF)</a></li><li><a href='https://www.gov.br/capes/pt-br/centrais-de-conteudo/editais/19052026_Edital_2823166_EDITAL_CONJUNTO_4_2026___CAPES_CFN.pdf/@@display-file/file'>19052026 Edital 2823166 EDITAL CONJUNTO 4 2026   CAPES CFN (PDF)</a></li></ul></div></aside></div></main><script>
+dt{font-weight:600;color:var(--tinta);margin-top:8px}}
+</style></head><body><header class='topo'><div class='topo-in'><a class='marca' href='../index.html'><span class='logo'>★</span><span><b class='serif'>Meus feeds</b><small>Concursos, editais, pós-docs e artigos, em ordem de afinidade</small></span></a><div class='quando'><span class='pulso'></span><b>Atualizado em 10/12/2026 às 18h15</b><br>próxima atualização às 0h</div></div></header><nav class='abas-faixa'><div class='abas'><a href='../index.html#hoje' data-aba='hoje'>Hoje<span class='n'></span></a><a href='../index.html#acompanhando' data-aba='acompanhando'>Acompanhando<span class='n'>15</span></a><a href='../index.html#concursos' data-aba='concursos'>Física<span class='n'>43</span></a><a href='../index.html#farmacia' data-aba='farmacia'>Farmácia<span class='n'>78</span></a><a href='../index.html#oportunidades' data-aba='oportunidades' class=ativa>Oportunidades<span class='n'>49</span></a><a href='../index.html#artigos' data-aba='artigos'>Artigos<span class='n'>5</span></a><a href='../calendario.html'>Calendário</a><a href='../index.html#feeds' data-aba='feeds'>Feeds<span class='n'></span></a></div></nav><main><div class='ficha-topo'><a class='voltar' href='../index.html#oportunidades'>← Editais e bolsas</a><h1 class='serif'>Programa de Desenvolvimento da Pós-Graduação (PDPG) – Formação Profissional de Nutricionistas</h1><div class='linha1'><span class='estrelas'>★☆☆☆☆</span><span>Afinidade muito baixa · -5 pontos</span></div></div><div class='grade'><div><div class='secao'><h2>Datas importantes</h2><table class='datas'><tr><td>Resultado final</td><td>18 de dezembro de 2026<br><span class="prazo ok" data-fim="1797638340" data-txt="até 18/12/2026" data-passou="encerrado">até 18/12/2026 · faltam 8 dias</span></td></tr></table></div><div class='secao'><h2>Sobre a vaga</h2><dl><dt>Instituição</dt><dd>CAPES</dd><dt>Do que se trata</dt><dd>O Programa de Desenvolvimento da Pós-Graduação (PDPG) Formação Profissional de Nutricionistas tem como objetivo principal fomentar a qualificação de nutricionistas por meio da oferta de turmas de mestrado profissional em programas de pós-graduação stricto sensu, apoiando o desenvolvimento de soluções...</dd><dt>Cargo e vagas</dt><dd>I - até 30 (trinta) vagas destinadas a propostas vinculadas a Programas de Pós-</dd><dt>Titulação exigida</dt><dd>Programa, desde que atenda aos seguintes requisitos: I - ser orientador(a) docente permanente ou orientador(a) docente colaborador(a) de um Programa de Pós-Graduação stricto sensu recomendado pela CAPES</dd><dt>Remuneração</dt><dd>R$ 1.200.000,00 (até)</dd></dl></div><p class='legenda'>Extraído automaticamente da página e dos PDFs do edital. Confira sempre no edital oficial.</p></div><aside class='lateral'><div class='secao'><h2>Prazo</h2><div class='grande'><span class='prazo nd'>não identificado</span></div><a class='botao' href='https://www.gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/bolsas/programas-estrategicos/formacao-de-recursos-humanos-em-areas-estrategicas/programa-de-desenvolvimento-da-pos-graduacao-pdpg-formacao-profissional-de-nutricionistas'>Abrir página do edital</a><a class='botao' href='https://inscricao.capes.gov.br/individual'>Inscrição: https://inscricao.capes.gov.br/individual</a></div><div class='secao'><h2>Por que 1 estrela</h2><div class='meta'><span class='tag'>fora do seu perfil (-5)</span></div></div><div class='secao'><h2>Documentos</h2><ul><li><a href='https://www.gov.br/capes/pt-br/centrais-de-conteudo/editais/edital_2888100_sei_2886868_edital_conjunto_n__4_2026___alteracao.pdf/@@display-file/file'>edital 2888100 sei 2886868 edital conjunto n  4 2026   alteracao (PDF)</a></li><li><a href='https://www.gov.br/capes/pt-br/centrais-de-conteudo/documentos/edital_2863852_sei_2863595_edital_conjunto_n__4_2026___prorrogacao.pdf/@@display-file/file'>edital 2863852 sei 2863595 edital conjunto n  4 2026   prorrogacao (PDF)</a></li><li><a href='https://www.gov.br/capes/pt-br/centrais-de-conteudo/editais/19052026_Edital_2823166_EDITAL_CONJUNTO_4_2026___CAPES_CFN.pdf/@@display-file/file'>19052026 Edital 2823166 EDITAL CONJUNTO 4 2026   CAPES CFN (PDF)</a></li></ul></div></aside></div></main><script>
 var LIDOS={};try{LIDOS=JSON.parse(localStorage.getItem('lidos')||'{}')}catch(e){}
 function salvarLidos(){try{var k=Object.keys(LIDOS);if(k.length>3000){k.sort(function(a,b){return LIDOS[a]-LIDOS[b]});
  k.slice(0,k.length-3000).forEach(function(x){delete LIDOS[x]})}localStorage.setItem('lidos',JSON.stringify(LIDOS))}catch(e){}}

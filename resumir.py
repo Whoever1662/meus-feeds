@@ -295,6 +295,25 @@ def texto_do_pdf(url):
 _CADEIAS = {}
 
 
+def _raizes_oficiais(caminho):
+    """Autoridades raiz da lista oficial, uma a uma: alguma raiz antiga da lista
+    tem numero de serie fora da norma; ela e ignorada em vez de gerar aviso
+    (ou, em versoes futuras da biblioteca, derrubar a leitura da lista toda)."""
+    import warnings
+    from cryptography import x509
+    raizes = []
+    with open(caminho, "rb") as f:
+        texto = f.read()
+    for bloco in re.findall(rb"-----BEGIN CERTIFICATE-----.+?-----END CERTIFICATE-----", texto, flags=re.S):
+        with warnings.catch_warnings():
+            warnings.simplefilter("error")          # aviso de certificado fora da norma = pula
+            try:
+                raizes.append(x509.load_pem_x509_certificate(bloco))
+            except Exception:
+                continue
+    return raizes
+
+
 def _cadeia_completa(host, porta=443):
     if host in _CADEIAS:
         return _CADEIAS[host]
@@ -305,7 +324,7 @@ def _cadeia_completa(host, porta=443):
     from cryptography.hazmat.primitives.serialization import Encoding
     from cryptography.x509.oid import AuthorityInformationAccessOID, ExtensionOID
     _CADEIAS[host] = None
-    raizes = x509.load_pem_x509_certificates(open(certifi.where(), "rb").read())
+    raizes = _raizes_oficiais(certifi.where())
     # so le o certificado publico do site (nada e enviado nem aceito ainda)
     cert = x509.load_pem_x509_certificate(ssl.get_server_certificate((host, porta), timeout=15).encode())
     extras = []
@@ -337,7 +356,8 @@ def _cadeia_completa(host, porta=443):
         except Exception:
             return None
     arq = tempfile.NamedTemporaryFile("wb", suffix=".pem", delete=False)
-    arq.write(open(certifi.where(), "rb").read())
+    with open(certifi.where(), "rb") as f:
+        arq.write(f.read())
     for c in extras:
         arq.write(b"\n" + c.public_bytes(Encoding.PEM))
     arq.close()

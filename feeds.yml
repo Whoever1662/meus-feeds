@@ -583,9 +583,15 @@ feeds:
         item: "a[href*='blogspot.com']"
         contem: *posdoc
         exigir: *nordeste
-      # SBF: fora. O site manda o certificado de segurança incompleto (falta o
-      # certificado intermediário) e o GitHub recusa a conexão; os pós-docs da SBF
-      # costumam aparecer também na SBPMat e no Oportunidades Docentes.
+      # SBF (Sociedade Brasileira de Física): anúncios de pós-doc de todo o Brasil;
+      # sem exigir Nordeste, as estrelas (área, lugar) é que ordenam. O site manda
+      # o certificado incompleto; o sistema completa a cadeia sozinho (resumir.baixar),
+      # sem desligar a verificação. Página e RSS da categoria: vale o que funcionar.
+      - {url: "https://www.sbfisica.org.br/v1/sbf/anuncios-da-sbf/", rotulo: "SBF",
+         item: ["a[href*='anuncios-da-sbf/']", "article h2 a", "h2 a", ".item-title a", "h3 a"],
+         contem: *posdoc}
+      - {url: "https://www.sbfisica.org.br/v1/sbf/anuncios-da-sbf/?format=feed&type=rss", rotulo: "SBF",
+         rss: true, resumir_links: true, contem: *posdoc}
       - {url: "https://sites.ifi.unicamp.br/inct-mqa/", rotulo: "INCT Materiais Quânticos",
          item: "a", contem: *posdoc, exigir: *nordeste}
       - {url: "https://inct-fna.if.uff.br/categoria/oportunidades/", rotulo: "INCT Física Nuclear",

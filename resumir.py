@@ -269,7 +269,7 @@ def texto_do_pdf(url):
     logging.getLogger("pypdf").setLevel(logging.ERROR)   # avisos de PDF mal formado poluem o log
     from pypdf import PdfReader
     _pausa_por_site(url)
-    resp = requests.get(url, headers=CABECALHOS, timeout=60, stream=True)
+    resp = baixar(url, headers=CABECALHOS, timeout=60, stream=True)
     resp.raise_for_status()
     conteudo = io.BytesIO()
     for pedaco in resp.iter_content(65536):
@@ -283,6 +283,86 @@ def texto_do_pdf(url):
             break
         partes.append(pagina.extract_text() or "")
     return "\n".join(partes)
+
+
+# ------------------------------------------- certificado incompleto (ex.: SBF)
+# Alguns sites mandam so o proprio certificado, sem o "intermediario" que liga
+# ele a uma autoridade confiavel. Navegadores buscam esse intermediario no
+# endereco que vem dentro do certificado (AIA). Aqui fazemos o mesmo, sem
+# desligar a verificacao: o intermediario so e aceito se a assinatura dele for
+# conferida por uma autoridade raiz da lista oficial (certifi), e a conexao
+# continua verificada por inteiro (cadeia e nome do site).
+_CADEIAS = {}
+
+
+def _cadeia_completa(host, porta=443):
+    if host in _CADEIAS:
+        return _CADEIAS[host]
+    import ssl
+    import tempfile
+    import certifi
+    from cryptography import x509
+    from cryptography.hazmat.primitives.serialization import Encoding
+    from cryptography.x509.oid import AuthorityInformationAccessOID, ExtensionOID
+    _CADEIAS[host] = None
+    raizes = x509.load_pem_x509_certificates(open(certifi.where(), "rb").read())
+    # so le o certificado publico do site (nada e enviado nem aceito ainda)
+    cert = x509.load_pem_x509_certificate(ssl.get_server_certificate((host, porta), timeout=15).encode())
+    extras = []
+    for _ in range(3):
+        try:
+            aia = cert.extensions.get_extension_for_oid(ExtensionOID.AUTHORITY_INFORMATION_ACCESS).value
+        except x509.ExtensionNotFound:
+            break
+        urls = [d.access_location.value for d in aia if d.access_method == AuthorityInformationAccessOID.CA_ISSUERS]
+        if not urls:
+            break
+        dados = requests.get(urls[0], headers=CABECALHOS, timeout=20).content
+        try:
+            cert = x509.load_der_x509_certificate(dados)
+        except ValueError:
+            cert = x509.load_pem_x509_certificate(dados)
+        extras.append(cert)
+        if any(r.subject == cert.issuer for r in raizes):
+            break
+    if not extras:
+        return None
+    # confere as assinaturas: cada intermediario assinado pelo seguinte, o ultimo por uma raiz oficial
+    for i, c in enumerate(extras):
+        emissores = [extras[i + 1]] if i + 1 < len(extras) else [r for r in raizes if r.subject == c.issuer]
+        if not emissores:
+            return None
+        try:
+            c.verify_directly_issued_by(emissores[0])
+        except Exception:
+            return None
+    arq = tempfile.NamedTemporaryFile("wb", suffix=".pem", delete=False)
+    arq.write(open(certifi.where(), "rb").read())
+    for c in extras:
+        arq.write(b"\n" + c.public_bytes(Encoding.PEM))
+    arq.close()
+    _CADEIAS[host] = arq.name
+    print(f"[CERTIFICADO] {host}: certificado intermediário que faltava obtido e conferido")
+    return arq.name
+
+
+def baixar(url, **kw):
+    """requests.get que, se o site mandar o certificado incompleto, completa a
+    cadeia (ver acima) e tenta de novo, ainda com verificacao total."""
+    from urllib.parse import urlsplit
+    try:
+        return requests.get(url, **kw)
+    except requests.exceptions.SSLError as exc:
+        if "local issuer" not in str(exc):
+            raise
+        try:
+            partes = urlsplit(url)
+            pacote = _cadeia_completa(partes.hostname, partes.port or 443)
+        except Exception:
+            pacote = None
+        if not pacote:
+            raise
+        return requests.get(url, verify=pacote, **kw)
 
 
 _FONTES = {}   # paginas ja abertas nesta execucao (checagem e resumo usam a mesma)
@@ -322,7 +402,7 @@ def reunir(link, max_pdfs=None):
     if link in _FONTES:
         return _FONTES[link]
     _pausa_por_site(link)
-    resp = requests.get(link, headers=CABECALHOS, timeout=40)
+    resp = baixar(link, headers=CABECALHOS, timeout=40)
     if resp.status_code == 429 or "google.com/sorry" in (getattr(resp, "url", "") or ""):
         _BLOQUEADOS.add(_host(link))
     resp.raise_for_status()

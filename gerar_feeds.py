@@ -837,11 +837,11 @@ def baixar_listagem(url):
       fora do Brasil travavam 40 s cada);
     - se o site pedir calma (HTTP 429, comum no Google Noticias), espera 30 s
       e tenta uma segunda vez."""
-    resp = requests.get(url, headers=CABECALHOS, timeout=(10, 40))
+    resp = resumir.baixar(url, headers=CABECALHOS, timeout=(10, 40))
     if resp.status_code == 429:
         print(f"[AVISO] {url[:70]}... pediu para esperar (429); nova tentativa em 30 s")
         time.sleep(30)
-        resp = requests.get(url, headers=CABECALHOS, timeout=(10, 40))
+        resp = resumir.baixar(url, headers=CABECALHOS, timeout=(10, 40))
     return resp
 
 

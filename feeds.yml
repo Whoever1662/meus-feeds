@@ -228,6 +228,53 @@ feeds:
       licenciatura: true
       mostrar_trecho: true
     resumir: true
+    # Ranking por afinidade: NAO tira nenhum edital do feed. So poe estrelas no
+    # título (★★★★★ alta, 22+ pontos; ★★★★☆ boa, 15 a 21; ★★★☆☆ média, 9 a 14;
+    # ★★☆☆☆ baixa, 4 a 8; ★☆☆☆☆ muito baixa, até 3), uma linha
+    # "Afinidade ..." no topo do resumo e gera a página docs/concursos-fisica-ranking.html
+    # com todos os editais do feed em ordem. Cada critério soma uma vez.
+    ranking:
+      - motivo: "estado sólido / matéria condensada / magnetismo"
+        pontos: 10
+        termos: ["estado sólido", "matéria condensada", magnetismo, magnétic, spintrônica,
+                 "física de materiais", "física dos materiais", "ciência dos materiais",
+                 "física experimental", "baixas temperaturas", "física aplicada",
+                 "ressonância magnética", "propriedades eletrônicas"]
+      - motivo: "física geral / básica"
+        pontos: 5
+        termos: ["física geral", "física básica", "física fundamental", "física moderna",
+                 "física clássica", eletromagnetismo, "laboratório de física"]
+      - motivo: "teórica / métodos matemáticos"
+        pontos: 3
+        termos: ["física teórica", "física matemática", "métodos matemáticos",
+                 "mecânica quântica", "geometria diferencial", "física computacional"]
+      - motivo: "ensino de física"
+        pontos: 2
+        termos: ["ensino de física", "licenciatura em física"]
+      - motivo: "área distante"
+        pontos: -5
+        termos: [astronomia, astrofísica, cosmologia, "física médica", radioterapia,
+                 radiologia, "física nuclear", "partículas elementares", "altas energias",
+                 biofísica, geofísica, oceanografia]
+      - motivo: "magistério superior"
+        pontos: 6
+        termos: ["magistério superior", "professor adjunto", "professor efetivo"]
+      - motivo: "EBTT"
+        pontos: 2
+        termos: [ebtt, "ensino básico, técnico e tecnológico", "ensino básico técnico"]
+      - motivo: "substituto / temporário"
+        pontos: -4
+        termos: [substitut, temporári, "contrato por tempo determinado"]
+      - motivo: "Pernambuco"
+        pontos: 6
+        termos: [pernambuco, recife, ufpe, ufrpe, ufape, upe, ifpe, univasf, "if sertão",
+                 petrolina, caruaru, garanhuns, "serra talhada", "vitória de santo antão"]
+      - motivo: "Nordeste"
+        pontos: 3
+        termos: *nordeste
+      - motivo: "pede doutorado"
+        pontos: 2
+        termos: [doutorado, "título de doutor"]
     arquivo: "concursos-fisica"
 
   # ==================== ICTi Itaú ====================
@@ -358,10 +405,11 @@ feeds:
     arquivo: "posdoc-fisica"
 
   # ==================== Artigos do dia ====================
-  # Um feed só, com os 15 artigos de maior afinidade com o seu trabalho por dia.
+  # Um feed só, com os 5 artigos de maior afinidade com o seu trabalho por dia.
   # Em todas as execuções o sistema lê as revistas e guarda os artigos numa fila;
-  # só na última do dia (22h47) publica os 15 de maior pontuação, em ordem
-  # (1º = mais próximo). O resto da fila é descartado: cada artigo concorre uma vez.
+  # só na última do dia (22h47) publica os 5 de maior pontuação, em ordem
+  # (1º = mais próximo). Quem não entra continua na fila e concorre de novo nos
+  # dias seguintes, por até 7 dias; depois sai.
   # Pontos: tema central 10, combinação 8, tema geral 3; o dobro se estiver no
   # título; revistas de maior alcance ganham até 3 e preprints do arXiv perdem 1.
   # (Elsevier e IEEE não divulgam o abstract: nesses só o título conta.)
@@ -400,7 +448,8 @@ feeds:
     rss: true
     artigos: true
     diario: true
-    max_por_dia: 15
+    max_por_dia: 5
+    dias_na_fila: 7       # quem não entra no dia concorre de novo por até 7 dias
     ano_atual_ou_seguinte: false
     max_por_pagina: 200
     max_itens: 2000

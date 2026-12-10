@@ -951,14 +951,80 @@ def _montar_artigo(titulo, link, autores, abstract, data, cfg):
             "_pontos": pontos, "_temas": temas_vistos[:6]}
 
 
+# ------------------------------------------------- ranking de concursos
+
+# (pontos minimos, estrelas, nome); a primeira faixa que couber vale
+FAIXAS_AFINIDADE = [(22, 5, "alta"), (15, 4, "boa"), (9, 3, "média"),
+                    (4, 2, "baixa"), (float("-inf"), 1, "muito baixa")]
+
+
+def pontuar_itens(itens, criterios):
+    """Da a cada item uma pontuacao de afinidade, sem tirar nenhum do feed.
+
+    Cada criterio ("motivo", "pontos", "termos") soma seus pontos uma vez se
+    qualquer termo aparecer no titulo, na listagem ou no resumo do edital.
+    A pontuacao vira um rotulo no titulo (estrelas) e uma linha no topo do resumo."""
+    for it in itens:
+        resumo = BeautifulSoup(it.get("descricao_html") or "", "html.parser").get_text(" ")
+        texto = _norm_tema(" ".join((it.get("titulo") or "", it.get("descricao") or "", resumo)))
+        pontos, motivos = 0, []
+        for c in criterios:
+            if _tem_tema(texto, como_lista(c.get("termos"))):
+                pontos += c.get("pontos", 0)
+                motivos.append(f"{c.get('motivo', '?')} ({c.get('pontos', 0):+d})")
+        n, nivel = next((n, nome) for limite, n, nome in FAIXAS_AFINIDADE if pontos >= limite)
+        estrelas = "★" * n + "☆" * (5 - n)
+        it["_pontos"], it["_motivos"], it["_nivel"] = pontos, motivos, nivel
+        it["titulo"] = f"{estrelas} {it['titulo']}"
+        cabeca = (f"<p><b>Afinidade {nivel}</b> ({pontos} pontos)"
+                  + (f" · {escape('; '.join(motivos))}" if motivos else "") + "</p>")
+        if it.get("descricao_html"):
+            it["descricao_html"] = cabeca + it["descricao_html"]
+        else:
+            it["descricao_html"] = cabeca + (f"<p>{escape(it['descricao'])}</p>" if it.get("descricao") else "")
+
+
+def escrever_ranking(cfg, slug, itens, estado):
+    """Pagina com TODOS os itens atuais do feed, do mais ao menos afim."""
+    cache = estado.get("_resumos", {})
+    def fim(it):
+        valor = (cache.get(it["link"]) or {}).get("fim_inscricao")   # (timestamp, e_periodo)
+        return (valor[0] if isinstance(valor, (list, tuple)) else valor) or 0
+    ordem = sorted(itens, key=lambda it: (-it["_pontos"], fim(it) or 9e12))
+    linhas = []
+    for pos, it in enumerate(ordem, 1):
+        prazo = (datetime.datetime.fromtimestamp(fim(it)).strftime("até %d/%m/%Y")
+                 if fim(it) else "prazo não identificado")
+        linhas.append(
+            f"<tr><td>{pos}</td><td>{it['_pontos']}</td>"
+            f"<td><a href='{escape(it['link'])}'>{escape(it['titulo'])}</a>"
+            f"<br><small>{escape('; '.join(it['_motivos']) or 'nenhum critério')}</small></td>"
+            f"<td>{prazo}</td></tr>")
+    agora_br = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3)))
+    (SAIDA / f"{slug}-ranking.html").write_text(
+        "<!DOCTYPE html><html lang='pt-BR'><meta charset='utf-8'>"
+        "<meta name='viewport' content='width=device-width,initial-scale=1'>"
+        f"<title>Ranking: {escape(cfg['nome'])}</title>"
+        "<style>body{font-family:sans-serif;max-width:60rem;margin:auto;padding:1rem}"
+        "td,th{padding:.4rem;border-bottom:1px solid #ddd;vertical-align:top;text-align:left}"
+        "small{color:#555}</style>"
+        f"<h1>Ranking: {escape(cfg['nome'])}</h1>"
+        f"<p>{len(ordem)} editais no feed, do mais ao menos afim. Atualizado em "
+        f"{agora_br.strftime('%d/%m/%Y às %Hh%M')} (horário de Brasília). "
+        "<a href='index.html'>Voltar</a></p>"
+        "<table><tr><th>#</th><th>Pontos</th><th>Edital</th><th>Inscrições</th></tr>"
+        + "".join(linhas) + "</table></html>\n", encoding="utf-8")
+
+
 # ------------------------------------------------------- artigos do dia
 
 def artigos_do_dia(cfg, itens, estado):
-    """Junta os artigos encontrados em todas as execucoes do dia e, so na ultima
+    """Junta os artigos encontrados em todas as execucoes e, so na ultima
     execucao do dia (a partir das 22h de Brasilia), publica os N de maior
     afinidade. Nas outras execucoes o feed fica como esta.
 
-    Cada artigo concorre uma unica vez: os que nao entram no dia sao descartados."""
+    Quem nao entra no dia continua na fila e concorre de novo nos dias
+    seguintes, por ate "dias_na_fila" dias; depois disso e descartado."""
     dados = estado.setdefault("_artigos_dia", {"fila": {}, "publicados": [], "vistos": {},
                                                 "ultimo_dia": None, "ultima_vez": 0})
     agora = time.time()
@@ -970,12 +1036,17 @@ def artigos_do_dia(cfg, itens, estado):
         dados["fila"][link] = {k: it.get(k) for k in ("titulo", "link", "descricao", "descricao_html",
                                                        "_pontos", "_temas")}
         dados["fila"][link]["chegou"] = agora
-    # fila nao cresce sem fim: fica com os 400 de maior pontuacao
-    if len(dados["fila"]) > 400:
-        manter = sorted(dados["fila"].items(), key=lambda kv: -kv[1]["_pontos"])[:400]
-        for link, _ in sorted(dados["fila"].items(), key=lambda kv: -kv[1]["_pontos"])[400:]:
+    # quem esta na fila ha mais de DIAS_NA_FILA dias sai (e nao volta)
+    dias = cfg.get("dias_na_fila", 7)
+    for link in [k for k, v in dados["fila"].items() if agora - v.get("chegou", agora) > dias * 86400]:
+        dados["vistos"][link] = agora
+        del dados["fila"][link]
+    # fila nao cresce sem fim: fica com os 800 de maior pontuacao
+    if len(dados["fila"]) > 800:
+        ordem = sorted(dados["fila"].items(), key=lambda kv: -kv[1]["_pontos"])
+        for link, _ in ordem[800:]:
             dados["vistos"][link] = agora
-        dados["fila"] = dict(manter)
+        dados["fila"] = dict(ordem[:800])
     # A execucao das 22h47 pode atrasar e cair depois da meia-noite: das 22h as 3h
     # conta como o fim do mesmo dia.
     ref = agora_br - datetime.timedelta(hours=3)
@@ -987,8 +1058,9 @@ def artigos_do_dia(cfg, itens, estado):
         # feed ainda vazio (primeira vez): publica ja, para nao esperar ate a noite
         or not dados["publicados"])
     if hora_de_publicar and dados["fila"]:
-        maximo = cfg.get("max_por_dia", 15)
-        ranking = sorted(dados["fila"].values(), key=lambda a: -a["_pontos"])[:maximo]
+        maximo = cfg.get("max_por_dia", 5)
+        # maior pontuacao primeiro; empate: o mais recente
+        ranking = sorted(dados["fila"].values(), key=lambda a: (-a["_pontos"], -a.get("chegou", 0)))[:maximo]
         lote = []
         for pos, art in enumerate(ranking, 1):
             nivel = "alta" if art["_pontos"] >= 20 else "média" if art["_pontos"] >= 8 else "baixa"
@@ -998,9 +1070,12 @@ def artigos_do_dia(cfg, itens, estado):
                          "descricao": art["descricao"], "descricao_html": topo + (art["descricao_html"] or ""),
                          # o 1o do dia fica no topo do leitor
                          "data": agora - pos, "guid": hashlib.sha1(art["link"].encode()).hexdigest()[:16]})
-        for link in dados["fila"]:
+        # so os publicados saem da fila; os outros concorrem de novo amanha
+        # (ate completar DIAS_NA_FILA dias na fila)
+        publicados_links = {a["link"] for a in ranking}
+        for link in [k for k, v in dados["fila"].items() if v["link"] in publicados_links]:
             dados["vistos"][link] = agora
-        dados["fila"] = {}
+            del dados["fila"][link]
         dados["publicados"] = (lote + dados["publicados"])[:100]
         # a primeira publicacao fora do horario nao conta como "a do dia": a das
         # 22h47 de hoje ainda sai, com o que chegar ate la
@@ -1223,6 +1298,12 @@ def main():
                               f"já encerradas saíram do feed")
             except Exception as exc:  # resumo nunca derruba o feed
                 print(f"[RESUMO] falhou em {cfg['nome']}: {exc}")
+        if cfg.get("ranking") and itens:
+            try:
+                pontuar_itens(itens, cfg["ranking"])
+                escrever_ranking(cfg, slug, itens, estado)
+            except Exception as exc:  # ranking nunca derruba o feed
+                print(f"[RANKING] falhou em {cfg['nome']}: {exc}")
         estado_feed = estado.setdefault(slug, {})
         (SAIDA / f"{slug}.xml").write_text(xml_seguro(montar_rss(cfg, itens, estado_feed)), encoding="utf-8")
         # Esquece itens que sairam da pagina ha muito tempo, para o estado nao crescer sem fim.
@@ -1263,6 +1344,11 @@ def main():
         for grupo, feeds in agrupar(gerados).items()
     )
     # Horario de Brasilia (UTC-3; o Brasil nao tem horario de verao desde 2019).
+    rankings = {}
+    for cfg in config["feeds"]:
+        s = cfg.get("arquivo") or slugify(cfg["nome"])
+        if cfg.get("ranking") and (SAIDA / f"{s}-ranking.html").exists():
+            rankings[s] = cfg["nome"]
     agora_br = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3)))
     atualizado = agora_br.strftime("%d/%m/%Y às %Hh%M")
     (SAIDA / "index.html").write_text(
@@ -1272,7 +1358,10 @@ def main():
         "Atualiza todo dia às 8h47, 12h47, 17h47 e 22h47.</p>"
         "<p><a href='feeds.opml' download='meus-feeds.opml'>"
         "Baixar todos os feeds (OPML)</a>, para importar de uma vez no leitor de RSS.</p>"
-        f"\n{secoes}\n</html>\n",
+        + ("<h2>Rankings</h2>\n<ul>\n" + "\n".join(
+            f'<li><a href="{s}-ranking.html">{escape(n)}, do mais ao menos afim</a></li>'
+            for s, n in rankings.items()) + "\n</ul>" if rankings else "")
+        + f"\n{secoes}\n</html>\n",
         encoding="utf-8",
     )
     # Falha o job so se TODAS as paginas falharem (assim o GitHub avisa por e-mail).

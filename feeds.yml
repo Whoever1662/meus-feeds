@@ -61,6 +61,10 @@ nordeste: &nordeste
    nordeste, recife, "joão pessoa", "campina grande", fortaleza, salvador, maceió, aracaju,
    teresina, "são luís", "natal/rn", "natal-rn", "natal (rn)", "natal, rn", mossoró, petrolina,
    caruaru, juazeiro, "feira de santana", "vitória da conquista", ilhéus, sobral, parnaíba,
+   garanhuns, "serra talhada", "vitória de santo antão", "cabo de santo agostinho", arapiraca,
+   "delmiro gouveia", itabaiana, cajazeiras, crato, barbalha, imperatriz,
+   picos, floriano, "cruz das almas", "santo antônio de jesus", "pau dos ferros", caicó,
+   "currais novos", "angicos", "quixadá", "russas", "crateús", "barreiras",
    ufpe, ufrpe, ufape, upe, ufpb, ufcg, uepb, ufrn, ufersa, uern, ufc, uece, ufca, unilab,
    urca, ufba, ufrb, ufsb, ufob, uesc, uefs, uesb, uneb, ufal, uneal, uncisal, ufs, ufpi,
    ufdpar, uespi, ufma, uema, univasf, ifpe, ifpb, ifrn, ifce, ifba, ifal, ifs, ifpi, ifma,
@@ -130,7 +134,16 @@ feeds:
         contexto: null     # cada cartão do site já traz órgão, edital e data
         contem: ["universidade federal", "instituto federal", "univasf", "unilab", "lusofonia",
                  "unila", "unifesspa", "unifap", "cefet", "colégio pedro ii",
-                 "universidade tecnológica federal", "utfpr", "unipampa", "unifal", "unifei"]
+                 "universidade tecnológica federal", "utfpr", "unipampa", "unifal", "unifei",
+                 # escolas federais fora das universidades (têm professor de Física)
+                 "benjamin constant", "educação de surdos", "colégio militar",
+                 "tecnológico de aeronáutica", "militar de engenharia", "escola naval",
+                 "comando da aeronáutica", "comando do exército", "comando da marinha",
+                 "academia da força aérea", "escola preparatória",
+                 # institutos de pesquisa (concurso de pesquisador/tecnologista em Física)
+                 "pesquisas físicas", "observatório nacional", "pesquisas espaciais",
+                 "energia nuclear", "astrofísica", "ciência, tecnologia e inovação",
+                 "metrologia", "inmetro", "cnpem"]
       - {<<: *dou_estado, url: "https://valorfinal.com.br/concursos/estado/al", rotulo: "AL"}
       - {<<: *dou_estado, url: "https://valorfinal.com.br/concursos/estado/am", rotulo: "AM"}
       - {<<: *dou_estado, url: "https://valorfinal.com.br/concursos/estado/ap", rotulo: "AP"}
@@ -165,7 +178,8 @@ feeds:
       - {url: "http://cmop.ufs.br/pagina/33060-editais-concursos-e-selecoes-docentes-2026", rotulo: "UFS", rotulo_e_instituicao: true}
       - {url: "https://concursos.ifpb.edu.br/", rotulo: "IFPB", rotulo_e_instituicao: true}
       - {url: "https://www.ifpb.edu.br/concursopublico/professor", rotulo: "IFPB", rotulo_e_instituicao: true}
-      # PCI Concursos: já vem filtrado por Física; não passa pela checagem do edital
+      # PCI Concursos: a notícia também é aberta e checada (a página "física" do PCI
+      # inclui vagas de Educação Física)
       - &pci_fisica
         url: "https://www.pciconcursos.com.br/vagas/fisica"
         rotulo: "PCI"
@@ -177,7 +191,6 @@ feeds:
         excluir_se_apenas:
           - {termo: "educação física", salvo_se_tiver: ["física", "físico"]}
           - {termo: "ed. física", salvo_se_tiver: ["física", "físico"]}
-        checar: false
       - {<<: *pci_fisica, url: "https://www.pciconcursos.com.br/vagas/fisico"}
       - {<<: *pci_fisica, url: "https://www.pciconcursos.com.br/vagas/professor-fisica"}
       - {<<: *pci_fisica, url: "https://www.pciconcursos.com.br/vagas/professor-adjunto-fisica"}
@@ -194,11 +207,12 @@ feeds:
     item: "a"
     contexto: auto
     contem: ["edital", "concurso", "professor", "docente", "magistério", "ebtt", "seleção", "processo seletivo"]
-    nao_contem: ["técnico-administrativ", "técnicos administrativos", "remoção", "redistribuição",
-                 "discente", "estudant", "vestibular", "monitoria", "psct", "pscs", "ingresso",
-                 "aferição", "heteroidentifica"]
+    nao_contem: ["remoção", "redistribuição", "discente", "estudant", "vestibular", "monitoria",
+                 "psct", "pscs", "ingresso de estudantes", "ingresso nos cursos", "aferição",
+                 "heteroidentifica"]
     ano_atual_ou_seguinte: true
     max_itens: 800        # muitas páginas; a checagem de Física filtra depois
+    descartar_encerrados: true   # sai o edital cujas inscrições já terminaram
     verificar_conteudo:
       fisica: true
       licenciatura: true
@@ -228,15 +242,22 @@ feeds:
     grupo: "Oportunidades Docentes"
     url: "https://www.oportunidadesdocentes.com/"
     item: "a[href*='blogspot.com']"
-    contem: ["professor", "docente", "magistério", "pesquisador", "pesquisadores", "bolsa", "bolsas",
-             "pós-doutorado", "pós-doc", "avaliador", "elaborar", "elaboração", "questões",
-             "formador", "visitante", "consultor", "prêmio", "doutores"]
+    contem: ["professor", "docente", "magistério", "pesquisador", "pesquisadores", "pesquisa",
+             "bolsa", "bolsas", "bolsista", "pós-doutorado", "pós-doutoral", "pós-doc", "avaliador",
+             "elaborar", "elaboração", "questões", "formador", "visitante", "consultor", "prêmio",
+             "doutores", "chamada", "edital universal", "cnpq", "capes"]
     nao_contem: ["libras", "especialização", "graduação ead", "pós-graduação ead", "estágio", "estagio",
                  "jovem aprendiz", "carteirinha", "carteira nacional", "abaixo-assinado", "proficiência",
                  "idiomas", "toefl", "técnico-administrativ", "técnicos-administrativ", "tutor",
-                 "mestrado", "doutorado", "prefeitura", "consórcio", "municipa", "vereadores", "semed"]
+                 "prefeitura", "consórcio", "municipa", "vereadores", "semed"]
     nao_contem_palavras: ["curso", "cursos", "minicurso"]     # palavra inteira: "concurso" continua
-    manter_se_tiver: ["pós-doutorado", "pós doutorado", "pós-doc", "pesquisadores", "doutores"]
+    # seleção de aluno de mestrado/doutorado sai; "Professor ... (exige doutorado)" fica
+    excluir_se_apenas:
+      - {termo: "mestrado", salvo_se_tiver: ["professor", "docente", "concurso", "magistério"]}
+      - {termo: "doutorado", salvo_se_tiver: ["professor", "docente", "concurso", "magistério"]}
+    manter_se_tiver: ["pós-doutorado", "pós doutorado", "pós-doutoral", "pos-doutoral",
+                      "pós-doc", "pesquisadores", "doutores"]
+    descartar_encerrados: true
     resumir: true
     arquivo: "oportunidades-docentes"
 
@@ -260,6 +281,7 @@ feeds:
     nao_contem: ["prefeitura", "consórcio", "municipa", "vereadores", "semed"]
     ano_atual_ou_seguinte: true
     resumir: true
+    descartar_encerrados: true
     arquivo: "pci-farmacia"
 
   # ==================== Pós-doc em Física (Nordeste) ====================
@@ -273,8 +295,9 @@ feeds:
       - url: "https://www.sbpmat.org.br/pt/category/oportunidades/"
         rotulo: "SBPMat"
         item: "a[href*='sbpmat.org.br/pt/']"
-        contem: &posdoc ["pós-doutorado", "pós doutorado", "pós-doc", "pos-doc", "postdoc",
-                         "post-doc", "postdoctoral", "bolsa de pd", "pdj", "pds", "pesquisador visitante"]
+        contem: &posdoc ["pós-doutorado", "pós doutorado", "pós-doutoral", "pos-doutoral",
+                         "pós doutoral", "pós-doc", "pos-doc", "postdoc", "post-doc", "postdoctoral",
+                         "bolsa de pd", "pdj", "pds", "pnpd", "pipd", "pesquisador visitante"]
         exigir: *nordeste
       - url: "https://www.oportunidadesdocentes.com/"
         rotulo: "Oport. Docentes"
@@ -311,14 +334,15 @@ feeds:
     verificar_conteudo:
       fisica: true
       # também entram vagas sem a palavra "física", mas destes temas
-      termos: ["magnetismo", "magnético", "magnética", "spintrônica", "spintronics", "spin ",
+      termos: ["magnetismo", "magnético", "magnética", "spintrônica", "spintronics", "spin ", "spin-", "spins",
                "neuromórfic", "neuromorphic", "matéria condensada", "condensed matter",
                "magnon", "materiais quânticos", "quantum materials", "nanomateriais", "fotônica"]
       # estes ganham uma estrela no título
-      destacar: ["magnetismo", "magnétic", "magnetic", "spintrôn", "spintron", "spin ",
+      destacar: ["magnetismo", "magnétic", "magnetic", "spintrôn", "spintron", "spin ", "spin-", "spins",
                  "neuromórf", "neuromorph", "magnon", "skyrmion", "memristor",
                  "ferromagn", "antiferromagn", "magnetorresist", "magnetoimped"]
       prefixo_destaque: "⭐ "
     resumir: true
     max_pdfs: 4
+    descartar_encerrados: true
     arquivo: "posdoc-fisica"

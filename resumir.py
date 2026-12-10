@@ -12,6 +12,7 @@ Cada link e resumido uma vez (cache em docs/estado.json). Quando as regras
 melhoram, VERSAO sobe e os resumos antigos sao refeitos aos poucos.
 """
 
+import datetime
 import hashlib
 import html
 import io
@@ -24,14 +25,15 @@ from urllib.parse import urljoin
 import requests
 from bs4 import BeautifulSoup
 
-VERSAO = 4                  # suba quando mudar as regras, para refazer os resumos
+VERSAO = 5                  # suba quando mudar as regras, para refazer os resumos
 RESUMOS_PRIMEIRA_VEZ = 30   # na 1a geracao de um feed, resume so os 30 mais novos;
                             # depois disso, todo item novo e resumido, sem limite
 MAX_PDF_BYTES = 25 * 1024 * 1024
 MAX_PDF_PAGINAS = 120
 MAX_PDFS = 10               # le todos os PDFs da pagina do item (edital primeiro), ate 10
 REGRA_VERSAO = 3            # mude para checar de novo todos os itens
-EM_PARALELO = 4             # itens resumidos ao mesmo tempo (downloads em paralelo)
+EM_PARALELO = 4
+REFAZER_POR_VEZ = 40        # resumos antigos refeitos por feed em cada execucao             # itens resumidos ao mesmo tempo (downloads em paralelo)
 CABECALHOS = {
     "User-Agent": ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
                    "(KHTML, like Gecko) Chrome/124.0 Safari/537.36"),
@@ -105,17 +107,83 @@ def sem_titulo_de_secao(texto):
     return re.sub(r"^\s*(?:\d+(?:\.\d+)*\s*[.)-]?\s*)?D[AO]S?\s+[A-ZÀ-Ú ]{3,40}:\s*", "", texto or "")
 
 
+# Palavras que nao terminam frase: se o trecho acaba nelas, a frase continua na linha seguinte.
+SOLTAS_FIM_RE = re.compile(r"(?i)(?:\b(?:de|da|do|das|dos|e|ou|a|o|as|os|em|no|na|nos|nas|para|"
+                           r"pelo|pela|com|por|que|ao|aos|à|às|um|uma|sua|seu|cargo|vagas?)|,)\s*$")
+
+
+def _limites(orig, ini, fim):
+    """Inicio e fim da frase em volta de [ini, fim). Uma quebra de linha so conta
+    como fim de frase se a linha anterior terminou com pontuacao; senao e so a
+    quebra do PDF/pagina no meio da frase."""
+    def fim_de_frase(pos):          # pos aponta para um "\n"
+        antes = orig[:pos].rstrip()
+        depois = orig[pos + 1:].lstrip()
+        if not antes or not depois:
+            return True
+        if antes[-1] in ".:;!?":
+            return True
+        if SOLTAS_FIM_RE.search(antes[-25:]) or depois[0] in ",;)":
+            return False
+        return not depois[0].islower()
+    esq = ini
+    while esq > 0:
+        c = orig[esq - 1]
+        if c in ".;!?" and not (c == "." and esq < len(orig) and orig[esq:esq + 1].isdigit()):
+            break
+        if c == "\n" and fim_de_frase(esq - 1):
+            break
+        esq -= 1
+        if ini - esq > 600:
+            break
+    dir_ = fim
+    while dir_ < len(orig):
+        c = orig[dir_]
+        if c in ";!?":
+            dir_ += 1
+            break
+        if c == "." and not (dir_ + 1 < len(orig) and orig[dir_ + 1].isdigit()):
+            dir_ += 1
+            break
+        if c == "\n" and fim_de_frase(dir_):
+            break
+        dir_ += 1
+        if dir_ - fim > 600:
+            break
+    return esq, dir_
+
+
 def frase_em_volta(orig, ini, fim, limite=240):
-    """A frase (ou linha) que contem o trecho [ini, fim)."""
-    esq = max(orig.rfind(".", 0, ini), orig.rfind("\n", 0, ini), orig.rfind(";", 0, ini))
-    dir_cands = [p for p in (orig.find(".", fim), orig.find("\n", fim), orig.find(";", fim))
-                 if p != -1]
-    dir_ = min(dir_cands) if dir_cands else len(orig)
-    # evita cortar em "R$ 1.000,00" ou "Nº 1.234": se o ponto e de numero, segue adiante
-    while dir_ < len(orig) - 1 and orig[dir_] == "." and orig[dir_ + 1].isdigit():
-        prox = [p for p in (orig.find(".", dir_ + 1), orig.find("\n", dir_ + 1)) if p != -1]
-        dir_ = min(prox) if prox else len(orig)
-    return cortar(sem_titulo_de_secao(orig[esq + 1:dir_]), limite)
+    """A frase que contem o trecho [ini, fim), completa mesmo que o texto
+    original quebre a linha no meio dela."""
+    esq, dir_ = _limites(orig, ini, fim)
+    return cortar(sem_titulo_de_secao(orig[esq:dir_]).strip(" ;"), limite)
+
+
+def _prefere(fn, preferir):
+    """A frase (ja sem acento) tem a area preferida? "Educacao Fisica" e
+    "Disfuncoes Fisicas" nao contam como Fisica."""
+    if not preferir:
+        return False
+    fn = FALSOS_FISICA_RE.sub(" ", fn)
+    return any(p in fn for p in preferir)
+
+
+def frase_completa(frase):
+    """0 = frase inteira e afirmativa; maior = pior (pergunta, cortada, fragmento)."""
+    f = (frase or "").strip()
+    if not f:
+        return 9
+    nota = 0
+    if f.endswith("?"):
+        nota += 4                                 # pergunta/titulo ("Quais sao os requisitos?")
+    if f.endswith(":") or f.endswith("..."):
+        nota += 2
+    if SOLTAS_FIM_RE.search(f[-25:]):
+        nota += 3                                 # terminou em "de", "para o cargo de"...
+    if f[0].islower():
+        nota += 2                                 # comecou no meio de outra frase
+    return nota
 
 
 # ------------------------------------------------------------- leitura
@@ -286,6 +354,10 @@ def evento(orig, norm, chaves, preferir=None):
     valor, pos = _primeiro_apos(orig, norm, chaves, PERIODO_RE, preferir=preferir)
     if valor:
         valor = re.sub(r"^(?:de|entre|De|Entre)\s+", "", valor)
+        # data final por extenso logo depois ("... a 6 de janeiro de 2027")
+        m = re.match(rf"\s*(?:a|ate|e)\s+({_DATA})", norm[pos[1]: pos[1] + 45])
+        if m and not re.search(r"\s(?:a|ate|e)\s", sem_acento(valor)):
+            valor += " a " + limpar(orig[pos[1] + m.start(1): pos[1] + m.end(1)])
     return valor
 
 
@@ -327,31 +399,53 @@ def taxa(orig, norm):
     return None
 
 
+COTAS = ("deficiencia", "pcd", "pretos", "pardos", "negros", "indigenas", "quilombolas",
+         "reserva de vagas", "reservadas", "convocad", "nomead", "percentual", "5a (quinta)",
+         "quinta", "vigesima", "cotas", "ampla concorrencia")
+
+
 def vagas(orig, norm, preferir=None):
-    achados = list(re.finditer(r"\b(\d{1,4})\s*(?:\([a-z ]+\)\s*)?vagas?\b", norm))
+    achados = list(re.finditer(r"\b(\d{1,4}|uma|duas|tres|quatro|cinco|seis|sete|oito|nove|dez|"
+                               r"onze|doze|quinze|vinte)\s*(?:\([a-z ]+\)\s*)?vagas?\b", norm))
     if achados:
-        escolhido = achados[0]
-        if preferir:
-            for m in achados:
-                frase = sem_acento(frase_em_volta(orig, m.start(), m.end(), 400))
-                if any(p in frase for p in preferir):
-                    escolhido = m
-                    break
-        return frase_em_volta(orig, escolhido.start(), escolhido.end(), 200)
+        cands = []
+        for i, m in enumerate(achados):
+            frase = frase_em_volta(orig, m.start(), m.end(), 220)
+            fn = sem_acento(frase)
+            if any(c in fn for c in COTAS):
+                continue                  # frase sobre cotas/PcD, nao sobre o cargo
+            sobre_cargo = any(k in fn for k in ("professor", "cargo", "area", "docente", "magisterio"))
+            cands.append((frase_completa(frase) >= 2,
+                          0 if _prefere(fn, preferir) else 1,
+                          0 if sobre_cargo else 1, i, frase))
+        if cands:
+            return min(cands)[-1]
     m = re.search(r"cadastro de reserva|cadastro reserva", norm)
     return "cadastro de reserva" if m else None
 
 
-def frase_com(orig, norm, chaves, excluir=(), preferir=None, limite=260):
+def frase_com(orig, norm, chaves, excluir=(), preferir=None, limite=260, exigir=()):
     """A frase mais relevante que contem alguma chave."""
     melhores = []
     for chave in chaves:
         for m in re.finditer(chave, norm):
             frase = frase_em_volta(orig, m.start(), m.end(), limite)
+            if frase.endswith("?") or frase.endswith(":"):
+                # "Quais sao os requisitos?" / "Requisitos:" -> a resposta vem depois
+                _, fim_f = _limites(orig, m.start(), m.end())
+                seguinte = orig[fim_f:].lstrip(" \n?:")
+                if seguinte:
+                    e2, d2 = _limites(orig, fim_f + (len(orig[fim_f:]) - len(seguinte)),
+                                      fim_f + (len(orig[fim_f:]) - len(seguinte)) + 1)
+                    resposta = cortar(orig[e2:d2].strip(" ;"), limite)
+                    frase = resposta if frase.endswith("?") else cortar(frase + " " + resposta, limite)
             fn = sem_acento(frase)
             if len(frase) < 15 or any(e in fn for e in excluir):
                 continue
-            pontos = (0 if preferir and any(p in fn for p in preferir) else 1,
+            if exigir and not any(e in fn for e in exigir):
+                continue
+            pontos = (frase_completa(frase) >= 2,
+                      0 if _prefere(fn, preferir) else 1,
                       chaves.index(chave), m.start())
             melhores.append((pontos, frase))
     if not melhores:
@@ -389,7 +483,10 @@ def local_prova(orig, norm):
                       r"provas?[^.\n]{0,40}(?:serao|sera) (?:realizadas?|aplicadas?)[^.\n]{0,90}"
                       r"(?:campus|campi|cidade|sede|predio|auditorio|bloco|local)",
                       r"realizadas? (?:na cidade|no campus|nas dependencias)",
-                      r"\bno campus\b", r"\bnos campi\b", r"campus (?:de|do|da)"], limite=200)
+                      r"\bno campus\b", r"\bnos campi\b", r"campus (?:de|do|da)"], limite=200,
+                     # a frase tem de falar da prova, nao so do campus ("abre selecao no campus X")
+                     exigir=("prova", "realizad", "aplicad", "avaliac", "etapa"),
+                     excluir=("abre selecao", "abre concurso", "abre processo"))
 
 
 def banca(norm):
@@ -410,14 +507,19 @@ def temas_prova(orig, norm, preferir=None):
         r"pontos:|relacao de pontos|temas? (?:para|da|das) provas?|temas:|ementa)", norm)]
     if not cabecalhos:
         return None
-    escolhido = cabecalhos[0]
+    ordem = list(cabecalhos)
     if preferir:
-        for c in cabecalhos:
-            # a area costuma vir logo antes do cabecalho ("Area: Fisica ... Conteudo:")
-            contexto = norm[max(0, c.start() - 250): c.start()]
-            if any(p in contexto for p in preferir):
-                escolhido = c
-                break
+        # a area costuma vir logo antes do cabecalho ("Area: Fisica ... Conteudo:")
+        ordem.sort(key=lambda c: 0 if any(p in norm[max(0, c.start() - 250): c.start()]
+                                         for p in preferir) else 1)
+    for escolhido in ordem:
+        bloco = _bloco_de_temas(orig, norm, escolhido)
+        if bloco:
+            return bloco
+    return None
+
+
+def _bloco_de_temas(orig, norm, escolhido):
     ini = escolhido.end()
     fim = ini + 900
     parada = re.search(r"\n\s*(bibliografia|referencias|anexo|area\b|area de conhecimento|"
@@ -432,6 +534,9 @@ def temas_prova(orig, norm, preferir=None):
     bloco = re.sub(r"(?i)^(conte[uú]do program[aá]tico|programa|pontos|temas)\s*:?\s*;?\s*", "", bloco)
     bloco = re.sub(r"^\s*\([^)]{1,30}\)\s*:?\s*", "", bloco)        # "(pontos):"
     bloco = re.sub(r"\s*;[\s;]*", "; ", bloco).strip(" ;:.")          # ";;" -> "; "
+    # "de cada area. Os candidatos..." nao e lista de temas: e o meio de uma frase
+    if not bloco or bloco[0].islower() or (";" not in bloco and frase_completa(bloco) >= 2):
+        return None
     return cortar(bloco, 520)
 
 
@@ -470,15 +575,40 @@ def instituicao(titulo, orig, extra=""):
 
 
 def do_que_trata(pagina, titulo):
-    """Primeiro paragrafo informativo da pagina (para programas, bolsas, noticias)."""
+    """Primeiro paragrafo informativo da pagina, como frase completa."""
     tit = sem_acento(titulo)[:40]
-    for linha in (pagina or "").split("\n"):
+    linhas = [l for l in (pagina or "").split("\n") if l.strip()]
+    i = 0
+    while i < len(linhas):
+        linha = linhas[i]
         n = sem_acento(linha)
-        if len(linha) < 90 or n.startswith(tit) or any(k in n for k in (
+        if len(linha) < 90 or n.startswith(tit) or linha.rstrip().endswith("?") or any(k in n for k in (
                 "cookie", "javascript", "compartilh", "voltar", "menu", "acessibilidade",
                 "publicado em", "atualizado em")):
+            i += 1
             continue
-        return cortar(linha, 300)
+        texto = linha
+        j = i + 1
+        # paragrafo quebrado em varias linhas (link ou negrito no meio): junta
+        while j < len(linhas) and (SOLTAS_FIM_RE.search(texto[-25:]) or linhas[j][:1] in ",;)." or
+                                   (texto[-1] not in ".:;!?" and linhas[j][:1].islower())):
+            prox = linhas[j].strip()
+            texto += ("" if prox[:1] in ",;)." else " ") + prox
+            j += 1
+        # "... para as seguintes areas:" -> traz a lista curta que vem depois
+        if texto.rstrip().endswith(":"):
+            itens = []
+            # itens de lista sao curtos e nao sao frases ("Fisica Geral", "Zootecnia")
+            while j < len(linhas) and len(linhas[j]) <= 70 and len(itens) < 8 and \
+                    not (linhas[j].rstrip().endswith(".") and len(linhas[j].split()) > 5):
+                itens.append(linhas[j].strip(" -•;"))
+                j += 1
+            if itens:
+                texto = texto.rstrip(" :") + ": " + "; ".join(itens)
+        if frase_completa(texto) >= 3 or texto.rstrip().endswith(":"):
+            i = j
+            continue                      # ainda fragmento: tenta o proximo paragrafo
+        return cortar(texto, 320)
     return None
 
 # ------------------------------------------------- varias areas de Fisica
@@ -567,12 +697,15 @@ def _texto_area(a):
 def extrair(fonte, titulo, listagem=""):
     """Campos do resumo, na ordem em que aparecem no leitor."""
     orig, norm = preparar((fonte["pagina"] or "") + "\n" + (fonte["pdf"] or ""))
-    preferir = ["fisica"] if "fisica" in norm else None
+    # Para escolher a area de Fisica, "Educacao Fisica", "Disfuncoes Fisicas" etc.
+    # sao apagadas (mesmo tamanho, as posicoes continuam batendo com o original).
+    norm_f = FALSOS_FISICA_RE.sub(lambda m: " " * len(m.group(0)), norm)
+    preferir = ["fisica"] if FISICA_RE.search(norm_f) else None
     campos = [
         ("Instituição", instituicao(titulo, orig, listagem)),
         ("Do que se trata", do_que_trata(fonte["pagina"], titulo)),
-        ("Cargo e vagas", vagas(orig, norm, preferir)),
-        ("Titulação exigida", titulacao(orig, norm, preferir)),
+        ("Cargo e vagas", vagas(orig, norm_f, preferir)),
+        ("Titulação exigida", titulacao(orig, norm_f, preferir)),
         ("Remuneração", remuneracao(orig, norm, preferir)),
         ("Regime", regime(norm)),
         ("Inscrições", evento(orig, norm, [r"periodo de inscric", r"inscricoes? (?:abertas|"
@@ -588,11 +721,16 @@ def extrair(fonte, titulo, listagem=""):
                                               r"provas? (?:sera|serao) (?:realizadas?|aplicadas?)"])),
         ("Local da prova", local_prova(orig, norm)),
         ("Resultado final", evento(orig, norm, [r"resultado final", r"homologacao do resultado"])),
-        ("Temas da prova", temas_prova(orig, norm, preferir)),
+        ("Temas da prova", temas_prova(orig, norm_f, preferir)),
         ("Banca", banca(norm)),
     ]
+    d = dict(campos)
+    if d.get("Titulação exigida") and d.get("Titulação exigida") == d.get("Cargo e vagas"):
+        m = re.search(r"(?i)requisitos?\s*(?:m[ií]nimos?)?\s*:\s*(.+)", d["Titulação exigida"])
+        campos = [(r, (m.group(1).strip() if m else None) if r == "Titulação exigida" else v)
+                  for r, v in campos]
     # Duas ou mais areas de Fisica: um item por area, no lugar dos campos gerais.
-    areas = areas_de_fisica(orig, norm) if preferir else []
+    areas = areas_de_fisica(orig, norm_f) if preferir else []
     if len(areas) >= 2:
         trocar = {"Cargo e vagas", "Titulação exigida", "Temas da prova"}
         campos = [(r, v) for r, v in campos if r not in trocar]
@@ -640,11 +778,19 @@ def enriquecer(itens, cfg, estado, novos=frozenset(), primeira_vez=False):
     ordem = sorted(itens, key=lambda it: it.get("link") not in novos)   # novos primeiro
     nome = cfg.get("nome")
     # 1) decide quem sera resumido agora (na 1a geracao, so os mais novos)
-    fila, sem_resumo, ja_na_fila = [], 0, set()
+    fila, sem_resumo, ja_na_fila, refazer = [], 0, set(), 0
     for it in ordem:
         link = it.get("link")
-        if not link or link in cache or link in ja_na_fila or it.get("_sem_resumo"):
+        if not link or link in ja_na_fila or it.get("_sem_resumo"):
             continue
+        reg = cache.get(link)
+        if reg is not None:
+            # resumo antigo (sem a data de fim das inscricoes): refaz aos poucos,
+            # ate REFAZER_POR_VEZ por feed em cada execucao
+            if not (cfg.get("descartar_encerrados") and reg.get("html")
+                    and reg.get("versao", 0) < 5 and refazer < REFAZER_POR_VEZ):
+                continue
+            refazer += 1
         if primeira_vez and len(fila) >= RESUMOS_PRIMEIRA_VEZ:
             cache[link] = {"html": "", "quando": time.time(), "sem_resumo": True}
             sem_resumo += 1
@@ -683,14 +829,16 @@ FISICA_RE = re.compile(
     r"\b(?:em|de|da) fisica\b|\bfisica (?:geral|basica|experimental|teorica|aplicada|"
     r"moderna|classica|computacional|estatistica|matematica|nuclear|medica|quantica|"
     r"da materia|do estado solido|de materiais|ambiental|e astronomia)|\(fisica\)|"
-    r"[:\-\u2013/] ?fisica\b|\bfisica ?[\-\u2013:/(]|\bphysics\b")
+    r"[:\-\u2013/] ?fisica\b|\bfisica ?[\-\u2013:/(]|\bphysics\b|"
+    r"(?:^|[\n|\t])\s*fisica\b")             # celula de tabela: "Fisica" no inicio da linha
 
 
 # Usos de "fisica" que nao sao a area de Fisica.
 FALSOS_FISICA_RE = re.compile(
     r"\b(?:educacao|ed\.|pessoas?|atividades?|deficiencias?|integridade|aptidao|capacidade|"
     r"estrutura|presenca|forma|geografia|midia|copia|via|avaliacao|condicao|saude|"
-    r"terapia|reabilitacao|seguranca|area|planta|localizacao) fisicas?\b")
+    r"terapia|reabilitacao|seguranca|area|planta|localizacao|disfunc\w*|limitac\w*|"
+    r"exercicios?|violencia|agressao|agressoes|lesoes?|incapacidade|ocupacional) fisicas?\b")
 
 
 def _tem(texto, termos):
@@ -841,6 +989,53 @@ def _resumir_seguro(item):
         return {"html": "", "quando": time.time(), "erro": str(exc)[:200]}
 
 
+MES_NUM = {m: i for i, m in enumerate(MESES.split("|"), 1)}
+
+
+def fim_das_inscricoes(valor):
+    """(timestamp do ultimo dia, e_periodo) a partir do campo "Inscricoes".
+    None quando nao da para saber com seguranca (sem ano, datas estranhas)."""
+    if not valor:
+        return None
+    v = sem_acento(valor)
+    datas = []
+    for m in re.finditer(r"(\d{1,2})/(\d{1,2})(?:/(\d{2,4}))?", v):
+        d, mes, ano = int(m.group(1)), int(m.group(2)), m.group(3)
+        datas.append([d, mes, int(ano) if ano else None])
+    for m in re.finditer(rf"(\d{{1,2}})(?:o)?\s+de\s+({MESES})(?:\s+de\s+(\d{{4}}))?", v):
+        datas.append([int(m.group(1)), MES_NUM[m.group(2)], int(m.group(3)) if m.group(3) else None])
+    if not datas:
+        return None
+    # "13/04 a 20/04/2026": a primeira data herda o ano da ultima
+    ano_final = next((d[2] for d in reversed(datas) if d[2]), None)
+    if ano_final is None:
+        return None
+    d, mes, ano = datas[-1]
+    ano = ano or ano_final
+    if ano < 100:
+        ano += 2000
+    try:
+        quando = datetime.datetime(ano, mes, d, 23, 59).timestamp()
+    except ValueError:
+        return None
+    return quando, len(datas) >= 2 or bool(re.search(r"\bate\b", v))
+
+
+def encerrado(registro, agora=None):
+    """O resumo indica inscricoes ja encerradas? Periodo completo: encerrado
+    depois do ultimo dia. Data unica (pode ser so o inicio): so depois de 45 dias.
+    Datas absurdas (mais de 2 anos no futuro ou 5 no passado) sao ignoradas."""
+    fim = (registro or {}).get("fim_inscricao")
+    if not fim:
+        return False
+    agora = agora or time.time()
+    quando, periodo = fim
+    if quando > agora + 2 * 365 * 86400 or quando < agora - 5 * 365 * 86400:
+        return False
+    folga = 86400 if periodo else 45 * 86400
+    return quando + folga < agora
+
+
 def resumir_link(item):
     link, titulo = item["link"], item.get("titulo", "")
     try:
@@ -863,4 +1058,5 @@ def resumir_link(item):
         return {"html": "", "quando": time.time(), "versao": VERSAO, "erro": "sem texto"}
     print(f"[RESUMO] {len(campos)} campos ({'com PDF' if fonte['pdfs'] else 'só página'}): "
           f"{cortar(titulo, 70)}")
-    return {"html": para_html(campos, fonte), "quando": time.time(), "versao": VERSAO}
+    return {"html": para_html(campos, fonte), "quando": time.time(), "versao": VERSAO,
+            "fim_inscricao": fim_das_inscricoes(dict(campos).get("Inscrições"))}

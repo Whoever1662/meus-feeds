@@ -30,6 +30,7 @@ RAIZ = Path(__file__).resolve().parent
 SAIDA = RAIZ / "docs"
 ARQ_ESTADO = SAIDA / "estado.json"
 MAX_ITENS = 60
+MAX_NO_FEED = 100        # itens no arquivo de cada feed; os mais antigos sao apagados
 FALHAS_PARA_ALERTA = 6   # execucoes seguidas sem dados antes de avisar
 ARQ_ALERTA = RAIZ / "alerta.txt"   # fora de docs/: so serve para o workflow avisar
 CABECALHOS = {
@@ -143,7 +144,7 @@ def passa_filtros(texto, cfg):
     # "excluir_se_apenas": exclui o item so se, tirando o termo, nao sobrar
     # nenhuma das palavras de "salvo_se_tiver". Ex.: descarta "Educacao Fisica"
     # sozinha, mas mantem "Professor de Fisica e de Educacao Fisica".
-    for regra in como_lista(cfg.get("excluir_se_apenas")):
+    for regra in ([] if salvo else como_lista(cfg.get("excluir_se_apenas"))):
         termo = sem_acento(regra["termo"])
         if termo in t:
             resto = t.replace(termo, " ")
@@ -287,6 +288,8 @@ def montar_rss(cfg, itens, estado_feed):
             primeira_vez = min(it["data"], agora)
         entradas.append((primeira_vez, guid, it))
     entradas.sort(key=lambda e: e[0], reverse=True)
+    # So os mais novos ficam no arquivo; os antigos saem (o leitor guarda o que ja recebeu).
+    entradas = entradas[: cfg.get("max_no_feed", MAX_NO_FEED)]
 
     partes = [
         '<?xml version="1.0" encoding="UTF-8"?>',
@@ -912,6 +915,13 @@ def main():
             try:
                 # Itens que este feed ainda nao tinha vem primeiro na fila do resumo.
                 resumir.enriquecer(itens, cfg, estado, novos, primeira_vez)
+                if cfg.get("descartar_encerrados"):
+                    antes = len(itens)
+                    cache = estado.get("_resumos", {})
+                    itens = [it for it in itens if not resumir.encerrado(cache.get(it["link"]))]
+                    if antes != len(itens):
+                        print(f"[ENCERRADOS] {cfg['nome']}: {antes - len(itens)} itens com inscrições "
+                              f"já encerradas saíram do feed")
             except Exception as exc:  # resumo nunca derruba o feed
                 print(f"[RESUMO] falhou em {cfg['nome']}: {exc}")
         estado_feed = estado.setdefault(slug, {})

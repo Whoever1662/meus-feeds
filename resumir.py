@@ -275,8 +275,17 @@ def reunir(link, max_pdfs=None):
     _pausa_por_site(link)
     resp = requests.get(link, headers=CABECALHOS, timeout=40)
     resp.raise_for_status()
-    tipo = (getattr(resp, "headers", None) or {}).get("Content-Type", "")
-    if link.lower().split("?")[0].endswith(".pdf") or "pdf" in tipo:
+    tipo = (getattr(resp, "headers", None) or {}).get("Content-Type", "").lower()
+    caminho = link.lower().split("?")[0]
+    # Word, Excel, ZIP etc.: nao da para ler como pagina (o texto sairia em
+    # bytes binarios, que quebram o XML do feed). Fica sem texto, so com o link.
+    if caminho.endswith((".doc", ".docx", ".xls", ".xlsx", ".odt", ".ods", ".zip", ".rar", ".ppt",
+                         ".pptx", ".rtf")) or any(x in tipo for x in (
+            "msword", "officedocument", "ms-excel", "opendocument", "zip", "octet-stream")):
+        fonte = {"pagina": "", "pdf": "", "pdfs": [], "pdfs_citados": []}
+        _FONTES[link] = fonte
+        return fonte
+    if caminho.endswith(".pdf") or "pdf" in tipo:
         fonte = {"pagina": "", "pdf": texto_do_pdf(link), "pdfs": [link], "pdfs_citados": [link]}
     else:
         resp.encoding = resp.apparent_encoding or resp.encoding

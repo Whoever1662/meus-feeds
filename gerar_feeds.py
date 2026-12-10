@@ -283,6 +283,15 @@ def atribuir_guids(itens, slug, estado):
     return novos
 
 
+# Caracteres que o XML 1.0 nao aceita (bytes de controle, vindos de arquivo
+# binario ou de PDF mal convertido). Um so deles invalida o feed inteiro.
+_XML_INVALIDO = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff\ufffe\uffff]")
+
+
+def xml_seguro(texto):
+    return _XML_INVALIDO.sub("", texto)
+
+
 def montar_rss(cfg, itens, estado_feed):
     agora = time.time()
     entradas = []
@@ -428,7 +437,7 @@ def escrever_avisos(avisos):
             "</item>",
         ]
     partes.append("</channel></rss>")
-    (SAIDA / "avisos.xml").write_text("\n".join(partes) + "\n", encoding="utf-8")
+    (SAIDA / "avisos.xml").write_text(xml_seguro("\n".join(partes) + "\n"), encoding="utf-8")
 
 
 # ============================ Diario Oficial da Uniao ============================
@@ -974,7 +983,9 @@ def artigos_do_dia(cfg, itens, estado):
     noite = agora_br.hour >= 22 or agora_br.hour < 3
     # se a execucao da noite nao acontecer, a primeira depois de 30 h publica
     hora_de_publicar = dados["ultimo_dia"] != hoje and (
-        noite or (dados["ultima_vez"] and agora - dados["ultima_vez"] > 30 * 3600))
+        noite or (dados["ultima_vez"] and agora - dados["ultima_vez"] > 30 * 3600)
+        # feed ainda vazio (primeira vez): publica ja, para nao esperar ate a noite
+        or not dados["publicados"])
     if hora_de_publicar and dados["fila"]:
         maximo = cfg.get("max_por_dia", 15)
         ranking = sorted(dados["fila"].values(), key=lambda a: -a["_pontos"])[:maximo]
@@ -991,7 +1002,10 @@ def artigos_do_dia(cfg, itens, estado):
             dados["vistos"][link] = agora
         dados["fila"] = {}
         dados["publicados"] = (lote + dados["publicados"])[:100]
-        dados["ultimo_dia"], dados["ultima_vez"] = hoje, agora
+        # a primeira publicacao fora do horario nao conta como "a do dia": a das
+        # 22h47 de hoje ainda sai, com o que chegar ate la
+        dados["ultimo_dia"] = hoje if noite or dados["ultima_vez"] else None
+        dados["ultima_vez"] = agora
         print(f"[ARTIGOS] {cfg['nome']}: publicados os {len(lote)} de maior afinidade do dia")
     else:
         print(f"[ARTIGOS] {cfg['nome']}: {len(dados['fila'])} artigos na fila; "
@@ -1178,7 +1192,7 @@ def main():
         if cfg.get("diario"):
             itens = artigos_do_dia(cfg, itens, estado)
             estado_feed = estado.setdefault(slug, {})
-            (SAIDA / f"{slug}.xml").write_text(montar_rss(cfg, itens, estado_feed), encoding="utf-8")
+            (SAIDA / f"{slug}.xml").write_text(xml_seguro(montar_rss(cfg, itens, estado_feed)), encoding="utf-8")
             gerados.append((cfg["nome"], slug, endereco_principal(cfg), cfg.get("grupo", "Outros")))
             print(f"[OK] {cfg['nome']}: {len(itens)} itens -> docs/{slug}.xml")
             continue
@@ -1210,7 +1224,7 @@ def main():
             except Exception as exc:  # resumo nunca derruba o feed
                 print(f"[RESUMO] falhou em {cfg['nome']}: {exc}")
         estado_feed = estado.setdefault(slug, {})
-        (SAIDA / f"{slug}.xml").write_text(montar_rss(cfg, itens, estado_feed), encoding="utf-8")
+        (SAIDA / f"{slug}.xml").write_text(xml_seguro(montar_rss(cfg, itens, estado_feed)), encoding="utf-8")
         # Esquece itens que sairam da pagina ha muito tempo, para o estado nao crescer sem fim.
         atuais = {it["guid"] for it in itens}
         limite = time.time() - 90 * 86400

@@ -34,7 +34,7 @@ ARQ_ESTADO = SAIDA / "estado.json"
 MAX_ITENS = 60
 MAX_NO_FEED = 100        # itens no arquivo de cada feed; os mais antigos sao apagados
 HORAS_SEM_RELER = 6       # rodada manual nao rele feed lido ha menos disso (a agendada sempre le)
-FALHAS_PARA_ALERTA = 4   # execucoes seguidas sem dados antes de avisar (4 = 1 dia)
+FALHAS_PARA_ALERTA = 6   # execucoes seguidas sem dados antes de avisar (6 = 1 dia)
 ARQ_ALERTA = RAIZ / "alerta.txt"   # fora de docs/: so serve para o workflow avisar
 CABECALHOS = {
     "User-Agent": (
@@ -746,7 +746,8 @@ def esperar_vez(url):
     with _TRAVA_GERAL:
         trava = _TRAVAS_SITE.setdefault(host, __import__("threading").Lock())
     with trava:
-        falta = INTERVALO_MESMO_SITE - (time.time() - _ULTIMO_ACESSO.get(host, 0))
+        intervalo = SITES_LENTOS.get(host, INTERVALO_MESMO_SITE)
+        falta = intervalo - (time.time() - _ULTIMO_ACESSO.get(host, 0))
         if falta > 0:
             time.sleep(falta)
         _ULTIMO_ACESSO[host] = time.time()
@@ -755,6 +756,7 @@ def esperar_vez(url):
 _RESPOSTAS = {}   # paginas de listagem ja baixadas nesta execucao (feeds que dividem fontes)
 
 
+SITES_LENTOS = {"fade.org.br": 6.0}   # respondem 429 a pedidos seguidos: mais calma
 _ERROS_DOWNLOAD = {}   # falha de rede ja vista nesta execucao (nao tenta de novo)
 SITES_AO_MESMO_TEMPO = 10
 
@@ -1075,6 +1077,19 @@ def reaproveitar(cfg, slug, estado):
                                            encoding="utf-8")
 
 
+DIAS_SEM_PRAZO = 45     # item sem prazo conhecido sai do site depois disso (feeds.yml: dias_sem_prazo)
+FECHADO_NO_TITULO = re.compile(r"resultado (?:final|homologad)|homologacao do resultado|inscricoes encerradas|"
+                               r"\bencerrad[oa]s?\b|\bfinalizad[oa]s?\b|\bcancelad[oa]\b")
+PRAZO_NO_TEXTO = re.compile(r"inscri\w*\s+(?:abertas?\s+)?(?:ate|encerra\w*(?:\s+em)?|vao ate|seguem ate)\s+"
+                            r"(?:o dia\s+)?(\d{1,2}/\d{1,2}(?:/\d{2,4})?|\d{1,2}(?:o)?\s+de\s+[a-z]+(?:\s+de\s+\d{4})?)")
+
+
+def prazo_no_texto(texto, referencia=None):
+    """ "Inscricoes ate 07/09/2026" no titulo ou na listagem, quando o resumo nao achou."""
+    m = PRAZO_NO_TEXTO.search(sem_acento(texto or ""))
+    return resumir.fim_das_inscricoes("ate " + m.group(1), referencia) if m else None
+
+
 def guardar_para_site(cfg, itens, estado):
     """Separa os itens pontuados para as abas do site (sem os encerrados)."""
     cache = estado.get("_resumos", {})
@@ -1082,7 +1097,11 @@ def guardar_para_site(cfg, itens, estado):
         reg = cache.get(it["link"])
         if resumir.encerrado(reg) or "_pontos" not in it:
             continue
-        fim = resumir.prazo(reg)
+        fim = resumir.prazo(reg) or prazo_no_texto(f"{it.get('titulo', '')} {it.get('descricao', '')}",
+                                                    it.get("data"))
+        acompanhando = cfg.get("aba") == "acompanhando"
+        if not acompanhando and FECHADO_NO_TITULO.search(sem_acento(it.get("_titulo_base") or it["titulo"])):
+            continue                 # "Resultado homologado", "encerrado"... no titulo
         hoje_br = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3))).date()
         if fim and datetime.datetime.fromtimestamp(fim[0], datetime.timezone(datetime.timedelta(hours=-3))).date() < hoje_br:
             continue                 # no site, prazo vencido sai na hora (o feed da 1 dia de folga)
@@ -1092,7 +1111,8 @@ def guardar_para_site(cfg, itens, estado):
             "titulo": re.sub(r"^\[[^\]]{1,60}\]\s*", "", it.get("_titulo_base") or it["titulo"]),
             "link": it["link"], "pontos": it["_pontos"], "estrelas": it["_estrelas"],
             "nivel": it["_nivel"], "motivos": it["_motivos"], "ranking_nome": it["_ranking_nome"],
-            "fim": fim[0] if fim else None, "registro": reg, "descricao_html": it.get("descricao_html")})
+            "fim": fim[0] if fim else None, "registro": reg, "descricao_html": it.get("descricao_html"),
+            "publicado": it.get("data"), "dias_sem_prazo": cfg.get("dias_sem_prazo", DIAS_SEM_PRAZO)})
 
 
 def pontuar_itens(itens, criterios, nome="Afinidade"):
@@ -1587,11 +1607,31 @@ def main():
     primeira = visto is None
     visto = estado.setdefault("_visto_site", {})
     agora_ts = time.time()
+    ja_visto = agora_ts - 21 * 3600      # "visto ha pouco, mas nao e novo" (1a rodada e itens antigos)
     for e in SITE["entradas"]:
-        quando = visto.setdefault(e["guid"], 0 if primeira else agora_ts)
-        e["visto"], e["novo"] = quando, bool(quando) and agora_ts - quando < 20 * 3600
-    atuais = {e["guid"] for e in SITE["entradas"]}
-    estado["_visto_site"] = {k: v for k, v in visto.items() if k in atuais or agora_ts - v < 60 * 86400}
+        quando = visto.get(e["guid"])
+        if quando is None:
+            quando = ja_visto if primeira else agora_ts
+        elif quando == 0:
+            quando = ja_visto            # versao anterior guardava 0: o relogio comeca agora
+        visto[e["guid"]] = quando
+        e["visto"], e["novo"] = quando, agora_ts - quando < 20 * 3600
+    # Sem prazo conhecido, o item nao fica para sempre: sai "dias_sem_prazo" dias depois de
+    # aparecer (ou de publicado, se o site diz a data). 0 = nunca sai (ex.: Acompanhando).
+    restantes = []
+    for e in SITE["entradas"]:
+        dias = e.get("dias_sem_prazo") or 0
+        if not e.get("fim") and dias:
+            desde = min(e["visto"], e.get("publicado") or e["visto"])
+            e["expira"] = desde + dias * 86400
+            if agora_ts > e["expira"]:
+                continue
+        restantes.append(e)
+    if len(restantes) != len(SITE["entradas"]):
+        print(f"[SEM PRAZO] {len(SITE['entradas']) - len(restantes)} itens sem prazo há mais tempo que o limite saíram do site")
+    SITE["entradas"] = restantes
+    # guarda por 1 ano (se o item sair do site e continuar na fonte, nao volta como novo)
+    estado["_visto_site"] = {k: v for k, v in visto.items() if agora_ts - v < 365 * 86400}
     # Feeds RSS principais: um por aba do site (o que voce assina no leitor)
     principais = escrever_feeds_das_abas(estado, base)
     avisos_feed = next(g_ for g_ in gerados if g_[1] == "avisos")

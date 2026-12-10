@@ -290,7 +290,7 @@ _TRAVA = __import__("threading").Lock()
 _ULTIMO = {}
 
 
-_SITES_LENTOS = {"blogspot.com": 3.0}   # o Google bloqueia (429) quem pede rapido demais
+_SITES_LENTOS = {"blogspot.com": 4.0, "fade.org.br": 4.0}   # o Google bloqueia (429) quem pede rapido demais
 _BLOQUEADOS = set()                      # sites que pediram para esperar nesta rodada
 
 
@@ -1147,9 +1147,12 @@ def encerrado(registro, agora=None):
             return False
         folga = 86400 if periodo else 45 * 86400
         return quando + folga < agora
-    # sem data de inscricao: se o resultado final ja saiu, a selecao acabou
-    final = data_do_campo(registro, "Resultado final")
-    return bool(final and _plausivel(final[0], agora) and final[0] + 86400 < agora)
+    # sem data de inscricao: se a prova ou o resultado final ja passaram, as inscricoes acabaram
+    for rotulo in ("Resultado final", "Data da prova"):
+        d = data_do_campo(registro, rotulo)
+        if d and _plausivel(d[0], agora) and d[0] + 86400 < agora:
+            return True
+    return False
 
 
 def resumir_link(item):

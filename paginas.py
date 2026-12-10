@@ -233,7 +233,8 @@ var AUTO=true;try{AUTO=localStorage.getItem('autolido')!=='0'}catch(e){}
 function autoLido(v){AUTO=v;try{localStorage.setItem('autolido',v?'1':'0')}catch(e){}
  document.querySelectorAll('.chave-auto').forEach(function(x){x.checked=v})}
 document.querySelectorAll('.chave-auto').forEach(function(x){x.checked=AUTO;x.onchange=function(){autoLido(x.checked)}});
-if('IntersectionObserver' in window){var visto=new Map();
+var visto=new Map();
+if('IntersectionObserver' in window){
  var obs=new IntersectionObserver(function(ents){ents.forEach(function(en){var c=en.target;
   if(en.intersectionRatio>=0.75){if(!visto.has(c))visto.set(c,Date.now());return}
   if(!visto.has(c))return;var t=visto.get(c);visto.delete(c);
@@ -241,6 +242,13 @@ if('IntersectionObserver' in window){var visto=new Map();
    marcar(c.dataset.id,true);repintar(c.dataset.id);contar();secoes();avisar([c.dataset.id],'marcado(s) como lido ao rolar')}})},
   {threshold:[0,0.75]});
  document.querySelectorAll('.card[data-id]').forEach(function(c){obs.observe(c)})}
+// os ultimos itens da pagina nunca saem por cima da tela: ao chegar ao fim e ficar 1,5 s,
+// marca os que estao visiveis ha mais de 1,2 s
+function noFim(){return innerHeight+scrollY>=document.documentElement.scrollHeight-8}
+var tFim;window.addEventListener('scroll',function(){clearTimeout(tFim);
+ if(noFim())tFim=setTimeout(function(){if(!AUTO||!noFim())return;var ids=[];
+  visto.forEach(function(t,c){if(Date.now()-t>1200&&!LIDOS[c.dataset.id]&&c.offsetParent){marcar(c.dataset.id,true);ids.push(c.dataset.id)}});
+  ids.forEach(repintar);if(ids.length){contar();secoes();avisar(ids,'marcado(s) como lido ao rolar até o fim')}},1500)},{passive:true});
 // --- secoes do Hoje: contagem de nao lidos, "tudo lido", marcar a secao
 function secoes(){document.querySelectorAll('#p-hoje .bloco').forEach(function(b){
  var cs=b.querySelectorAll('.card'),n=b.querySelectorAll('.card:not(.lido)').length,q=b.querySelector('.qtd');
@@ -316,17 +324,28 @@ def selo_prazo(ts, rotulo="inscrições até", passou="encerrado"):
             f'data-passou="{esc(passou)}">{esc(fixo)}</span>')
 
 
+def selo_item(e):
+    """Prazo do item; sem prazo, diz em quantos dias ele sai do site."""
+    if e.get("fim"):
+        return selo_prazo(e["fim"])
+    if e.get("expira"):
+        dias = max(0, (dia_de(e["expira"]) - hoje()).days)
+        return (f'<span class="prazo nd" title="Sem data de inscrição conhecida: o item sai do site sozinho">'
+                f'prazo não identificado · sai em {dias} dia{"s" if dias != 1 else ""}</span>')
+    return ""
+
+
 def estrelas(n):
     return "★" * n + "☆" * (5 - n)
 
 
-HORAS_ATUALIZA = (0, 6, 12, 18)       # horarios da atualizacao automatica (Brasilia)
+HORAS_ATUALIZA = (0, 7, 11, 14, 17, 20)   # horarios da atualizacao automatica (Brasilia), aos 17 min
 
 
 def proxima_atualizacao():
     agora = datetime.datetime.now(FUSO)
     hora = next((h for h in HORAS_ATUALIZA if h > agora.hour), None)
-    return f"{hora}h" if hora is not None else "0h"
+    return f"{hora}h17" if hora is not None else "0h17"
 
 
 def cabecalho(raiz, ativa, contagem, atualizado):
@@ -386,7 +405,7 @@ def ficha(e, contagem, atualizado):
 
     # coluna lateral: prazo, botoes, estrelas, documentos
     lado = ["<div class='secao'><h2>Prazo</h2><div class='grande'>"
-            + (selo_prazo(fim) if fim else "<span class='prazo nd'>não identificado</span>") + "</div>"]
+            + (selo_item(e) or "<span class='prazo nd'>não identificado</span>") + "</div>"]
     if url_segura(e["link"]):
         lado.append(f"<a class='botao' href='{esc(e['link'])}'>Abrir página do edital</a>")
     for texto, url in reg.get("inscricao") or []:
@@ -450,12 +469,11 @@ def ficha(e, contagem, atualizado):
 
 def _card_compacto(e):
     """Linha curta (aba Hoje): estrelas, titulo, fonte e prazo."""
-    fim = e.get("fim") or 0
     return (f"<div class='card compacto s{e['estrelas']}{' novo' if e.get('novo') else ''}' data-id='{e['guid']}'>"
             f"<span class='estrelas' title='{e['pontos']} pontos'>{estrelas(e['estrelas'])}</span>"
             f"<h3><a href='e/{e['guid']}.html'>{esc(e['titulo'])}</a></h3>"
             f"<div class='meta'><span class='tag'>{esc(e['etiqueta'])}</span>"
-            + (selo_prazo(fim) if fim else "") + "</div>"
+            + selo_item(e) + "</div>"
             "<button class='marca-lido'>marcar como lido</button></div>")
 
 
@@ -470,7 +488,7 @@ def _card(e):
             "<button class='marca-lido'>marcar como lido</button>"
             f"<h3><a href='e/{e['guid']}.html'>{esc(e['titulo'])}</a></h3>"
             f"<div class='meta'><span class='tag'>{esc(e['etiqueta'])}</span>"
-            + (selo_prazo(fim or None) if e["aba"] != "acompanhando" or fim else "") + "</div>"
+            + selo_item(e) + "</div>"
             + (f"<div class='motivos' title='{esc('; '.join(e['motivos']))}'>{esc(' · '.join(e['motivos']))}</div>"
                if e.get("motivos") else "")
             + "</div>")
@@ -599,8 +617,8 @@ def _painel_feeds(grupos, sufixo):
             + "<p style='margin-top:14px'>Prazos, provas e resultados na sua agenda (atualiza sozinho): "
             "<a href='calendario.ics'>calendario.ics</a> · no Google Agenda use \"Adicionar agenda > Por URL\" "
             "com o endereço desse arquivo.</p>"
-            "<p class='legenda' style='text-align:left'>Atualiza a cada 6 horas: 0h, 6h, 12h e 18h "
-            "(horário de Brasília). Os artigos do dia saem à 0h.</p></div>"
+            "<p class='legenda' style='text-align:left'>Atualiza 6 vezes por dia: 0h17, 7h17, 11h17, 14h17, 17h17 e 20h17 "
+            "(horário de Brasília). Os artigos do dia saem à 0h17.</p></div>"
             "<details class='secao'><summary><b>Feeds por fonte</b> (avançado: as fontes que alimentam as abas)</summary>"
             + lista(grupos["por_fonte"]) + "</details></section>")
 

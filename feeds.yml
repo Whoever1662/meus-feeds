@@ -43,7 +43,7 @@
 #
 # A ordem aqui e a ordem da pagina Meus feeds e do OPML.
 #
-# Avisos: se um feed passar 1 dia (4 rodadas) sem conseguir ler a pagina
+# Avisos: se um feed passar 1 dia (6 rodadas) sem conseguir ler a pagina
 # (erro ou site com layout novo), aparece um item no feed "Avisos do sistema".
 # Quando ele volta ao normal, sai outro aviso.
 
@@ -152,6 +152,7 @@ feeds:
                         "reimpressão", "alteração de dados", "recuperação de", "área do candidato",
                         "fale conosco", "login", "recuperação do pedido", "e/ou senha"]
     aba: acompanhando
+    dias_sem_prazo: 0               # documentos do concurso não expiram (saem quando você tirar a linha)
     etiqueta_da_origem: true        # o filtro de cada concurso no site é o "nome" da linha
     ranking_nome: "Importância"     # aqui as estrelas dizem o quanto o documento importa
     ranking:
@@ -215,6 +216,7 @@ feeds:
     grupo: "Oportunidades"
     url: "https://www.gov.br/cnpq/pt-br/chamadas/abertas-para-submissao"
     juntar: ["capes-editais", "cnpq-editais", "serrapilheira"]
+    dias_sem_prazo: 60              # edital sem prazo identificado sai do site depois de 60 dias
     aba: oportunidades
     etiqueta: "Editais e bolsas"
     max_no_feed: 200
@@ -497,7 +499,6 @@ feeds:
     urls: &fade_urls
       - {url: "https://fade.org.br/feed/", rss: true, resumir_links: true}
       - {url: "https://fade.org.br/feed/?paged=2", rss: true, resumir_links: true}
-      - {url: "https://fade.org.br/feed/?paged=3", rss: true, resumir_links: true}
     filtrar_no_texto: true
     excluir_categorias: ["Finalizados"]
     contem: [física, matemátic, estatístic, computação, informática, "ciência de dados", "cientista de dados",
@@ -577,14 +578,9 @@ feeds:
         item: "a[href*='blogspot.com']"
         contem: *posdoc
         exigir: *nordeste
-      # SBF (Sociedade Brasileira de Física): anúncios de pós-doc de todo o Brasil;
-      # sem exigir Nordeste, as estrelas (área, lugar) é que ordenam. A página e o
-      # RSS da categoria: o que funcionar vale (o outro só gera aviso no log).
-      - {url: "https://www.sbfisica.org.br/v1/sbf/anuncios-da-sbf/", rotulo: "SBF",
-         item: ["a[href*='anuncios-da-sbf/']", "article h2 a", "h2 a", ".item-title a", "h3 a"],
-         contem: *posdoc}
-      - {url: "https://www.sbfisica.org.br/v1/sbf/anuncios-da-sbf/?format=feed&type=rss", rotulo: "SBF",
-         rss: true, resumir_links: true, contem: *posdoc}
+      # SBF: fora. O site manda o certificado de segurança incompleto (falta o
+      # certificado intermediário) e o GitHub recusa a conexão; os pós-docs da SBF
+      # costumam aparecer também na SBPMat e no Oportunidades Docentes.
       - {url: "https://sites.ifi.unicamp.br/inct-mqa/", rotulo: "INCT Materiais Quânticos",
          item: "a", contem: *posdoc, exigir: *nordeste}
       - {url: "https://inct-fna.if.uff.br/categoria/oportunidades/", rotulo: "INCT Física Nuclear",

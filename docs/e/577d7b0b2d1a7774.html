@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang='pt-BR'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Fundação Liberato Salzano - RS abre concurso com salários de até R$ 10.370,94</title><style>
+:root{--bg:#f6f7fb;--card:#fff;--txt:#1d2433;--sub:#5d6678;--linha:#e3e6ee;--azul:#2f5bd3;
+--azul2:#e8eefc;--estrela:#f2a900;--vermelho:#c92a2a;--verm2:#fdecec;--verde:#2b8a3e;--verde2:#e9f7ee;
+--cinza2:#eef0f4;--sombra:0 1px 2px rgba(20,30,60,.06),0 4px 14px rgba(20,30,60,.05)}
+@media (prefers-color-scheme:dark){:root{--bg:#11151c;--card:#1a1f29;--txt:#e6e9ef;--sub:#9aa3b5;
+--linha:#2a3140;--azul:#7aa2ff;--azul2:#1f2a44;--verm2:#3a1f22;--vermelho:#ff8787;--verde2:#1d3324;
+--verde:#69db7c;--cinza2:#252b37}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--azul);text-decoration:none}a:hover{text-decoration:underline}
+.topo{background:linear-gradient(135deg,#2f5bd3,#6a3fc8);color:#fff;padding:28px 16px 64px}
+.topo h1{margin:0;font-size:1.7rem}.topo p{margin:.3rem 0 0;opacity:.9;font-size:.95rem}
+.miolo{max-width:980px;margin:-44px auto 40px;padding:0 14px}
+.abas{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.abas button{border:0;border-radius:999px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer;
+background:var(--card);color:var(--txt);box-shadow:var(--sombra)}
+.abas button .n{font-weight:400;color:var(--sub);margin-left:4px}
+.abas button.ativa{background:var(--azul);color:#fff}.abas button.ativa .n{color:#dfe6ff}
+.painel{display:none}.painel.ativo{display:block}
+.barra{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0 12px}
+.chip{border:1px solid var(--linha);background:var(--card);color:var(--txt);border-radius:999px;
+padding:4px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+.chip.ativo{background:var(--azul2);border-color:var(--azul);color:var(--azul);font-weight:600}
+.barra input,.barra select{font:inherit;font-size:.9rem;padding:6px 10px;border-radius:10px;
+border:1px solid var(--linha);background:var(--card);color:var(--txt)}
+.barra input{flex:1;min-width:160px}
+.card{background:var(--card);border-radius:14px;box-shadow:var(--sombra);padding:14px 16px;margin-bottom:10px;
+display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:start}
+.nota{text-align:center;min-width:86px;padding-top:2px}
+.estrelas{color:var(--estrela);letter-spacing:1px;font-size:1rem;white-space:nowrap}
+.pts{font-size:.78rem;color:var(--sub);margin-top:2px}
+.card h3{margin:0;font-size:1rem;line-height:1.35}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;font-size:.8rem}
+.tag{background:var(--cinza2);color:var(--sub);border-radius:6px;padding:2px 8px}
+.prazo{border-radius:6px;padding:2px 8px;font-weight:600}
+.prazo.ok{background:var(--verde2);color:var(--verde)}
+.prazo.urgente{background:var(--verm2);color:var(--vermelho)}
+.prazo.nd{background:var(--cinza2);color:var(--sub);font-weight:400}
+.motivos{font-size:.78rem;color:var(--sub);margin-top:6px}
+.vazio{color:var(--sub);padding:20px;text-align:center}
+.alerta{background:var(--card);border-left:4px solid var(--vermelho);border-radius:12px;padding:12px 16px;
+box-shadow:var(--sombra);margin-bottom:16px}
+.alerta summary{cursor:pointer}.alerta ul{margin:8px 0 0;padding-left:18px}.alerta li{margin:4px 0;font-size:.92rem}
+.secao{background:var(--card);border-radius:14px;box-shadow:var(--sombra);padding:16px 18px;margin-bottom:14px}
+.secao h2{font-size:1.05rem;margin:0 0 10px}
+.secao ul{margin:0;padding-left:20px}
+table.datas{width:100%;border-collapse:collapse}
+table.datas td{padding:8px 6px;border-bottom:1px solid var(--linha);vertical-align:top}
+table.datas td:first-child{color:var(--sub);width:34%}
+dl{margin:0;display:grid;grid-template-columns:minmax(120px,30%) 1fr;gap:8px 14px}
+dt{color:var(--sub)}dd{margin:0}
+.botoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.botao{display:inline-block;background:var(--azul);color:#fff!important;border-radius:10px;padding:8px 14px;
+font-weight:600;font-size:.9rem}
+.botao.sec{background:var(--card);color:var(--azul)!important;border:1px solid var(--azul)}
+.grande{font-size:1.15rem;font-weight:700}
+.rodape{color:var(--sub);font-size:.8rem;text-align:center;margin-top:20px}
+.temas li{margin:3px 0}
+@media (max-width:560px){.card{grid-template-columns:1fr}.nota{text-align:left;display:flex;gap:10px;
+align-items:baseline}dl{grid-template-columns:1fr}dt{font-weight:600;color:var(--txt)}}
+</style></head><body><div class='topo'><p><a href='../index.html#concursos' style='color:#fff'>← Voltar</a></p><h1>Fundação Liberato Salzano - RS abre concurso com salários de até R$ 10.370,94</h1><p><span class='estrelas' style='color:#ffd43b'>★☆☆☆☆</span> Afinidade muito baixa · 0 pontos · Física</p></div><div class='miolo'><div class='secao'><div class='grande'><span class="prazo ok" data-fim="1797638340" data-txt="inscrições até 18/12/2026" data-passou="encerrado">inscrições até 18/12/2026 · faltam 8 dias</span></div><div class='botoes'><a class='botao' href='https://www.pciconcursos.com.br/noticias/fundacao-liberato-salzano-rs-abre-concurso-com-salarios-de-ate-10370'>Página do edital</a><a class='botao' href='https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-goncalo-rj-suspende-cronograma-e-vai-prorrogar-inscricoes-de-concursos-para-guarda-municipal'>Inscrição: Prefeitura de São Gonçalo - RJ suspende cronograma e vai prorrogar inscrições de...</a><a class='botao sec' href='https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Prazo%3A%20Funda%C3%A7%C3%A3o%20Liberato%20Salzano%20-%20RS%20abre%20concurso%20com%20sal%C3%A1rios%20de%20at%C3%A9%20R%24%2010.370%2C94&amp;dates=20261218/20261219'>Pôr o prazo no Google Agenda</a></div></div><div class='secao'><h2>Datas importantes</h2><table class='datas'><tr><td>Inscrições</td><td>9 de novembro de 2026 a 18 de dezembro de 2026<br><span class="prazo ok" data-fim="1797638340" data-txt="até 18/12/2026" data-passou="encerrado">até 18/12/2026 · faltam 8 dias</span></td></tr><tr><td>Isenção da taxa</td><td>9 a 25 de novembro de 2026<br><span class="prazo nd" data-fim="1795651140" data-txt="até 25/11/2026" data-passou="encerrado">até 25/11/2026 · encerrado</span></td></tr><tr><td>Data da prova</td><td>9 de novembro de 2026<br><span class="prazo nd" data-fim="1794268740" data-txt="em 09/11/2026" data-passou="já passou">em 09/11/2026 · já passou</span></td></tr></table></div><div class='secao'><h2>Sobre a vaga</h2><dl><dt>Instituição</dt><dd>Fundação Liberato Salzano</dd><dt>Do que se trata</dt><dd>Oportunidades em Novo Hamburgo abrangem cargos de níveis médio e superior com vencimentos de R$ 4.999,82 a R$ 10.370,94. A seleção contará com provas objetivas e análise de títulos para funções de agente, psicólogo e docentes em diversas áreas.</dd><dt>Cargo e vagas</dt><dd>Professor de Física (1 vaga)</dd><dt>Titulação exigida</dt><dd>Conforme retificação, para Orientador Educacional e Supervisor Escolar, aceita-se graduação em Pedagogia com habilitação ou especialização na respectiva área, ou graduação em outra área acrescida de pós-graduação específica em Orientação Educacional ou...</dd><dt>Remuneração</dt><dd>R$ 10.370,94 (até) + R$ 4.999,82 (vencimento)</dd><dt>Regime</dt><dd>40 h semanais</dd><dt>Etapas</dt><dd>prova objetiva, títulos</dd><dt>Banca</dt><dd>OBJETIVA</dd></dl></div><p class='rodape'>Extraído automaticamente da página e dos PDFs do edital. Confira sempre no edital oficial.</p></div><script>
+function dias(ts){var a=new Date(ts*1000),h=new Date();a.setHours(0,0,0,0);h.setHours(0,0,0,0);return Math.round((a-h)/864e5)}
+document.querySelectorAll('.prazo[data-fim]').forEach(function(el){
+ var d=dias(+el.dataset.fim),txt=el.dataset.txt;
+ if(d<0){el.textContent=txt+' · '+(el.dataset.passou||'encerrado');el.className='prazo nd'}
+ else{el.textContent=txt+(d==0?' · termina hoje':d==1?' · falta 1 dia':' · faltam '+d+' dias');
+ el.className='prazo '+(d<=7?'urgente':'ok')}});
+</script></body></html>

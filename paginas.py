@@ -15,7 +15,7 @@ from urllib.parse import quote, urlsplit
 import resumir
 
 FUSO = datetime.timezone(datetime.timedelta(hours=-3))
-ABAS = [("concursos", "Física"), ("farmacia", "Farmácia"), ("editais", "Editais"),
+ABAS = [("hoje", "Hoje"), ("concursos", "Física"), ("farmacia", "Farmácia"), ("editais", "Editais"),
         ("posdocs", "Pós-docs"), ("artigos", "Artigos"), ("feeds", "Feeds")]
 DATAS = ["Inscrições", "Isenção da taxa", "Data da prova", "Resultado final"]
 EVENTOS = {"Inscrições": ("Fim das inscrições", "insc"), "Isenção da taxa": ("Fim do pedido de isenção", "isen"),
@@ -75,7 +75,7 @@ transition:border-color .15s,box-shadow .15s;position:relative}
 .prazo.ok{background:var(--verde2);color:var(--verde)}
 .prazo.urgente{background:var(--verm2);color:var(--verm)}
 .prazo.nd{background:var(--cinza2);color:var(--sub);font-weight:400}
-.motivos{font-size:.78rem;color:var(--sub);margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card.lido{opacity:.55;background:var(--sup)}.card.lido:hover{opacity:.9}.card.lido h3{font-weight:500}.card.lido.novo{border-left-color:var(--borda)}.marca-lido{position:absolute;top:10px;right:12px;border:1px solid var(--borda);background:var(--sup);color:var(--sub);border-radius:8px;font:inherit;font-size:.75rem;padding:2px 8px;cursor:pointer}.marca-lido:hover{color:var(--tinta);border-color:var(--sub)}.selo-lido{color:var(--sub);font-size:.72rem}.acao{border:0;background:none;color:var(--acento);font:inherit;font-size:.84rem;cursor:pointer;padding:5px 6px}.hoje-topo h1{font-size:1.7rem;margin:4px 0 2px;letter-spacing:-.01em}.hoje-topo p{color:var(--sub);margin:0 0 16px}.bloco{margin:22px 0 8px}.bloco-topo{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}.bloco-topo h2{font-size:1.05rem;margin:0}.bloco-topo .qtd{color:var(--novo);font-weight:700;font-size:.85rem}.bloco-topo a{margin-left:auto;font-size:.85rem}.linhas{background:var(--sup);border:1px solid var(--borda);border-radius:14px;padding:4px 16px}.linha{display:flex;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--borda);font-size:.92rem}.linha:last-child{border-bottom:0}.linha .quando2{color:var(--sub);font-size:.8rem;min-width:84px}.linha a{color:var(--tinta);flex:1}.linha .prazo,.linha .tag{font-size:.75rem;white-space:nowrap}.nada{color:var(--sub);background:var(--sup);border:1px dashed var(--borda);border-radius:14px;padding:14px 16px;font-size:.9rem}.lista-compacta{background:var(--sup);border:1px solid var(--borda);border-radius:14px;overflow:hidden}.card.compacto{display:flex;align-items:center;gap:12px;border:0;border-bottom:1px solid var(--borda);border-radius:0;margin:0;padding:10px 14px}.card.compacto:last-child{border-bottom:0}.card.compacto:hover{box-shadow:none;background:var(--bg)}.card.compacto.novo{border-left:3px solid var(--novo);background:var(--sup)}.card.compacto .estrelas{font-size:.8rem;letter-spacing:0;white-space:nowrap}.card.compacto h3{margin:0;flex:1;font-size:.93rem;font-weight:600;min-width:0}.card.compacto .meta{flex-wrap:nowrap}.card.compacto .marca-lido{position:static;white-space:nowrap}@media (max-width:760px){.card.compacto{flex-wrap:wrap;gap:4px 10px}.card.compacto h3{flex-basis:100%;order:2}.card.compacto .meta{order:3;flex-wrap:wrap}.card.compacto .marca-lido{order:1;margin-left:auto}}.motivos{font-size:.78rem;color:var(--sub);margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vazio{color:var(--sub);padding:30px;text-align:center;background:var(--sup);border:1px dashed var(--borda);border-radius:14px}
 .legenda{color:var(--sub);font-size:.8rem;margin-top:24px;text-align:center}
 .secao{background:var(--sup);border:1px solid var(--borda);border-radius:14px;padding:16px 20px;margin-bottom:14px}
@@ -120,6 +120,13 @@ overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 dt{font-weight:600;color:var(--tinta);margin-top:8px}.quando{margin-left:0;width:100%}}
 """
 
+JS_LIDOS = """
+var LIDOS={};try{LIDOS=JSON.parse(localStorage.getItem('lidos')||'{}')}catch(e){}
+function salvarLidos(){try{var k=Object.keys(LIDOS);if(k.length>3000){k.sort(function(a,b){return LIDOS[a]-LIDOS[b]});
+ k.slice(0,k.length-3000).forEach(function(x){delete LIDOS[x]})}localStorage.setItem('lidos',JSON.stringify(LIDOS))}catch(e){}}
+function marcar(id,lido){if(lido)LIDOS[id]=Date.now();else delete LIDOS[id];salvarLidos()}
+"""
+
 JS_DIAS = """
 function dias(ts){var a=new Date(ts*1000),h=new Date();a.setHours(0,0,0,0);h.setHours(0,0,0,0);return Math.round((a-h)/864e5)}
 document.querySelectorAll('.prazo[data-fim]').forEach(function(el){
@@ -132,26 +139,40 @@ document.querySelectorAll('.card[data-ord]').forEach(function(c){
 """
 
 JS_INDEX = """
-function abrir(id){if(!document.getElementById('p-'+id))id='concursos';
+function pintar(c){var l=!!LIDOS[c.dataset.id];c.classList.toggle('lido',l);
+ var b=c.querySelector('.marca-lido');if(b)b.textContent=l?'✓ lido · desfazer':'marcar como lido'}
+function contar(){document.querySelectorAll('.painel').forEach(function(p){
+ var aba=p.id.slice(2),n=p.querySelectorAll('.card:not(.lido)').length,
+ a=document.querySelector('nav.abas a[data-aba="'+aba+'"] .n'),ch=p.querySelector('.chip[data-et="naolido"] .n');
+ if(a)a.textContent=n||'';if(ch)ch.textContent=n})}
+function repintar(id){document.querySelectorAll('.card[data-id]').forEach(function(x){if(x.dataset.id==id)pintar(x)})}
+document.querySelectorAll('.card[data-id]').forEach(function(c){pintar(c);
+ var b=c.querySelector('.marca-lido');if(b)b.onclick=function(ev){ev.preventDefault();marcar(c.dataset.id,!LIDOS[c.dataset.id]);repintar(c.dataset.id);contar()};
+ c.querySelectorAll('h3 a').forEach(function(a){a.addEventListener('click',function(){marcar(c.dataset.id,true);repintar(c.dataset.id);contar()})})});
+contar();
+function abrir(id){if(!document.getElementById('p-'+id))id='hoje';window.scrollTo(0,0);
 document.querySelectorAll('.painel').forEach(function(p){p.classList.toggle('ativo',p.id=='p-'+id)});
 document.querySelectorAll('nav.abas a[data-aba]').forEach(function(b){b.classList.toggle('ativa',b.dataset.aba==id)})}
 window.addEventListener('hashchange',function(){abrir(location.hash.slice(1))});
-abrir((location.hash||'#concursos').slice(1));
+abrir((location.hash||'#hoje').slice(1));
 document.querySelectorAll('.painel').forEach(function(p){
  var chips=p.querySelectorAll('.chip'),busca=p.querySelector('input'),ordem=p.querySelector('select'),
  lista=p.querySelector('.lista');if(!lista)return;var filtro='';
  function aplicar(){var q=(busca&&busca.value||'').toLowerCase();
   lista.querySelectorAll('.card').forEach(function(c){
-   var ok=(!filtro||(filtro=='novo'?c.classList.contains('novo'):c.dataset.et==filtro))&&
+   var ok=(!filtro||(filtro=='novo'?c.classList.contains('novo'):filtro=='naolido'?!c.classList.contains('lido'):c.dataset.et==filtro))&&
           (!q||c.textContent.toLowerCase().indexOf(q)>=0);
    c.style.display=ok?'':'none'});}
  chips.forEach(function(ch){ch.onclick=function(){chips.forEach(function(x){x.classList.remove('ativo')});
   ch.classList.add('ativo');filtro=ch.dataset.et;aplicar()}});
  if(busca)busca.oninput=aplicar;
+ var todos=p.querySelector('.todos-lidos');if(todos)todos.onclick=function(){
+  lista.querySelectorAll('.card').forEach(function(c){if(c.style.display!='none'){marcar(c.dataset.id,true);repintar(c.dataset.id)}});contar()};
  if(ordem)ordem.onchange=function(){var cs=[].slice.call(lista.children);
   cs.sort(function(a,b){if(ordem.value=='prazo'){return (+a.dataset.ord||9e12)-(+b.dataset.ord||9e12)}
-   if(ordem.value=='novos'){return (+b.dataset.visto)-(+a.dataset.visto)}
-   return (+b.dataset.pts)-(+a.dataset.pts)||(+a.dataset.ord||9e12)-(+b.dataset.ord||9e12)});
+   var est=(+b.dataset.pts)-(+a.dataset.pts)||(+a.dataset.ord||9e12)-(+b.dataset.ord||9e12);
+   if(ordem.value=='pts')return est;
+   return (b.classList.contains('novo')-a.classList.contains('novo'))||est});
   cs.forEach(function(c){lista.appendChild(c)})};
 });
 """
@@ -201,7 +222,7 @@ def cabecalho(raiz, ativa, contagem, atualizado):
         links.append(f"<a href='{raiz}index.html#{aba}' data-aba='{aba}'"
                      f"{' class=ativa' if aba == ativa else ''}>{nome}"
                      + (f"<span class='n'>{n}</span>" if n else "") + "</a>")
-    links.insert(5, f"<a href='{raiz}calendario.html'{' class=ativa' if ativa == 'calendario' else ''}>Calendário</a>")
+    links.insert(6, f"<a href='{raiz}calendario.html'{' class=ativa' if ativa == 'calendario' else ''}>Calendário</a>")
     return (f"<header class='barra-topo'><div class='topo-in'><a class='marca serif' href='{raiz}index.html'>Meus feeds</a>"
             f"<span class='quando'>Atualizado em {esc(atualizado)}</span></div>"
             f"<nav class='abas'>{''.join(links)}</nav></header>")
@@ -212,7 +233,7 @@ def pagina(titulo, corpo, scripts=""):
             "<meta name='viewport' content='width=device-width,initial-scale=1'>"
             "<meta name='color-scheme' content='light dark'>"
             f"<title>{esc(titulo)}</title><style>{CSS}</style></head><body>{corpo}"
-            f"<script>{JS_DIAS}{scripts}</script></body></html>\n")
+            f"<script>{JS_LIDOS}{JS_DIAS}{scripts}</script></body></html>\n")
 
 
 # ---------------------------------------------------------------- ficha
@@ -303,18 +324,30 @@ def ficha(e, contagem, atualizado):
                 "Confira sempre no edital oficial.</p>")
     corpo = (cabecalho("../", e["aba"], contagem, atualizado) + "<main>" + topo
              + f"<div class='grade'><div>{''.join(meio)}</div><aside class='lateral'>{''.join(lado)}</aside></div></main>")
-    return pagina(titulo, corpo)
+    return pagina(titulo, corpo, f"marcar({e['guid']!r},true);")
 
 
 # ---------------------------------------------------------------- inicio
 
+def _card_compacto(e):
+    """Linha curta (aba Hoje): estrelas, titulo, fonte e prazo."""
+    fim = e.get("fim") or 0
+    return (f"<div class='card compacto{' novo' if e.get('novo') else ''}' data-id='{e['guid']}'>"
+            f"<span class='estrelas' title='{e['pontos']} pontos'>{estrelas(e['estrelas'])}</span>"
+            f"<h3><a href='e/{e['guid']}.html'>{esc(e['titulo'])}</a></h3>"
+            f"<div class='meta'><span class='tag'>{esc(e['etiqueta'])}</span>"
+            + (selo_prazo(fim) if fim else "") + "</div>"
+            "<button class='marca-lido'>marcar como lido</button></div>")
+
+
 def _card(e):
     fim = e.get("fim") or 0
-    return (f"<div class='card{' novo' if e.get('novo') else ''}' data-et='{esc(e['etiqueta'])}' "
+    return (f"<div class='card{' novo' if e.get('novo') else ''}' data-id='{e['guid']}' data-et='{esc(e['etiqueta'])}' "
             f"data-pts='{e['pontos']}' data-ord='{int(fim)}' data-visto='{int(e.get('visto') or 0)}'>"
             f"<div class='linha1'><span class='estrelas' title='{esc(e['ranking_nome'])} {esc(e['nivel'])}'>"
             f"{estrelas(e['estrelas'])}</span><span>{e['pontos']} pts</span>"
             + ("<span class='selo-novo'>NOVO</span>" if e.get("novo") else "") + "</div>"
+            "<button class='marca-lido'>marcar como lido</button>"
             f"<h3><a href='e/{e['guid']}.html'>{esc(e['titulo'])}</a></h3>"
             f"<div class='meta'><span class='tag'>{esc(e['etiqueta'])}</span>{selo_prazo(fim or None)}</div>"
             + (f"<div class='motivos' title='{esc('; '.join(e['motivos']))}'>{esc(' · '.join(e['motivos']))}</div>"
@@ -330,35 +363,95 @@ def _painel_itens(aba, itens):
         if e["etiqueta"] not in etiquetas:
             etiquetas.append(e["etiqueta"])
     novos = sum(1 for e in itens if e.get("novo"))
-    chips = ["<button class='chip ativo' data-et=''>Todos</button>"]
+    chips = ["<button class='chip ativo' data-et=''>Todos</button>",
+             f"<button class='chip' data-et='naolido'>Não lidos <span class='n'>{len(itens)}</span></button>"]
     if novos:
         chips.append(f"<button class='chip' data-et='novo'>Novos hoje <span class='n'>{novos}</span></button>")
     if len(etiquetas) > 1:
         chips += [f"<button class='chip' data-et='{esc(t)}'>{esc(t)} "
                   f"<span class='n'>{sum(1 for e in itens if e['etiqueta'] == t)}</span></button>" for t in etiquetas]
-    ordem = sorted(itens, key=lambda e: (-e["pontos"], e.get("fim") or 9e12))
+    ordem = sorted(itens, key=lambda e: (not e.get("novo"), -e["pontos"], e.get("fim") or 9e12))
     return (f"<section class='painel' id='p-{aba}'><div class='ferramentas'>{''.join(chips)}</div>"
             "<div class='ferramentas'><input type='search' placeholder='Buscar instituição, área, cidade…'>"
-            "<select><option value='pts'>Mais estrelas primeiro</option>"
-            "<option value='prazo'>Prazo mais próximo</option><option value='novos'>Mais novos</option></select></div>"
+            "<select><option value='novos'>Novos do dia, depois estrelas</option>"
+            "<option value='pts'>Só por estrelas</option><option value='prazo'>Prazo mais próximo</option></select>"
+            "<button class='acao todos-lidos'>marcar todos como lidos</button></div>"
             "<div class='lista'>" + "".join(_card(e) for e in ordem) + "</div></section>")
+
+
+DIAS_SEMANA = ["segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado", "domingo"]
+
+
+def _painel_hoje(por_aba, artigos, eventos, contagem):
+    """Resumo do dia: o que e novo em cada aba, artigos da noite, prazos e eventos da semana."""
+    h = hoje()
+    nomes = dict(ABAS)
+    unicos = {e["guid"]: e for aba in ("concursos", "farmacia", "editais", "posdocs") for e in por_aba[aba]}.values()
+    novos_total = sum(1 for e in unicos if e.get("novo"))
+    partes = [f"<section class='painel' id='p-hoje'><div class='hoje-topo'>"
+              f"<h1 class='serif'>{DIAS_SEMANA[h.weekday()].capitalize()}, {h.day} de {MESES[h.month - 1]}</h1>"
+              f"<p>{novos_total} edita{'is' if novos_total != 1 else 'l'} novo{'s' if novos_total != 1 else ''} "
+              "desde a última atualização, por seção, do mais ao menos afim</p></div>"]
+    for aba in ("concursos", "farmacia", "editais", "posdocs"):
+        itens = por_aba[aba]
+        novos = sorted((e for e in itens if e.get("novo")), key=lambda e: (-e["pontos"], e.get("fim") or 9e12))
+        ver = f"<a href='#{aba}'>ver todos ({len(itens)}) →</a>"
+        if novos:
+            partes.append(f"<div class='bloco'><div class='bloco-topo'><h2>{nomes[aba]}</h2>"
+                          f"<span class='qtd'>{len(novos)} novo{'s' if len(novos) > 1 else ''}</span>{ver}</div>"
+                          "<div class='lista-compacta'>" + "".join(_card_compacto(e) for e in novos) + "</div></div>")
+        else:
+            partes.append(f"<div class='bloco'><div class='bloco-topo'><h2>{nomes[aba]}</h2>{ver}</div>"
+                          "<div class='nada'>Nada novo hoje.</div></div>")
+    # artigos da ultima noite
+    if artigos and artigos[0].get("data"):
+        dia = dia_de(artigos[0]["data"])
+        lote = [a for a in artigos if a.get("data") and dia_de(a["data"]) == dia]
+        partes.append(f"<div class='bloco'><div class='bloco-topo'><h2>Artigos do dia</h2>"
+                      f"<span class='qtd'>{len(lote)}</span><a href='#artigos'>ver anteriores →</a></div>"
+                      + "".join(_card_artigo(a, True) for a in lote) + "</div>")
+    # prazos da semana
+    semana = sorted((e for e in unicos if e.get("fim") and 0 <= (dia_de(e["fim"]) - h).days <= 7),
+                    key=lambda e: (e["fim"], -e["estrelas"]))
+    if semana:
+        partes.append("<div class='bloco'><div class='bloco-topo'><h2>Fecham nos próximos 7 dias</h2>"
+                      f"<span class='qtd' style='color:var(--verm)'>{len(semana)}</span>"
+                      "<a href='calendario.html'>calendário →</a></div><div class='linhas'>" + "".join(
+                          f"<div class='linha'><span class='estrelas'>{estrelas(e['estrelas'])}</span>"
+                          f"<a href='e/{e['guid']}.html'>{esc(e['titulo'])}</a>{selo_prazo(e['fim'], 'até')}</div>"
+                          for e in semana) + "</div></div>")
+    # provas e resultados da semana
+    outros = [(d, nome, e) for d, nome, classe, e in eventos if classe in ("prova", "res") and 0 <= (d - h).days <= 7]
+    if outros:
+        partes.append("<div class='bloco'><div class='bloco-topo'><h2>Provas e resultados da semana</h2></div>"
+                      "<div class='linhas'>" + "".join(
+                          f"<div class='linha'><span class='quando2'>{d:%d/%m} · {nome}</span>"
+                          f"<a href='e/{e['guid']}.html'>{esc(e['titulo'])}</a></div>" for d, nome, e in outros)
+                      + "</div></div>")
+    partes.append("</section>")
+    contagem["hoje"] = novos_total or None
+    return "".join(partes)
+
+
+def _card_artigo(a, novo):
+    m = re.match(r"^([★☆]{5})?\s*(.*)$", a.get("titulo", ""))
+    titulo = m.group(2)
+    nota = estrelas(a["_estrelas"]) if a.get("_estrelas") else (m.group(1) or "")
+    quando = data_br(a["data"]) if a.get("data") else ""
+    chave = "a:" + (a.get("link") or "")[-80:]
+    return (f"<div class='card{' novo' if novo else ''}' data-id='{esc(chave)}'><div class='linha1'>"
+            f"<span class='estrelas'>{nota}</span><span>{quando}</span>"
+            + ("<span class='selo-novo'>NOVO</span>" if novo else "") + "</div>"
+            "<button class='marca-lido'>marcar como lido</button>"
+            f"<h3><a href='{esc(url_segura(a.get('link')))}'>{esc(titulo)}</a></h3>"
+            f"<div class='motivos' style='white-space:normal'>{esc((a.get('descricao') or '')[:280])}</div></div>")
 
 
 def _painel_artigos(artigos):
     if not artigos:
         return "<section class='painel' id='p-artigos'><p class='vazio'>Nenhum artigo publicado ainda.</p></section>"
-    cards = []
     ultimo_dia = dia_de(artigos[0]["data"]) if artigos[0].get("data") else None
-    for a in artigos:
-        m = re.match(r"^([★☆]{5})?\s*(.*)$", a.get("titulo", ""))
-        titulo = m.group(2)
-        nota = estrelas(a["_estrelas"]) if a.get("_estrelas") else (m.group(1) or "")
-        novo = a.get("data") and dia_de(a["data"]) == ultimo_dia
-        quando = data_br(a["data"]) if a.get("data") else ""
-        cards.append(f"<div class='card{' novo' if novo else ''}'><div class='linha1'><span class='estrelas'>{nota}</span>"
-                     f"<span>{quando}</span>" + ("<span class='selo-novo'>NOVO</span>" if novo else "") + "</div>"
-                     f"<h3><a href='{esc(url_segura(a.get('link')))}'>{esc(titulo)}</a></h3>"
-                     f"<div class='motivos' style='white-space:normal'>{esc((a.get('descricao') or '')[:280])}</div></div>")
+    cards = [_card_artigo(a, bool(a.get("data") and dia_de(a["data"]) == ultimo_dia)) for a in artigos]
     return ("<section class='painel' id='p-artigos'><div class='lista'>" + "".join(cards) + "</div></section>")
 
 
@@ -497,10 +590,13 @@ def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="")
              f"<div class='stat novo'><b>{novos}</b><span>novos hoje</span></div>"
              f"<div class='stat urg'><b>{semana}</b><span>fecham em 7 dias</span></div>"
              f"<div class='stat'><b>{fortes}</b><span>com 4 ou 5 estrelas</span></div></div>")
-    paineis = "".join(_painel_itens(aba, por_aba[aba]) for aba in ("concursos", "farmacia", "editais", "posdocs"))
-    corpo = (cabecalho("", "concursos", contagem, atualizado) + "<main>" + stats + paineis
+    hoje_html = _painel_hoje(por_aba, artigos, eventos, contagem)
+    hoje_html = hoje_html.replace("</div>", "</div>" + stats, 1)       # numeros logo abaixo da data
+    paineis = hoje_html + "".join(_painel_itens(aba, por_aba[aba]) for aba in ("concursos", "farmacia", "editais", "posdocs"))
+    corpo = (cabecalho("", "hoje", contagem, atualizado) + "<main>" + paineis
              + _painel_artigos(artigos) + _painel_feeds(grupos, sufixo)
              + "<p class='legenda'>★★★★★ alta · ★★★★☆ boa · ★★★☆☆ média · ★★☆☆☆ baixa · ★☆☆☆☆ muito baixa. "
                "Itens com poucas estrelas não saem; saem só os de inscrição encerrada. "
-               "Em verde, os que apareceram na última atualização.</p></main>")
+               "Em verde, os que apareceram na última atualização; esmaecidos, os que você já abriu "
+               "(fica guardado neste navegador).</p></main>")
     (saida / "index.html").write_text(pagina("Meus feeds", corpo, JS_INDEX), encoding="utf-8")

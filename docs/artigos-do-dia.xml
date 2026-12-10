@@ -3,5 +3,140 @@
 <title>Artigos do dia</title>
 <link>http://feeds.aps.org/rss/recent/prl.xml</link>
 <description>Feed gerado de http://feeds.aps.org/rss/recent/prl.xml</description>
-<lastBuildDate>Thu, 10 Dec 2026 19:09:52 GMT</lastBuildDate>
+<lastBuildDate>Thu, 10 Dec 2026 19:15:29 GMT</lastBuildDate>
+<item>
+<title>1. [PR Applied] Asymmetric mode hybridization in Floquet cavity magnonics</title>
+<link>http://link.aps.org/doi/10.1103/d5tj-p9ms</link>
+<guid isPermaLink="false">bdadacd2b7b21505</guid>
+<pubDate>Thu, 10 Dec 2026 19:15:28 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;1º de 15 do dia&lt;/b&gt; · afinidade alta (65 pontos) · cavity magnonic, cavity magnon, magnon photon, magnon, magnonic, spin wave&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Amin Pishehvar, Jayakrishnan M. P. Nair, Zixin Yan, Yu Jiang, Benedetta Flebus, Xufeng Zhang&lt;/p&gt;
+&lt;p&gt;Controllable mode hybridization is a versatile means to engineer interactions between distinct degrees of freedom of spin waves, but previous demonstrations have been limited to symmetric cases. This study use phase-coherent, dual-tone Floquet driving to break the symmetry of magnon-photon hybridization, creating interference between multiple pathways with relative strengths controlled by the drive phase. This interference produces unequal Autler-Townes splittings for the two interacting modes, enabling continuously tunable asymmetric hybridization, and thus providing a programmable approach to engineering such interactions in driven and hybrid systems.&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;Physical Review Applied&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>2. [J. Appl. Phys.] Quantum theory of magnon splitting in altermagnetic MnF2: Exchange and dipolar contributions</title>
+<link>https://doi.org/10.1063/5.0356457</link>
+<guid isPermaLink="false">05befb6026f54b09</guid>
+<pubDate>Thu, 10 Dec 2026 19:15:27 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;2º de 15 do dia&lt;/b&gt; · afinidade alta (60 pontos) · MnF2, altermagnet, magnon, spin wave, antiferromagnet, antiferromagnet + magnon&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Roberto L. Rodríguez-Suárez, Sergio M. Rezende&lt;/p&gt;
+&lt;p&gt;For over half a century, MnF2 has been regarded as a prototypical antiferromagnet. Recently, however, the observation of chiral magnon splitting by inelastic neutron scattering (INS) has established it as an altermagnet. Here, we present an analytical quantum spin-wave theory for MnF2 that reproduces the magnon dispersion relations measured by inelastic neutron scattering (INS), including the magnon-band splittings observed along selected high-symmetry directions of the Brillouin zone. We show that these splittings are due to two distinct neighbor exchange interactions (J7a ≠ J7b), and an additional contribution from the long-range magnetic dipolar interaction, whose contribution dominates the magnon splitting in parts of the Brillouin zone. Unlike previous numerical treatments, our analytical approach yields explicit expressions that separate the exchange and dipolar contributions and are consistent with the available experimental data and previous numerical calculations.&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;Journal of Applied Physics&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>3. [APL] Physical reservoir computing via a unified spin–orbit torque device</title>
+<link>https://doi.org/10.1063/5.0352746</link>
+<guid isPermaLink="false">f0dd91442f23d005</guid>
+<pubDate>Thu, 10 Dec 2026 19:15:26 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;3º de 15 do dia&lt;/b&gt; · afinidade alta (30 pontos) · spin orbit torque, reservoir computing + magnet, reservoir computing + spin&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Jianjun Lu, Shunqi Xu, Min Song, Zhe Guo, Liu Yang, Jinsen Chen, Chenxi Zhou, Qianbing Zhu, Maokang Shen, Kaifeng Dong, Long You&lt;/p&gt;
+&lt;p&gt;Physical reservoir computing (RC) is a high-efficiency computing paradigm for processing the temporal information. However, the RC system requires volatile fading memory for the reservoir layer and nonvolatile weight storage for the readout layer, making it challenging to implement with a unified device structure. Here, we demonstrate an RC system fully realized by spin–orbit torque (SOT) devices. For the reservoir layer, a vertical magnetic field applied to a field-free SOT switching device induces magnetization relaxation based on a domain nucleation reversal mechanism, yielding exponential fading memory with excellent repeatability. For the readout layer, the nonvolatile gradual switching of the same SOT device mimics synaptic long-term plasticity, while its sigmoid-like current-dependent response serves as a neuron. A handwritten digit recognition task is performed using the all-SOT RC system, yielding a high recognition accuracy of 87.2%.&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;Applied Physics Letters&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>4. [PR Applied] Geometry-driven magnetization reversal and spin-wave dynamics in permalloy artificial anti–spin ice lattices</title>
+<link>http://link.aps.org/doi/10.1103/mkhw-ltd2</link>
+<guid isPermaLink="false">d6495ded2b88b86e</guid>
+<pubDate>Thu, 10 Dec 2026 19:15:25 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;4º de 15 do dia&lt;/b&gt; · afinidade alta (30 pontos) · geometry induced, magnon, magnonic, spin wave, geometr + magnon&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Szymon P. Oramus, Riccardo Fornari, Gianluca Gubbiotti, Adekunle O. Adeyeye&lt;/p&gt;
+&lt;p&gt;Antiartificial spin ice (AASI), realized through spin-ice-derived antidot lattices of stadium-shaped holes in continuous Permalloy (${\text{Ni}}_{81}{\text{Fe}}_{19}$) films, provides a powerful route for embedding geometry-induced magnetic anisotropy within a connected magnonic medium. Here, homoge…&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;Physical Review Applied&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>5. [PRB] Spin-resolved nodal line, spin-orbit-coupling-induced Weyl points, and associated intrinsic spin-Hall response in altermagnetic ${\mathrm{Mn}}_{2}({\mathrm{PO}}_{4})\mathrm{O}$</title>
+<link>http://link.aps.org/doi/10.1103/592n-zmb6</link>
+<guid isPermaLink="false">47dcef6d71919cb7</guid>
+<pubDate>Thu, 10 Dec 2026 19:15:24 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;5º de 15 do dia&lt;/b&gt; · afinidade alta (29 pontos) · altermagnet, spintronic, spin Hall&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Xiang-Feng Yang, Jun-Tao Ma, Kai-Yuan Zhang, Hua-Hua Fu&lt;/p&gt;
+&lt;p&gt;Altermagnets exhibit compensated collinear magnetic order with momentum-dependent spin splitting, attracting interest for spintronic applications. Here, using first-principles calculations and symmetry analysis, we identify ${\mathrm{Mn}}_{2}$(${\mathrm{PO}}_{4}$)O with spin group ${F}^{−1}{d}^{1}{d…&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;Physical Review B&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>6. [PR Research] Topological magnonic black-white hole crystal</title>
+<link>http://link.aps.org/doi/10.1103/61pk-p3vr</link>
+<guid isPermaLink="false">f0c695e9af1664ed</guid>
+<pubDate>Thu, 10 Dec 2026 19:15:23 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;6º de 15 do dia&lt;/b&gt; · afinidade alta (29 pontos) · magnon, magnonic, spin wave, antiferromagnet, spin current, antiferromagnet + magnon&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; David Galvez-Poblete, Rubén M. Otxoa, Alvaro S. Nunez, Sebastian Allende&lt;/p&gt;
+&lt;p&gt;The low-energy dynamics of antiferromagnetic spin waves map onto a massive Klein-Gordon scalar field, providing a solid-state platform for analog-horizon physics. We show that an inhomogeneous spin current generates an effective magnon flow capable of forming black- and white-hole horizons. Horizon-…&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;Physical Review Research&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>7. [PRX] Emergent Altermagnetism at Surfaces of Antiferromagnets: Full Symmetry Classification and Material Identification</title>
+<link>http://link.aps.org/doi/10.1103/6j6l-kb6x</link>
+<guid isPermaLink="false">ea41dbf96d06aae1</guid>
+<pubDate>Thu, 10 Dec 2026 19:15:22 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;7º de 15 do dia&lt;/b&gt; · afinidade alta (29 pontos) · altermagnet, antiferromagnet&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Colin Lange, Rodrigo Jaeschke-Ubiergo, Atasi Chakraborty, Xanthe H. Verbeek, Libor Šmejkal, Jairo Sinova, Alexander Mook&lt;/p&gt;
+&lt;p&gt;A theoretical surface spin-group framework demonstrates that surface symmetry breaking in conventional antiferromagnets naturally induces two-dimensional altermagnetism across more than 150 candidate materials.&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;Physical Review X&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>8. [PRL] Topologically Protected Surface Altermagnetism on Antiferromagnets</title>
+<link>http://link.aps.org/doi/10.1103/9vy6-cs4t</link>
+<guid isPermaLink="false">93de6a0608dcbf82</guid>
+<pubDate>Thu, 10 Dec 2026 19:15:21 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;8º de 15 do dia&lt;/b&gt; · afinidade alta (29 pontos) · altermagnet, antiferromagnet&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Valentin Leeb, Peru d’Ornellas, Fernando de Juan, Adolfo G. Grushin&lt;/p&gt;
+&lt;p&gt;Altermagnetism (AM) and its associated spin-transport phenomena are typically linked to spin-split electronic band structures in bulk materials. However, the crystal surface has a reduced symmetry with respect to the bulk, which can induce AM at the surface of conventional antiferromagnets (AFMs)—a …&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;Physical Review Letters&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>9. [PRL] Electrically Switchable Spintronics in a Multiferroic Altermagnet</title>
+<link>http://link.aps.org/doi/10.1103/plh8-5ss1</link>
+<guid isPermaLink="false">ec1bd60ca49341a2</guid>
+<pubDate>Thu, 10 Dec 2026 19:15:20 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;9º de 15 do dia&lt;/b&gt; · afinidade alta (29 pontos) · altermagnet, spintronic&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Martin Latorre, Sebastian Allende, Alvaro S. Nunez&lt;/p&gt;
+&lt;p&gt;We introduce a minimal model of a two-dimensional lattice that, upon spontaneous symmetry breaking, simultaneously develops altermagnetic order, a finite electric polarization, and a spin-polarized transport response, all of which are controlled by an external electric field. By coupling a dimerized…&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;Physical Review Letters&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>10. [arXiv mtrl-sci] Microscopic Origin of Avoided Crossings and Tunable Spin Hall Response in Bilayer Altermagnet Ni2I4</title>
+<link>https://arxiv.org/abs/2612.14883</link>
+<guid isPermaLink="false">596d0c15432dc7db</guid>
+<pubDate>Thu, 10 Dec 2026 19:15:19 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;10º de 15 do dia&lt;/b&gt; · afinidade alta (28 pontos) · altermagnet, antiferromagnet, spin Hall&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Ajit Singh Jhala, Poorva Singh&lt;/p&gt;
+&lt;p&gt;We investigate bilayer Ni2I4 as a compensated A-type altermagnet using first-principles calculations, spin-group symmetry analysis, and a symmetry-constrained multiorbital Slater-Koster model. First-principles total-energy calculations reveal that the A-type antiferromagnetic (AFM) configuration is energetically favored among the magnetic configurations considered. In the absence of spin-orbit coupling (SOC), the antiunitary spin-group operation TC2(110) enforces degeneracy along the Gamma-M diagonals of the Brillouin zone while allowing nonrelativistic spin splitting along Gamma-X and Gamma-Y. Along these spin-split directions, orbital-resolved first-principles calculations reveal avoided crossings involving hybridized Ni 3d_xy, 3d_xz, and 3d_yz states and I 5p_x and 5p_y states. A Slater-Koster model fitted to the Gamma-X dispersion reproduces the avoided crossings, while the corresponding Gamma-Y bands follow from symmetry without independent refitting. The avoided crossings originate from interlayer hybridization. Staggered exchange modifies the orbital character of the electronic states, producing different effective couplings and unequal gaps in the two spin channels. We verify the interlayer origin of the gaps by varying the interlayer hopping strength in the tight-binding model and the layer separation in first-principles calculations. Compression enhances the spin-resolved gaps, while increasing the layer separation suppresses them. With SOC, the relativistic magnetic symmetry forbids a net linear anomalous Hall response while allowing a finite spin Hall response. Wannier-based calculations show that the spin Hall conductivity sigma_xy is strongly enhanced upon lowering the Fermi level.&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;arXiv cond-mat.mtrl-sci (preprint, sem revisão por pares)&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>11. [J. Appl. Phys.] Strong anharmonicity in the phonon thermal transport of altermagnetic Mn X 2 ( X = S, Se) monolayers</title>
+<link>https://doi.org/10.1063/5.0357694</link>
+<guid isPermaLink="false">746130e50d450439</guid>
+<pubDate>Thu, 10 Dec 2026 19:15:18 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;11º de 15 do dia&lt;/b&gt; · afinidade alta (26 pontos) · altermagnet, antiferromagnet, spin caloritronic&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Jun-Kang Jiang, Shu-Hao Cao, Zhi-Guo Li, Chun Zhang, Xiang-Rong Chen&lt;/p&gt;
+&lt;p&gt;Altermagnetic (AM) two-dimensional materials provide a promising platform for exploring the interplay between unconventional magnetism and heat transport, yet their anharmonic phonon dynamics remain largely unexplored. Here, we systematically investigate the lattice thermal transport of AM MnX2 (X = S, Se) monolayers with pentagonal structures using first-principles calculations and phonon Boltzmann transport theory considering both three-phonon (3ph) and four-phonon (4ph) scattering. We establish that both systems favor the antiferromagnetic (AFM) ground state and exhibit AM band splitting, and the harmonic phonon dispersions are only weakly affected by the ferromagnetic (FM) magnetic ordering. Bonding analysis further reveals that the chalcogen–chalcogen dimer interactions play a crucial role in the distinct lattice dynamics of MnS2 and MnSe2. We then find that both systems exhibit low lattice thermal conductivities κL, which are substantially reduced by 66.2% and 87.7% upon inclusion of 4ph scattering at 300 K. The pronounced anharmonicity is evidenced by large negative Grüneisen parameters up to −50 of the acoustic modes and strong low-frequency phonon scattering by 4ph processes. Analysis of mean free path (MFP) and channel-resolved 3ph scattering rates attribute the lower κL of MnSe2 to its lower phonon group velocities and stronger acoustic–optical scattering. These results establish higher-order anharmonicity as an important factor in the thermal transport of pentagonal altermagnets and highlight their potential for thermal management and spin-caloritronic applications.&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;Journal of Applied Physics&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>12. [JPCM] Altermagnetic exchange tuning of the finite-width helical-edge crossover in Floquet-engineered quantum-spin-Hall ribbons</title>
+<link>https://doi.org/10.1088/1361-648x/aec34c</link>
+<guid isPermaLink="false">eebfe2a98b695141</guid>
+<pubDate>Thu, 10 Dec 2026 19:15:17 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;12º de 15 do dia&lt;/b&gt; · afinidade alta (26 pontos) · altermagnet, spin Hall&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Gang Liu, Zhouyu Tong&lt;/p&gt;
+&lt;p&gt;We study edge transport in a circularly driven BHZ ribbon, an InAs/GaSb-type quantum spin Hall system, with an added d -wave altermagnetic exchange. Already without exchange, the finite ribbon width drives a crossover from two counterpropagating edge channels ( G = 2 e 2 / h , P = 0 ) to a single fully spin-polarized channel ( G = e 2 / h , P = + 1 ). Scanning the entire insulating window in the ( J , L y ) plane of exchange strength J and ribbon width L y , we find that the exchange displaces this finite-width crossover across a single, highly linear boundary, L y ∗ ( J ) = 44.94 + 0.0916 J nm, selecting which spin block conducts. We label the two sides CP2 (counterpropagating pair) and SC1 (single-channel spin-polarized); these are finite-width transport fingerprints, not bulk phases, since the bulk Chern numbers, C ↑ = + 1 and C ↓ = − 1 , are unchanged everywhere in the insulating window. The tuning mechanism is a direct exchange displacement of the fragile spin-down edge-band apex, with a block-selective hybridization renormalization playing a secondary, self-limiting role. The boundary and the spin-polarized channel survive representative spin-mixing (Rashba) perturbations: the quantized conductance and the unit spin polarization are numerically unchanged up to α R = 40 meV nm, above realistic InAs/GaSb scales. These results identify a model-level route to optically and magnetically tunable spin-polarized edge currents in driven topological ribbons.&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;Journal of Physics: Condensed Matter&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>13. [PR Materials] Realistic tight-binding model for ${\mathrm{V}}_{2}{\mathrm{Se}}_{2}\mathrm{O}$-family altermagnets</title>
+<link>http://link.aps.org/doi/10.1103/8czs-74vv</link>
+<guid isPermaLink="false">ff05f2876f1dff55</guid>
+<pubDate>Thu, 10 Dec 2026 19:15:16 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;13º de 15 do dia&lt;/b&gt; · afinidade alta (26 pontos) · altermagnet, spintronic, spin current&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Xingkai Cheng, Yifan Gao, Junjie Peng, Chunyu Wan, Junwei Liu&lt;/p&gt;
+&lt;p&gt;The V₂Se₂O family represents the only experimentally verified family of van der Waals altermagnets to date, offering a unique platform for low-dimensional spintronics. The authors develop a symmetry-constrained tight-binding model for six representative members, fitted to first-principles calculations. The model can capture well the low-energy bands and crystal-symmetry-paired spin–momentum locking (CSML) with and without spin–orbit coupling, enabling simulations of diverse CSML-related phenomena, including noncollinear spin currents, electric-field-controlled layer polarization, and the piezo-Hall effect. By connecting realistic materials with a compact, extensible model, this framework opens new directions for exploring coupled spin, valley, and layer physics and lays the groundwork for future advances in low-dimensional altermagnetism and spintronics.&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;Physical Review Materials&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>14. [PRB] Roughness-robust surface altermagnetism in $\mathcal{PT}$ antiferromagnets</title>
+<link>http://link.aps.org/doi/10.1103/smwc-qymx</link>
+<guid isPermaLink="false">f0d7b65ea32b1630</guid>
+<pubDate>Thu, 10 Dec 2026 19:15:15 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;14º de 15 do dia&lt;/b&gt; · afinidade alta (26 pontos) · altermagnet, antiferromagnet&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; K. D. Belashchenko&lt;/p&gt;
+&lt;p&gt;Real surfaces are rough, and most probes average over many atomic terraces. Here, the author shows which surfaces of antiferromagnets exhibit altermagnetic spin splitting after this averaging. A complete symmetry classification singles out 𝒫𝒯-symmetric antiferromagnets and reveals that roughness can either erase the splitting found on flat terraces or produce an altermagnetic pattern at surfaces whose flat terminations are uncompensated.&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;Physical Review B&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>15. [J. Phys. D] Length dependence of spin-wave scattering and precession enhancement in magnonic Fabry–Pérot nanoresonators</title>
+<link>https://doi.org/10.1088/1361-6463/aec77a</link>
+<guid isPermaLink="false">86bae4540c838537</guid>
+<pubDate>Thu, 10 Dec 2026 19:15:14 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;15º de 15 do dia&lt;/b&gt; · afinidade alta (24 pontos) · magnon, magnonic, spin wave, YIG, yttrium iron garnet&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Anton Lutsenko, Sebastiaan van Dijken&lt;/p&gt;
+&lt;p&gt;Magnonic neural networks require compact resonant nodes that scatter spin waves efficiently, concentrate spin-wave energy and can be reconfigured. Hybrid magnonic Fabry–Pérot resonators, formed by a ferromagnetic-metal stripe dipolar-coupled to a yttrium iron garnet (YIG) film, provide low-loss and programmable control of spin-wave transmission, but have so far been studied only for stripes that are long compared with the spin-wave wavelength. Here we use micromagnetic simulations to determine how the response of a 200 nm-wide CoFeB stripe on a 55 nm-thick YIG film evolves as the stripe length is reduced from infinity to 640 nm. An infinitely long stripe acts as a one-dimensional cavity that opens a transmission gap at the first-order resonance (1.70 GHz and 1.47 GHz for the parallel and antiparallel magnetic configuration) and enhances the out-of-plane precession amplitude in the YIG film by factors of about 5 and 12, respectively, without distorting the transmitted wavefront. For lengths of a few micrometers, backward-volume spin waves emitted from the stripe ends modulate the precession along the stripe and fragment the reflected and transmitted wavefronts. Below about 1.2 μ m, the resonator scatters incident spin waves over the entire isofrequency contour of the film, with caustic beams that are most pronounced in the antiparallel configuration. In this regime the parallel configuration supports several weakly enhanced quantized modes, whereas the antiparallel configuration supports a single mode with an out-of-plane enhancement of about 15. The width, thickness and shape of the stripe tune this mode by 50–100 MHz, and its strong enhancement lowers the onset of nonlinear frequency shift and fold-over to incident amplitudes of a few percent of the saturation magnetization. Sub-micrometer magnonic resonators are therefore promising reconfigurable nonlinear nodes for inverse-designed magnonic networks.&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;Journal of Physics D: Applied Physics&lt;/i&gt;&lt;/p&gt;</description>
+</item>
 </channel></rss>

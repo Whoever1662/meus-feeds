@@ -32,8 +32,8 @@ MAX_PDF_BYTES = 25 * 1024 * 1024
 MAX_PDF_PAGINAS = 120
 MAX_PDFS = 10               # le todos os PDFs da pagina do item (edital primeiro), ate 10
 REGRA_VERSAO = 3            # mude para checar de novo todos os itens
-EM_PARALELO = 6
-REFAZER_POR_VEZ = 40        # resumos antigos refeitos por feed em cada execucao             # itens resumidos ao mesmo tempo (downloads em paralelo)
+EM_PARALELO = 8
+REFAZER_POR_VEZ = 100       # resumos antigos refeitos por feed em cada execucao             # itens resumidos ao mesmo tempo (downloads em paralelo)
 CABECALHOS = {
     "User-Agent": ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
                    "(KHTML, like Gecko) Chrome/124.0 Safari/537.36"),
@@ -188,9 +188,23 @@ def frase_completa(frase):
 
 # ------------------------------------------------------------- leitura
 
+# Enfeites de portal (gov.br e outros): botoes de compartilhar e datas de publicacao.
+_ENFEITES_RE = re.compile(
+    r"Compartilhe(?: por (?:Facebook|Twitter|X|LinkedIn|WhatsApp|Telegram|e-?mail))?\s*:?"
+    r"|link para Copiar para [aá]rea de transfer[eê]ncia|Copiar para [aá]rea de transfer[eê]ncia"
+    r"|(?:Publicado|Atualizado) em \d{1,2}/\d{1,2}/\d{4}(?:\s*\d{1,2}h\d{2})?", re.I)
+
+
+def sem_enfeites(texto):
+    return re.sub(r"\s{2,}", " ", _ENFEITES_RE.sub(" ", texto or "")).strip()
+
+
 def _corpo_pagina(sopa):
     for lixo in sopa(["script", "style", "noscript", "nav", "header", "footer", "aside",
                       "form", "button", "svg"]):
+        lixo.decompose()
+    for lixo in sopa.select("#social-links, .social-links, .documentByLine, .share, .compartilhar, "
+                            "[class*='sharing'], [class*='social-share']"):
         lixo.decompose()
     return (sopa.select_one(".texto-dou") or sopa.select_one(".post-body")
             or sopa.select_one("#content-core") or sopa.select_one("article")
@@ -199,7 +213,7 @@ def _corpo_pagina(sopa):
 
 def texto_da_pagina(html_pagina):
     corpo = _corpo_pagina(BeautifulSoup(html_pagina, "html.parser"))
-    linhas = [limpar(l) for l in corpo.get_text("\n").split("\n")]
+    linhas = [sem_enfeites(limpar(l)) for l in corpo.get_text("\n").split("\n")]
     return "\n".join(l for l in linhas if l)
 
 
@@ -276,10 +290,23 @@ _TRAVA = __import__("threading").Lock()
 _ULTIMO = {}
 
 
-def _pausa_por_site(url, intervalo=0.7):
-    """Mesmo com downloads em paralelo, no maximo ~1,5 pedido por segundo ao mesmo site."""
+_SITES_LENTOS = {"blogspot.com": 3.0}   # o Google bloqueia (429) quem pede rapido demais
+_BLOQUEADOS = set()                      # sites que pediram para esperar nesta rodada
+
+
+def _host(url):
     from urllib.parse import urlsplit
-    host = urlsplit(url).netloc.lower()
+    return urlsplit(url).netloc.lower()
+
+
+def _pausa_por_site(url, intervalo=0.7):
+    """Mesmo com downloads em paralelo, no maximo ~1,5 pedido por segundo ao mesmo
+    site (blogspot: 1 a cada 3 s). Site que ja respondeu 429 nesta rodada nao e
+    mais procurado: os itens dele ficam para a proxima."""
+    host = _host(url)
+    if host in _BLOQUEADOS:
+        raise RuntimeError(f"{host} pediu para esperar (429); fica para a próxima rodada")
+    intervalo = next((v for k, v in _SITES_LENTOS.items() if host.endswith(k)), intervalo)
     with _TRAVA:
         agora = time.time()
         vez = max(agora, _ULTIMO.get(host, 0) + intervalo)
@@ -296,6 +323,8 @@ def reunir(link, max_pdfs=None):
         return _FONTES[link]
     _pausa_por_site(link)
     resp = requests.get(link, headers=CABECALHOS, timeout=40)
+    if resp.status_code == 429 or "google.com/sorry" in (getattr(resp, "url", "") or ""):
+        _BLOQUEADOS.add(_host(link))
     resp.raise_for_status()
     tipo = (getattr(resp, "headers", None) or {}).get("Content-Type", "").lower()
     caminho = link.lower().split("?")[0]
@@ -824,7 +853,9 @@ def enriquecer(itens, cfg, estado, novos=frozenset(), primeira_vez=False):
         if reg is not None:
             # resumo de versao antiga, ou item que ficou sem resumo na primeira
             # geracao do feed: refaz aos poucos, ate REFAZER_POR_VEZ por feed por execucao
-            velho = (reg.get("html") or reg.get("sem_resumo")) and reg.get("versao", 0) < VERSAO
+            velho = ((reg.get("html") or reg.get("sem_resumo")) and reg.get("versao", 0) < VERSAO) or (
+                # falha passageira (site fora, 429): tenta de novo depois de 12 h
+                reg.get("erro") and not reg.get("html") and reg.get("quando", 0) < time.time() - 12 * 3600)
             if not (velho and not primeira_vez and refazer < REFAZER_POR_VEZ):
                 continue
             refazer += 1
@@ -1106,6 +1137,9 @@ def encerrado(registro, agora=None):
     depois do ultimo dia. Data unica (pode ser so o inicio): so depois de 45 dias.
     Datas absurdas (mais de 2 anos no futuro ou 5 no passado) sao ignoradas."""
     agora = agora or time.time()
+    # pagina da vaga fora do ar (404/410): a vaga foi encerrada ou removida
+    if (registro or {}).get("fora_do_ar") or "Link fora do ar" in ((registro or {}).get("html") or ""):
+        return True
     fim = prazo(registro)
     if fim:
         quando, periodo = fim
@@ -1129,7 +1163,8 @@ def resumir_link(item):
         if codigo in (404, 410):
             aviso = ("<p><i>Link fora do ar (erro {}): a vaga ou o edital pode ter sido "
                      "encerrado ou removido.</i></p>").format(codigo)
-        return {"html": aviso, "quando": time.time(), "versao": VERSAO, "erro": str(exc)[:200]}
+        return {"html": aviso, "quando": time.time(), "versao": VERSAO, "erro": str(exc)[:200],
+                "fora_do_ar": codigo in (404, 410)}
     campos = extrair(fonte, titulo, item.get("descricao", ""))
     if fonte["pdfs_citados"] and not fonte.get("pdfs_lidos") and not pagina_basta(campos, fonte, titulo):
         ler_pdfs(fonte)          # a pagina nao tinha o essencial: agora le os PDFs

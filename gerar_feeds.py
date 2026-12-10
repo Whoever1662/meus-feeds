@@ -33,7 +33,8 @@ SAIDA = RAIZ / "docs"
 ARQ_ESTADO = SAIDA / "estado.json"
 MAX_ITENS = 60
 MAX_NO_FEED = 100        # itens no arquivo de cada feed; os mais antigos sao apagados
-FALHAS_PARA_ALERTA = 6   # execucoes seguidas sem dados antes de avisar
+HORAS_SEM_RELER = 6       # rodada manual nao rele feed lido ha menos disso (a agendada sempre le)
+FALHAS_PARA_ALERTA = 2   # execucoes (dias) seguidas sem dados antes de avisar
 ARQ_ALERTA = RAIZ / "alerta.txt"   # fora de docs/: so serve para o workflow avisar
 CABECALHOS = {
     "User-Agent": (
@@ -211,7 +212,9 @@ def extrair_itens(html, cfg):
             el_desc = bloco.select_one(cfg["descricao"])
             descricao = limpar(el_desc.get_text(" ")) if el_desc else ""
         elif cfg.get("contexto") == "auto" and contexto != titulo:
-            descricao = contexto
+            descricao = resumir.sem_enfeites(contexto)
+            if sem_acento(descricao).startswith(sem_acento(titulo)):
+                descricao = descricao[len(titulo):].strip(" -–:|")   # nao repete o titulo
         else:
             descricao = ""
 
@@ -752,17 +755,59 @@ def esperar_vez(url):
 _RESPOSTAS = {}   # paginas de listagem ja baixadas nesta execucao (feeds que dividem fontes)
 
 
+_ERROS_DOWNLOAD = {}   # falha de rede ja vista nesta execucao (nao tenta de novo)
+SITES_AO_MESMO_TEMPO = 10
+
+
 def baixar_uma_vez(url):
     """Baixa a listagem uma vez por execucao: os dois feeds de artigos e o de
     pos-doc usam as mesmas paginas de outros feeds."""
+    if url in _ERROS_DOWNLOAD:
+        raise _ERROS_DOWNLOAD[url]
     if url in _RESPOSTAS:
         resp = _RESPOSTAS[url]
     else:
         esperar_vez(url)
-        resp = baixar_listagem(url)
+        try:
+            resp = baixar_listagem(url)
+        except Exception as exc:
+            _ERROS_DOWNLOAD[url] = exc
+            raise
         _RESPOSTAS[url] = resp
     resp.raise_for_status()
     return resp
+
+
+def baixar_tudo_antes(feeds):
+    """Baixa de uma vez as paginas de listagem de TODOS os feeds desta rodada,
+    SITES_AO_MESMO_TEMPO por vez (o mesmo site continua com intervalo entre
+    pedidos). Depois, cada feed so le o que ja esta na memoria."""
+    from concurrent.futures import ThreadPoolExecutor
+    enderecos = []
+    for cfg in feeds:
+        for e in como_lista(cfg.get("urls")) or [cfg.get("url")]:
+            url = e["url"] if isinstance(e, dict) else e
+            if url and url not in enderecos:
+                enderecos.append(url)
+    # o mesmo site espera entre um pedido e outro: intercala os sites para os
+    # 10 processos nao ficarem parados na fila de um site so
+    from urllib.parse import urlsplit
+    por_site = {}
+    for url in enderecos:
+        por_site.setdefault(urlsplit(url).netloc, []).append(url)
+    ordem = [u for grupo in zip(*[l + [None] * (max(map(len, por_site.values())) - len(l))
+                                  for l in por_site.values()]) for u in grupo if u]
+    inicio = time.time()
+
+    def tentar(url):
+        try:
+            baixar_uma_vez(url)
+        except Exception:
+            pass                    # o erro aparece depois, no feed dono da pagina
+    with ThreadPoolExecutor(max_workers=SITES_AO_MESMO_TEMPO) as pool:
+        list(pool.map(tentar, ordem))
+    print(f"[DOWNLOAD] {len(ordem)} páginas de {len(por_site)} sites em {time.time() - inicio:.0f} s "
+          f"({SITES_AO_MESMO_TEMPO} ao mesmo tempo)")
 
 
 def chave_edital(it):
@@ -976,6 +1021,41 @@ def _aba_do_item(cfg, it):
     return aba, etiqueta
 
 
+def assinatura_cfg(cfg):
+    return hashlib.sha1(json.dumps(cfg, sort_keys=True, ensure_ascii=False, default=str).encode()).hexdigest()[:10]
+
+
+def pode_pular(cfg, slug, estado):
+    """Rodada manual (botao "Run workflow") nao rele um feed lido ha menos de
+    HORAS_SEM_RELER horas, a menos que a configuracao dele no feeds.yml tenha
+    mudado ou que se marque "Reler todas as paginas". A rodada agendada sempre le."""
+    if os.environ.get("GITHUB_EVENT_NAME") != "workflow_dispatch":
+        return None
+    if os.environ.get("FORCAR", "").lower() == "true":
+        return None
+    ultima = estado.get("_ultima_leitura", {}).get(slug) or {}
+    idade = time.time() - ultima.get("quando", 0)
+    if (idade < HORAS_SEM_RELER * 3600 and ultima.get("cfg") == assinatura_cfg(cfg)
+            and (SAIDA / f"{slug}.xml").exists()):
+        return idade
+    return None
+
+
+def reaproveitar(cfg, slug, estado):
+    """Feed pulado: usa os itens do .xml anterior (as estrelas sao refeitas,
+    para valer qualquer mudanca nos criterios do ranking)."""
+    itens = ler_feed_gerado(slug)
+    for it in itens:
+        it["titulo"] = re.sub(r"^[★☆]{5}\s+", "", it["titulo"])
+        it["descricao_html"] = re.sub(r"^<p><b>[^<]+</b> \(-?\d+ pontos\).*?</p>", "",
+                                      it["descricao_html"], flags=re.S)
+    if cfg.get("ranking") and itens and not cfg.get("oculto"):
+        pontuar_itens(itens, cfg["ranking"], cfg.get("ranking_nome", "Afinidade"))
+        guardar_para_site(cfg, itens, estado)
+        (SAIDA / f"{slug}.xml").write_text(xml_seguro(montar_rss(cfg, itens, estado.setdefault(slug, {}))),
+                                           encoding="utf-8")
+
+
 def guardar_para_site(cfg, itens, estado):
     """Separa os itens pontuados para as abas do site (sem os encerrados)."""
     cache = estado.get("_resumos", {})
@@ -983,8 +1063,11 @@ def guardar_para_site(cfg, itens, estado):
         reg = cache.get(it["link"])
         if resumir.encerrado(reg) or "_pontos" not in it:
             continue
-        aba, etiqueta = _aba_do_item(cfg, it)
         fim = resumir.prazo(reg)
+        hoje_br = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3))).date()
+        if fim and datetime.datetime.fromtimestamp(fim[0], datetime.timezone(datetime.timedelta(hours=-3))).date() < hoje_br:
+            continue                 # no site, prazo vencido sai na hora (o feed da 1 dia de folga)
+        aba, etiqueta = _aba_do_item(cfg, it)
         SITE["entradas"].append({
             "aba": aba, "etiqueta": etiqueta, "feed": cfg["nome"], "guid": it["guid"],
             "titulo": re.sub(r"^\[[^\]]{1,25}\]\s*", "", it.get("_titulo_base") or it["titulo"]),
@@ -1080,7 +1163,7 @@ FAIXAS_ARTIGOS = [(30, 5, "alta"), (20, 4, "boa"), (12, 3, "média"),
 
 def artigos_do_dia(cfg, itens, estado):
     """Junta os artigos encontrados em todas as execucoes e, so na ultima
-    execucao do dia (a partir das 22h de Brasilia), publica os N de maior
+    execucao da noite (0h de Brasilia), publica os N de maior
     afinidade. Nas outras execucoes o feed fica como esta.
 
     Quem nao entra no dia continua na fila e concorre de novo nos dias
@@ -1107,11 +1190,11 @@ def artigos_do_dia(cfg, itens, estado):
         for link, _ in ordem[800:]:
             dados["vistos"][link] = agora
         dados["fila"] = dict(ordem[:800])
-    # A execucao das 22h47 pode atrasar e cair depois da meia-noite: das 22h as 3h
-    # conta como o fim do mesmo dia.
-    ref = agora_br - datetime.timedelta(hours=3)
+    # A execucao da 0h pode atrasar (o GitHub as vezes demora): das 22h as 6h
+    # conta como a noite do mesmo dia.
+    ref = agora_br - datetime.timedelta(hours=6)
     hoje = ref.date().isoformat()
-    noite = agora_br.hour >= 22 or agora_br.hour < 3
+    noite = agora_br.hour >= 22 or agora_br.hour < 6
     # se a execucao da noite nao acontecer, a primeira depois de 30 h publica
     hora_de_publicar = dados["ultimo_dia"] != hoje and (
         noite or (dados["ultima_vez"] and agora - dados["ultima_vez"] > 30 * 3600)
@@ -1139,13 +1222,13 @@ def artigos_do_dia(cfg, itens, estado):
             del dados["fila"][link]
         dados["publicados"] = (lote + dados["publicados"])[:100]
         # a primeira publicacao fora do horario nao conta como "a do dia": a das
-        # 22h47 de hoje ainda sai, com o que chegar ate la
+        # 0h ainda sai, com o que chegar ate la
         dados["ultimo_dia"] = hoje if noite or dados["ultima_vez"] else None
         dados["ultima_vez"] = agora
         print(f"[ARTIGOS] {cfg['nome']}: publicados os {len(lote)} de maior afinidade do dia")
     else:
         print(f"[ARTIGOS] {cfg['nome']}: {len(dados['fila'])} artigos na fila; "
-              f"a seleção do dia sai na execução das 22h47")
+              f"a seleção do dia sai na execução da 0h")
     limite = agora - 120 * 86400
     dados["vistos"] = {k: v for k, v in dados["vistos"].items() if v > limite}
     return [dict(p) for p in dados["publicados"]]
@@ -1299,10 +1382,23 @@ def main():
     avisos = estado.setdefault("_avisos", [])
     novos_alertas = []
 
+    baixar_tudo_antes([cfg for cfg in config["feeds"]
+                       if not cfg.get("juntar") and cfg.get("tipo") != "dou"
+                       and pode_pular(cfg, cfg.get("arquivo") or slugify(cfg["nome"]), estado) is None])
     for cfg in config["feeds"]:
         slug = cfg.get("arquivo") or slugify(cfg["nome"])
         if cfg.get("juntar"):
             continue                    # montado depois, com os feeds que ele junta
+        idade = pode_pular(cfg, slug, estado)
+        if idade is not None:
+            print(f"[PULADO] {cfg['nome']}: lido há {idade / 3600:.1f} h; usando a leitura anterior "
+                  f"(marque \"Reler todas as páginas\" para forçar)")
+            try:
+                reaproveitar(cfg, slug, estado)
+            except Exception as exc:
+                print(f"[PULADO] {cfg['nome']}: não consegui reaproveitar ({exc})")
+            gerados.append((cfg["nome"], slug, endereco_principal(cfg), cfg.get("grupo", "Outros")))
+            continue
         try:
             if cfg.get("tipo") == "dou":
                 itens, problema = processar_dou(cfg, estado)
@@ -1334,6 +1430,7 @@ def main():
             (SAIDA / f"{slug}.xml").write_text(xml_seguro(montar_rss(cfg, itens, estado_feed)), encoding="utf-8")
             gerados.append((cfg["nome"], slug, endereco_principal(cfg), cfg.get("grupo", "Outros")))
             print(f"[OK] {cfg['nome']}: {len(itens)} itens -> docs/{slug}.xml")
+            estado.setdefault("_ultima_leitura", {})[slug] = {"quando": time.time(), "cfg": assinatura_cfg(cfg)}
             continue
         if cfg.get("verificar_conteudo") and itens:
             try:
@@ -1353,6 +1450,18 @@ def main():
             try:
                 # Itens que este feed ainda nao tinha vem primeiro na fila do resumo.
                 resumir.enriquecer(itens, cfg, estado, novos, primeira_vez)
+                if cfg.get("instituicao_nao_contem"):
+                    proibidos = [sem_acento(t) for t in cfg["instituicao_nao_contem"]]
+                    cache = estado.get("_resumos", {})
+
+                    def municipal(it):
+                        inst = dict(resumir.campos_do_registro(cache.get(it["link"]))).get("Instituição") or ""
+                        texto = sem_acento(f"{inst} {it['titulo']}")
+                        return any(t in texto for t in proibidos)
+                    antes = len(itens)
+                    itens = [it for it in itens if not municipal(it)]
+                    if antes != len(itens):
+                        print(f"[ORGAO] {cfg['nome']}: {antes - len(itens)} itens de órgão municipal saíram do feed")
                 if cfg.get("descartar_encerrados"):
                     antes = len(itens)
                     cache = estado.get("_resumos", {})
@@ -1379,6 +1488,7 @@ def main():
         estado["_guids"][slug] = {k: v for k, v in mapa.items() if v in estado[slug]}
         gerados.append((cfg["nome"], slug, endereco_principal(cfg), cfg.get("grupo", "Outros")))
         print(f"[OK] {cfg['nome']}: {len(itens)} itens -> docs/{slug}.xml")
+        estado.setdefault("_ultima_leitura", {})[slug] = {"quando": time.time(), "cfg": assinatura_cfg(cfg)}
         resumir._FONTES.clear()
 
     for cfg in config["feeds"]:
@@ -1426,8 +1536,19 @@ def main():
         m = re.search(r"\((-?\d+) pontos\)", a.get("descricao_html") or "")
         n = next(n for limite, n, _ in FAIXAS_ARTIGOS if int(m.group(1)) >= limite) if m else 0
         artigos.append(dict(a, _estrelas=n))
+    # itens que apareceram no site pela primeira vez nesta atualizacao ficam em destaque
+    visto = estado.get("_visto_site")
+    primeira = visto is None
+    visto = estado.setdefault("_visto_site", {})
+    agora_ts = time.time()
+    for e in SITE["entradas"]:
+        quando = visto.setdefault(e["guid"], 0 if primeira else agora_ts)
+        e["visto"], e["novo"] = quando, bool(quando) and agora_ts - quando < 20 * 3600
+    atuais = {e["guid"] for e in SITE["entradas"]}
+    estado["_visto_site"] = {k: v for k, v in visto.items() if k in atuais or agora_ts - v < 60 * 86400}
+    ARQ_ESTADO.write_text(json.dumps(estado, indent=1, sort_keys=True))
     paginas.escrever_site(SAIDA, SITE["entradas"], artigos, agrupar(gerados),
-                          VERSAO_ENDERECO["sufixo"], agora_br.strftime("%d/%m/%Y às %Hh%M"))
+                          VERSAO_ENDERECO["sufixo"], agora_br.strftime("%d/%m/%Y às %Hh%M"), SITE["base"])
     # Falha o job so se TODAS as paginas falharem (assim o GitHub avisa por e-mail).
     if gerados == [] and erros:
         sys.exit(1)

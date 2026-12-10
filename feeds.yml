@@ -43,7 +43,7 @@
 #
 # A ordem aqui e a ordem da pagina Meus feeds e do OPML.
 #
-# Avisos: se um feed passar 6 execucoes seguidas sem conseguir ler a pagina
+# Avisos: se um feed passar 2 dias seguidos sem conseguir ler a pagina
 # (erro ou site com layout novo), aparece um item no feed "Avisos do sistema".
 # Quando ele volta ao normal, sai outro aviso.
 
@@ -288,7 +288,7 @@ feeds:
         titulo_atributo: "title"
         contexto: auto
         contem: []
-        nao_contem: ["prefeitura", "consórcio", "municipa", "vereadores", "semed"]
+        nao_contem: ["prefeitura", "consórcio", "municipa", "municipio", "vereadores", "semed"]
         excluir_se_apenas:
           - {termo: "educação física", salvo_se_tiver: ["física", "físico"]}
           - {termo: "ed. física", salvo_se_tiver: ["física", "físico"]}
@@ -301,7 +301,7 @@ feeds:
         rotulo: "Notícias"
         rss: true
         contem: []
-        nao_contem: ["prefeitura", "municipa", "consórcio", "vereadores", "semed", "educação física"]
+        nao_contem: ["prefeitura", "municipa", "municipio", "consórcio", "vereadores", "semed", "educação física"]
         ano_atual_ou_seguinte: false
         checar: false
     # regras das páginas oficiais (as do DOU por estado estão no bloco acima)
@@ -320,6 +320,9 @@ feeds:
       mostrar_trecho: true
     resumir: true
     oculto: true          # só alimenta "Oportunidades em Física"
+    # depois de ler o edital: sai se a instituição for municipal (fundação ou hospital
+    # municipal, "Município de...", que o título nem sempre mostra)
+    excluir_se_instituicao: ["municip", "prefeitura", "vereadores", "intermunicipal"]
     arquivo: "concursos-fisica"
 
   # ==================== Oportunidades em Física (feed juntado) ====================
@@ -381,7 +384,7 @@ feeds:
     nao_contem: ["libras", "especialização", "graduação ead", "pós-graduação ead", "estágio", "estagio",
                  "jovem aprendiz", "carteirinha", "carteira nacional", "abaixo-assinado", "proficiência",
                  "idiomas", "toefl", "técnico-administrativ", "técnicos-administrativ", "tutor",
-                 "prefeitura", "consórcio", "municipa", "vereadores", "semed"]
+                 "prefeitura", "consórcio", "municipa", "municipio", "vereadores", "semed"]
     nao_contem_palavras: ["curso", "cursos", "minicurso"]     # palavra inteira: "concurso" continua
     # seleção de aluno de mestrado/doutorado sai; "Professor ... (exige doutorado)" fica
     excluir_se_apenas:
@@ -390,6 +393,7 @@ feeds:
     manter_se_tiver: ["pós-doutorado", "pós doutorado", "pós-doutoral", "pos-doutoral",
                       "pós-doc", "pesquisadores", "doutores"]
     descartar_encerrados: true
+    instituicao_nao_contem: ["prefeitura", "municipa", "municipio", "câmara municipal", "consórcio"]
     resumir: true
     aba: concursos
     etiqueta: "Docentes"
@@ -404,6 +408,9 @@ feeds:
               *c_pe, *c_ne, *c_doutorado, *c_posdoc,
               {motivo: "trabalho extra pago (Inep, MEC)", pontos: 2,
                termos: [avaliador, elaborador, "banco de questões", formador]}]
+    # depois de ler o edital: sai se a instituição for municipal (fundação ou hospital
+    # municipal, "Município de...", que o título nem sempre mostra)
+    excluir_se_instituicao: ["municip", "prefeitura", "vereadores", "intermunicipal"]
     arquivo: "oportunidades-docentes"
 
   # ==================== Farmácia ====================
@@ -423,11 +430,15 @@ feeds:
     item: "a[href*='/noticias/']"
     titulo_atributo: "title"
     contexto: auto
-    nao_contem: ["prefeitura", "consórcio", "municipa", "vereadores", "semed"]
+    nao_contem: ["prefeitura", "consórcio", "municipa", "municipio", "vereadores", "semed",
+                 "câmara de", "autarquia municipal", "secretaria municipal"]
+    # o resumo diz quem é o órgão: sai se for municipal (hospital ou fundação da
+    # prefeitura, que nem sempre aparece no título)
+    instituicao_nao_contem: ["prefeitura", "municipa", "municipio", "câmara municipal", "consórcio"]
     ano_atual_ou_seguinte: true
     resumir: true
     descartar_encerrados: true
-    aba: concursos
+    aba: farmacia
     etiqueta: "Farmácia"
     ranking:
       - {motivo: "farmacêutico (nível superior)", pontos: 6,
@@ -440,6 +451,9 @@ feeds:
       - *c_substituto
       - *c_pe
       - *c_ne
+    # depois de ler o edital: sai se a instituição for municipal (fundação ou hospital
+    # municipal, "Município de...", que o título nem sempre mostra)
+    excluir_se_instituicao: ["municip", "prefeitura", "vereadores", "intermunicipal"]
     arquivo: "pci-farmacia"
 
   # ==================== Pós-doc em Física (Nordeste) ====================
@@ -508,7 +522,7 @@ feeds:
   # ==================== Artigos do dia ====================
   # Um feed só, com os 5 artigos de maior afinidade com o seu trabalho por dia.
   # Em todas as execuções o sistema lê as revistas e guarda os artigos numa fila;
-  # só na última do dia (22h47) publica os 5 de maior pontuação, em ordem
+  # na execução da noite (0h) publica os 5 de maior pontuação, em ordem
   # (1º = mais próximo). Quem não entra continua na fila e concorre de novo nos
   # dias seguintes, por até 7 dias; depois sai.
   # Pontos: tema central 10, combinação 8, tema geral 3; o dobro se estiver no

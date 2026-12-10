@@ -5,31 +5,18 @@
     <outline text="Sistema" title="Sistema">
       <outline type="rss" text="Avisos do sistema" title="Avisos do sistema" xmlUrl="https://whoever1662.github.io/meus-feeds/avisos.xml?v=2" htmlUrl="https://github.com/Whoever1662/meus-feeds"/>
     </outline>
-    <outline text="CAPES" title="CAPES">
+    <outline text="Oportunidades" title="Oportunidades">
       <outline type="rss" text="CAPES - Editais abertos" title="CAPES - Editais abertos" xmlUrl="https://whoever1662.github.io/meus-feeds/capes-editais.xml?v=2" htmlUrl="https://www.gov.br/capes/pt-br/assuntos/editais-e-resultados-capes"/>
-    </outline>
-    <outline text="CEV/UECE" title="CEV/UECE">
       <outline type="rss" text="CEV/UECE - Concurso Professor SEDUC 2026" title="CEV/UECE - Concurso Professor SEDUC 2026" xmlUrl="https://whoever1662.github.io/meus-feeds/cev-uece-seduc-2026.xml?v=2" htmlUrl="https://www.cev.uece.br/concursoseduc2026/"/>
-    </outline>
-    <outline text="CNPq" title="CNPq">
-      <outline type="rss" text="CNPq - Notícias" title="CNPq - Notícias" xmlUrl="https://whoever1662.github.io/meus-feeds/cnpq-noticias.xml?v=2" htmlUrl="https://www.gov.br/cnpq/pt-br/assuntos/noticias"/>
-    </outline>
-    <outline text="Concursos" title="Concursos">
+      <outline type="rss" text="CNPq - Chamadas abertas" title="CNPq - Chamadas abertas" xmlUrl="https://whoever1662.github.io/meus-feeds/cnpq-chamadas.xml?v=2" htmlUrl="https://www.gov.br/cnpq/pt-br/chamadas/abertas-para-submissao"/>
       <outline type="rss" text="Concursos de Física" title="Concursos de Física" xmlUrl="https://whoever1662.github.io/meus-feeds/concursos-fisica.xml?v=2" htmlUrl="https://valorfinal.com.br/concursos/estado/ac"/>
-      <outline type="rss" text="Concursos de Farmácia" title="Concursos de Farmácia" xmlUrl="https://whoever1662.github.io/meus-feeds/pci-farmacia.xml?v=2" htmlUrl="https://www.pciconcursos.com.br/vagas/farmaceutico"/>
-    </outline>
-    <outline text="ICTi Itaú" title="ICTi Itaú">
       <outline type="rss" text="ICTi Itaú - Bolsas para doutores" title="ICTi Itaú - Bolsas para doutores" xmlUrl="https://whoever1662.github.io/meus-feeds/icti-bolsas-doutores.xml?v=2" htmlUrl="https://www.icti.org.br/quem-somos/bolsistas/"/>
-    </outline>
-    <outline text="Oportunidades Docentes" title="Oportunidades Docentes">
       <outline type="rss" text="Oportunidades Docentes" title="Oportunidades Docentes" xmlUrl="https://whoever1662.github.io/meus-feeds/oportunidades-docentes.xml?v=2" htmlUrl="https://www.oportunidadesdocentes.com/"/>
-    </outline>
-    <outline text="Pós-doutorado" title="Pós-doutorado">
+      <outline type="rss" text="Concursos de Farmácia" title="Concursos de Farmácia" xmlUrl="https://whoever1662.github.io/meus-feeds/pci-farmacia.xml?v=2" htmlUrl="https://www.pciconcursos.com.br/vagas/farmaceutico"/>
       <outline type="rss" text="Pós-doc em Física (Nordeste)" title="Pós-doc em Física (Nordeste)" xmlUrl="https://whoever1662.github.io/meus-feeds/posdoc-fisica.xml?v=2" htmlUrl="https://www.sbpmat.org.br/pt/category/oportunidades/"/>
     </outline>
     <outline text="Artigos" title="Artigos">
-      <outline type="rss" text="Artigos - Destaques" title="Artigos - Destaques" xmlUrl="https://whoever1662.github.io/meus-feeds/artigos-destaques.xml?v=2" htmlUrl="http://feeds.aps.org/rss/recent/prl.xml"/>
-      <outline type="rss" text="Artigos - Magnetismo e Spintrônica" title="Artigos - Magnetismo e Spintrônica" xmlUrl="https://whoever1662.github.io/meus-feeds/artigos-magnetismo.xml?v=2" htmlUrl="http://feeds.aps.org/rss/recent/prl.xml"/>
+      <outline type="rss" text="Artigos do dia" title="Artigos do dia" xmlUrl="https://whoever1662.github.io/meus-feeds/artigos-do-dia.xml?v=2" htmlUrl="http://feeds.aps.org/rss/recent/prl.xml"/>
     </outline>
   </body>
 </opml>

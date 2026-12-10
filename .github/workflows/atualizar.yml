@@ -2,9 +2,11 @@ name: Atualizar feeds
 
 on:
   schedule:
-    # A cada 6 horas: 0h, 6h, 12h e 18h de Brasilia (3h, 9h, 15h e 21h em UTC,
-    # horario do GitHub). Os artigos do dia saem so na rodada da 0h.
-    - cron: "0 3,9,15,21 * * *"
+    # 6 rodadas por dia, no horario de Brasilia: 0h17, 7h17, 11h17, 14h17, 17h17
+    # e 20h17 (em UTC, horario do GitHub: 3h, 10h, 14h, 17h, 20h e 23h). O minuto
+    # 17 foge da hora cheia, quando o GitHub atrasa as execucoes. 7h17 pega o DOU
+    # do dia; 11h-17h cobrem o expediente. Os artigos do dia saem na rodada da 0h17.
+    - cron: "17 3,10,14,17,20,23 * * *"
   workflow_dispatch:          # botao "Run workflow" para rodar na hora
     inputs:
       forcar:

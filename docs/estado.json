@@ -842,6 +842,17 @@
     "link": "http://link.aps.org/doi/10.1103/2nqs-p41k",
     "titulo": "[PRB] Correlated route to antiferromagnetic spintronics"
    },
+   "https://link.aps.org/doi/10.1103/31c3-873d": {
+    "_pontos": 20,
+    "_temas": [
+     "altermagnet"
+    ],
+    "chegou": 1796929792.816494,
+    "descricao": "The growth of hexagonal MnTe \u2013 an altermagnet \u2018workhorse\u2019 material \u2013 is highly relevant for both fundamental research and potential device applications. Here, the authors investigate MnTe growth on various substrates, particularly van der Waals (vdW) materials with distinct properties, including...",
+    "descricao_html": "<p><b>Autores:</b> M. Dittmar, L. Hirnet, H. Haberkamm, F. Beisler, C.-W. Chuang, R. Ganser, P. Kagerer, M.-J. Huang, J. Buck, M. Hoesch, K. Rossnagel, M. \u00dcnzelmann e mais 1</p>\n<p>The growth of hexagonal MnTe \u2013 an altermagnet \u2018workhorse\u2019 material \u2013 is highly relevant for both fundamental research and potential device applications. Here, the authors investigate MnTe growth on various substrates, particularly van der Waals (vdW) materials with distinct properties, including topological surface states and ferromagnetism, opening pathways to interface-driven phenomena. It is demonstrated that vdW substrates enable the growth of \u03b1-MnTe on lattice-mismatched interfaces, potentially providing a general strategy applicable to other vdW materials. Furthermore, the authors identify surface superstructures and demonstrate their tunability through tellurium evaporation and thermal treatment, offering a potential handle to modify the surface electronic and magnetic structure.</p>\n<p><i>Physical Review Materials</i></p>",
+    "link": "http://link.aps.org/doi/10.1103/31c3-873d",
+    "titulo": "[PR Materials] Growth of altermagnetic $\u03b1\\text{\u2212}\\mathrm{MnTe}$ films: Substrate variation and surface modification"
+   },
    "https://link.aps.org/doi/10.1103/592n-zmb6": {
     "_pontos": 29,
     "_temas": [
@@ -2848,6 +2859,19 @@
    "https://linkedin.com/shareArticle?mini=true&url=https%3A%2F%2Fwww.gov.br%2Fcnpq%2Fpt-br%2Fchamadas%2Ftodas-as-chamadas%2Fchamadas-2026%2Fchamada-no-38-2026%2Fchamada-publica-cnpq-N-38-2026&title=CHAMADA+CNPq++N%C2%B0+38%2F2026+-+CI%C3%8ANCIA%2C+TECNOLOGIA+E+INOVA%C3%87%C3%83O+PARA+ENFRENTAMENTO+AO+FEMINIC%C3%8DDIO+E+%C3%80S+VIOL%C3%8ANCIAS+DE+G%C3%8ANERO+CONTRA+AS+MULHERES+NO+BRASIL": "56ff34ab5f34a7dc",
    "https://linkedin.com/shareArticle?mini=true&url=https%3A%2F%2Fwww.gov.br%2Fcnpq%2Fpt-br%2Fchamadas%2Ftodas-as-chamadas%2Fchamadas-2026%2Fchamada-no-39-2026%2Fchamada-publica-cnpq-N-39-2026&title=Chamada+P%C3%BAblica+CNPq%2FEmbrapii+n%C2%BA+39%2F2026+-+Programa+de+Mestrado+e+Doutorado+para+Inova%C3%A7%C3%A3o+%28MAI%2FDAI%29+CNPq%2FEmbrapii": "2ecf9ea586a6606b"
   },
+  "cnpq-editais": {
+   "https://gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-23-2026/chamada-publica-cnpq-N-23-2026": "25a8d2051c5aa0fb",
+   "https://gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-27-2026/chamada-publica-cnpq-N-27-2026": "ac99eae7289586b8",
+   "https://gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-30-2026/chamada-publica-cnpq-N-30-2026": "3be0529a2cee4dd3",
+   "https://gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-31-2026/chamada-publica-cnpq-N-31-2026": "6ea1449280e6c74f",
+   "https://gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-32-2026/chamada-publica-cnpq-N-32-2026": "fa9a3b1b64b1aba7",
+   "https://gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-33-2026/chamada-publica-cnpq-N-33-2026": "136b754e778770d5",
+   "https://gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-34-2026/chamada-publica-cnpq-N-34-2026": "4343f43abda0f818",
+   "https://gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-36-2026/chamada-publica-cnpq-N-36-2026": "b712a899557596a9",
+   "https://gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-37-2026/chamada-publica-cnpq-N-37-2026": "115df763206f16e8",
+   "https://gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-38-2026/chamada-publica-cnpq-N-38-2026": "e94b89fef93fdfe2",
+   "https://gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-39-2026/chamada-publica-cnpq-N-39-2026": "b79a389b0d18347f"
+  },
   "cnpq-noticias": {
    "https://gov.br/cnpq/pt-br/assuntos/noticias/atualidades/anderson-manuel-herculano-oliveira-da-silva-nota-de-pesar": "e1ba343a0c0737e9",
    "https://gov.br/cnpq/pt-br/assuntos/noticias/atualidades/nicim-zagury-nota-de-pesar": "1269d0707bbdadbe",
@@ -4706,7 +4730,7 @@
   "artigos-do-dia": 0,
   "capes-editais": 0,
   "cev-uece-seduc-2026": 0,
-  "cnpq-chamadas": 0,
+  "cnpq-editais": 0,
   "concursos-fisica": 0,
   "icti-bolsas-doutores": 0,
   "oportunidades-docentes": 0,
@@ -4920,6 +4944,19 @@
   "ecb7156e95241da5": 1796929139.2756414,
   "fa9a3b1b64b1aba7": 1796929147.2756414,
   "ff49cb9c79ffe15e": 1796929141.2756414
+ },
+ "cnpq-editais": {
+  "115df763206f16e8": 1796929727.597681,
+  "136b754e778770d5": 1796929718.597681,
+  "25a8d2051c5aa0fb": 1796929725.597681,
+  "3be0529a2cee4dd3": 1796929726.597681,
+  "4343f43abda0f818": 1796929721.597681,
+  "6ea1449280e6c74f": 1796929728.597681,
+  "ac99eae7289586b8": 1796929720.597681,
+  "b712a899557596a9": 1796929722.597681,
+  "b79a389b0d18347f": 1796929724.597681,
+  "e94b89fef93fdfe2": 1796929723.597681,
+  "fa9a3b1b64b1aba7": 1796929719.597681
  },
  "cnpq-noticias": {
   "049b7ad084ba537b": 1796840197.552686,

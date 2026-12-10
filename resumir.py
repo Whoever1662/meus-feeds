@@ -229,6 +229,8 @@ def links_de_pdf(html_pagina, base, texto_pagina=""):
 
 
 def texto_do_pdf(url):
+    import logging
+    logging.getLogger("pypdf").setLevel(logging.ERROR)   # avisos de PDF mal formado poluem o log
     from pypdf import PdfReader
     _pausa_por_site(url)
     resp = requests.get(url, headers=CABECALHOS, timeout=60, stream=True)
@@ -784,6 +786,8 @@ def enriquecer(itens, cfg, estado, novos=frozenset(), primeira_vez=False):
         if not link or link in ja_na_fila or it.get("_sem_resumo"):
             continue
         reg = cache.get(link)
+        if reg is not None and reg.get("sem_resumo") and link in novos and not primeira_vez:
+            reg = None      # ficou sem resumo em outro feed; aqui e novo: resume agora
         if reg is not None:
             # resumo antigo (sem a data de fim das inscricoes): refaz aos poucos,
             # ate REFAZER_POR_VEZ por feed em cada execucao

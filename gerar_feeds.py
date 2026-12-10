@@ -191,6 +191,9 @@ def extrair_itens(html, cfg):
         if href and href.startswith(("#", "javascript:", "mailto:")):
             continue
         link = resolver_link(href, cfg["url"]) if href else cfg["url"]
+        # "link_nao_contem": descarta links de compartilhar, PDFs soltos etc.
+        if any(s.lower() in link.lower() for s in como_lista(cfg.get("link_nao_contem"))):
+            continue
 
         titulo = ""
         if cfg.get("titulo"):
@@ -214,6 +217,11 @@ def extrair_itens(html, cfg):
             # Links sem texto (imagens) so servem se outro link igual trouxer o titulo.
             titulo = ""
         if not passa_filtros(f"{titulo} {contexto} {descricao}", cfg):
+            continue
+        # "titulo_deve_ter": o titulo precisa de um destes trechos (ex.: "nº"), para
+        # descartar links soltos como "Chamada" (o PDF) ou "Territórios Priorizados"
+        if cfg.get("titulo_deve_ter") and not any(sem_acento(p) in sem_acento(titulo)
+                                                   for p in como_lista(cfg["titulo_deve_ter"])):
             continue
         if any(sem_acento(p) in sem_acento(titulo) for p in como_lista(cfg.get("titulo_nao_contem"))):
             continue

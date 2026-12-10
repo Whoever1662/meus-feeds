@@ -102,15 +102,20 @@ feeds:
   - nome: "CNPq - Chamadas abertas"
     grupo: "Oportunidades"
     url: "https://www.gov.br/cnpq/pt-br/chamadas/abertas-para-submissao"
-    item: ["#content-core a[href*='/chamadas/todas-as-chamadas/']",
-           "#content a[href*='/chamadas/todas-as-chamadas/']", "main a[href*='/chamadas/']"]
+    # só links da própria página de cada chamada (não os de compartilhar, que
+    # levam o endereço da chamada dentro deles, nem os PDFs soltos)
+    item: ["#content-core a[href^='https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/']",
+           "#content-core a[href^='http://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/']",
+           "#content-core a[href^='/cnpq/pt-br/chamadas/todas-as-chamadas/']"]
+    link_nao_contem: ["sharer", "facebook.com", "whatsapp", "linkedin", "twitter.com", "x.com/",
+                      ".pdf", "@@download", "/view"]
+    titulo_deve_ter: ["nº", "n°", "no ", "/20"]   # "Chamada Pública CNPq Nº 21/2026"
     contexto: auto
-    # tira os links secundários de cada chamada (PDF, FAQ, retificação, resultado)
-    titulo_nao_contem: ["retificação", "resultado", "faq", "anexo", "errata"]
+    titulo_nao_contem: ["retificação", "resultado", "faq", "anexo", "errata", "compartilhe"]
     resumir: true
     max_pdfs: 3
     descartar_encerrados: true
-    arquivo: "cnpq-chamadas"
+    arquivo: "cnpq-editais"
 
   # ==================== Concursos de Física (feed único) ====================
   # Junta quatro fontes num feed só:
@@ -402,8 +407,9 @@ feeds:
     # temas centrais do seu trabalho (10 pontos)
     temas_fortes: ["curvilinear", "curved magnetic", "curved magnet", "curvature induced",
                   "curvature driven", "geometry induced", "geometrically induced",
-                  "magnetic nanotube", "Mobius", "antiferromagnetic resonance", "AFMR", "MnF2",
-                  "RbMnF3", "KMnF3", "FeF2", "magnetoimpedance", "magneto impedance", "GMI",
+                  "magnetic nanotube", "Mobius", "antiferromagnetic resonance", "AFMR",
+                  "uniaxial antiferromagnet", "easy axis antiferromagnet",
+                  "magnetoimpedance", "magneto impedance", "GMI",
                   "spin Seebeck", "cavity magnonic", "cavity magnon", "magnon polariton",
                   "magnon photon", "altermagnet"]
     # temas gerais (3 pontos)
@@ -414,7 +420,7 @@ feeds:
            "spin transfer torque", "spin caloritronic", "orbitronic", "orbital Hall",
            "pure spin", "YIG", "yttrium iron garnet"]
     # combinações (8 pontos)
-    temas_juntos: [["antiferromagnet", "magnon"], ["antiferromagnet", "spin pumping"],
+    temas_juntos: [["fluoride", "antiferromagnet"], ["fluoride", "magnon"], ["antiferromagnet", "magnon"], ["antiferromagnet", "spin pumping"],
                   ["antiferromagnet", "terahertz"], ["curv", "magnon"], ["curv", "spin wave"],
                   ["geometr", "magnon"], ["neuromorphic", "spin"], ["neuromorphic", "magnet"],
                   ["reservoir computing", "magnet"], ["reservoir computing", "spin"]]

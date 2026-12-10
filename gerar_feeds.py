@@ -904,7 +904,16 @@ def itens_de_rss(conteudo, cfg):
             if item:
                 itens.append(item)
             continue
-        if not passa_filtros(titulo, cfg):
+        categorias = [limpar("".join(c.itertext())) for c in _filhos(el, "category")]
+        # "excluir_categorias": ex.: "Finalizados" no feed da FADE
+        if any(sem_acento(c) == sem_acento(x) for c in categorias for x in como_lista(cfg.get("excluir_categorias"))):
+            continue
+        # "filtrar_no_texto": os filtros olham titulo + categorias + resumo, nao so o titulo
+        alvo = (f"{titulo} {' '.join(categorias)} {descricao}" if cfg.get("filtrar_no_texto")
+                else f"{titulo} {' '.join(categorias)}" if cfg.get("filtrar_com_categorias") else titulo)
+        if not passa_filtros(alvo, cfg):
+            continue
+        if any(sem_acento(p) in sem_acento(titulo) for p in como_lista(cfg.get("titulo_nao_contem"))):
             continue
         itens.append({"titulo": titulo, "link": link.strip(), "descricao": descricao[:300],
                       "data": _data_rss(el)})
@@ -1018,6 +1027,16 @@ def _aba_do_item(cfg, it):
             aba = outra
             break
     etiqueta = (cfg.get("etiqueta_por_fonte") or {}).get(fonte) or cfg.get("etiqueta") or cfg["nome"]
+    # "etiqueta_se_tiver": tipo do item pelo titulo (a primeira regra que casar vale)
+    for outra, termos in (cfg.get("etiqueta_se_tiver") or {}).items():
+        if _tem_tema(titulo_n, como_lista(termos)):
+            etiqueta = outra
+            break
+    # "etiqueta_da_origem": o filtro e o nome da pagina de onde veio (ex.: cada concurso acompanhado)
+    if cfg.get("etiqueta_da_origem"):
+        m = re.match(r"^\[([^\]]{1,60})\]", it.get("_titulo_base") or it.get("titulo") or "")
+        etiqueta = it.get("_origem") or (m.group(1) if m else etiqueta)
+    aba = (cfg.get("aba_por_etiqueta") or {}).get(etiqueta) or aba
     return aba, etiqueta
 
 
@@ -1070,7 +1089,7 @@ def guardar_para_site(cfg, itens, estado):
         aba, etiqueta = _aba_do_item(cfg, it)
         SITE["entradas"].append({
             "aba": aba, "etiqueta": etiqueta, "feed": cfg["nome"], "guid": it["guid"],
-            "titulo": re.sub(r"^\[[^\]]{1,25}\]\s*", "", it.get("_titulo_base") or it["titulo"]),
+            "titulo": re.sub(r"^\[[^\]]{1,60}\]\s*", "", it.get("_titulo_base") or it["titulo"]),
             "link": it["link"], "pontos": it["_pontos"], "estrelas": it["_estrelas"],
             "nivel": it["_nivel"], "motivos": it["_motivos"], "ranking_nome": it["_ranking_nome"],
             "fim": fim[0] if fim else None, "registro": reg, "descricao_html": it.get("descricao_html")})
@@ -1307,7 +1326,7 @@ def ler_paginas(cfg):
         # (vai no inicio do titulo, ex.: [UFC]) e ajustes proprios (item, contem...).
         ajustes = dict(entrada) if isinstance(entrada, dict) else {"url": entrada}
         url = ajustes["url"]
-        rotulo = ajustes.pop("rotulo", None)
+        rotulo = ajustes.pop("rotulo", None) or ajustes.pop("nome", None)
         sub = dict(cfg, **ajustes)
         try:
             if erro is not None:
@@ -1325,7 +1344,8 @@ def ler_paginas(cfg):
                 it["_inst"] = (rotulo or "") if sub.get("rotulo_e_instituicao") else ""
                 it["_exigir"] = sub.get("exigir")
                 it["_sem_checagem"] = sub.get("checar") is False
-                it["_sem_resumo"] = bool(sub.get("rss"))   # link do Google Noticias nao abre sem navegador
+                # link do Google Noticias nao abre sem navegador; feed de site comum ("resumir_links") abre
+                it["_sem_resumo"] = bool(sub.get("rss")) and not sub.get("resumir_links")
                 if rotulo:
                     it["titulo"] = f"[{rotulo}] {it['titulo']}"
             listas.append(achados)
@@ -1349,11 +1369,38 @@ def ler_paginas(cfg):
     return itens[:teto], brutos
 
 
+def escrever_feeds_das_abas(estado, base):
+    """Um RSS por aba do site (aba-acompanhando.xml, aba-concursos.xml...), com os mesmos
+    itens, estrelas e filtros do site. Sao estes que vao no OPML."""
+    lista = []
+    for aba, nome in paginas.ABAS:
+        if aba not in paginas.SECOES:
+            continue
+        slug = f"aba-{aba}"
+        itens, vistos = [], set()
+        for e in sorted((e for e in SITE["entradas"] if e["aba"] == aba), key=lambda e: -(e.get("visto") or 0)):
+            if e["guid"] in vistos:
+                continue
+            vistos.add(e["guid"])
+            estrela = "★" * e["estrelas"] + "☆" * (5 - e["estrelas"])
+            itens.append({"titulo": f"{estrela} {e['titulo']} · {e['etiqueta']}", "link": e["link"],
+                          "guid": e["guid"], "data": e.get("visto") or None, "descricao": "",
+                          "descricao_html": e.get("descricao_html") or ""})
+        cfg = {"nome": f"Meus feeds · {nome}", "url": f"{base}index.html#{aba}", "max_no_feed": 250,
+               "descricao_feed": f"Aba {nome} do site Meus feeds, com estrelas de afinidade."}
+        estado_feed = estado.setdefault(slug, {})
+        (SAIDA / f"{slug}.xml").write_text(xml_seguro(montar_rss(cfg, itens, estado_feed)), encoding="utf-8")
+        atuais = {it["guid"] for it in itens}
+        estado[slug] = {k: v for k, v in estado_feed.items() if k in atuais or v > time.time() - 90 * 86400}
+        lista.append((cfg["nome"], slug, cfg["url"], "Meus feeds"))
+    return lista
+
+
 def apagar_feeds_antigos(config):
     """Apaga de docs/ os .xml de feeds que sairam do feeds.yml."""
     ativos = {cfg.get("arquivo") or slugify(cfg["nome"]) for cfg in config["feeds"]} | {"avisos"}
     for arquivo in SAIDA.glob("*.xml"):
-        if arquivo.stem not in ativos:
+        if arquivo.stem not in ativos and not arquivo.stem.startswith("aba-"):
             arquivo.unlink()
             print(f"[OK] feed removido do site: {arquivo.name}")
 
@@ -1526,7 +1573,6 @@ def main():
     if config.get("versao_feeds"):
         VERSAO_ENDERECO["sufixo"] = f"?v={config['versao_feeds']}"
     base = endereco_do_site(config)
-    escrever_opml(gerados, base)
     # Horario de Brasilia (UTC-3; o Brasil nao tem horario de verao desde 2019).
     agora_br = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3)))
     for velha in SAIDA.glob("*-ranking.html"):     # paginas de ranking antigas (viraram abas)
@@ -1546,8 +1592,15 @@ def main():
         e["visto"], e["novo"] = quando, bool(quando) and agora_ts - quando < 20 * 3600
     atuais = {e["guid"] for e in SITE["entradas"]}
     estado["_visto_site"] = {k: v for k, v in visto.items() if k in atuais or agora_ts - v < 60 * 86400}
+    # Feeds RSS principais: um por aba do site (o que voce assina no leitor)
+    principais = escrever_feeds_das_abas(estado, base)
+    avisos_feed = next(g_ for g_ in gerados if g_[1] == "avisos")
+    artigos_feed = [g_ for g_ in gerados if g_[1] == "artigos-do-dia"]
+    escrever_opml([avisos_feed] + principais + artigos_feed, base)
     ARQ_ESTADO.write_text(json.dumps(estado, indent=1, sort_keys=True))
-    paginas.escrever_site(SAIDA, SITE["entradas"], artigos, agrupar(gerados),
+    por_fonte = [g_ for g_ in gerados if g_[1] not in ("avisos", "artigos-do-dia")]
+    paginas.escrever_site(SAIDA, SITE["entradas"], artigos,
+                          {"principais": [avisos_feed] + principais + artigos_feed, "por_fonte": por_fonte},
                           VERSAO_ENDERECO["sufixo"], agora_br.strftime("%d/%m/%Y às %Hh%M"), SITE["base"])
     # Falha o job so se TODAS as paginas falharem (assim o GitHub avisa por e-mail).
     if gerados == [] and erros:

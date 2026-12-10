@@ -126,21 +126,33 @@ feeds:
     oculto: true          # só alimenta "Editais CAPES e CNPq"
     arquivo: "capes-editais"
 
-  # ==================== CEV/UECE ====================
-
-  - nome: "CEV/UECE - Concurso Professor SEDUC 2026"
+  # ==================== Concursos que acompanho ====================
+  # Aba "Acompanhando" do site (e um feed RSS só). Para acompanhar outro
+  # concurso, acrescente UMA linha em "urls", com um nome curto e a página
+  # oficial do concurso, por exemplo:
+  #     - {nome: "UFPE Física 2027", url: "https://www.ufpe.br/concursos/..."}
+  # O sistema lista os documentos da página (edital, retificações, comunicados,
+  # resultados, PDFs) e dá estrelas de importância (resultado final e
+  # convocação no topo). Se a página for diferente, dá para indicar na mesma
+  # linha quais links pegar:  item: "a[href*='/arquivos/']"
+  - nome: "Concursos que acompanho"
     grupo: "Oportunidades"
-    url: "https://www.cev.uece.br/concursoseduc2026/"
-    # links de PDFs (comunicados, edital, cronograma) e das paginas de resultado
-    item: "a[href*='/wp-content/uploads/'], a[href*='/concs/']"
+    urls:
+      - {nome: "SEDUC-CE 2026", url: "https://www.cev.uece.br/concursoseduc2026/",
+         item: "a[href*='/wp-content/uploads/'], a[href*='/concs/']"}
+    # links que costumam ser documentos do concurso
+    item: "a[href$='.pdf'], a[href$='.PDF'], a[href*='.pdf?'], a[href*='edital'], a[href*='comunicado'],
+           a[href*='resultado'], a[href*='convoca'], a[href*='retifica'], a[href*='gabarito'],
+           a[href*='cronograma'], a[href*='homologa']"
     contexto: auto
-    # sublinks de servico que se repetem em varias entradas
-    titulo_nao_contem: ["recurso", "consulta individual", "solicitação de",
-                        "envio da documentação", "reimpressão", "alteração de dados",
-                        "recuperação de"]
     data_no_texto: true
-    aba: concursos
-    etiqueta: "SEDUC-CE"
+    max_itens: 300
+    # sublinks de serviço que se repetem em várias entradas
+    titulo_nao_contem: ["recurso", "consulta individual", "solicitação de", "envio da documentação",
+                        "reimpressão", "alteração de dados", "recuperação de", "área do candidato",
+                        "fale conosco", "login", "recuperação do pedido", "e/ou senha"]
+    aba: acompanhando
+    etiqueta_da_origem: true        # o filtro de cada concurso no site é o "nome" da linha
     ranking_nome: "Importância"     # aqui as estrelas dizem o quanto o documento importa
     ranking:
       - {motivo: "resultado final / convocação", pontos: 12,
@@ -152,7 +164,7 @@ feeds:
       - {motivo: "comunicado", pontos: 3, termos: [comunicado, aviso, informativo]}
       - {motivo: "Física", pontos: 6, termos: ["física", physics]}
       - {motivo: "outra disciplina (Ed. Física)", pontos: -6, termos: ["educação física"]}
-    arquivo: "cev-uece-seduc-2026"
+    arquivo: "acompanhando"
 
   # ==================== CNPq ====================
   # Só as chamadas abertas para submissão (a página oficial que reúne todas).
@@ -175,20 +187,43 @@ feeds:
     oculto: true          # só alimenta "Editais CAPES e CNPq"
     arquivo: "cnpq-editais"
 
+  # ==================== Serrapilheira ====================
+  # O feed do instituto mistura notícias, colunas e chamadas. Entram só as
+  # chamadas/editais/programas com inscrição (título ou categoria); notícias,
+  # colunas e resultados ficam de fora.
+  - nome: "Serrapilheira - Chamadas"
+    grupo: "Oportunidades"
+    urls:
+      - {url: "https://serrapilheira.org/feed/", rss: true, resumir_links: true}
+      - {url: "https://serrapilheira.org/feed/?paged=2", rss: true, resumir_links: true}
+      - {url: "https://serrapilheira.org/feed/?paged=3", rss: true, resumir_links: true}
+    filtrar_com_categorias: true
+    contem: [chamada, chamadas, edital, editais, inscrições, "inscreva-se", "seleção", "processo seletivo",
+             "camp serrapilheira", "programa de formação", "programa serrapilheira", "call for", "open call",
+             "apoio à pesquisa", "jovens cientistas", "bolsa", "bolsas", "oportunidade"]
+    nao_contem: ["resultado", "selecionados", "selecionadas", "contemplados", "aprovados", "conheça os"]
+    excluir_categorias: ["Coluna Ciência Fundamental", "Divulgação científica", "Institucional",
+                         "Encontros Serrapilheira", "Ciências ambientais"]
+    resumir: true
+    descartar_encerrados: true
+    oculto: true          # só alimenta "Editais e chamadas"
+    arquivo: "serrapilheira"
+
   # ==================== Editais CAPES e CNPq (feed juntado) ====================
   # Junta os dois feeds acima, depois de cada um passar pelas próprias regras.
-  - nome: "Editais CAPES e CNPq"
+  - nome: "Editais e chamadas (CAPES, CNPq, Serrapilheira)"
     grupo: "Oportunidades"
     url: "https://www.gov.br/cnpq/pt-br/chamadas/abertas-para-submissao"
-    juntar: ["capes-editais", "cnpq-editais"]
-    aba: editais
-    etiqueta_por_fonte: {capes-editais: "CAPES", cnpq-editais: "CNPq"}
+    juntar: ["capes-editais", "cnpq-editais", "serrapilheira"]
+    aba: oportunidades
+    etiqueta: "Editais e bolsas"
     max_no_feed: 200
     ranking:
       - {motivo: "pós-doc / jovem doutor / fixação", pontos: 10,
          termos: ["pós-doutorado", "pós doutorado", "pós-doutoral", "pós-doc", pdj, pds, pnpd,
                   "jovem pesquisador", "jovens pesquisadores", "jovens doutores", "recém-doutor",
                   "recém doutor", fixação, "desenvolvimento científico regional", dcr,
+                  "jovens cientistas", "jovem cientista", "início de carreira", "early career",
                   "pesquisador visitante", "conhecimento brasil", "atração de"]}
       - {motivo: "projeto de pesquisa / Universal", pontos: 6,
          termos: [universal, "auxílio à pesquisa", "apoio a projetos", "projetos de pesquisa",
@@ -320,9 +355,6 @@ feeds:
       mostrar_trecho: true
     resumir: true
     oculto: true          # só alimenta "Oportunidades em Física"
-    # depois de ler o edital: sai se a instituição for municipal (fundação ou hospital
-    # municipal, "Município de...", que o título nem sempre mostra)
-    excluir_se_instituicao: ["municip", "prefeitura", "vereadores", "intermunicipal"]
     arquivo: "concursos-fisica"
 
   # ==================== Oportunidades em Física (feed juntado) ====================
@@ -335,8 +367,8 @@ feeds:
     juntar: ["concursos-fisica", "posdoc-fisica"]
     aba: concursos
     etiqueta: "Física"
-    aba_por_fonte: {posdoc-fisica: posdocs}
-    etiqueta_por_fonte: {posdoc-fisica: "Física (NE)"}
+    aba_por_fonte: {posdoc-fisica: oportunidades}
+    etiqueta_por_fonte: {posdoc-fisica: "Pós-doc"}
     max_no_feed: 200
     ranking: [*c_area, *c_fis_geral, *c_teorica, *c_ensino, *c_distante, *c_magisterio,
               *c_ebtt, *c_substituto, *c_pe, *c_ne, *c_doutorado, *c_posdoc]
@@ -353,8 +385,8 @@ feeds:
     nao_contem: ["doutorando"]
     resumir: true
     descartar_encerrados: true
-    aba: posdocs
-    etiqueta: "ICTi Itaú"
+    aba: oportunidades
+    etiqueta: "FADE e ICTi Itaú"
     ranking:
       - {motivo: "física / materiais / quântica", pontos: 10,
          termos: ["de física", "em física", physics, quântic, quantum, materiais, magnet, spintrôn,
@@ -395,22 +427,24 @@ feeds:
     descartar_encerrados: true
     instituicao_nao_contem: ["prefeitura", "municipa", "municipio", "câmara municipal", "consórcio"]
     resumir: true
+    # Tipo do item pelo título (vale a primeira regra que casar; o resto é "Docentes")
     aba: concursos
     etiqueta: "Docentes"
-    # pelo título: pós-doc vai para a aba Pós-docs; chamada, bolsa, prêmio e
-    # trabalho extra (Inep, MEC) vão para Editais
-    aba_se_tiver:
-      posdocs: ["pós-doutorado", "pós doutorado", "pós-doutoral", "pós-doc", postdoc, pdj,
-                "pesquisador visitante", "jovens pesquisadores", "fixação"]
-      editais: [chamada, "edital universal", prêmio, bolsas, bolsista, avaliador, elaborar,
-                elaboração, colaboradores, "banco de questões"]
+    # pós-doc, trabalho extra e editais/bolsas vão para a aba Oportunidades
+    aba_por_etiqueta: {"Pós-doc": oportunidades, "Trabalho extra": oportunidades,
+                       "Editais e bolsas": oportunidades}
+    etiqueta_se_tiver:
+      "Pós-doc": ["pós-doutorado", "pós doutorado", "pós-doutoral", "pós-doc", postdoc, pdj,
+                  "pesquisador visitante", "jovens pesquisadores", "fixação"]
+      "Trabalho extra": [avaliador, elaborar, elaboração, colaboradores, "banco de questões",
+                         formador, consultor, revisar]
+      "Editais e bolsas": [chamada, "edital universal", prêmio, bolsas, bolsista, fomento]
+      "Docentes temporários": [substitut, temporári, visitante, "processo seletivo", "seleção simplificada",
+                      contratação]
     ranking: [*c_vaga_fisica, *c_area, *c_distante, *c_magisterio, *c_ebtt, *c_substituto,
               *c_pe, *c_ne, *c_doutorado, *c_posdoc,
               {motivo: "trabalho extra pago (Inep, MEC)", pontos: 2,
                termos: [avaliador, elaborador, "banco de questões", formador]}]
-    # depois de ler o edital: sai se a instituição for municipal (fundação ou hospital
-    # municipal, "Município de...", que o título nem sempre mostra)
-    excluir_se_instituicao: ["municip", "prefeitura", "vereadores", "intermunicipal"]
     arquivo: "oportunidades-docentes"
 
   # ==================== Farmácia ====================
@@ -451,10 +485,76 @@ feeds:
       - *c_substituto
       - *c_pe
       - *c_ne
-    # depois de ler o edital: sai se a instituição for municipal (fundação ou hospital
-    # municipal, "Município de...", que o título nem sempre mostra)
-    excluir_se_instituicao: ["municip", "prefeitura", "vereadores", "intermunicipal"]
     arquivo: "pci-farmacia"
+
+  # ==================== FADE-UFPE ====================
+  # Fundação de apoio da UFPE: seleções de projetos (bolsistas, analistas,
+  # pesquisadores). O feed traz só as 10 últimas; as páginas 2 e 3 dão folga.
+  # Os filtros olham título, categorias e o resumo do post; "Finalizados" sai.
+  # Dois feeds: exatas/computação (aba Docentes) e farmácia/saúde (aba Farmácia).
+  - nome: "FADE-UFPE - Exatas e computação"
+    grupo: "Oportunidades"
+    urls: &fade_urls
+      - {url: "https://fade.org.br/feed/", rss: true, resumir_links: true}
+      - {url: "https://fade.org.br/feed/?paged=2", rss: true, resumir_links: true}
+      - {url: "https://fade.org.br/feed/?paged=3", rss: true, resumir_links: true}
+    filtrar_no_texto: true
+    excluir_categorias: ["Finalizados"]
+    contem: [física, matemátic, estatístic, computação, informática, "ciência de dados", "cientista de dados",
+             "análise de dados", "engenharia de dados", "analista de sistemas", "desenvolvimento de sistemas",
+             software, desenvolvedor, programador, "full stack", backend, frontend,
+             devops, "inteligência artificial", "machine learning", "aprendizado de máquina",
+             engenheir, engenharia, eletrônic, elétric, automação, robótic, materiais, química,
+             "líder técnico", "tech lead", pesquisador, "bolsista de pesquisa", "CIn", "centro de informática",
+             quântic, simulação, "modelagem"]
+    nao_contem: [farmacêutic, farmacolog, "ciências farmacêuticas", enfermag, biomédic, odontolog,
+                 "análises clínicas"]   # vaga de saúde vai para o feed de Farmácia
+    # o tipo da vaga e decidido pelo titulo (o texto do post cita "administracao" a toa)
+    titulo_nao_contem: ["estágio", "estagio", "administração", "administrativo", "compras", "comunicação",
+                        "design", "secretári", "contábil", "contabilidade", "jurídic", "recepcion",
+                        "motorista", "limpeza", "agente de cuidado", "cuidador", "processos de negócio",
+                        "analista de projetos", "financeir", "recursos humanos"]
+    resumir: true
+    descartar_encerrados: true
+    aba: oportunidades
+    etiqueta: "FADE e ICTi Itaú"
+    ranking:
+      - {motivo: "física / materiais / quântica", pontos: 10,
+         termos: [física, materiais, quântic, magnet, spintrôn, "estado sólido", nanotecnologia]}
+      - {motivo: "pesquisa / bolsa de pesquisa", pontos: 5,
+         termos: [pesquisador, "bolsista de pesquisa", "pesquisa e desenvolvimento", "P&D", "projeto de pesquisa"]}
+      - {motivo: "computação / dados", pontos: 4,
+         termos: [computação, "ciência de dados", "cientista de dados", "inteligência artificial",
+                  "machine learning", simulação, modelagem, software, sistemas]}
+      - *c_doutorado
+      - {motivo: "nível superior / pós-graduação", pontos: 2, termos: [mestrado, "pós-graduação", "nível superior"]}
+    arquivo: "fade-exatas"
+
+  - nome: "FADE-UFPE - Farmácia e saúde"
+    grupo: "Oportunidades"
+    urls: *fade_urls
+    filtrar_no_texto: true
+    excluir_categorias: ["Finalizados"]
+    contem: [farmac, bioquímic, "análises clínicas", laboratório, biomédic, biomedicina, microbiolog,
+             toxicolog, medicamento, "vigilância sanitária", "assistência farmacêutica", hospital,
+             "ciências da saúde", "área da saúde", química, biotecnolog, "controle de qualidade",
+             nutrição, enfermag, "saúde pública", "farmácia", "plantas medicinais", "produtos naturais"]
+    titulo_nao_contem: ["administração", "administrativo", "compras", "comunicação", "design",
+                        "secretári", "contábil", "contabilidade", "jurídic", "recepcion", "motorista", "limpeza",
+                        "desenvolvedor", "programador", "analista de sistemas", "líder técnico",
+                        "processos de negócio", "analista de projetos", "financeir", "recursos humanos"]
+    resumir: true
+    descartar_encerrados: true
+    aba: farmacia
+    etiqueta: "FADE"
+    ranking:
+      - {motivo: "farmácia / bioquímica", pontos: 10,
+         termos: [farmac, bioquímic, "análises clínicas", medicamento, toxicolog, "assistência farmacêutica"]}
+      - {motivo: "laboratório / pesquisa", pontos: 5,
+         termos: [laboratório, pesquisador, "bolsista de pesquisa", microbiolog, biotecnolog, "controle de qualidade"]}
+      - {motivo: "saúde em geral", pontos: 2, termos: [saúde, hospital, enfermag, nutrição]}
+      - {motivo: "estágio", pontos: -2, termos: ["estágio", "estagio"]}
+    arquivo: "fade-farmacia"
 
   # ==================== Pós-doc em Física (Nordeste) ====================
   # Sociedades e INCTs (todo o Brasil): entra só vaga de Física (ou magnetismo,
@@ -464,18 +564,27 @@ feeds:
   - nome: "Pós-doc em Física (Nordeste)"
     grupo: "Oportunidades"
     urls:
-      - url: "https://www.sbpmat.org.br/pt/category/oportunidades/"
-        rotulo: "SBPMat"
-        item: "a[href*='sbpmat.org.br/pt/']"
-        contem: &posdoc ["pós-doutorado", "pós doutorado", "pós-doutoral", "pos-doutoral",
-                         "pós doutoral", "pós-doc", "pos-doc", "postdoc", "post-doc", "postdoctoral",
-                         "bolsa de pd", "pdj", "pds", "pnpd", "pipd", "pesquisador visitante"]
-        exigir: *nordeste
+      # SBPMat: o RSS do site, só posts da categoria "Oportunidades" que sejam
+      # pós-doc; de todo o Brasil (as estrelas ordenam por área e lugar)
+      - {url: "https://www.sbpmat.org.br/pt/feed/", rotulo: "SBPMat", rss: true, resumir_links: true,
+         excluir_categorias: ["Notícias"], contem: &posdoc ["pós-doutorado", "pós doutorado", "pós-doutoral",
+         "pos-doutoral", "pós doutoral", "pós-doc", "pos-doc", "postdoc", "post-doc", "postdoctoral",
+         "bolsa de pd", "pdj", "pds", "pnpd", "pipd", "pesquisador visitante"]}
+      - {url: "https://www.sbpmat.org.br/pt/feed/?paged=2", rotulo: "SBPMat", rss: true, resumir_links: true,
+         excluir_categorias: ["Notícias"], contem: *posdoc}
       - url: "https://www.oportunidadesdocentes.com/"
         rotulo: "Oport. Docentes"
         item: "a[href*='blogspot.com']"
         contem: *posdoc
         exigir: *nordeste
+      # SBF (Sociedade Brasileira de Física): anúncios de pós-doc de todo o Brasil;
+      # sem exigir Nordeste, as estrelas (área, lugar) é que ordenam. A página e o
+      # RSS da categoria: o que funcionar vale (o outro só gera aviso no log).
+      - {url: "https://www.sbfisica.org.br/v1/sbf/anuncios-da-sbf/", rotulo: "SBF",
+         item: ["a[href*='anuncios-da-sbf/']", "article h2 a", "h2 a", ".item-title a", "h3 a"],
+         contem: *posdoc}
+      - {url: "https://www.sbfisica.org.br/v1/sbf/anuncios-da-sbf/?format=feed&type=rss", rotulo: "SBF",
+         rss: true, resumir_links: true, contem: *posdoc}
       - {url: "https://sites.ifi.unicamp.br/inct-mqa/", rotulo: "INCT Materiais Quânticos",
          item: "a", contem: *posdoc, exigir: *nordeste}
       - {url: "https://inct-fna.if.uff.br/categoria/oportunidades/", rotulo: "INCT Física Nuclear",

@@ -346,3 +346,109 @@ feeds:
     max_pdfs: 4
     descartar_encerrados: true
     arquivo: "posdoc-fisica"
+
+  # ==================== Artigos ====================
+  # Dois feeds a partir do RSS das revistas, cada item com título, autores e abstract.
+  # (Elsevier não põe o abstract no RSS: esses itens vêm só com título e autores.)
+  #
+  # 1) Destaques: só os temas centrais do seu trabalho. Pequeno, para ler sempre.
+  - nome: "Artigos - Destaques"
+    grupo: "Artigos"
+    urls:
+      - {url: "http://feeds.aps.org/rss/recent/prl.xml", rotulo: "PRL", revista: "Physical Review Letters"}
+      - {url: "http://feeds.aps.org/rss/recent/prb.xml", rotulo: "PRB", revista: "Physical Review B"}
+      - {url: "http://feeds.aps.org/rss/recent/prapplied.xml", rotulo: "PR Applied", revista: "Physical Review Applied"}
+      - {url: "http://feeds.aps.org/rss/recent/prmaterials.xml", rotulo: "PR Materials", revista: "Physical Review Materials"}
+      - {url: "http://feeds.aps.org/rss/recent/prresearch.xml", rotulo: "PR Research", revista: "Physical Review Research"}
+      - {url: "http://feeds.aps.org/rss/recent/prx.xml", rotulo: "PRX", revista: "Physical Review X"}
+      - {url: "https://www.nature.com/nature.rss", rotulo: "Nature", revista: "Nature"}
+      - {url: "https://www.nature.com/nphys.rss", rotulo: "Nat. Phys.", revista: "Nature Physics"}
+      - {url: "https://www.nature.com/nmat.rss", rotulo: "Nat. Mater.", revista: "Nature Materials"}
+      - {url: "https://www.nature.com/nnano.rss", rotulo: "Nat. Nano.", revista: "Nature Nanotechnology"}
+      - {url: "https://www.nature.com/natelectron.rss", rotulo: "Nat. Electron.", revista: "Nature Electronics"}
+      - {url: "https://www.nature.com/ncomms.rss", rotulo: "Nat. Commun.", revista: "Nature Communications"}
+      - {url: "https://www.nature.com/commsphys.rss", rotulo: "Commun. Phys.", revista: "Communications Physics"}
+      - {url: "https://www.nature.com/npjspintronics.rss", rotulo: "npj Spintronics", revista: "npj Spintronics"}
+      - {url: "https://www.nature.com/npjquantmats.rss", rotulo: "npj Quantum Mater.", revista: "npj Quantum Materials"}
+      - {url: "https://www.science.org/action/showFeed?type=etoc&feed=rss&jc=science", rotulo: "Science", revista: "Science"}
+      - {url: "https://www.science.org/action/showFeed?type=etoc&feed=rss&jc=sciadv", rotulo: "Sci. Adv.", revista: "Science Advances"}
+      - {url: "https://rss.sciencedirect.com/publication/science/03048853", rotulo: "JMMM", revista: "Journal of Magnetism and Magnetic Materials"}
+      - {url: "https://rss.sciencedirect.com/publication/science/09244247", rotulo: "Sens. Actuators A", revista: "Sensors and Actuators A: Physical"}
+      - {url: "https://iopscience.iop.org/journal/rss/0953-8984", rotulo: "JPCM", revista: "Journal of Physics: Condensed Matter"}
+      - {url: "https://iopscience.iop.org/journal/rss/0022-3727", rotulo: "J. Phys. D", revista: "Journal of Physics D: Applied Physics"}
+      - {url: "https://onlinelibrary.wiley.com/feed/15214095/most-recent", rotulo: "Adv. Mater.", revista: "Advanced Materials"}
+      - {url: "https://onlinelibrary.wiley.com/feed/16163028/most-recent", rotulo: "Adv. Funct. Mater.", revista: "Advanced Functional Materials"}
+      - {url: "https://ieeexplore.ieee.org/rss/TOC20.XML", rotulo: "IEEE Trans. Magn.", revista: "IEEE Transactions on Magnetics"}
+      - {url: "https://ieeexplore.ieee.org/rss/TOC5165412.XML", rotulo: "IEEE Magn. Lett.", revista: "IEEE Magnetics Letters"}
+      - {url: "https://rss.arxiv.org/rss/cond-mat.mes-hall", rotulo: "arXiv mes-hall", revista: "arXiv cond-mat.mes-hall (preprint, sem revisão por pares)"}
+      - {url: "https://rss.arxiv.org/rss/cond-mat.mtrl-sci", rotulo: "arXiv mtrl-sci", revista: "arXiv cond-mat.mtrl-sci (preprint, sem revisão por pares)"}
+    rss: true
+    artigos: true
+    ano_atual_ou_seguinte: false
+    max_por_pagina: 200
+    max_itens: 600
+    temas: ["curvilinear", "curved magnetic", "curved magnet", "curvature induced", "curvature driven",
+            "geometry induced", "geometrically induced", "magnetic nanotube", "Mobius",
+            "antiferromagnetic resonance", "AFMR", "MnF2", "RbMnF3", "KMnF3", "FeF2",
+            "magnetoimpedance", "magneto impedance", "GMI", "spin Seebeck", "cavity magnonic",
+            "cavity magnon", "magnon polariton", "magnon photon", "altermagnet"]
+    temas_juntos: [["antiferromagnet", "magnon"], ["antiferromagnet", "spin pumping"],
+                   ["antiferromagnet", "terahertz"], ["curv", "magnon"], ["curv", "spin wave"],
+                   ["geometr", "magnon"]]
+    nao_temas: &nao_astro ["magnetar", "magnetosphere", "magnetohydrodynamic", "black hole",
+                           "neutron star", "solar wind", "magnetic resonance imaging", "galaxy", "tokamak"]
+    arquivo: "artigos-destaques"
+
+  # 2) Geral: magnetismo dinâmico e spintrônica, sem o que já está nos Destaques.
+  #    Sem arXiv e sem IEEE Trans. Magn. (este solta a edição inteira de uma vez).
+  - nome: "Artigos - Magnetismo e Spintrônica"
+    grupo: "Artigos"
+    urls:
+      - {url: "http://feeds.aps.org/rss/recent/prl.xml", rotulo: "PRL", revista: "Physical Review Letters"}
+      - {url: "http://feeds.aps.org/rss/recent/prb.xml", rotulo: "PRB", revista: "Physical Review B"}
+      - {url: "http://feeds.aps.org/rss/recent/prapplied.xml", rotulo: "PR Applied", revista: "Physical Review Applied"}
+      - {url: "http://feeds.aps.org/rss/recent/prmaterials.xml", rotulo: "PR Materials", revista: "Physical Review Materials"}
+      - {url: "http://feeds.aps.org/rss/recent/prresearch.xml", rotulo: "PR Research", revista: "Physical Review Research"}
+      - {url: "http://feeds.aps.org/rss/recent/prx.xml", rotulo: "PRX", revista: "Physical Review X"}
+      - {url: "https://www.nature.com/nature.rss", rotulo: "Nature", revista: "Nature"}
+      - {url: "https://www.nature.com/nphys.rss", rotulo: "Nat. Phys.", revista: "Nature Physics"}
+      - {url: "https://www.nature.com/nmat.rss", rotulo: "Nat. Mater.", revista: "Nature Materials"}
+      - {url: "https://www.nature.com/nnano.rss", rotulo: "Nat. Nano.", revista: "Nature Nanotechnology"}
+      - {url: "https://www.nature.com/natelectron.rss", rotulo: "Nat. Electron.", revista: "Nature Electronics"}
+      - {url: "https://www.nature.com/ncomms.rss", rotulo: "Nat. Commun.", revista: "Nature Communications"}
+      - {url: "https://www.nature.com/commsphys.rss", rotulo: "Commun. Phys.", revista: "Communications Physics"}
+      - {url: "https://www.nature.com/npjspintronics.rss", rotulo: "npj Spintronics", revista: "npj Spintronics"}
+      - {url: "https://www.nature.com/npjquantmats.rss", rotulo: "npj Quantum Mater.", revista: "npj Quantum Materials"}
+      - {url: "https://www.science.org/action/showFeed?type=etoc&feed=rss&jc=science", rotulo: "Science", revista: "Science"}
+      - {url: "https://www.science.org/action/showFeed?type=etoc&feed=rss&jc=sciadv", rotulo: "Sci. Adv.", revista: "Science Advances"}
+      - {url: "https://rss.sciencedirect.com/publication/science/03048853", rotulo: "JMMM", revista: "Journal of Magnetism and Magnetic Materials"}
+      - {url: "https://rss.sciencedirect.com/publication/science/09244247", rotulo: "Sens. Actuators A", revista: "Sensors and Actuators A: Physical"}
+      - {url: "https://iopscience.iop.org/journal/rss/0953-8984", rotulo: "JPCM", revista: "Journal of Physics: Condensed Matter"}
+      - {url: "https://iopscience.iop.org/journal/rss/0022-3727", rotulo: "J. Phys. D", revista: "Journal of Physics D: Applied Physics"}
+      - {url: "https://onlinelibrary.wiley.com/feed/15214095/most-recent", rotulo: "Adv. Mater.", revista: "Advanced Materials"}
+      - {url: "https://onlinelibrary.wiley.com/feed/16163028/most-recent", rotulo: "Adv. Funct. Mater.", revista: "Advanced Functional Materials"}
+      - {url: "https://ieeexplore.ieee.org/rss/TOC5165412.XML", rotulo: "IEEE Magn. Lett.", revista: "IEEE Magnetics Letters"}
+    rss: true
+    artigos: true
+    ano_atual_ou_seguinte: false
+    max_por_pagina: 200
+    max_itens: 600
+    temas: ["magnon", "magnonic", "spin wave", "magnetization dynamics", "ferromagnetic resonance",
+            "FMR", "Gilbert damping", "Landau Lifshitz", "antiferromagnet", "ferrimagnet",
+            "Dzyaloshinskii", "skyrmion", "spintronic", "spin current", "spin pumping", "spin Hall",
+            "spin orbit torque", "spin transfer torque", "spin caloritronic", "orbitronic",
+            "orbital Hall", "pure spin", "YIG", "yttrium iron garnet"]
+    temas_juntos: [["neuromorphic", "spin"], ["neuromorphic", "magnet"], ["reservoir computing", "magnet"],
+                   ["reservoir computing", "spin"]]
+    # fora: astrofísica/plasma e o que já vai para os Destaques
+    nao_temas: ["magnetar", "magnetosphere", "magnetohydrodynamic", "black hole", "neutron star",
+                "solar wind", "magnetic resonance imaging", "galaxy", "tokamak",
+                "curvilinear", "curved magnetic", "curved magnet", "curvature induced", "curvature driven",
+                "geometry induced", "geometrically induced", "magnetic nanotube", "Mobius",
+                "antiferromagnetic resonance", "AFMR", "MnF2", "RbMnF3", "KMnF3", "FeF2",
+                "magnetoimpedance", "magneto impedance", "GMI", "spin Seebeck", "cavity magnonic",
+                "cavity magnon", "magnon polariton", "magnon photon", "altermagnet"]
+    nao_temas_juntos: [["antiferromagnet", "magnon"], ["antiferromagnet", "spin pumping"],
+                       ["antiferromagnet", "terahertz"], ["curv", "magnon"], ["curv", "spin wave"],
+                       ["geometr", "magnon"]]
+    arquivo: "artigos-magnetismo"

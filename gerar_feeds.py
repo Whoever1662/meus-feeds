@@ -756,25 +756,145 @@ def baixar_listagem(url):
     return resp
 
 
-def itens_de_rss(conteudo, cfg):
-    """Le um feed RSS (ex.: busca do Google Noticias) e aplica os filtros."""
+def _local(tag):
+    return tag.rsplit("}", 1)[-1] if isinstance(tag, str) else ""
+
+
+def _filhos(el, nome):
+    return [f for f in el if _local(f.tag) == nome]
+
+
+def _texto_filho(el, *nomes):
+    for nome in nomes:
+        for f in _filhos(el, nome):
+            txt = "".join(f.itertext()).strip()
+            if txt:
+                return txt
+    return ""
+
+
+def _data_rss(el):
     import email.utils
+    for nome in ("pubDate", "date", "published", "updated", "issued"):
+        txt = _texto_filho(el, nome)
+        if not txt:
+            continue
+        try:
+            return email.utils.parsedate_to_datetime(txt).timestamp()
+        except Exception:
+            pass
+        try:
+            return datetime.datetime.fromisoformat(txt.replace("Z", "+00:00")).timestamp()
+        except Exception:
+            pass
+    return None
+
+
+def itens_de_rss(conteudo, cfg):
+    """Le um feed RSS 2.0, RSS 1.0 (RDF: Nature, APS, arXiv) ou Atom e aplica os
+    filtros. Com "artigos: true", monta titulo, autores e abstract."""
     import xml.etree.ElementTree as ET
     raiz = ET.fromstring(conteudo)
     itens = []
-    for el in raiz.iter("item"):
-        titulo = limpar(el.findtext("title") or "")
-        link = (el.findtext("link") or "").strip()
-        descricao = limpar(BeautifulSoup(el.findtext("description") or "", "html.parser").get_text(" "))
-        if not titulo or not link or not passa_filtros(titulo, cfg):
+    for el in raiz.iter():
+        if _local(el.tag) not in ("item", "entry"):
             continue
-        data = None
-        try:
-            data = email.utils.parsedate_to_datetime(el.findtext("pubDate")).timestamp()
-        except Exception:
-            pass
-        itens.append({"titulo": titulo, "link": link, "descricao": descricao[:300], "data": data})
-    return itens[:MAX_ITENS]
+        titulo = limpar(BeautifulSoup(_texto_filho(el, "title"), "html.parser").get_text(" "))
+        link = _texto_filho(el, "link")
+        if not link:
+            for f in _filhos(el, "link"):
+                if f.get("href") and f.get("rel", "alternate") == "alternate":
+                    link = f.get("href")
+                    break
+        if not link:
+            link = (el.get("{http://www.w3.org/1999/02/22-rdf-syntax-ns#}about") or "").strip()
+        bruto = _texto_filho(el, "description", "summary", "encoded", "content")
+        descricao = limpar(BeautifulSoup(bruto, "html.parser").get_text(" "))
+        if not titulo or not link:
+            continue
+        if cfg.get("artigos"):
+            item = artigo_de_rss(el, titulo, link.strip(), bruto, cfg)
+            if item:
+                itens.append(item)
+            continue
+        if not passa_filtros(titulo, cfg):
+            continue
+        itens.append({"titulo": titulo, "link": link.strip(), "descricao": descricao[:300],
+                      "data": _data_rss(el)})
+    return itens[:cfg.get("max_por_pagina", MAX_ITENS)]
+
+
+# Restos que as revistas poem no texto do RSS e nao sao o abstract.
+_LIXO_ABSTRACT = [
+    r"^.*?Published online:?\s*[\d\w ,]+;\s*doi:\s*\S+\s*",           # Nature
+    r"^\s*Author\(s\):.*?(?=[A-Z][a-z]+ [a-z]+ [a-z]+)",                 # APS: "Author(s): ..."
+    r"\[[^\]]*(?:Phys\.|Rev\.)[^\]]*\]\s*Published.*$",                  # APS: "[Phys. Rev. B ...] Published ..."
+    r"^\s*arXiv:\S+\s+Announce Type:\s*\w+(?:-\w+)?\s*Abstract:\s*",      # arXiv
+    r"^\s*Publication date:.*?(?:Author\(s\):[^.]*\.?)?\s*",              # Elsevier
+]
+
+
+def _norm_tema(texto):
+    return " " + re.sub(r"[\s\-\u2010-\u2015/]+", " ", sem_acento(texto)) + " "
+
+
+def _tem_tema(texto_n, termos):
+    for termo in termos:
+        t = _norm_tema(termo).strip()
+        # inicio de palavra; termos curtos (FMR, GMI, YIG) tambem pedem fim de palavra
+        fim = r"(?![a-z0-9])" if len(t) <= 4 else ""
+        if re.search(r"(?<![a-z0-9])" + re.escape(t) + fim, texto_n):
+            return True
+    return False
+
+
+def artigo_de_rss(el, titulo, link, bruto, cfg):
+    """Item de revista: so entra se o titulo ou o abstract tocar nos temas."""
+    autores = [limpar("".join(f.itertext())) for f in _filhos(el, "creator")]
+    for a in _filhos(el, "author"):
+        nome = _texto_filho(a, "name") or "".join(a.itertext())
+        if limpar(nome) and "@" not in nome:
+            autores.append(limpar(nome))
+    # APS e Elsevier poem "Author(s): Fulano, Beltrano<br/>abstract" no texto
+    m = re.search(r"Author\(s\):\s*(.*?)\s*<br\s*/?>", bruto or "", flags=re.I | re.S)
+    if m:
+        if not autores:
+            autores = [limpar(BeautifulSoup(m.group(1), "html.parser").get_text(" "))]
+        bruto = (bruto[:m.start()] + " " + bruto[m.end():])
+    abstract = limpar(BeautifulSoup(bruto or "", "html.parser").get_text(" "))
+    for padrao in _LIXO_ABSTRACT:
+        abstract = re.sub(padrao, "", abstract, flags=re.S).strip()
+    if len(autores) == 1 and ("," in autores[0] or " and " in autores[0]):
+        autores = [x.strip() for x in re.split(r",\s*(?:and\s+)?|\s+and\s+", autores[0]) if x.strip()]
+    texto = _norm_tema(titulo + " " + abstract)
+    # entra se tiver um dos "temas" OU todos os termos de algum grupo de "temas_juntos"
+    # (ex.: ["antiferromagnet", "magnon"] = magnons em antiferromagnetos)
+    juntos = any(all(_tem_tema(texto, [t]) for t in grupo) for grupo in como_lista(cfg.get("temas_juntos")))
+    if (cfg.get("temas") or cfg.get("temas_juntos")) and not (juntos or _tem_tema(texto, como_lista(cfg.get("temas")))):
+        return None
+    if _tem_tema(texto, como_lista(cfg.get("nao_temas"))):
+        return None
+    if any(all(_tem_tema(texto, [t]) for t in grupo) for grupo in como_lista(cfg.get("nao_temas_juntos"))):
+        return None
+    estrela = "⭐ " if _tem_tema(texto, como_lista(cfg.get("temas_destaque"))) else ""
+    lista_aut = ", ".join(autores[:12]) + (f" e mais {len(autores) - 12}" if len(autores) > 12 else "")
+    partes = []
+    if lista_aut:
+        partes.append(f"<p><b>Autores:</b> {escape(lista_aut)}</p>")
+    if abstract:
+        partes.append(f"<p>{escape(cortar_texto(abstract, 2500))}</p>")
+    else:
+        partes.append("<p><i>O RSS desta revista não traz o abstract; abra o link.</i></p>")
+    revista = cfg.get("revista") or ""
+    if revista:
+        partes.append(f"<p><i>{escape(revista)}</i></p>")
+    return {"titulo": estrela + titulo, "link": link, "descricao": cortar_texto(abstract, 300),
+            "descricao_html": "\n".join(partes), "data": _data_rss(el)}
+
+
+def cortar_texto(texto, limite):
+    texto = limpar(texto or "")
+    return texto if len(texto) <= limite else texto[:limite].rsplit(" ", 1)[0] + "..."
 
 
 def endereco_principal(cfg):

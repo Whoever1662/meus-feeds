@@ -54,6 +54,12 @@
 versao_feeds: 3
 
 
+# Ocultar do site e dos feeds das abas: qualquer item cujo título contenha um
+# destes trechos (sem diferença de maiúsculas/acentos). Uma linha por item, ex.:
+#   - "Critérios de avaliação – Edital nº 48/2026/CCV/UFC"
+#   - "Marinha do Brasil"
+ocultar: []
+
 # Termos que identificam o Nordeste (palavra inteira: "UFS" não casa com "UFSC").
 # Usado pelo feed de pós-doc nas fontes de todo o Brasil.
 nordeste: &nordeste
@@ -216,7 +222,6 @@ feeds:
     grupo: "Oportunidades"
     url: "https://www.gov.br/cnpq/pt-br/chamadas/abertas-para-submissao"
     juntar: ["capes-editais", "cnpq-editais", "serrapilheira"]
-    dias_sem_prazo: 60              # edital sem prazo identificado sai do site depois de 60 dias
     aba: oportunidades
     etiqueta: "Editais e bolsas"
     max_no_feed: 200

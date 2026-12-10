@@ -1077,11 +1077,24 @@ def reaproveitar(cfg, slug, estado):
                                            encoding="utf-8")
 
 
-DIAS_SEM_PRAZO = 45     # item sem prazo conhecido sai do site depois disso (feeds.yml: dias_sem_prazo)
+DIAS_SEM_PRAZO = 7      # item sem prazo conhecido sai do site depois de 1 semana (feeds.yml: dias_sem_prazo)
 FECHADO_NO_TITULO = re.compile(r"resultado (?:final|homologad)|homologacao do resultado|inscricoes encerradas|"
                                r"\bencerrad[oa]s?\b|\bfinalizad[oa]s?\b|\bcancelad[oa]\b")
 PRAZO_NO_TEXTO = re.compile(r"inscri\w*\s+(?:abertas?\s+)?(?:ate|encerra\w*(?:\s+em)?|vao ate|seguem ate)\s+"
                             r"(?:o dia\s+)?(\d{1,2}/\d{1,2}(?:/\d{2,4})?|\d{1,2}(?:o)?\s+de\s+[a-z]+(?:\s+de\s+\d{4})?)")
+
+
+# Nao e edital novo: documento de acompanhamento de um edital ja aberto, ou noticia de
+# site de cursinho repetindo um edital. Fica so na aba Acompanhando (la e o que importa).
+NAO_E_EDITAL = re.compile(
+    r"criterios? de avaliacao|barema|\bgabarito|resultado|homologa|convocacao|convoca\b|lista de inscri|"
+    r"cronograma|retifica|errata|interposicao de recurso|resultado (?:do|dos) recursos?|local de prova|locais de prova|ensalamento|sorteio d[oe] ponto|"
+    r"composicao da banca|banca examinadora|espelho|cartao de informacao|"
+    r"blog gran|gran cursos|estrategia concursos|direcao concursos|folha dirigida|qconcursos|"
+    r"provas em (?:janeiro|fevereiro|marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)|"
+    r"comissao formada|banca definida|edital (?:em breve|previsto|iminente)|autorizad[oa]|previsao|"
+    r"inscricoes? prorrogad|^veja |\b\d+ concursos|concursos (?:publicos )?(?:com inscricoes abertas|abertos|previstos)|"
+    r"ache concursos|nova concursos|jc concursos|concursos no brasil|apostila")
 
 
 def prazo_no_texto(texto, referencia=None):
@@ -1100,8 +1113,11 @@ def guardar_para_site(cfg, itens, estado):
         fim = resumir.prazo(reg) or prazo_no_texto(f"{it.get('titulo', '')} {it.get('descricao', '')}",
                                                     it.get("data"))
         acompanhando = cfg.get("aba") == "acompanhando"
-        if not acompanhando and FECHADO_NO_TITULO.search(sem_acento(it.get("_titulo_base") or it["titulo"])):
-            continue                 # "Resultado homologado", "encerrado"... no titulo
+        titulo_n = sem_acento(it.get("_titulo_base") or it["titulo"])
+        if not acompanhando and (FECHADO_NO_TITULO.search(titulo_n) or NAO_E_EDITAL.search(titulo_n)):
+            continue                 # encerrado, documento de edital antigo ou noticia de cursinho
+        if any(sem_acento(t) in titulo_n for t in SITE.get("ocultar", [])):
+            continue                 # lista "ocultar" do feeds.yml
         hoje_br = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3))).date()
         if fim and datetime.datetime.fromtimestamp(fim[0], datetime.timezone(datetime.timedelta(hours=-3))).date() < hoje_br:
             continue                 # no site, prazo vencido sai na hora (o feed da 1 dia de folga)
@@ -1444,6 +1460,7 @@ def main():
     SAIDA.mkdir(exist_ok=True)
     gerados, erros = [], 0
     SITE["base"], SITE["entradas"] = endereco_do_site(config), []
+    SITE["ocultar"] = [str(t) for t in config.get("ocultar") or []]
 
     saude = estado.setdefault("_saude", {})
     avisos = estado.setdefault("_avisos", [])

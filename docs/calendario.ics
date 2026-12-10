@@ -1,0 +1,637 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//meus-feeds//calendario//PT
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Meus feeds: prazos e provas
+X-WR-TIMEZONE:America/Recife
+BEGIN:VEVENT
+UID:db2b1e16ab540f60-prova@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20261118
+DTEND;VALUE=DATE:20261119
+SUMMARY:Prova · ★ SEAD - MA abre concurso público com salários de até R$ 14.950\,78
+DESCRIPTION:Física · ficha: https://whoever1662.github.io/meus-feeds/e/db2b1e16ab540f60.html
+URL:https://whoever1662.github.io/meus-feeds/e/db2b1e16ab540f60.html
+END:VEVENT
+BEGIN:VEVENT
+UID:d19ec5d69f6e8139-prova@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20261119
+DTEND;VALUE=DATE:20261120
+SUMMARY:Prova · ★ Santa Casa de Dracena - SP abre processo seletivo com salários de até R$ 5.231\,08
+DESCRIPTION:Farmácia · ficha: https://whoever1662.github.io/meus-feeds/e/d19ec5d69f6e8139.html
+URL:https://whoever1662.github.io/meus-feeds/e/d19ec5d69f6e8139.html
+END:VEVENT
+BEGIN:VEVENT
+UID:577d7b0b2d1a7774-isen@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20261125
+DTEND;VALUE=DATE:20261126
+SUMMARY:Fim do pedido de isenção · ★ Fundação Liberato Salzano - RS abre concurso com salários de até R$ 10.370\,94
+DESCRIPTION:Física · ficha: https://whoever1662.github.io/meus-feeds/e/577d7b0b2d1a7774.html
+URL:https://whoever1662.github.io/meus-feeds/e/577d7b0b2d1a7774.html
+END:VEVENT
+BEGIN:VEVENT
+UID:13132c7afac45f5d-prova@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20261201
+DTEND;VALUE=DATE:20261202
+SUMMARY:Prova · ★ SEAD - MA abre concurso público com 446 vagas e salários de até R$ 11.662\,98
+DESCRIPTION:Farmácia · ficha: https://whoever1662.github.io/meus-feeds/e/13132c7afac45f5d.html
+URL:https://whoever1662.github.io/meus-feeds/e/13132c7afac45f5d.html
+END:VEVENT
+BEGIN:VEVENT
+UID:c3cfb716ba2ecf5a-isen@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20261203
+DTEND;VALUE=DATE:20261204
+SUMMARY:Fim do pedido de isenção · ★★★★★ UFMT - MT abre concurso público com 86 vagas para professores em 5 campi
+DESCRIPTION:Física · ficha: https://whoever1662.github.io/meus-feeds/e/c3cfb716ba2ecf5a.html
+URL:https://whoever1662.github.io/meus-feeds/e/c3cfb716ba2ecf5a.html
+END:VEVENT
+BEGIN:VEVENT
+UID:a338c174e50f95af-isen@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20261207
+DTEND;VALUE=DATE:20261208
+SUMMARY:Fim do pedido de isenção · ★ FSVC - BA abre processo seletivo para diversos cargos na área da saúde
+DESCRIPTION:Farmácia · ficha: https://whoever1662.github.io/meus-feeds/e/a338c174e50f95af.html
+URL:https://whoever1662.github.io/meus-feeds/e/a338c174e50f95af.html
+END:VEVENT
+BEGIN:VEVENT
+UID:8aadbf332e7c3088-prova@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20261207
+DTEND;VALUE=DATE:20261208
+SUMMARY:Prova · ★ Unesp - SP abre 7 concursos para professor substituto no Instituto de Geociências e Ciências Exatas
+DESCRIPTION:Física · ficha: https://whoever1662.github.io/meus-feeds/e/8aadbf332e7c3088.html
+URL:https://whoever1662.github.io/meus-feeds/e/8aadbf332e7c3088.html
+END:VEVENT
+BEGIN:VEVENT
+UID:c3cfb716ba2ecf5a-prova@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261210
+SUMMARY:Prova · ★★★★★ UFMT - MT abre concurso público com 86 vagas para professores em 5 campi
+DESCRIPTION:Física · ficha: https://whoever1662.github.io/meus-feeds/e/c3cfb716ba2ecf5a.html
+URL:https://whoever1662.github.io/meus-feeds/e/c3cfb716ba2ecf5a.html
+END:VEVENT
+BEGIN:VEVENT
+UID:6c466c17f5f58b81-isen@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261211
+SUMMARY:Fim do pedido de isenção · ★★ UFLA: Concurso Público para Professores do Magistério Superior
+DESCRIPTION:Docentes · ficha: https://whoever1662.github.io/meus-feeds/e/6c466c17f5f58b81.html
+URL:https://whoever1662.github.io/meus-feeds/e/6c466c17f5f58b81.html
+END:VEVENT
+BEGIN:VEVENT
+UID:4447dbe399ab5162-insc@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261211
+SUMMARY:Fim das inscrições · ★ UFSC: Processo Seletivo para Professor Formador
+DESCRIPTION:Docentes · ficha: https://whoever1662.github.io/meus-feeds/e/4447dbe399ab5162.html
+URL:https://whoever1662.github.io/meus-feeds/e/4447dbe399ab5162.html
+END:VEVENT
+BEGIN:VEVENT
+UID:d19ec5d69f6e8139-insc@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261211
+SUMMARY:Fim das inscrições · ★ Santa Casa de Dracena - SP abre processo seletivo com salários de até R$ 5.231\,08
+DESCRIPTION:Farmácia · ficha: https://whoever1662.github.io/meus-feeds/e/d19ec5d69f6e8139.html
+URL:https://whoever1662.github.io/meus-feeds/e/d19ec5d69f6e8139.html
+END:VEVENT
+BEGIN:VEVENT
+UID:8aadbf332e7c3088-insc@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261211
+SUMMARY:Fim das inscrições · ★ Unesp - SP abre 7 concursos para professor substituto no Instituto de Geociências e Ciências Exatas
+DESCRIPTION:Física · ficha: https://whoever1662.github.io/meus-feeds/e/8aadbf332e7c3088.html
+URL:https://whoever1662.github.io/meus-feeds/e/8aadbf332e7c3088.html
+END:VEVENT
+BEGIN:VEVENT
+UID:cb1a90939f6ab6a2-insc@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:Fim das inscrições · ★★★ UFRN - RN abre processo seletivo para docente com 36 vagas e reserva
+DESCRIPTION:Física · ficha: https://whoever1662.github.io/meus-feeds/e/cb1a90939f6ab6a2.html
+URL:https://whoever1662.github.io/meus-feeds/e/cb1a90939f6ab6a2.html
+END:VEVENT
+BEGIN:VEVENT
+UID:a338c174e50f95af-insc@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:Fim das inscrições · ★ FSVC - BA abre processo seletivo para diversos cargos na área da saúde
+DESCRIPTION:Farmácia · ficha: https://whoever1662.github.io/meus-feeds/e/a338c174e50f95af.html
+URL:https://whoever1662.github.io/meus-feeds/e/a338c174e50f95af.html
+END:VEVENT
+BEGIN:VEVENT
+UID:3be0529a2cee4dd3-insc@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:Fim das inscrições · ★ Chamada Pública CNPq/CAPES Nº 30/2026 – Programa de Mestrado e Doutorado Acadêmico para Inovação – MAI/DAI
+DESCRIPTION:CNPq · ficha: https://whoever1662.github.io/meus-feeds/e/3be0529a2cee4dd3.html
+URL:https://whoever1662.github.io/meus-feeds/e/3be0529a2cee4dd3.html
+END:VEVENT
+BEGIN:VEVENT
+UID:6186a9738606d56e-isen@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:Fim do pedido de isenção · ★ IFMG - MG abre vagas para professor visitante em Computação e Física
+DESCRIPTION:Física · ficha: https://whoever1662.github.io/meus-feeds/e/6186a9738606d56e.html
+URL:https://whoever1662.github.io/meus-feeds/e/6186a9738606d56e.html
+END:VEVENT
+BEGIN:VEVENT
+UID:f0936aa8d1316bd3-insc@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:Fim das inscrições · ★ UERR - RR abre seleção para professores temporários em diversas áreas e cidades
+DESCRIPTION:Física · ficha: https://whoever1662.github.io/meus-feeds/e/f0936aa8d1316bd3.html
+URL:https://whoever1662.github.io/meus-feeds/e/f0936aa8d1316bd3.html
+END:VEVENT
+BEGIN:VEVENT
+UID:f0936aa8d1316bd3-isen@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:Fim do pedido de isenção · ★ UERR - RR abre seleção para professores temporários em diversas áreas e cidades
+DESCRIPTION:Física · ficha: https://whoever1662.github.io/meus-feeds/e/f0936aa8d1316bd3.html
+URL:https://whoever1662.github.io/meus-feeds/e/f0936aa8d1316bd3.html
+END:VEVENT
+BEGIN:VEVENT
+UID:8816c9c814c612b2-insc@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20261214
+DTEND;VALUE=DATE:20261215
+SUMMARY:Fim das inscrições · ★★★ FURG - RS abre concurso público para cargos de níveis técnico e superior em Rio Grande
+DESCRIPTION:Farmácia · ficha: https://whoever1662.github.io/meus-feeds/e/8816c9c814c612b2.html
+URL:https://whoever1662.github.io/meus-feeds/e/8816c9c814c612b2.html
+END:VEVENT
+BEGIN:VEVENT
+UID:8816c9c814c612b2-isen@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20261214
+DTEND;VALUE=DATE:20261215
+SUMMARY:Fim do pedido de isenção · ★★★ FURG - RS abre concurso público para cargos de níveis técnico e superior em Rio Grande
+DESCRIPTION:Farmácia · ficha: https://whoever1662.github.io/meus-feeds/e/8816c9c814c612b2.html
+URL:https://whoever1662.github.io/meus-feeds/e/8816c9c814c612b2.html
+END:VEVENT
+BEGIN:VEVENT
+UID:ed6990af80df688d-insc@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20261214
+DTEND;VALUE=DATE:20261215
+SUMMARY:Fim das inscrições · ★★ IFRJ - RJ abre processo seletivo com 98 vagas para professor substituto
+DESCRIPTION:Farmácia · ficha: https://whoever1662.github.io/meus-feeds/e/ed6990af80df688d.html
+URL:https://whoever1662.github.io/meus-feeds/e/ed6990af80df688d.html
+END:VEVENT
+BEGIN:VEVENT
+UID:73b0e318e370c12d-insc@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20261214
+DTEND;VALUE=DATE:20261215
+SUMMARY:Fim das inscrições · ★★ FURG - RS abre concurso com 5 vagas para cargos técnico-administrativos em educação
+DESCRIPTION:Farmácia · ficha: https://whoever1662.github.io/meus-feeds/e/73b0e318e370c12d.html
+URL:https://whoever1662.github.io/meus-feeds/e/73b0e318e370c12d.html
+END:VEVENT
+BEGIN:VEVENT
+UID:73b0e318e370c12d-isen@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20261214
+DTEND;VALUE=DATE:20261215
+SUMMARY:Fim do pedido de isenção · ★★ FURG - RS abre concurso com 5 vagas para cargos técnico-administrativos em educação
+DESCRIPTION:Farmácia · ficha: https://whoever1662.github.io/meus-feeds/e/73b0e318e370c12d.html
+URL:https://whoever1662.github.io/meus-feeds/e/73b0e318e370c12d.html
+END:VEVENT
+BEGIN:VEVENT
+UID:18db8b67188da654-insc@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20261214
+DTEND;VALUE=DATE:20261215
+SUMMARY:Fim das inscrições · ★ Inep: Seleção de colaboradores para elaborar e revisar questões do Enade 2027
+DESCRIPTION:Docentes · ficha: https://whoever1662.github.io/meus-feeds/e/18db8b67188da654.html
+URL:https://whoever1662.github.io/meus-feeds/e/18db8b67188da654.html
+END:VEVENT
+BEGIN:VEVENT
+UID:db2b1e16ab540f60-insc@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20261214
+DTEND;VALUE=DATE:20261215
+SUMMARY:Fim das inscrições · ★ SEAD - MA abre concurso público com salários de até R$ 14.950\,78
+DESCRIPTION:Física · ficha: https://whoever1662.github.io/meus-feeds/e/db2b1e16ab540f60.html
+URL:https://whoever1662.github.io/meus-feeds/e/db2b1e16ab540f60.html
+END:VEVENT
+BEGIN:VEVENT
+UID:db2b1e16ab540f60-isen@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20261214
+DTEND;VALUE=DATE:20261215
+SUMMARY:Fim do pedido de isenção · ★ SEAD - MA abre concurso público com salários de até R$ 14.950\,78
+DESCRIPTION:Física · ficha: https://whoever1662.github.io/meus-feeds/e/db2b1e16ab540f60.html
+URL:https://whoever1662.github.io/meus-feeds/e/db2b1e16ab540f60.html
+END:VEVENT
+BEGIN:VEVENT
+UID:634393f4a755c33b-isen@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:Fim do pedido de isenção · ★ Unifesspa - PA abre seleção com 20 vagas para professor substituto e salários de até R$ 8.340\,33
+DESCRIPTION:Física · ficha: https://whoever1662.github.io/meus-feeds/e/634393f4a755c33b.html
+URL:https://whoever1662.github.io/meus-feeds/e/634393f4a755c33b.html
+END:VEVENT
+BEGIN:VEVENT
+UID:0838f3cdebac6715-insc@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+SUMMARY:Fim das inscrições · ★★★ IFG: Concurso Público para Professor do Ensino Básico\, Técnico e Tecnológico (EBTT)
+DESCRIPTION:Docentes · ficha: https://whoever1662.github.io/meus-feeds/e/0838f3cdebac6715.html
+URL:https://whoever1662.github.io/meus-feeds/e/0838f3cdebac6715.html
+END:VEVENT
+BEGIN:VEVENT
+UID:0838f3cdebac6715-isen@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+SUMMARY:Fim do pedido de isenção · ★★★ IFG: Concurso Público para Professor do Ensino Básico\, Técnico e Tecnológico (EBTT)
+DESCRIPTION:Docentes · ficha: https://whoever1662.github.io/meus-feeds/e/0838f3cdebac6715.html
+URL:https://whoever1662.github.io/meus-feeds/e/0838f3cdebac6715.html
+END:VEVENT
+BEGIN:VEVENT
+UID:7c65b530ad7cfce3-insc@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+SUMMARY:Fim das inscrições · ★ IFG - GO abre concurso público com 63 vagas para professores EBTT
+DESCRIPTION:Física · ficha: https://whoever1662.github.io/meus-feeds/e/7c65b530ad7cfce3.html
+URL:https://whoever1662.github.io/meus-feeds/e/7c65b530ad7cfce3.html
+END:VEVENT
+BEGIN:VEVENT
+UID:7c65b530ad7cfce3-isen@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+SUMMARY:Fim do pedido de isenção · ★ IFG - GO abre concurso público com 63 vagas para professores EBTT
+DESCRIPTION:Física · ficha: https://whoever1662.github.io/meus-feeds/e/7c65b530ad7cfce3.html
+URL:https://whoever1662.github.io/meus-feeds/e/7c65b530ad7cfce3.html
+END:VEVENT
+BEGIN:VEVENT
+UID:ee6c3b4711e80fff-res@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:Resultado final · ★ Programa de Desenvolvimento da Pós-Graduação (PDPG) – Formação Profissional de Nutricionistas
+DESCRIPTION:CAPES · ficha: https://whoever1662.github.io/meus-feeds/e/ee6c3b4711e80fff.html
+URL:https://whoever1662.github.io/meus-feeds/e/ee6c3b4711e80fff.html
+END:VEVENT
+BEGIN:VEVENT
+UID:3f1ec3580200ed95-res@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:Resultado final · ★ Plano Nacional de Formação de Professores da Educação Básica (Parfor)
+DESCRIPTION:CAPES · ficha: https://whoever1662.github.io/meus-feeds/e/3f1ec3580200ed95.html
+URL:https://whoever1662.github.io/meus-feeds/e/3f1ec3580200ed95.html
+END:VEVENT
+BEGIN:VEVENT
+UID:577d7b0b2d1a7774-insc@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:Fim das inscrições · ★ Fundação Liberato Salzano - RS abre concurso com salários de até R$ 10.370\,94
+DESCRIPTION:Física · ficha: https://whoever1662.github.io/meus-feeds/e/577d7b0b2d1a7774.html
+URL:https://whoever1662.github.io/meus-feeds/e/577d7b0b2d1a7774.html
+END:VEVENT
+BEGIN:VEVENT
+UID:c3cfb716ba2ecf5a-insc@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:Fim das inscrições · ★★★★★ UFMT - MT abre concurso público com 86 vagas para professores em 5 campi
+DESCRIPTION:Física · ficha: https://whoever1662.github.io/meus-feeds/e/c3cfb716ba2ecf5a.html
+URL:https://whoever1662.github.io/meus-feeds/e/c3cfb716ba2ecf5a.html
+END:VEVENT
+BEGIN:VEVENT
+UID:cb1a90939f6ab6a2-isen@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:Fim do pedido de isenção · ★★★ UFRN - RN abre processo seletivo para docente com 36 vagas e reserva
+DESCRIPTION:Física · ficha: https://whoever1662.github.io/meus-feeds/e/cb1a90939f6ab6a2.html
+URL:https://whoever1662.github.io/meus-feeds/e/cb1a90939f6ab6a2.html
+END:VEVENT
+BEGIN:VEVENT
+UID:aaecda782b2c5014-insc@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:Fim das inscrições · ★ Programa de Doutorado-sanduíche no Exterior (PDSE)
+DESCRIPTION:CAPES · ficha: https://whoever1662.github.io/meus-feeds/e/aaecda782b2c5014.html
+URL:https://whoever1662.github.io/meus-feeds/e/aaecda782b2c5014.html
+END:VEVENT
+BEGIN:VEVENT
+UID:504619b4cb4d8739-res@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:Resultado final · ★ Programa de Apoio a Eventos no País para a Educação Básica (PAEP-EB)
+DESCRIPTION:CAPES · ficha: https://whoever1662.github.io/meus-feeds/e/504619b4cb4d8739.html
+URL:https://whoever1662.github.io/meus-feeds/e/504619b4cb4d8739.html
+END:VEVENT
+BEGIN:VEVENT
+UID:ed6990af80df688d-isen@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:Fim do pedido de isenção · ★★ IFRJ - RJ abre processo seletivo com 98 vagas para professor substituto
+DESCRIPTION:Farmácia · ficha: https://whoever1662.github.io/meus-feeds/e/ed6990af80df688d.html
+URL:https://whoever1662.github.io/meus-feeds/e/ed6990af80df688d.html
+END:VEVENT
+BEGIN:VEVENT
+UID:0e77d7bbac1c0023-insc@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:Fim das inscrições · ★ Programa Cátedra Jorge Amado
+DESCRIPTION:CAPES · ficha: https://whoever1662.github.io/meus-feeds/e/0e77d7bbac1c0023.html
+URL:https://whoever1662.github.io/meus-feeds/e/0e77d7bbac1c0023.html
+END:VEVENT
+BEGIN:VEVENT
+UID:aa4a5a61ba151b9f-isen@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:Fim do pedido de isenção · ★★ UFABC: Concurso Público para Professor Assistente
+DESCRIPTION:Docentes · ficha: https://whoever1662.github.io/meus-feeds/e/aa4a5a61ba151b9f.html
+URL:https://whoever1662.github.io/meus-feeds/e/aa4a5a61ba151b9f.html
+END:VEVENT
+BEGIN:VEVENT
+UID:9b79dbf1a9855547-isen@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:Fim do pedido de isenção · ★★ UNIFAP: Concurso Público para Professores do Magistério Superior
+DESCRIPTION:Docentes · ficha: https://whoever1662.github.io/meus-feeds/e/9b79dbf1a9855547.html
+URL:https://whoever1662.github.io/meus-feeds/e/9b79dbf1a9855547.html
+END:VEVENT
+BEGIN:VEVENT
+UID:6c466c17f5f58b81-insc@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:Fim das inscrições · ★★ UFLA: Concurso Público para Professores do Magistério Superior
+DESCRIPTION:Docentes · ficha: https://whoever1662.github.io/meus-feeds/e/6c466c17f5f58b81.html
+URL:https://whoever1662.github.io/meus-feeds/e/6c466c17f5f58b81.html
+END:VEVENT
+BEGIN:VEVENT
+UID:6c466c17f5f58b81-prova@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:Prova · ★★ UFLA: Concurso Público para Professores do Magistério Superior
+DESCRIPTION:Docentes · ficha: https://whoever1662.github.io/meus-feeds/e/6c466c17f5f58b81.html
+URL:https://whoever1662.github.io/meus-feeds/e/6c466c17f5f58b81.html
+END:VEVENT
+BEGIN:VEVENT
+UID:13132c7afac45f5d-insc@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:Fim das inscrições · ★ SEAD - MA abre concurso público com 446 vagas e salários de até R$ 11.662\,98
+DESCRIPTION:Farmácia · ficha: https://whoever1662.github.io/meus-feeds/e/13132c7afac45f5d.html
+URL:https://whoever1662.github.io/meus-feeds/e/13132c7afac45f5d.html
+END:VEVENT
+BEGIN:VEVENT
+UID:13132c7afac45f5d-isen@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:Fim do pedido de isenção · ★ SEAD - MA abre concurso público com 446 vagas e salários de até R$ 11.662\,98
+DESCRIPTION:Farmácia · ficha: https://whoever1662.github.io/meus-feeds/e/13132c7afac45f5d.html
+URL:https://whoever1662.github.io/meus-feeds/e/13132c7afac45f5d.html
+END:VEVENT
+BEGIN:VEVENT
+UID:136b754e778770d5-insc@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:Fim das inscrições · ★ Chamada CNPq nº 33/2026 - Bolsas de Produtividade do CNPq
+DESCRIPTION:CNPq · ficha: https://whoever1662.github.io/meus-feeds/e/136b754e778770d5.html
+URL:https://whoever1662.github.io/meus-feeds/e/136b754e778770d5.html
+END:VEVENT
+BEGIN:VEVENT
+UID:634393f4a755c33b-insc@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Fim das inscrições · ★ Unifesspa - PA abre seleção com 20 vagas para professor substituto e salários de até R$ 8.340\,33
+DESCRIPTION:Física · ficha: https://whoever1662.github.io/meus-feeds/e/634393f4a755c33b.html
+URL:https://whoever1662.github.io/meus-feeds/e/634393f4a755c33b.html
+END:VEVENT
+BEGIN:VEVENT
+UID:6ea1449280e6c74f-insc@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Fim das inscrições · ★★ Chamada Pública CNPq/Petrobras nº 31/2026 - Projeto InspirAÇÃO
+DESCRIPTION:CNPq · ficha: https://whoever1662.github.io/meus-feeds/e/6ea1449280e6c74f.html
+URL:https://whoever1662.github.io/meus-feeds/e/6ea1449280e6c74f.html
+END:VEVENT
+BEGIN:VEVENT
+UID:9b79dbf1a9855547-insc@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+SUMMARY:Fim das inscrições · ★★ UNIFAP: Concurso Público para Professores do Magistério Superior
+DESCRIPTION:Docentes · ficha: https://whoever1662.github.io/meus-feeds/e/9b79dbf1a9855547.html
+URL:https://whoever1662.github.io/meus-feeds/e/9b79dbf1a9855547.html
+END:VEVENT
+BEGIN:VEVENT
+UID:c0fd7ffa94fbf68f-insc@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+SUMMARY:Fim das inscrições · ★★ Docentes Magistério Superior - Efetivo Edital Nº 32/2024 – Concurso Público de Provas e Títulos para Professor do Magistério Superior Publicado em 11/11/2026
+DESCRIPTION:Física · ficha: https://whoever1662.github.io/meus-feeds/e/c0fd7ffa94fbf68f.html
+URL:https://whoever1662.github.io/meus-feeds/e/c0fd7ffa94fbf68f.html
+END:VEVENT
+BEGIN:VEVENT
+UID:6186a9738606d56e-insc@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+SUMMARY:Fim das inscrições · ★ IFMG - MG abre vagas para professor visitante em Computação e Física
+DESCRIPTION:Física · ficha: https://whoever1662.github.io/meus-feeds/e/6186a9738606d56e.html
+URL:https://whoever1662.github.io/meus-feeds/e/6186a9738606d56e.html
+END:VEVENT
+BEGIN:VEVENT
+UID:aa4a5a61ba151b9f-insc@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270129
+SUMMARY:Fim das inscrições · ★★ UFABC: Concurso Público para Professor Assistente
+DESCRIPTION:Docentes · ficha: https://whoever1662.github.io/meus-feeds/e/aa4a5a61ba151b9f.html
+URL:https://whoever1662.github.io/meus-feeds/e/aa4a5a61ba151b9f.html
+END:VEVENT
+BEGIN:VEVENT
+UID:aa4a5a61ba151b9f-prova@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270129
+SUMMARY:Prova · ★★ UFABC: Concurso Público para Professor Assistente
+DESCRIPTION:Docentes · ficha: https://whoever1662.github.io/meus-feeds/e/aa4a5a61ba151b9f.html
+URL:https://whoever1662.github.io/meus-feeds/e/aa4a5a61ba151b9f.html
+END:VEVENT
+BEGIN:VEVENT
+UID:ac99eae7289586b8-insc@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Fim das inscrições · ★★★ Chamada CNPq/MCTI/FNDCT - CT-HIDRO Nº 27/2026 – Vulnerabilidades em Eventos Climáticos Extremos
+DESCRIPTION:CNPq · ficha: https://whoever1662.github.io/meus-feeds/e/ac99eae7289586b8.html
+URL:https://whoever1662.github.io/meus-feeds/e/ac99eae7289586b8.html
+END:VEVENT
+BEGIN:VEVENT
+UID:f0936aa8d1316bd3-prova@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20270204
+DTEND;VALUE=DATE:20270205
+SUMMARY:Prova · ★ UERR - RR abre seleção para professores temporários em diversas áreas e cidades
+DESCRIPTION:Física · ficha: https://whoever1662.github.io/meus-feeds/e/f0936aa8d1316bd3.html
+URL:https://whoever1662.github.io/meus-feeds/e/f0936aa8d1316bd3.html
+END:VEVENT
+BEGIN:VEVENT
+UID:b79a389b0d18347f-insc@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270213
+SUMMARY:Fim das inscrições · ★ Chamada Pública CNPq/Embrapii nº 39/2026 - Programa de Mestrado e Doutorado para Inovação (MAI/DAI) CNPq/Embrapii
+DESCRIPTION:CNPq · ficha: https://whoever1662.github.io/meus-feeds/e/b79a389b0d18347f.html
+URL:https://whoever1662.github.io/meus-feeds/e/b79a389b0d18347f.html
+END:VEVENT
+BEGIN:VEVENT
+UID:b712a899557596a9-insc@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270213
+SUMMARY:Fim das inscrições · ★ Chamada Pública CNPq/MCTI N° 36/2026 - Apoio a cursos de curta duração em biodiversidade\, no âmbito do Centro Franco-Brasileiro de Biodiversidade Amazônica (CFBBA)
+DESCRIPTION:CNPq · ficha: https://whoever1662.github.io/meus-feeds/e/b712a899557596a9.html
+URL:https://whoever1662.github.io/meus-feeds/e/b712a899557596a9.html
+END:VEVENT
+BEGIN:VEVENT
+UID:cb1a90939f6ab6a2-prova@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:Prova · ★★★ UFRN - RN abre processo seletivo para docente com 36 vagas e reserva
+DESCRIPTION:Física · ficha: https://whoever1662.github.io/meus-feeds/e/cb1a90939f6ab6a2.html
+URL:https://whoever1662.github.io/meus-feeds/e/cb1a90939f6ab6a2.html
+END:VEVENT
+BEGIN:VEVENT
+UID:25a8d2051c5aa0fb-insc@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:Fim das inscrições · ★ Chamada CNPq/MIR Nº 23/2026 - Programa Lélia Gonzalez de fomento a pesquisas sobre desigualdades étnico-raciais na ciência\, na educação e na sociedade brasileiras
+DESCRIPTION:CNPq · ficha: https://whoever1662.github.io/meus-feeds/e/25a8d2051c5aa0fb.html
+URL:https://whoever1662.github.io/meus-feeds/e/25a8d2051c5aa0fb.html
+END:VEVENT
+BEGIN:VEVENT
+UID:e94b89fef93fdfe2-insc@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20270302
+DTEND;VALUE=DATE:20270303
+SUMMARY:Fim das inscrições · ★★ CHAMADA CNPq N° 38/2026 - CIÊNCIA\, TECNOLOGIA E INOVAÇÃO PARA ENFRENTAMENTO AO FEMINICÍDIO E ÀS VIOLÊNCIAS DE GÊNERO CONTRA AS MULHERES NO BRASIL
+DESCRIPTION:CNPq · ficha: https://whoever1662.github.io/meus-feeds/e/e94b89fef93fdfe2.html
+URL:https://whoever1662.github.io/meus-feeds/e/e94b89fef93fdfe2.html
+END:VEVENT
+BEGIN:VEVENT
+UID:0838f3cdebac6715-prova@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20270307
+DTEND;VALUE=DATE:20270308
+SUMMARY:Prova · ★★★ IFG: Concurso Público para Professor do Ensino Básico\, Técnico e Tecnológico (EBTT)
+DESCRIPTION:Docentes · ficha: https://whoever1662.github.io/meus-feeds/e/0838f3cdebac6715.html
+URL:https://whoever1662.github.io/meus-feeds/e/0838f3cdebac6715.html
+END:VEVENT
+BEGIN:VEVENT
+UID:115df763206f16e8-insc@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20270312
+DTEND;VALUE=DATE:20270313
+SUMMARY:Fim das inscrições · ★★★ Chamada Pública MCTI/CNPq/CISB/SAAB AB Nº 37/2026 - Cooperação Brasil-Suécia
+DESCRIPTION:CNPq · ficha: https://whoever1662.github.io/meus-feeds/e/115df763206f16e8.html
+URL:https://whoever1662.github.io/meus-feeds/e/115df763206f16e8.html
+END:VEVENT
+BEGIN:VEVENT
+UID:6cd03330f8d45fa1-res@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:Resultado final · ★ Programa de Desenvolvimento Acadêmico Indígena (PDAI)
+DESCRIPTION:CAPES · ficha: https://whoever1662.github.io/meus-feeds/e/6cd03330f8d45fa1.html
+URL:https://whoever1662.github.io/meus-feeds/e/6cd03330f8d45fa1.html
+END:VEVENT
+BEGIN:VEVENT
+UID:fa9a3b1b64b1aba7-insc@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:Fim das inscrições · ★★ Chamada Pública MCTI/CNPq/ANR N° 32/2026
+DESCRIPTION:CNPq · ficha: https://whoever1662.github.io/meus-feeds/e/fa9a3b1b64b1aba7.html
+URL:https://whoever1662.github.io/meus-feeds/e/fa9a3b1b64b1aba7.html
+END:VEVENT
+BEGIN:VEVENT
+UID:3f1ec3580200ed95-insc@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:Fim das inscrições · ★ Plano Nacional de Formação de Professores da Educação Básica (Parfor)
+DESCRIPTION:CAPES · ficha: https://whoever1662.github.io/meus-feeds/e/3f1ec3580200ed95.html
+URL:https://whoever1662.github.io/meus-feeds/e/3f1ec3580200ed95.html
+END:VEVENT
+BEGIN:VEVENT
+UID:7c65b530ad7cfce3-prova@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20270509
+DTEND;VALUE=DATE:20270510
+SUMMARY:Prova · ★ IFG - GO abre concurso público com 63 vagas para professores EBTT
+DESCRIPTION:Física · ficha: https://whoever1662.github.io/meus-feeds/e/7c65b530ad7cfce3.html
+URL:https://whoever1662.github.io/meus-feeds/e/7c65b530ad7cfce3.html
+END:VEVENT
+BEGIN:VEVENT
+UID:0838f3cdebac6715-res@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270602
+SUMMARY:Resultado final · ★★★ IFG: Concurso Público para Professor do Ensino Básico\, Técnico e Tecnológico (EBTT)
+DESCRIPTION:Docentes · ficha: https://whoever1662.github.io/meus-feeds/e/0838f3cdebac6715.html
+URL:https://whoever1662.github.io/meus-feeds/e/0838f3cdebac6715.html
+END:VEVENT
+BEGIN:VEVENT
+UID:0e77d7bbac1c0023-res@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:Resultado final · ★ Programa Cátedra Jorge Amado
+DESCRIPTION:CAPES · ficha: https://whoever1662.github.io/meus-feeds/e/0e77d7bbac1c0023.html
+URL:https://whoever1662.github.io/meus-feeds/e/0e77d7bbac1c0023.html
+END:VEVENT
+BEGIN:VEVENT
+UID:1e675d589ffade00-insc@meus-feeds
+DTSTAMP:20261210T201530Z
+DTSTART;VALUE=DATE:20270706
+DTEND;VALUE=DATE:20270707
+SUMMARY:Fim das inscrições · ★★ 5ª Região Militar - PR: exército abre seleção para oficiais e sargentos
+DESCRIPTION:Farmácia · ficha: https://whoever1662.github.io/meus-feeds/e/1e675d589ffade00.html
+URL:https://whoever1662.github.io/meus-feeds/e/1e675d589ffade00.html
+END:VEVENT
+END:VCALENDAR

@@ -3321,22 +3321,182 @@
    "versao": 6
   },
   "https://vejahistoria1.blogspot.com/2026/11/seecrn-processo-seletivo-para.html": {
-   "erro": "429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://vejahistoria1.blogspot.com/2026/11/seecrn-processo-seletivo-para.html&q=EgQUqT2SGOq45tgGIi2vfd7-SbfBZG8",
-   "html": "",
-   "quando": 1796840555.2930353,
-   "versao": 4
+   "campos": [
+    [
+     "Institui\u00e7\u00e3o",
+     "Secretaria de Estado da Educa\u00e7\u00e3o, do Esporte e do Lazer do Rio Grande do Norte"
+    ],
+    [
+     "Do que se trata",
+     "O certame abrange uma ampla gama de especialidades t\u00e9cnicas, estruturadas para atender \u00e0s demandas do mercado de trabalho e da sociedade norte-riograndense."
+    ],
+    [
+     "Cargo e vagas",
+     "cadastro de reserva"
+    ],
+    [
+     "Titula\u00e7\u00e3o exigida",
+     "Para concorrer \u00e0s vagas do cadastro de reserva, o interessado deve preencher alguns requisitos b\u00e1sicos e espec\u00edficos estabelecidos pela administra\u00e7\u00e3o p\u00fablica."
+    ],
+    [
+     "Remunera\u00e7\u00e3o",
+     "R$ 5.387,16 (vencimento)"
+    ],
+    [
+     "Regime",
+     "30 h semanais"
+    ],
+    [
+     "Inscri\u00e7\u00f5es",
+     "at\u00e9 o dia 09 de dezembro de 2026"
+    ],
+    [
+     "Etapas",
+     "prova escrita, t\u00edtulos"
+    ]
+   ],
+   "fim_inscricao": [
+    1796860740.0,
+    true
+   ],
+   "html": "<ul><li><b>Institui\u00e7\u00e3o:</b> Secretaria de Estado da Educa\u00e7\u00e3o, do Esporte e do Lazer do Rio Grande do Norte</li><li><b>Do que se trata:</b> O certame abrange uma ampla gama de especialidades t\u00e9cnicas, estruturadas para atender \u00e0s demandas do mercado de trabalho e da sociedade norte-riograndense.</li><li><b>Cargo e vagas:</b> cadastro de reserva</li><li><b>Titula\u00e7\u00e3o exigida:</b> Para concorrer \u00e0s vagas do cadastro de reserva, o interessado deve preencher alguns requisitos b\u00e1sicos e espec\u00edficos estabelecidos pela administra\u00e7\u00e3o p\u00fablica.</li><li><b>Remunera\u00e7\u00e3o:</b> R$ 5.387,16 (vencimento)</li><li><b>Regime:</b> 30 h semanais</li><li><b>Inscri\u00e7\u00f5es:</b> at\u00e9 o dia 09 de dezembro de 2026</li><li><b>Etapas:</b> prova escrita, t\u00edtulos</li></ul><p><i>Extra\u00eddo automaticamente de: p\u00e1gina. Confira sempre no edital.</i></p>",
+   "inscricao": [
+    [
+     "exclusivamente pela internet",
+     "https://sigeduc.rn.gov.br/sigeduc/public/concurso/inscricao/form_lista.jsf;jsessionid=ED3249C77658667E481BED2921AF4559.srv1inst1"
+    ],
+    [
+     "edital oficial",
+     "https://sigeduc.rn.gov.br/sigeduc/public/concurso/inscricao/form_lista.jsf"
+    ],
+    [
+     "https://www.alura.com.br/imersao-agentes-ia-google?utm_source=buzzlead&utm_medium=link&utm...",
+     "https://www.alura.com.br/imersao-agentes-ia-google?utm_source=buzzlead&utm_medium=link&utm_content=WYYNOMN&utm_campaign=imersao-agentes-ia-google_inscricoes&utm_term=buzzlead"
+    ]
+   ],
+   "pdfs": [],
+   "quando": 1796933712.4562666,
+   "versao": 6
   },
   "https://vejahistoria1.blogspot.com/2026/11/ufabc-concurso-publico-para-professor.html": {
-   "erro": "429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://vejahistoria1.blogspot.com/2026/11/ufabc-concurso-publico-para-professor.html&q=EgQUqT2SGO645tgGIi1U2nx",
-   "html": "",
-   "quando": 1796840559.08242,
-   "versao": 4
+   "campos": [
+    [
+     "Institui\u00e7\u00e3o",
+     "Funda\u00e7\u00e3o Universidade Federal do ABC"
+    ],
+    [
+     "Do que se trata",
+     "A oportunidade \u00e9 voltada para docentes e pesquisadores interessados em ingressar na carreira do Magist\u00e9rio Superior em regime de Dedica\u00e7\u00e3o Exclusiva."
+    ],
+    [
+     "Cargo e vagas",
+     "A Funda\u00e7\u00e3o Universidade Federal do ABC (UFABC) anunciou a abertura do Concurso P\u00fablico regulado pelo Edital n\u00ba 53/2026 - REIT, destinado ao provimento de 79 vagas para o cargo de Professor Assistente - Classe A - N\u00edvel I"
+    ],
+    [
+     "Remunera\u00e7\u00e3o",
+     "R$ 13.753,96 (sal\u00e1rio) + R$ 6.397,19 (vencimento) + R$ 7.356,77 (RT)"
+    ],
+    [
+     "Regime",
+     "dedica\u00e7\u00e3o exclusiva, 40 h semanais"
+    ],
+    [
+     "Inscri\u00e7\u00f5es",
+     "30 de novembro de 2026 a 28 de janeiro de 2027"
+    ],
+    [
+     "Isen\u00e7\u00e3o da taxa",
+     "30 de novembro de 2026 a 29 de dezembro de 2026"
+    ],
+    [
+     "Taxa",
+     "R$ 240,00"
+    ],
+    [
+     "Etapas",
+     "prova escrita, defesa de projeto/memorial"
+    ],
+    [
+     "Data da prova",
+     "30 de novembro de 2026 a 28 de janeiro de 2027"
+    ]
+   ],
+   "fim_inscricao": [
+    1801180740.0,
+    true
+   ],
+   "html": "<ul><li><b>Institui\u00e7\u00e3o:</b> Funda\u00e7\u00e3o Universidade Federal do ABC</li><li><b>Do que se trata:</b> A oportunidade \u00e9 voltada para docentes e pesquisadores interessados em ingressar na carreira do Magist\u00e9rio Superior em regime de Dedica\u00e7\u00e3o Exclusiva.</li><li><b>Cargo e vagas:</b> A Funda\u00e7\u00e3o Universidade Federal do ABC (UFABC) anunciou a abertura do Concurso P\u00fablico regulado pelo Edital n\u00ba 53/2026 - REIT, destinado ao provimento de 79 vagas para o cargo de Professor Assistente - Classe A - N\u00edvel I</li><li><b>Remunera\u00e7\u00e3o:</b> R$ 13.753,96 (sal\u00e1rio) + R$ 6.397,19 (vencimento) + R$ 7.356,77 (RT)</li><li><b>Regime:</b> dedica\u00e7\u00e3o exclusiva, 40 h semanais</li><li><b>Inscri\u00e7\u00f5es:</b> 30 de novembro de 2026 a 28 de janeiro de 2027</li><li><b>Isen\u00e7\u00e3o da taxa:</b> 30 de novembro de 2026 a 29 de dezembro de 2026</li><li><b>Taxa:</b> R$ 240,00</li><li><b>Etapas:</b> prova escrita, defesa de projeto/memorial</li><li><b>Data da prova:</b> 30 de novembro de 2026 a 28 de janeiro de 2027</li></ul><p><i>Extra\u00eddo automaticamente de: p\u00e1gina. <a href=\"https://arq.pciconcursos.com.br/ufabc-sp-abre-concurso-publico-para-professores/1707210/cec8dbdac0/edital_n_53_2026_1707210.pdf\">[PDF 1]</a> Confira sempre no edital.</i></p>",
+   "inscricao": [
+    [
+     "https://www.alura.com.br/imersao-agentes-ia-google?utm_source=buzzlead&utm_medium=link&utm...",
+     "https://www.alura.com.br/imersao-agentes-ia-google?utm_source=buzzlead&utm_medium=link&utm_content=WYYNOMN&utm_campaign=imersao-agentes-ia-google_inscricoes&utm_term=buzzlead"
+    ]
+   ],
+   "pdfs": [
+    "https://arq.pciconcursos.com.br/ufabc-sp-abre-concurso-publico-para-professores/1707210/cec8dbdac0/edital_n_53_2026_1707210.pdf"
+   ],
+   "quando": 1796933722.4817705,
+   "versao": 6
   },
   "https://vejahistoria1.blogspot.com/2026/11/ufra-concurso-publico-para-professor-do.html": {
-   "erro": "429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://vejahistoria1.blogspot.com/2026/11/ufra-concurso-publico-para-professor-do.html&q=EgQUqT2SGOu45tgGIi0Xe",
-   "html": "",
-   "quando": 1796840555.7891111,
-   "versao": 4
+   "campos": [
+    [
+     "Institui\u00e7\u00e3o",
+     "Universidade Federal Rural da Amaz\u00f4nia"
+    ],
+    [
+     "Do que se trata",
+     "As oportunidades exigem gradua\u00e7\u00e3o na \u00e1rea espec\u00edfica e titula\u00e7\u00e3o de mestrado ou doutorado, conforme a especialidade escolhida, com remunera\u00e7\u00e3o inicial bruta que varia entre R$ 9.595,78 e R$ 13.753,96, al\u00e9m de aux\u00edlio-alimenta\u00e7\u00e3o no valor de R$ 1.192,00."
+    ],
+    [
+     "Cargo e vagas",
+     "O certame destina-se ao provimento efetivo de 57 vagas para o cargo de Professor da Carreira do Magist\u00e9rio Superior , com atua\u00e7\u00e3o em diversos institutos e campi no estado do Par\u00e1."
+    ],
+    [
+     "Titula\u00e7\u00e3o exigida",
+     "De acordo com o item 17.2 do edital e a S\u00famula 266 do STJ, a comprova\u00e7\u00e3o dos requisitos de escolaridade e titula\u00e7\u00e3o exigidos para o cargo (gradua\u00e7\u00e3o e p\u00f3s-gradua\u00e7\u00e3o) ser\u00e1 exigida somente no ato da admiss\u00e3o/posse."
+    ],
+    [
+     "Remunera\u00e7\u00e3o",
+     "R$ 9.595,78 (remunera\u00e7\u00e3o) + R$ 13.753,96 (remunera\u00e7\u00e3o) + R$ 1.192,00 (aux\u00edlio) + R$ 6.397,19 (sal\u00e1rio)"
+    ],
+    [
+     "Regime",
+     "dedica\u00e7\u00e3o exclusiva"
+    ],
+    [
+     "Inscri\u00e7\u00f5es",
+     "04 de dezembro de 2026"
+    ],
+    [
+     "Isen\u00e7\u00e3o da taxa",
+     "04 e 07 de dezembro de 2026"
+    ],
+    [
+     "Taxa",
+     "R$ 180,00"
+    ],
+    [
+     "Etapas",
+     "prova escrita, prova did\u00e1tica, t\u00edtulos"
+    ]
+   ],
+   "fim_inscricao": [
+    1796428740.0,
+    false
+   ],
+   "html": "<ul><li><b>Institui\u00e7\u00e3o:</b> Universidade Federal Rural da Amaz\u00f4nia</li><li><b>Do que se trata:</b> As oportunidades exigem gradua\u00e7\u00e3o na \u00e1rea espec\u00edfica e titula\u00e7\u00e3o de mestrado ou doutorado, conforme a especialidade escolhida, com remunera\u00e7\u00e3o inicial bruta que varia entre R$ 9.595,78 e R$ 13.753,96, al\u00e9m de aux\u00edlio-alimenta\u00e7\u00e3o no valor de R$ 1.192,00.</li><li><b>Cargo e vagas:</b> O certame destina-se ao provimento efetivo de 57 vagas para o cargo de Professor da Carreira do Magist\u00e9rio Superior , com atua\u00e7\u00e3o em diversos institutos e campi no estado do Par\u00e1.</li><li><b>Titula\u00e7\u00e3o exigida:</b> De acordo com o item 17.2 do edital e a S\u00famula 266 do STJ, a comprova\u00e7\u00e3o dos requisitos de escolaridade e titula\u00e7\u00e3o exigidos para o cargo (gradua\u00e7\u00e3o e p\u00f3s-gradua\u00e7\u00e3o) ser\u00e1 exigida somente no ato da admiss\u00e3o/posse.</li><li><b>Remunera\u00e7\u00e3o:</b> R$ 9.595,78 (remunera\u00e7\u00e3o) + R$ 13.753,96 (remunera\u00e7\u00e3o) + R$ 1.192,00 (aux\u00edlio) + R$ 6.397,19 (sal\u00e1rio)</li><li><b>Regime:</b> dedica\u00e7\u00e3o exclusiva</li><li><b>Inscri\u00e7\u00f5es:</b> 04 de dezembro de 2026</li><li><b>Isen\u00e7\u00e3o da taxa:</b> 04 e 07 de dezembro de 2026</li><li><b>Taxa:</b> R$ 180,00</li><li><b>Etapas:</b> prova escrita, prova did\u00e1tica, t\u00edtulos</li></ul><p><i>Extra\u00eddo automaticamente de: p\u00e1gina. <a href=\"https://concursopublico.ufra.edu.br/images/DIVIS%C3%83O_DE_CONCURSOS_E_ADMISS%C3%83O_-_DCON/DCON/EDITAL_10.2026_PROFESSOR_EFETIVO/EDITAL_10.2026_-_REITORIA.pdf\">[PDF 1]</a> Confira sempre no edital.</i></p>",
+   "inscricao": [
+    [
+     "https://www.alura.com.br/imersao-agentes-ia-google?utm_source=buzzlead&utm_medium=link&utm...",
+     "https://www.alura.com.br/imersao-agentes-ia-google?utm_source=buzzlead&utm_medium=link&utm_content=WYYNOMN&utm_campaign=imersao-agentes-ia-google_inscricoes&utm_term=buzzlead"
+    ]
+   ],
+   "pdfs": [
+    "https://concursopublico.ufra.edu.br/images/DIVIS%C3%83O_DE_CONCURSOS_E_ADMISS%C3%83O_-_DCON/DCON/EDITAL_10.2026_PROFESSOR_EFETIVO/EDITAL_10.2026_-_REITORIA.pdf"
+   ],
+   "quando": 1796933715.260175,
+   "versao": 6
   },
   "https://vejahistoria1.blogspot.com/2026/11/ufrgs-concurso-publico-para-professores.html": {
    "campos": [
@@ -3383,10 +3543,56 @@
    "versao": 6
   },
   "https://vejahistoria1.blogspot.com/2026/11/ufsc-processo-seletivo-para-professor.html": {
-   "erro": "429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://vejahistoria1.blogspot.com/2026/11/ufsc-processo-seletivo-para-professor.html&q=EgQUqT2SGO645tgGIi1T0XB",
-   "html": "",
-   "quando": 1796840558.5339656,
-   "versao": 4
+   "campos": [
+    [
+     "Institui\u00e7\u00e3o",
+     "Universidade Federal de Santa Catarina"
+    ],
+    [
+     "Do que se trata",
+     "A oportunidade \u00e9 voltada ao Curso de Licenciatura em Hist\u00f3ria, na modalidade a dist\u00e2ncia, com forma\u00e7\u00e3o de cadastro de reserva."
+    ],
+    [
+     "Cargo e vagas",
+     "cadastro de reserva"
+    ],
+    [
+     "Titula\u00e7\u00e3o exigida",
+     "O requisito b\u00e1sico comum \u00e9 possuir experi\u00eancia comprovada de, no m\u00ednimo, 1 ano no magist\u00e9rio do ensino superior"
+    ],
+    [
+     "Remunera\u00e7\u00e3o",
+     "R$ 1.850,00 (bolsa)"
+    ],
+    [
+     "Inscri\u00e7\u00f5es",
+     "11/11/2026 a 10/12/2026"
+    ],
+    [
+     "Etapas",
+     "entrevista"
+    ]
+   ],
+   "fim_inscricao": [
+    1796947140.0,
+    true
+   ],
+   "html": "<ul><li><b>Institui\u00e7\u00e3o:</b> Universidade Federal de Santa Catarina</li><li><b>Do que se trata:</b> A oportunidade \u00e9 voltada ao Curso de Licenciatura em Hist\u00f3ria, na modalidade a dist\u00e2ncia, com forma\u00e7\u00e3o de cadastro de reserva.</li><li><b>Cargo e vagas:</b> cadastro de reserva</li><li><b>Titula\u00e7\u00e3o exigida:</b> O requisito b\u00e1sico comum \u00e9 possuir experi\u00eancia comprovada de, no m\u00ednimo, 1 ano no magist\u00e9rio do ensino superior</li><li><b>Remunera\u00e7\u00e3o:</b> R$ 1.850,00 (bolsa)</li><li><b>Inscri\u00e7\u00f5es:</b> 11/11/2026 a 10/12/2026</li><li><b>Etapas:</b> entrevista</li></ul><p><i>Extra\u00eddo automaticamente de: p\u00e1gina. <a href=\"https://uab.ufsc.br/wp-content/uploads/2026/11/Edital-Prof-Formador-5af-2-1.pdf\">[PDF 1]</a> Confira sempre no edital.</i></p>",
+   "inscricao": [
+    [
+     "formul\u00e1rio eletr\u00f4nico",
+     "https://inscricoes.ufsc.br/pf-17-propg-2026"
+    ],
+    [
+     "https://www.alura.com.br/imersao-agentes-ia-google?utm_source=buzzlead&utm_medium=link&utm...",
+     "https://www.alura.com.br/imersao-agentes-ia-google?utm_source=buzzlead&utm_medium=link&utm_content=WYYNOMN&utm_campaign=imersao-agentes-ia-google_inscricoes&utm_term=buzzlead"
+    ]
+   ],
+   "pdfs": [
+    "https://uab.ufsc.br/wp-content/uploads/2026/11/Edital-Prof-Formador-5af-2-1.pdf"
+   ],
+   "quando": 1796933718.2395446,
+   "versao": 6
   },
   "https://vejahistoria1.blogspot.com/2026/12/ifg-concurso-publico-para-professor-do.html": {
    "campos": [
@@ -3469,10 +3675,11 @@
    "versao": 6
   },
   "https://vejahistoria1.blogspot.com/2026/12/udesc-concurso-publico-para-professores.html": {
-   "erro": "429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://vejahistoria1.blogspot.com/2026/12/udesc-concurso-publico-para-professores.html&q=EgQUqT2SGOW45tgGIi03w",
+   "erro": "429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://vejahistoria1.blogspot.com/2026/12/udesc-concurso-publico-para-professores.html&q=EgSExC5mGMyQ7NgGIi0iW",
+   "fora_do_ar": false,
    "html": "",
-   "quando": 1796840550.0299592,
-   "versao": 4
+   "quando": 1796933709.3172143,
+   "versao": 6
   },
   "https://vejahistoria1.blogspot.com/2026/12/ufabc-concurso-publico-para-professor.html": {
    "erro": "429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://vejahistoria1.blogspot.com/2026/12/ufabc-concurso-publico-para-professor.html&q=EgSs1i50GNOJ7NgGIi37sYm",
@@ -3744,10 +3951,35 @@
    "versao": 6
   },
   "https://vejahistoria1.blogspot.com/p/unesco-processo-seletivo-para-consultor.html": {
-   "erro": "429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://vejahistoria1.blogspot.com/p/unesco-processo-seletivo-para-consultor.html&q=EgQUqT2SGPK45tgGIi3ZDBsSrDG",
-   "html": "",
-   "quando": 1796840562.4808934,
-   "versao": 4
+   "campos": [
+    [
+     "Institui\u00e7\u00e3o",
+     "Minist\u00e9rio do Meio Ambiente \"Estrat\u00e9gia Nacional de Educa\u00e7\u00e3o Ambiental\""
+    ],
+    [
+     "Do que se trata",
+     "dos projetos s\u00e3o conduzidos diretamente pela coordena\u00e7\u00e3o executiva de cada projeto, cabendo \u00e0 UNESCO do Brasil o acompanhamento e monitoramento dos processos de contrata\u00e7\u00e3o."
+    ],
+    [
+     "Cargo e vagas",
+     "Projeto 914BRZ5067 - Edital N\u00ba 01/2026 - 1 vaga - Consultor Individual"
+    ],
+    [
+     "Titula\u00e7\u00e3o exigida",
+     "Consultoria especializada em pol\u00edticas p\u00fablicas educacionais com gradua\u00e7\u00e3o em Ci\u00eancias Sociais Aplicadas ou Humanas para realizar revis\u00e3o e proposi\u00e7\u00e3o de instrumento de avalia\u00e7\u00e3o no \u00e2mbito do PNLD."
+    ]
+   ],
+   "fim_inscricao": null,
+   "html": "<ul><li><b>Institui\u00e7\u00e3o:</b> Minist\u00e9rio do Meio Ambiente &quot;Estrat\u00e9gia Nacional de Educa\u00e7\u00e3o Ambiental&quot;</li><li><b>Do que se trata:</b> dos projetos s\u00e3o conduzidos diretamente pela coordena\u00e7\u00e3o executiva de cada projeto, cabendo \u00e0 UNESCO do Brasil o acompanhamento e monitoramento dos processos de contrata\u00e7\u00e3o.</li><li><b>Cargo e vagas:</b> Projeto 914BRZ5067 - Edital N\u00ba 01/2026 - 1 vaga - Consultor Individual</li><li><b>Titula\u00e7\u00e3o exigida:</b> Consultoria especializada em pol\u00edticas p\u00fablicas educacionais com gradua\u00e7\u00e3o em Ci\u00eancias Sociais Aplicadas ou Humanas para realizar revis\u00e3o e proposi\u00e7\u00e3o de instrumento de avalia\u00e7\u00e3o no \u00e2mbito do PNLD.</li></ul><p><i>Extra\u00eddo automaticamente de: p\u00e1gina. Confira sempre no edital.</i></p>",
+   "inscricao": [
+    [
+     "https://www.alura.com.br/imersao-agentes-ia-google?utm_source=buzzlead&utm_medium=link&utm...",
+     "https://www.alura.com.br/imersao-agentes-ia-google?utm_source=buzzlead&utm_medium=link&utm_content=WYYNOMN&utm_campaign=imersao-agentes-ia-google_inscricoes&utm_term=buzzlead"
+    ]
+   ],
+   "pdfs": [],
+   "quando": 1796933724.178656,
+   "versao": 6
   },
   "https://vejahistoria1.blogspot.com/p/unesp-concurso-publico-para-professor.html": {
    "erro": "429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://vejahistoria1.blogspot.com/p/unesp-concurso-publico-para-professor.html&q=EgSs1i50GN6J7NgGIi2gMDVD8Qq1m",
@@ -6058,9 +6290,62 @@
    "versao": 6
   },
   "https://www.pciconcursos.com.br/noticias/colegio-militar-retifica-concurso-publico-com-80-vagas-para-professores": {
-   "html": "",
-   "quando": 1796840450.1182728,
-   "sem_resumo": true
+   "campos": [
+    [
+     "Institui\u00e7\u00e3o",
+     "Col\u00e9gio Militar de Bel\u00e9m Matem\u00e1tica"
+    ],
+    [
+     "Do que se trata",
+     "Destinadas a v\u00e1rias cidades do Brasil, as oportunidades em 2026 oferecem sal\u00e1rios vantajosos e exigem diploma de gradua\u00e7\u00e3o, com cargos abrangendo diversas \u00e1reas do conhecimento para ensino b\u00e1sico, t\u00e9cnico e tecnol\u00f3gico."
+    ],
+    [
+     "Cargo e vagas",
+     "F\u00edsica (1 vaga)"
+    ],
+    [
+     "Remunera\u00e7\u00e3o",
+     "R$ 6.180,86 (remunera\u00e7\u00e3o) + R$ 13.288,85 (remunera\u00e7\u00e3o)"
+    ],
+    [
+     "Regime",
+     "40 h semanais"
+    ],
+    [
+     "Inscri\u00e7\u00f5es",
+     "25 de mar\u00e7o de 2026"
+    ],
+    [
+     "Isen\u00e7\u00e3o da taxa",
+     "12 e 27 de janeiro de 2026"
+    ],
+    [
+     "Taxa",
+     "R$ 154,00"
+    ],
+    [
+     "Etapas",
+     "prova escrita, prova did\u00e1tica, t\u00edtulos, curso de forma\u00e7\u00e3o"
+    ],
+    [
+     "Data da prova",
+     "17 de maio de 2026"
+    ]
+   ],
+   "fim_inscricao": [
+    1774483140.0,
+    false
+   ],
+   "html": "<ul><li><b>Institui\u00e7\u00e3o:</b> Col\u00e9gio Militar de Bel\u00e9m Matem\u00e1tica</li><li><b>Do que se trata:</b> Destinadas a v\u00e1rias cidades do Brasil, as oportunidades em 2026 oferecem sal\u00e1rios vantajosos e exigem diploma de gradua\u00e7\u00e3o, com cargos abrangendo diversas \u00e1reas do conhecimento para ensino b\u00e1sico, t\u00e9cnico e tecnol\u00f3gico.</li><li><b>Cargo e vagas:</b> F\u00edsica (1 vaga)</li><li><b>Remunera\u00e7\u00e3o:</b> R$ 6.180,86 (remunera\u00e7\u00e3o) + R$ 13.288,85 (remunera\u00e7\u00e3o)</li><li><b>Regime:</b> 40 h semanais</li><li><b>Inscri\u00e7\u00f5es:</b> 25 de mar\u00e7o de 2026</li><li><b>Isen\u00e7\u00e3o da taxa:</b> 12 e 27 de janeiro de 2026</li><li><b>Taxa:</b> R$ 154,00</li><li><b>Etapas:</b> prova escrita, prova did\u00e1tica, t\u00edtulos, curso de forma\u00e7\u00e3o</li><li><b>Data da prova:</b> 17 de maio de 2026</li></ul><p><i>Extra\u00eddo automaticamente de: p\u00e1gina. Confira sempre no edital.</i></p>",
+   "inscricao": [
+    [
+     "Prefeitura de S\u00e3o Gon\u00e7alo - RJ suspende cronograma e vai prorrogar inscri\u00e7\u00f5es de...",
+     "https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-goncalo-rj-suspende-cronograma-e-vai-prorrogar-inscricoes-de-concursos-para-guarda-municipal"
+    ]
+   ],
+   "pdfs": [],
+   "quando": 1796933708.6326628,
+   "versao": 6
   },
   "https://www.pciconcursos.com.br/noticias/comando-da-aeronautica-abre-exame-de-admissao-com-272-vagas-para-oficiais": {
    "campos": [
@@ -6287,9 +6572,66 @@
    "versao": 6
   },
   "https://www.pciconcursos.com.br/noticias/comando-do-8-distrito-naval-da-marinha-do-brasil-abre-inscricoes-para-edital-de-processo-seletivo": {
-   "html": "",
-   "quando": 1796840624.186367,
-   "sem_resumo": true
+   "campos": [
+    [
+     "Institui\u00e7\u00e3o",
+     "Comando do"
+    ],
+    [
+     "Do que se trata",
+     "A Marinha do Brasil, por meio do Comando do 8\u00ba Distrito Naval (Com 8\u00baDN), anunciou a abertura de Processo Seletivo com o objetivo de contratar profissionais de n\u00edvel superior."
+    ],
+    [
+     "Cargo e vagas",
+     "T\u00e9cnico/Magist\u00e9rio - Pedagogia (2 Vagas)"
+    ],
+    [
+     "Inscri\u00e7\u00f5es",
+     "8 de novembro de 2025 a 8 de janeiro de 2026"
+    ],
+    [
+     "Taxa",
+     "R$ 140,00"
+    ],
+    [
+     "Etapas",
+     "prova objetiva, t\u00edtulos, teste f\u00edsico"
+    ],
+    [
+     "Banca",
+     "OBJETIVA"
+    ]
+   ],
+   "fim_inscricao": [
+    1767916740.0,
+    true
+   ],
+   "html": "<ul><li><b>Institui\u00e7\u00e3o:</b> Comando do</li><li><b>Do que se trata:</b> A Marinha do Brasil, por meio do Comando do 8\u00ba Distrito Naval (Com 8\u00baDN), anunciou a abertura de Processo Seletivo com o objetivo de contratar profissionais de n\u00edvel superior.</li><li><b>Cargo e vagas:</b> T\u00e9cnico/Magist\u00e9rio - Pedagogia (2 Vagas)</li><li><b>Inscri\u00e7\u00f5es:</b> 8 de novembro de 2025 a 8 de janeiro de 2026</li><li><b>Taxa:</b> R$ 140,00</li><li><b>Etapas:</b> prova objetiva, t\u00edtulos, teste f\u00edsico</li><li><b>Banca:</b> OBJETIVA</li></ul><p><i>Extra\u00eddo automaticamente de: p\u00e1gina. Confira sempre no edital.</i></p>",
+   "inscricao": [
+    [
+     "https://t.me/share/url?url=https://www.pciconcursos.com.br/noticias/comando-do-8-distrito-...",
+     "https://t.me/share/url?url=https://www.pciconcursos.com.br/noticias/comando-do-8-distrito-naval-da-marinha-do-brasil-abre-inscricoes-para-edital-de-processo-seletivo&text=Comando+do+8%C2%BA+Distrito+Naval+da+Marinha+do+Brasil+abre+inscri%C3%A7%C3%B5es+para+edital+de+Processo+Seletivo"
+    ],
+    [
+     "https://www.linkedin.com/shareArticle?mini=true&url=https://www.pciconcursos.com.br/notici...",
+     "https://www.linkedin.com/shareArticle?mini=true&url=https://www.pciconcursos.com.br/noticias/comando-do-8-distrito-naval-da-marinha-do-brasil-abre-inscricoes-para-edital-de-processo-seletivo&title=Comando+do+8%C2%BA+Distrito+Naval+da+Marinha+do+Brasil+abre+inscri%C3%A7%C3%B5es+para+edital+de+Processo+Seletivo&summary=Podem+concorrer+candidatos+de+n%C3%ADvel+superior%3B+confira+detalhes&source=PCIConcursos"
+    ],
+    [
+     "https://www.facebook.com/sharer/sharer.php?u=https://www.pciconcursos.com.br/noticias/coma...",
+     "https://www.facebook.com/sharer/sharer.php?u=https://www.pciconcursos.com.br/noticias/comando-do-8-distrito-naval-da-marinha-do-brasil-abre-inscricoes-para-edital-de-processo-seletivo"
+    ],
+    [
+     "https://x.com/intent/tweet?url=https://www.pciconcursos.com.br/noticias/comando-do-8-distr...",
+     "https://x.com/intent/tweet?url=https://www.pciconcursos.com.br/noticias/comando-do-8-distrito-naval-da-marinha-do-brasil-abre-inscricoes-para-edital-de-processo-seletivo&text=Comando+do+8%C2%BA+Distrito+Naval+da+Marinha+do+Brasil+abre+inscri%C3%A7%C3%B5es+para+edital+de+Processo+Seletivo"
+    ],
+    [
+     "Prefeitura de S\u00e3o Gon\u00e7alo - RJ suspende cronograma e vai prorrogar inscri\u00e7\u00f5es de...",
+     "https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-goncalo-rj-suspende-cronograma-e-vai-prorrogar-inscricoes-de-concursos-para-guarda-municipal"
+    ]
+   ],
+   "pdfs": [],
+   "quando": 1796933725.9262986,
+   "versao": 6
   },
   "https://www.pciconcursos.com.br/noticias/concurso-publico-para-professor-substituto-e-divulgado-pela-unesp-de-araraquara-sp": {
    "html": "",
@@ -7407,14 +7749,124 @@
    "versao": 6
   },
   "https://www.pciconcursos.com.br/noticias/fundacao-da-bacia-do-juquery-sp-publica-retificacoes-em-processo-seletivo": {
-   "html": "",
-   "quando": 1796840624.1863685,
-   "sem_resumo": true
+   "campos": [
+    [
+     "Institui\u00e7\u00e3o",
+     "Funda\u00e7\u00e3o Estatal Regional de Sa\u00fade e Desenvolvimento Social da Bacia do Juquery"
+    ],
+    [
+     "Do que se trata",
+     "Oportunidades contemplam cargos de n\u00edvel m\u00e9dio, t\u00e9cnico e superior com sal\u00e1rios que chegam a R$ 4.605,39. A sele\u00e7\u00e3o contar\u00e1 com provas objetivas e an\u00e1lise de t\u00edtulos."
+    ],
+    [
+     "Cargo e vagas",
+     "Auxiliar de Enfermagem (28 vagas + CR)"
+    ],
+    [
+     "Remunera\u00e7\u00e3o",
+     "R$ 4.605,39 (sal\u00e1rio)"
+    ],
+    [
+     "Inscri\u00e7\u00f5es",
+     "at\u00e9 11 de maio de 2026"
+    ],
+    [
+     "Etapas",
+     "prova objetiva, t\u00edtulos"
+    ],
+    [
+     "Data da prova",
+     "16 de abril de 2026"
+    ],
+    [
+     "Banca",
+     "OBJETIVA"
+    ]
+   ],
+   "fim_inscricao": [
+    1778543940.0,
+    true
+   ],
+   "html": "<ul><li><b>Institui\u00e7\u00e3o:</b> Funda\u00e7\u00e3o Estatal Regional de Sa\u00fade e Desenvolvimento Social da Bacia do Juquery</li><li><b>Do que se trata:</b> Oportunidades contemplam cargos de n\u00edvel m\u00e9dio, t\u00e9cnico e superior com sal\u00e1rios que chegam a R$ 4.605,39. A sele\u00e7\u00e3o contar\u00e1 com provas objetivas e an\u00e1lise de t\u00edtulos.</li><li><b>Cargo e vagas:</b> Auxiliar de Enfermagem (28 vagas + CR)</li><li><b>Remunera\u00e7\u00e3o:</b> R$ 4.605,39 (sal\u00e1rio)</li><li><b>Inscri\u00e7\u00f5es:</b> at\u00e9 11 de maio de 2026</li><li><b>Etapas:</b> prova objetiva, t\u00edtulos</li><li><b>Data da prova:</b> 16 de abril de 2026</li><li><b>Banca:</b> OBJETIVA</li></ul><p><i>Extra\u00eddo automaticamente de: p\u00e1gina. Confira sempre no edital.</i></p>",
+   "inscricao": [
+    [
+     "URBAM de S\u00e3o Jos\u00e9 dos Campos - SP reabre inscri\u00e7\u00f5es para novos concursos p\u00fablicos",
+     "https://www.pciconcursos.com.br/noticias/urbam-de-sao-jose-dos-campos-sp-reabre-inscricoes-para-novos-concursos-publicos"
+    ],
+    [
+     "Prefeitura de S\u00e3o Gon\u00e7alo - RJ suspende cronograma e vai prorrogar inscri\u00e7\u00f5es de...",
+     "https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-goncalo-rj-suspende-cronograma-e-vai-prorrogar-inscricoes-de-concursos-para-guarda-municipal"
+    ]
+   ],
+   "pdfs": [],
+   "quando": 1796933727.4009757,
+   "versao": 6
   },
   "https://www.pciconcursos.com.br/noticias/fundacao-hospital-santa-lydia-sp-abre-processo-seletivo-com-salarios-de-ate-7310": {
-   "html": "",
-   "quando": 1796840624.186368,
-   "sem_resumo": true
+   "campos": [
+    [
+     "Institui\u00e7\u00e3o",
+     "Funda\u00e7\u00e3o Hospital Santa Lydia"
+    ],
+    [
+     "Do que se trata",
+     "Oportunidades contemplam cargos de n\u00edvel m\u00e9dio e superior com jornadas de 20 a 40 horas semanais. A sele\u00e7\u00e3o dos candidatos ocorrer\u00e1 por meio de prova objetiva."
+    ],
+    [
+     "Cargo e vagas",
+     "A Funda\u00e7\u00e3o Hospital Santa Lydia (FHSL) , em Ribeir\u00e3o Preto/SP, abriu um Processo Seletivo destinado ao preenchimento de sete vagas imediatas e \u00e0 forma\u00e7\u00e3o de cadastro de reserva para empregos de n\u00edvel m\u00e9dio e superior."
+    ],
+    [
+     "Remunera\u00e7\u00e3o",
+     "R$ 7.310,37 (at\u00e9)"
+    ],
+    [
+     "Regime",
+     "40 h semanais"
+    ],
+    [
+     "Inscri\u00e7\u00f5es",
+     "6 a 15 de julho de 2026"
+    ],
+    [
+     "Taxa",
+     "R$ 22,10"
+    ],
+    [
+     "Etapas",
+     "prova objetiva"
+    ],
+    [
+     "Data da prova",
+     "6 de julho de 2026"
+    ],
+    [
+     "Banca",
+     "OBJETIVA"
+    ]
+   ],
+   "fim_inscricao": [
+    1784159940.0,
+    false
+   ],
+   "html": "<ul><li><b>Institui\u00e7\u00e3o:</b> Funda\u00e7\u00e3o Hospital Santa Lydia</li><li><b>Do que se trata:</b> Oportunidades contemplam cargos de n\u00edvel m\u00e9dio e superior com jornadas de 20 a 40 horas semanais. A sele\u00e7\u00e3o dos candidatos ocorrer\u00e1 por meio de prova objetiva.</li><li><b>Cargo e vagas:</b> A Funda\u00e7\u00e3o Hospital Santa Lydia (FHSL) , em Ribeir\u00e3o Preto/SP, abriu um Processo Seletivo destinado ao preenchimento de sete vagas imediatas e \u00e0 forma\u00e7\u00e3o de cadastro de reserva para empregos de n\u00edvel m\u00e9dio e superior.</li><li><b>Remunera\u00e7\u00e3o:</b> R$ 7.310,37 (at\u00e9)</li><li><b>Regime:</b> 40 h semanais</li><li><b>Inscri\u00e7\u00f5es:</b> 6 a 15 de julho de 2026</li><li><b>Taxa:</b> R$ 22,10</li><li><b>Etapas:</b> prova objetiva</li><li><b>Data da prova:</b> 6 de julho de 2026</li><li><b>Banca:</b> OBJETIVA</li></ul><p><i>Extra\u00eddo automaticamente de: p\u00e1gina. Confira sempre no edital.</i></p>",
+   "inscricao": [
+    [
+     "https://www.linkedin.com/shareArticle?mini=true&url=https://www.pciconcursos.com.br/notici...",
+     "https://www.linkedin.com/shareArticle?mini=true&url=https://www.pciconcursos.com.br/noticias/fundacao-hospital-santa-lydia-sp-abre-processo-seletivo-com-salarios-de-ate-7310&title=Funda%C3%A7%C3%A3o+Hospital+Santa+Lydia+-+SP+abre+processo+seletivo+com+sal%C3%A1rios+de+at%C3%A9+R%24+7.310%2C37&summary=Oportunidades+contemplam+cargos+de+n%C3%ADvel+m%C3%A9dio+e+superior+com+jornadas+de+20+a+40+horas+semanais.+A+sele%C3%A7%C3%A3o+dos+candidatos+ocorrer%C3%A1+por+meio+de+prova+objetiva.&source=PCIConcursos"
+    ],
+    [
+     "URBAM de S\u00e3o Jos\u00e9 dos Campos - SP reabre inscri\u00e7\u00f5es para novos concursos p\u00fablicos",
+     "https://www.pciconcursos.com.br/noticias/urbam-de-sao-jose-dos-campos-sp-reabre-inscricoes-para-novos-concursos-publicos"
+    ],
+    [
+     "Prefeitura de S\u00e3o Gon\u00e7alo - RJ suspende cronograma e vai prorrogar inscri\u00e7\u00f5es de...",
+     "https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-goncalo-rj-suspende-cronograma-e-vai-prorrogar-inscricoes-de-concursos-para-guarda-municipal"
+    ]
+   ],
+   "pdfs": [],
+   "quando": 1796933726.6776643,
+   "versao": 6
   },
   "https://www.pciconcursos.com.br/noticias/fundacao-hospital-santa-lydia-sp-abre-selecao-com-salarios-de-ate-7310": {
    "campos": [
@@ -10070,6 +10522,200 @@
   "oportunidades-docentes": 0,
   "pci-farmacia": 0,
   "posdoc-fisica": 0
+ },
+ "_ultima_leitura": {
+  "artigos-do-dia": {
+   "cfg": "b1cd9ea1cc",
+   "quando": 1796933730.307577
+  },
+  "capes-editais": {
+   "cfg": "cc2c530c25",
+   "quando": 1796933703.979671
+  },
+  "cev-uece-seduc-2026": {
+   "cfg": "429f4760d7",
+   "quando": 1796933704.0330708
+  },
+  "cnpq-editais": {
+   "cfg": "6666618de4",
+   "quando": 1796933704.1818266
+  },
+  "concursos-fisica": {
+   "cfg": "b82c671c29",
+   "quando": 1796933708.6344333
+  },
+  "icti-bolsas-doutores": {
+   "cfg": "665f01f7e4",
+   "quando": 1796933708.7198257
+  },
+  "oportunidades-docentes": {
+   "cfg": "29db6ee808",
+   "quando": 1796933724.2450824
+  },
+  "pci-farmacia": {
+   "cfg": "238e7ebac3",
+   "quando": 1796933727.4834297
+  },
+  "posdoc-fisica": {
+   "cfg": "b913062008",
+   "quando": 1796933727.8546915
+  }
+ },
+ "_visto_site": {
+  "0117988f3e9b8024": 0,
+  "03822691a304c92c": 0,
+  "0392d12308a47306": 0,
+  "0531d633b05baeb1": 0,
+  "054141b8e5c196c7": 0,
+  "06e2bb2f329c01c7": 0,
+  "0838f3cdebac6715": 0,
+  "0c7cdf610d55d2f1": 0,
+  "0cdbe649eac1e493": 0,
+  "0e534d7f4b158524": 0,
+  "0e5dd9ed0c6894b3": 0,
+  "0e77d7bbac1c0023": 0,
+  "0f4f902644ed7c87": 0,
+  "112bab0f76fefc33": 0,
+  "115df763206f16e8": 0,
+  "13132c7afac45f5d": 0,
+  "1325d3534f0f8893": 0,
+  "136b754e778770d5": 0,
+  "140c84b83e1469ef": 0,
+  "18db8b67188da654": 0,
+  "18ff81f094d7f575": 0,
+  "1b26f813afec3dc0": 0,
+  "1e675d589ffade00": 0,
+  "22b6dfdd7d42a2bc": 0,
+  "22c829292267d89c": 0,
+  "2342ff5e9df54897": 0,
+  "237eb2f7e0749b17": 0,
+  "25a8d2051c5aa0fb": 0,
+  "27ac11f2399e4095": 0,
+  "2a2e6ea3a4a049b8": 0,
+  "2a8307e47db8fb95": 0,
+  "2f4ed0f68682c7aa": 0,
+  "300f9709a67e6d88": 0,
+  "324c17515d7a1331": 0,
+  "3462ddc4e5f79263": 0,
+  "35e105a7e8b6e86b": 0,
+  "365ca44ba4f3bfc8": 0,
+  "36aa8c9c4f7f2892": 0,
+  "36bd561254f56690": 0,
+  "377aeec70d57f73e": 0,
+  "38fca4ee0fcdaeae": 0,
+  "3be0529a2cee4dd3": 0,
+  "3d29417e884c7143": 0,
+  "3ddefbf202c4a929": 0,
+  "3f1ec3580200ed95": 0,
+  "410eff0d810d24d2": 0,
+  "42942b986a22be43": 0,
+  "4447dbe399ab5162": 0,
+  "46b28beff26cf524": 0,
+  "47393a613c6bf4b7": 0,
+  "4cef2d20a60e2dab": 0,
+  "4e04a04c35c04529": 0,
+  "4fc2a906d9e8b6db": 0,
+  "504619b4cb4d8739": 0,
+  "53331ea4515f8e20": 0,
+  "56a84e4d116323d0": 0,
+  "577d7b0b2d1a7774": 0,
+  "58306ac54ab6a200": 0,
+  "589917134f86be77": 0,
+  "5998e5c8b7babb58": 0,
+  "59ed31f2ac0fd422": 0,
+  "5b4ffe79b57a931d": 0,
+  "5f140f216cc73c81": 0,
+  "6186a9738606d56e": 0,
+  "6208581c0c0f7474": 0,
+  "62af69ea4a948ff6": 0,
+  "634393f4a755c33b": 0,
+  "6395143c028c3791": 0,
+  "651c6f92917e19ad": 0,
+  "658eeb63b77fdaa4": 0,
+  "68bfb51b51b707b0": 0,
+  "6c466c17f5f58b81": 0,
+  "6cd03330f8d45fa1": 0,
+  "6e4a9c0ceb212abc": 0,
+  "6ea1449280e6c74f": 0,
+  "73b0e318e370c12d": 0,
+  "747f9cd32707c5bd": 0,
+  "75e6c1e9b844cbda": 0,
+  "76042dcad27bcac4": 0,
+  "7768e6a83b4aad51": 0,
+  "782c18bff51cebc4": 0,
+  "783a0de59bf13f66": 0,
+  "7c65b530ad7cfce3": 0,
+  "80d885bf0e5c05d1": 0,
+  "82193633662e0be0": 0,
+  "84a422972dec8172": 0,
+  "86e99c2e8c38278a": 0,
+  "8816c9c814c612b2": 0,
+  "8900a44a1e0ab978": 0,
+  "8a158b49ed067362": 0,
+  "8aadbf332e7c3088": 0,
+  "8b51e3a2e81dfeac": 0,
+  "900a477bee536b7b": 0,
+  "91d6823ba15077e9": 0,
+  "94beff4332b87962": 0,
+  "97e7c3213ebcf621": 0,
+  "98cd0abdf44271b0": 0,
+  "9a1def114f007610": 0,
+  "9b79dbf1a9855547": 0,
+  "9b90dc708ca839aa": 0,
+  "9da14a9f35c31d47": 0,
+  "9dea6b13fe726862": 0,
+  "9e4a4c983c62364c": 0,
+  "a265d762bdd0b608": 0,
+  "a338c174e50f95af": 0,
+  "a38d0c18616c2a5f": 0,
+  "a5a51b9c6fc74385": 0,
+  "aa4a5a61ba151b9f": 0,
+  "aaecda782b2c5014": 0,
+  "ac99eae7289586b8": 0,
+  "b228a4aea068708c": 0,
+  "b712a899557596a9": 0,
+  "b79a389b0d18347f": 0,
+  "b85fb2f5e0555142": 0,
+  "bacee04162bc93d5": 0,
+  "be07900644670db3": 0,
+  "c0bc3efd2305298e": 0,
+  "c0cdee4811613bd8": 0,
+  "c0fd37b2c2400dd0": 0,
+  "c0fd7ffa94fbf68f": 0,
+  "c3cfb716ba2ecf5a": 0,
+  "c670a06927ac8730": 0,
+  "c8cf3b8cc85ab0f0": 0,
+  "c97ebbf60ed26d70": 0,
+  "ca770fd34eeee4d1": 0,
+  "cae93d577576fe16": 0,
+  "cb1a90939f6ab6a2": 0,
+  "cbea55b9d7da4372": 0,
+  "ccb1eadf1ea9de14": 0,
+  "cded3e5738572bdd": 0,
+  "cdff735ede56bc78": 0,
+  "cedc1b24c027d629": 0,
+  "cf1c59ae148923ba": 0,
+  "d19ec5d69f6e8139": 0,
+  "d7a0726918bd8ebe": 0,
+  "db2b1e16ab540f60": 0,
+  "de07c73238e57d1b": 0,
+  "e3491b164f8fe5ba": 0,
+  "e94b89fef93fdfe2": 0,
+  "eab899225541e124": 0,
+  "ed6990af80df688d": 0,
+  "ee6c3b4711e80fff": 0,
+  "eebe72b7aaeaf5a7": 0,
+  "ef75598fe863e087": 0,
+  "ef823e787d72d827": 0,
+  "ef975a1eca1a1cb1": 0,
+  "f0936aa8d1316bd3": 0,
+  "f0d5b672e935ac0b": 0,
+  "f2e73ca29958a944": 0,
+  "f2f5e63822c228aa": 0,
+  "f45ff4ff45cc3187": 0,
+  "f97ed8f7124df350": 0,
+  "fa9a3b1b64b1aba7": 0,
+  "ffe55156723389fb": 0
  },
  "artigos-destaques": {
   "10969969eed425a5": 1796927971.5795746,

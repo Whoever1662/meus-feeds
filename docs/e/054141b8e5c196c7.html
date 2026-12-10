@@ -1,68 +1,105 @@
-<!DOCTYPE html><html lang='pt-BR'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>FESF-SUS - BA abre seleção unificada com salários de até R$ 12.640,51 - PCI Concursos</title><style>
-:root{--bg:#f6f7fb;--card:#fff;--txt:#1d2433;--sub:#5d6678;--linha:#e3e6ee;--azul:#2f5bd3;
---azul2:#e8eefc;--estrela:#f2a900;--vermelho:#c92a2a;--verm2:#fdecec;--verde:#2b8a3e;--verde2:#e9f7ee;
---cinza2:#eef0f4;--sombra:0 1px 2px rgba(20,30,60,.06),0 4px 14px rgba(20,30,60,.05)}
-@media (prefers-color-scheme:dark){:root{--bg:#11151c;--card:#1a1f29;--txt:#e6e9ef;--sub:#9aa3b5;
---linha:#2a3140;--azul:#7aa2ff;--azul2:#1f2a44;--verm2:#3a1f22;--vermelho:#ff8787;--verde2:#1d3324;
---verde:#69db7c;--cinza2:#252b37}}
+<!DOCTYPE html><html lang='pt-BR'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><meta name='color-scheme' content='light dark'><title>FESF-SUS - BA abre seleção unificada com salários de até R$ 12.640,51 - PCI Concursos</title><style>
+:root{--bg:#f6f5f1;--sup:#fff;--tinta:#1b1e27;--sub:#6a6f7d;--borda:#e6e3dc;--acento:#3451c6;
+--acento2:#edf0fc;--ouro:#e3a008;--verm:#c62828;--verm2:#fdeeee;--verde:#1f7a44;--verde2:#e8f6ee;
+--novo:#0b8f73;--novo2:#e5f7f2;--cinza2:#f0efeb;--azul2:#e9f1fd;--azul:#1f5fbf}
+@media (prefers-color-scheme:dark){:root{--bg:#121419;--sup:#1b1e26;--tinta:#e8e9ee;--sub:#9aa0ae;
+--borda:#2b2f3a;--acento:#8ea4ff;--acento2:#23293d;--verm:#ff8a80;--verm2:#3a2224;--verde:#7bd89c;
+--verde2:#1d3226;--novo:#5fd6b8;--novo2:#173229;--cinza2:#242833;--azul2:#1e2a40;--azul:#8fb6ff}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-a{color:var(--azul);text-decoration:none}a:hover{text-decoration:underline}
-.topo{background:linear-gradient(135deg,#2f5bd3,#6a3fc8);color:#fff;padding:28px 16px 64px}
-.topo h1{margin:0;font-size:1.7rem}.topo p{margin:.3rem 0 0;opacity:.9;font-size:.95rem}
-.miolo{max-width:980px;margin:-44px auto 40px;padding:0 14px}
-.abas{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
-.abas button{border:0;border-radius:999px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer;
-background:var(--card);color:var(--txt);box-shadow:var(--sombra)}
-.abas button .n{font-weight:400;color:var(--sub);margin-left:4px}
-.abas button.ativa{background:var(--azul);color:#fff}.abas button.ativa .n{color:#dfe6ff}
+body{margin:0;background:var(--bg);color:var(--tinta);
+font:15.5px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--acento);text-decoration:none}a:hover{text-decoration:underline}
+.serif{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+header.barra-topo{background:var(--sup);border-bottom:1px solid var(--borda);position:sticky;top:0;z-index:5}
+.topo-in{max-width:1040px;margin:auto;padding:14px 18px 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.marca{font-size:1.45rem;font-weight:700;letter-spacing:-.01em;color:var(--tinta)}
+.marca:hover{text-decoration:none}
+.quando{color:var(--sub);font-size:.85rem;margin-left:auto}
+nav.abas{max-width:1040px;margin:auto;padding:0 10px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.abas a{padding:12px 10px 11px;color:var(--sub);font-weight:600;font-size:.93rem;white-space:nowrap;
+border-bottom:2.5px solid transparent}
+nav.abas a:hover{color:var(--tinta);text-decoration:none}
+nav.abas a.ativa{color:var(--tinta);border-bottom-color:var(--acento)}
+nav.abas .n{font-weight:500;color:var(--sub);font-size:.8rem;margin-left:3px}
+main{max-width:1040px;margin:auto;padding:20px 18px 48px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:20px}
+.stat{background:var(--sup);border:1px solid var(--borda);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font-size:1.5rem;line-height:1.1}.stat span{color:var(--sub);font-size:.82rem}
+.stat.novo b{color:var(--novo)}.stat.urg b{color:var(--verm)}
 .painel{display:none}.painel.ativo{display:block}
-.barra{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0 12px}
-.chip{border:1px solid var(--linha);background:var(--card);color:var(--txt);border-radius:999px;
-padding:4px 12px;font:inherit;font-size:.85rem;cursor:pointer}
-.chip.ativo{background:var(--azul2);border-color:var(--azul);color:var(--azul);font-weight:600}
-.barra input,.barra select{font:inherit;font-size:.9rem;padding:6px 10px;border-radius:10px;
-border:1px solid var(--linha);background:var(--card);color:var(--txt)}
-.barra input{flex:1;min-width:160px}
-.card{background:var(--card);border-radius:14px;box-shadow:var(--sombra);padding:14px 16px;margin-bottom:10px;
-display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:start}
-.nota{text-align:center;min-width:86px;padding-top:2px}
-.estrelas{color:var(--estrela);letter-spacing:1px;font-size:1rem;white-space:nowrap}
-.pts{font-size:.78rem;color:var(--sub);margin-top:2px}
-.card h3{margin:0;font-size:1rem;line-height:1.35}
-.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;font-size:.8rem}
+.ferramentas{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+.chip{border:1px solid var(--borda);background:var(--sup);color:var(--tinta);border-radius:999px;
+padding:5px 12px;font:inherit;font-size:.84rem;cursor:pointer}
+.chip .n{color:var(--sub);margin-left:3px}
+.chip.ativo{background:var(--tinta);border-color:var(--tinta);color:var(--sup)}.chip.ativo .n{color:var(--sup);opacity:.7}
+.ferramentas input,.ferramentas select{font:inherit;font-size:.88rem;padding:7px 11px;border-radius:10px;
+border:1px solid var(--borda);background:var(--sup);color:var(--tinta)}
+.ferramentas input{flex:1;min-width:180px}
+.card{background:var(--sup);border:1px solid var(--borda);border-radius:14px;padding:14px 18px;margin-bottom:10px;
+transition:border-color .15s,box-shadow .15s;position:relative}
+.card:hover{border-color:#c9cfe8;box-shadow:0 4px 18px rgba(30,40,80,.07)}
+.card.novo{border-left:4px solid var(--novo);background:linear-gradient(90deg,var(--novo2),var(--sup) 38%)}
+.linha1{display:flex;align-items:center;gap:10px;font-size:.8rem;color:var(--sub)}
+.estrelas{color:var(--ouro);letter-spacing:1.5px;font-size:.95rem}
+.selo-novo{background:var(--novo);color:#fff;border-radius:5px;padding:1px 7px;font-weight:700;font-size:.7rem;letter-spacing:.04em}
+.card h3{margin:5px 0 7px;font-size:1.02rem;line-height:1.38;font-weight:600}
+.card h3 a{color:var(--tinta)}
+.meta{display:flex;gap:6px;flex-wrap:wrap;font-size:.8rem;align-items:center}
 .tag{background:var(--cinza2);color:var(--sub);border-radius:6px;padding:2px 8px}
 .prazo{border-radius:6px;padding:2px 8px;font-weight:600}
 .prazo.ok{background:var(--verde2);color:var(--verde)}
-.prazo.urgente{background:var(--verm2);color:var(--vermelho)}
+.prazo.urgente{background:var(--verm2);color:var(--verm)}
 .prazo.nd{background:var(--cinza2);color:var(--sub);font-weight:400}
-.motivos{font-size:.78rem;color:var(--sub);margin-top:6px}
-.vazio{color:var(--sub);padding:20px;text-align:center}
-.alerta{background:var(--card);border-left:4px solid var(--vermelho);border-radius:12px;padding:12px 16px;
-box-shadow:var(--sombra);margin-bottom:16px}
-.alerta summary{cursor:pointer}.alerta ul{margin:8px 0 0;padding-left:18px}.alerta li{margin:4px 0;font-size:.92rem}
-.secao{background:var(--card);border-radius:14px;box-shadow:var(--sombra);padding:16px 18px;margin-bottom:14px}
-.secao h2{font-size:1.05rem;margin:0 0 10px}
+.motivos{font-size:.78rem;color:var(--sub);margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vazio{color:var(--sub);padding:30px;text-align:center;background:var(--sup);border:1px dashed var(--borda);border-radius:14px}
+.legenda{color:var(--sub);font-size:.8rem;margin-top:24px;text-align:center}
+.secao{background:var(--sup);border:1px solid var(--borda);border-radius:14px;padding:16px 20px;margin-bottom:14px}
+.secao h2{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--sub);margin:0 0 12px;font-weight:700}
 .secao ul{margin:0;padding-left:20px}
 table.datas{width:100%;border-collapse:collapse}
-table.datas td{padding:8px 6px;border-bottom:1px solid var(--linha);vertical-align:top}
-table.datas td:first-child{color:var(--sub);width:34%}
-dl{margin:0;display:grid;grid-template-columns:minmax(120px,30%) 1fr;gap:8px 14px}
+table.datas td{padding:9px 4px;border-bottom:1px solid var(--borda);vertical-align:top}
+table.datas tr:last-child td{border-bottom:0}
+table.datas td:first-child{color:var(--sub);width:36%}
+dl{margin:0;display:grid;grid-template-columns:minmax(120px,28%) 1fr;gap:9px 16px}
 dt{color:var(--sub)}dd{margin:0}
-.botoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.botao{display:inline-block;background:var(--azul);color:#fff!important;border-radius:10px;padding:8px 14px;
-font-weight:600;font-size:.9rem}
-.botao.sec{background:var(--card);color:var(--azul)!important;border:1px solid var(--azul)}
-.grande{font-size:1.15rem;font-weight:700}
-.rodape{color:var(--sub);font-size:.8rem;text-align:center;margin-top:20px}
-.temas li{margin:3px 0}
-@media (max-width:560px){.card{grid-template-columns:1fr}.nota{text-align:left;display:flex;gap:10px;
-align-items:baseline}dl{grid-template-columns:1fr}dt{font-weight:600;color:var(--txt)}}
-</style></head><body><div class='topo'><p><a href='../index.html#concursos' style='color:#fff'>← Voltar</a></p><h1>FESF-SUS - BA abre seleção unificada com salários de até R$ 12.640,51 - PCI Concursos</h1><p><span class='estrelas' style='color:#ffd43b'>★☆☆☆☆</span> Afinidade muito baixa · 0 pontos · Farmácia</p></div><div class='miolo'><div class='secao'><div class='grande'>Prazo de inscrição não identificado</div><div class='botoes'><a class='botao' href='https://news.google.com/rss/articles/CBMiowFBVV95cUxOUFhjVHhyX2Fmd3ZGZDFsaXRpTUJ1ZmxCcUU2djJyUTNqSVh4Z0tIaFR3ZHZRekZiUk1vT2g2QnVRTnFRbm9uRlpYVTU2Y1JJU1ZScGJrRHZaVkVuMzZESVFSTWU1OVRfeWhLRm11bXA5ejBQcjJRRjJwTy1kTy1BMW1sMExlNllPZkY1R0VOVE85SFQtLVR2ZDNsUGlfN1h6Z3Rr?oc=5'>Página do edital</a></div></div><div class='secao'><h2>Resumo</h2><p>FESF-SUS - BA abre seleção unificada com salários de até R$ 12.640,51 PCI Concursos</p></div><p class='rodape'>Extraído automaticamente da página e dos PDFs do edital. Confira sempre no edital oficial.</p></div><script>
+.botao{display:block;text-align:center;background:var(--acento);color:#fff!important;border-radius:10px;
+padding:9px 14px;font-weight:600;font-size:.9rem;margin-top:8px}
+.botao:hover{text-decoration:none;filter:brightness(1.08)}
+.botao.sec{background:transparent;color:var(--acento)!important;border:1px solid var(--acento)}
+.ficha-topo{padding:6px 0 18px}
+.ficha-topo h1{font-size:1.55rem;line-height:1.25;margin:6px 0 8px;letter-spacing:-.01em}
+.voltar{font-size:.88rem}
+.grade{display:grid;grid-template-columns:1fr 300px;gap:14px;align-items:start}
+.lateral{position:sticky;top:110px}
+.grande{font-size:1.05rem}
+.temas li{margin:4px 0}
+/* calendario */
+.mes{background:var(--sup);border:1px solid var(--borda);border-radius:14px;padding:14px;margin-bottom:18px}
+.mes h2{margin:2px 4px 12px;font-size:1.25rem}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal .sem{font-size:.72rem;color:var(--sub);text-align:center;padding:2px 0;font-weight:600}
+.cal .dia{min-width:0;min-height:92px;border:1px solid var(--borda);border-radius:8px;padding:4px;font-size:.72rem;background:var(--bg)}
+.cal .dia.fora{opacity:.35}.cal .dia.hoje{outline:2px solid var(--acento);outline-offset:-1px}
+.cal .dia.passou .ev{opacity:.5}
+.cal .num{font-weight:700;color:var(--sub);font-size:.75rem}
+.ev{display:block;border-radius:4px;padding:1px 4px;margin-top:3px;line-height:1.25;color:var(--tinta);
+overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ev:hover{text-decoration:none;filter:brightness(.96)}
+.ev.insc{background:var(--verm2)}.ev.prova{background:var(--azul2)}.ev.res{background:var(--verde2)}.ev.isen{background:var(--cinza2)}
+.chave{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 5px 0 12px;vertical-align:-2px;border:1px solid var(--borda)}
+.lista-cal{display:none}
+.lista-cal h3{font-size:.9rem;margin:16px 0 6px;color:var(--sub)}
+.lista-cal .ev{white-space:normal;padding:6px 8px;font-size:.88rem;margin-top:5px}
+@media (max-width:760px){.stats{grid-template-columns:repeat(4,1fr);gap:6px}.stat{padding:8px}.stat b{font-size:1.15rem}.stat span{font-size:.7rem;line-height:1.2;display:block}.grade{grid-template-columns:1fr}.lateral{position:static}
+.cal-grade{display:none}.lista-cal{display:block}dl{grid-template-columns:1fr;gap:2px}
+dt{font-weight:600;color:var(--tinta);margin-top:8px}.quando{margin-left:0;width:100%}}
+</style></head><body><header class='barra-topo'><div class='topo-in'><a class='marca serif' href='../index.html'>Meus feeds</a><span class='quando'>Atualizado em 10/12/2026 às 17h15</span></div><nav class='abas'><a href='../index.html#concursos' data-aba='concursos'>Física<span class='n'>50</span></a><a href='../index.html#farmacia' data-aba='farmacia' class=ativa>Farmácia<span class='n'>62</span></a><a href='../index.html#editais' data-aba='editais'>Editais<span class='n'>23</span></a><a href='../index.html#posdocs' data-aba='posdocs'>Pós-docs<span class='n'>21</span></a><a href='../index.html#artigos' data-aba='artigos'>Artigos<span class='n'>15</span></a><a href='../calendario.html'>Calendário</a><a href='../index.html#feeds' data-aba='feeds'>Feeds</a></nav></header><main><div class='ficha-topo'><a class='voltar' href='../index.html#farmacia'>← Farmácia</a><h1 class='serif'>FESF-SUS - BA abre seleção unificada com salários de até R$ 12.640,51 - PCI Concursos</h1><div class='linha1'><span class='estrelas'>★☆☆☆☆</span><span>Afinidade muito baixa · 0 pontos</span></div></div><div class='grade'><div><div class='secao'><h2>Resumo</h2><p>FESF-SUS - BA abre seleção unificada com salários de até R$ 12.640,51 PCI Concursos</p></div><p class='legenda'>Extraído automaticamente da página e dos PDFs do edital. Confira sempre no edital oficial.</p></div><aside class='lateral'><div class='secao'><h2>Prazo</h2><div class='grande'><span class='prazo nd'>não identificado</span></div><a class='botao' href='https://news.google.com/rss/articles/CBMiowFBVV95cUxOUFhjVHhyX2Fmd3ZGZDFsaXRpTUJ1ZmxCcUU2djJyUTNqSVh4Z0tIaFR3ZHZRekZiUk1vT2g2QnVRTnFRbm9uRlpYVTU2Y1JJU1ZScGJrRHZaVkVuMzZESVFSTWU1OVRfeWhLRm11bXA5ejBQcjJRRjJwTy1kTy1BMW1sMExlNllPZkY1R0VOVE85SFQtLVR2ZDNsUGlfN1h6Z3Rr?oc=5'>Abrir página do edital</a></div></aside></div></main><script>
 function dias(ts){var a=new Date(ts*1000),h=new Date();a.setHours(0,0,0,0);h.setHours(0,0,0,0);return Math.round((a-h)/864e5)}
 document.querySelectorAll('.prazo[data-fim]').forEach(function(el){
  var d=dias(+el.dataset.fim),txt=el.dataset.txt;
  if(d<0){el.textContent=txt+' · '+(el.dataset.passou||'encerrado');el.className='prazo nd'}
  else{el.textContent=txt+(d==0?' · termina hoje':d==1?' · falta 1 dia':' · faltam '+d+' dias');
  el.className='prazo '+(d<=7?'urgente':'ok')}});
+document.querySelectorAll('.card[data-ord]').forEach(function(c){
+ if(+c.dataset.ord&&dias(+c.dataset.ord)<0)c.remove()});
 </script></body></html>

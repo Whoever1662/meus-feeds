@@ -2,15 +2,18 @@ name: Atualizar feeds
 
 on:
   schedule:
-    # Horarios em UTC. Em Brasilia (UTC-3): 8h47, 12h47, 17h47 e 22h47.
-    # 8h47 ja pega a edicao do DOU (publicada ate as 8h); 17h47 e 22h47 vem
-    # logo depois dos picos de publicacao de editais.
-    - cron: "47 1,11,15,20 * * *"
+    # A cada 6 horas: 0h, 6h, 12h e 18h de Brasilia (3h, 9h, 15h e 21h em UTC,
+    # horario do GitHub). Os artigos do dia saem so na rodada da 0h.
+    - cron: "0 3,9,15,21 * * *"
   workflow_dispatch:          # botao "Run workflow" para rodar na hora
+    inputs:
+      forcar:
+        description: "Reler todas as páginas (mesmo as lidas nas últimas 6 horas)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
-  models: read   # libera a IA gratuita do GitHub para os resumos
 
 concurrency:
   group: feeds
@@ -32,9 +35,9 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Gerar feeds
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python -u gerar_feeds.py
+        env:
+          FORCAR: ${{ inputs.forcar }}
 
       - name: Publicar alteracoes
         run: |

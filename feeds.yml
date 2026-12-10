@@ -43,7 +43,7 @@
 #
 # A ordem aqui e a ordem da pagina Meus feeds e do OPML.
 #
-# Avisos: se um feed passar 2 dias seguidos sem conseguir ler a pagina
+# Avisos: se um feed passar 1 dia (4 rodadas) sem conseguir ler a pagina
 # (erro ou site com layout novo), aparece um item no feed "Avisos do sistema".
 # Quando ele volta ao normal, sai outro aviso.
 

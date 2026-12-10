@@ -34,7 +34,7 @@ ARQ_ESTADO = SAIDA / "estado.json"
 MAX_ITENS = 60
 MAX_NO_FEED = 100        # itens no arquivo de cada feed; os mais antigos sao apagados
 HORAS_SEM_RELER = 6       # rodada manual nao rele feed lido ha menos disso (a agendada sempre le)
-FALHAS_PARA_ALERTA = 2   # execucoes (dias) seguidas sem dados antes de avisar
+FALHAS_PARA_ALERTA = 4   # execucoes seguidas sem dados antes de avisar (4 = 1 dia)
 ARQ_ALERTA = RAIZ / "alerta.txt"   # fora de docs/: so serve para o workflow avisar
 CABECALHOS = {
     "User-Agent": (

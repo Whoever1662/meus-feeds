@@ -464,7 +464,7 @@ def _painel_feeds(grupos, sufixo):
             "<p>Importe todos os feeds de uma vez no CommaFeed (ou outro leitor).</p>"
             "<a class='botao' style='display:inline-block' href='feeds.opml' download='meus-feeds.opml'>"
             "Baixar todos os feeds (OPML)</a>"
-            "<p class='legenda' style='text-align:left'>Atualiza uma vez por dia, à 0h (horário de Brasília).</p></div>"
+            "<p class='legenda' style='text-align:left'>Atualiza a cada 6 horas: 0h, 6h, 12h e 18h (horário de Brasília). Os artigos do dia saem à 0h.</p></div>"
             + "".join(blocos) + "</section>")
 
 

@@ -711,16 +711,39 @@ MAX_ITENS_COMBINADO = 120   # teto de itens de um feed que junta varias paginas
 
 
 _ULTIMO_ACESSO = {}
+_TRAVAS_SITE = {}
+_TRAVA_GERAL = __import__("threading").Lock()
+INTERVALO_MESMO_SITE = 1.0   # segundos entre pedidos ao MESMO site
 
 
 def esperar_vez(url):
-    """Espera 2 s entre pedidos ao MESMO site; sites diferentes nao esperam."""
+    """Espera INTERVALO_MESMO_SITE entre pedidos ao mesmo site; sites diferentes
+    nao esperam uns pelos outros (as paginas de um feed sao baixadas em paralelo)."""
     from urllib.parse import urlsplit
     host = urlsplit(url).netloc.lower().removeprefix("www.")
-    falta = 2 - (time.time() - _ULTIMO_ACESSO.get(host, 0))
-    if falta > 0:
-        time.sleep(falta)
-    _ULTIMO_ACESSO[host] = time.time()
+    with _TRAVA_GERAL:
+        trava = _TRAVAS_SITE.setdefault(host, __import__("threading").Lock())
+    with trava:
+        falta = INTERVALO_MESMO_SITE - (time.time() - _ULTIMO_ACESSO.get(host, 0))
+        if falta > 0:
+            time.sleep(falta)
+        _ULTIMO_ACESSO[host] = time.time()
+
+
+_RESPOSTAS = {}   # paginas de listagem ja baixadas nesta execucao (feeds que dividem fontes)
+
+
+def baixar_uma_vez(url):
+    """Baixa a listagem uma vez por execucao: os dois feeds de artigos e o de
+    pos-doc usam as mesmas paginas de outros feeds."""
+    if url in _RESPOSTAS:
+        resp = _RESPOSTAS[url]
+    else:
+        esperar_vez(url)
+        resp = baixar_listagem(url)
+        _RESPOSTAS[url] = resp
+    resp.raise_for_status()
+    return resp
 
 
 def chave_edital(it):
@@ -866,17 +889,35 @@ def artigo_de_rss(el, titulo, link, bruto, cfg):
         abstract = re.sub(padrao, "", abstract, flags=re.S).strip()
     if len(autores) == 1 and ("," in autores[0] or " and " in autores[0]):
         autores = [x.strip() for x in re.split(r",\s*(?:and\s+)?|\s+and\s+", autores[0]) if x.strip()]
+    return _montar_artigo(titulo, link, autores, abstract, _data_rss(el), cfg)
+
+
+def _achados(texto, termos):
+    return [t for t in termos if _tem_tema(texto, [t])]
+
+
+def _montar_artigo(titulo, link, autores, abstract, data, cfg):
+    """Item de revista com a pontuacao de afinidade com os seus temas.
+
+    Pontos: tema central ("temas_fortes") 10, combinacao ("temas_juntos") 8,
+    tema geral ("temas") 3; cada termo conta uma vez e vale o dobro se estiver
+    no titulo. Revistas de maior alcance ganham um pouco ("revista_bonus")."""
+    t_tit = _norm_tema(titulo)
     texto = _norm_tema(titulo + " " + abstract)
-    # entra se tiver um dos "temas" OU todos os termos de algum grupo de "temas_juntos"
-    # (ex.: ["antiferromagnet", "magnon"] = magnons em antiferromagnetos)
-    juntos = any(all(_tem_tema(texto, [t]) for t in grupo) for grupo in como_lista(cfg.get("temas_juntos")))
-    if (cfg.get("temas") or cfg.get("temas_juntos")) and not (juntos or _tem_tema(texto, como_lista(cfg.get("temas")))):
-        return None
     if _tem_tema(texto, como_lista(cfg.get("nao_temas"))):
         return None
-    if any(all(_tem_tema(texto, [t]) for t in grupo) for grupo in como_lista(cfg.get("nao_temas_juntos"))):
-        return None
-    estrela = "⭐ " if _tem_tema(texto, como_lista(cfg.get("temas_destaque"))) else ""
+    pontos, temas_vistos = 0, []
+    for lista, peso in ((como_lista(cfg.get("temas_fortes")), 10), (como_lista(cfg.get("temas")), 3)):
+        for termo in _achados(texto, lista):
+            pontos += peso * (2 if _tem_tema(t_tit, [termo]) else 1)
+            temas_vistos.append(termo)
+    for grupo in como_lista(cfg.get("temas_juntos")):
+        if all(_tem_tema(texto, [t]) for t in grupo):
+            pontos += 8 * (2 if all(_tem_tema(t_tit, [t]) for t in grupo) else 1)
+            temas_vistos.append(" + ".join(grupo))
+    if not temas_vistos:
+        return None                       # nao toca em nenhum tema seu
+    pontos += cfg.get("revista_bonus", 0)
     lista_aut = ", ".join(autores[:12]) + (f" e mais {len(autores) - 12}" if len(autores) > 12 else "")
     partes = []
     if lista_aut:
@@ -884,12 +925,106 @@ def artigo_de_rss(el, titulo, link, bruto, cfg):
     if abstract:
         partes.append(f"<p>{escape(cortar_texto(abstract, 2500))}</p>")
     else:
-        partes.append("<p><i>O RSS desta revista não traz o abstract; abra o link.</i></p>")
+        partes.append("<p><i>A revista não divulga o abstract fora do site; abra o link.</i></p>")
     revista = cfg.get("revista") or ""
     if revista:
         partes.append(f"<p><i>{escape(revista)}</i></p>")
-    return {"titulo": estrela + titulo, "link": link, "descricao": cortar_texto(abstract, 300),
-            "descricao_html": "\n".join(partes), "data": _data_rss(el)}
+    return {"titulo": titulo, "link": link, "descricao": cortar_texto(abstract, 300),
+            "descricao_html": "\n".join(partes), "data": data,
+            "_pontos": pontos, "_temas": temas_vistos[:6]}
+
+
+# ------------------------------------------------------- artigos do dia
+
+def artigos_do_dia(cfg, itens, estado):
+    """Junta os artigos encontrados em todas as execucoes do dia e, so na ultima
+    execucao do dia (a partir das 22h de Brasilia), publica os N de maior
+    afinidade. Nas outras execucoes o feed fica como esta.
+
+    Cada artigo concorre uma unica vez: os que nao entram no dia sao descartados."""
+    dados = estado.setdefault("_artigos_dia", {"fila": {}, "publicados": [], "vistos": {},
+                                                "ultimo_dia": None, "ultima_vez": 0})
+    agora = time.time()
+    agora_br = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3)))
+    for it in itens:
+        link = normalizar_link(it["link"])
+        if link in dados["vistos"] or link in dados["fila"]:
+            continue
+        dados["fila"][link] = {k: it.get(k) for k in ("titulo", "link", "descricao", "descricao_html",
+                                                       "_pontos", "_temas")}
+        dados["fila"][link]["chegou"] = agora
+    # fila nao cresce sem fim: fica com os 400 de maior pontuacao
+    if len(dados["fila"]) > 400:
+        manter = sorted(dados["fila"].items(), key=lambda kv: -kv[1]["_pontos"])[:400]
+        for link, _ in sorted(dados["fila"].items(), key=lambda kv: -kv[1]["_pontos"])[400:]:
+            dados["vistos"][link] = agora
+        dados["fila"] = dict(manter)
+    # A execucao das 22h47 pode atrasar e cair depois da meia-noite: das 22h as 3h
+    # conta como o fim do mesmo dia.
+    ref = agora_br - datetime.timedelta(hours=3)
+    hoje = ref.date().isoformat()
+    noite = agora_br.hour >= 22 or agora_br.hour < 3
+    # se a execucao da noite nao acontecer, a primeira depois de 30 h publica
+    hora_de_publicar = dados["ultimo_dia"] != hoje and (
+        noite or (dados["ultima_vez"] and agora - dados["ultima_vez"] > 30 * 3600))
+    if hora_de_publicar and dados["fila"]:
+        maximo = cfg.get("max_por_dia", 15)
+        ranking = sorted(dados["fila"].values(), key=lambda a: -a["_pontos"])[:maximo]
+        lote = []
+        for pos, art in enumerate(ranking, 1):
+            nivel = "alta" if art["_pontos"] >= 20 else "média" if art["_pontos"] >= 8 else "baixa"
+            topo = (f"<p><b>{pos}º de {len(ranking)} do dia</b> · afinidade {nivel} "
+                    f"({art['_pontos']} pontos) · {escape(', '.join(art['_temas']))}</p>")
+            lote.append({"titulo": f"{pos}. {art['titulo']}", "link": art["link"],
+                         "descricao": art["descricao"], "descricao_html": topo + (art["descricao_html"] or ""),
+                         # o 1o do dia fica no topo do leitor
+                         "data": agora - pos, "guid": hashlib.sha1(art["link"].encode()).hexdigest()[:16]})
+        for link in dados["fila"]:
+            dados["vistos"][link] = agora
+        dados["fila"] = {}
+        dados["publicados"] = (lote + dados["publicados"])[:100]
+        dados["ultimo_dia"], dados["ultima_vez"] = hoje, agora
+        print(f"[ARTIGOS] {cfg['nome']}: publicados os {len(lote)} de maior afinidade do dia")
+    else:
+        print(f"[ARTIGOS] {cfg['nome']}: {len(dados['fila'])} artigos na fila; "
+              f"a seleção do dia sai na execução das 22h47")
+    limite = agora - 120 * 86400
+    dados["vistos"] = {k: v for k, v in dados["vistos"].items() if v > limite}
+    return [dict(p) for p in dados["publicados"]]
+
+
+def itens_de_crossref(dados, cfg):
+    """Artigos recentes de uma revista pela API publica do Crossref (registro de
+    DOIs). Serve para revistas cujo RSS bloqueia robos (IOP, IEEE, AIP)."""
+    itens = []
+    for w in (dados.get("message") or {}).get("items", []):
+        titulo = limpar(BeautifulSoup(" ".join(w.get("title") or []), "html.parser").get_text(""))
+        link = w.get("URL") or (f"https://doi.org/{w['DOI']}" if w.get("DOI") else "")
+        if not titulo or not link:
+            continue
+        autores = []
+        for a in w.get("author") or []:
+            nome = " ".join(x for x in (a.get("given"), a.get("family")) if x) or a.get("name", "")
+            if nome:
+                autores.append(nome)
+        partes = (w.get("published-online") or w.get("published-print") or w.get("issued")
+                  or w.get("created") or {}).get("date-parts") or [[None]]
+        data = None
+        try:
+            ano, mes, dia = (partes[0] + [1, 1])[:3]
+            data = datetime.datetime(int(ano), int(mes or 1), int(dia or 1)).timestamp()
+        except Exception:
+            pass
+        criado = (w.get("created") or {}).get("timestamp")
+        if criado:
+            data = criado / 1000          # quando o DOI foi registrado: mais exato
+        # o abstract vem em JATS (<jats:p>...): vira texto
+        abstract = limpar(BeautifulSoup(w.get("abstract") or "", "html.parser").get_text(" "))
+        abstract = re.sub(r"^\s*(Abstract|ABSTRACT)\s*", "", abstract)
+        item = _montar_artigo(titulo, link, autores, abstract, data, cfg)
+        if item:
+            itens.append(item)
+    return itens
 
 
 def cortar_texto(texto, limite):
@@ -914,20 +1049,35 @@ def ler_paginas(cfg):
     """
     urls = como_lista(cfg.get("urls")) or [cfg["url"]]
     listas, brutos, falhas = [], 0, []
-    for entrada in urls:
+    # Baixa todas as paginas do feed em paralelo (sites diferentes ao mesmo tempo;
+    # o mesmo site continua com intervalo entre pedidos).
+    enderecos = [(e["url"] if isinstance(e, dict) else e) for e in urls]
+    from concurrent.futures import ThreadPoolExecutor
+
+    def baixar(url):
+        try:
+            return baixar_uma_vez(url), None
+        except Exception as exc:
+            return None, exc
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        baixadas = list(pool.map(baixar, enderecos))
+    for entrada, (resp, erro) in zip(urls, baixadas):
         # Cada pagina pode ser so o endereco ou um bloco com "url", "rotulo"
         # (vai no inicio do titulo, ex.: [UFC]) e ajustes proprios (item, contem...).
         ajustes = dict(entrada) if isinstance(entrada, dict) else {"url": entrada}
         url = ajustes["url"]
         rotulo = ajustes.pop("rotulo", None)
         sub = dict(cfg, **ajustes)
-        esperar_vez(url)
         try:
-            resp = baixar_listagem(url)
-            resp.raise_for_status()
+            if erro is not None:
+                raise erro
             resp.encoding = resp.apparent_encoding or resp.encoding
-            achados = (itens_de_rss(resp.content, sub) if sub.get("rss")
-                       else extrair_itens(resp.text, sub))
+            if sub.get("crossref"):
+                achados = itens_de_crossref(resp.json(), sub)
+            elif sub.get("rss"):
+                achados = itens_de_rss(resp.content, sub)
+            else:
+                achados = extrair_itens(resp.text, sub)
             for it in achados:
                 it["_origem"] = rotulo or ""
                 # rotulo que e o nome da instituicao (ex.: UFC); "PCI" ou "AC" nao sao
@@ -938,7 +1088,7 @@ def ler_paginas(cfg):
                 if rotulo:
                     it["titulo"] = f"[{rotulo}] {it['titulo']}"
             listas.append(achados)
-            brutos += (len(achados) or 1) if sub.get("rss") else \
+            brutos += (len(achados) or 1) if (sub.get("rss") or sub.get("crossref")) else \
                 len(selecionar(BeautifulSoup(resp.text, "html.parser"), sub))
         except Exception as exc:
             falhas.append(f"{url}: {exc}")
@@ -1017,6 +1167,13 @@ def main():
         elif not itens:
             print(f"[AVISO] {cfg['nome']}: nenhum item passou pelos filtros; "
                   f"confira o seletor {cfg.get('item')!r} e os filtros")
+        if cfg.get("diario"):
+            itens = artigos_do_dia(cfg, itens, estado)
+            estado_feed = estado.setdefault(slug, {})
+            (SAIDA / f"{slug}.xml").write_text(montar_rss(cfg, itens, estado_feed), encoding="utf-8")
+            gerados.append((cfg["nome"], slug, endereco_principal(cfg), cfg.get("grupo", "Outros")))
+            print(f"[OK] {cfg['nome']}: {len(itens)} itens -> docs/{slug}.xml")
+            continue
         if cfg.get("verificar_conteudo") and itens:
             try:
                 itens = resumir.verificar_conteudo(itens, cfg, estado)

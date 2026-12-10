@@ -32,7 +32,7 @@ MAX_PDF_BYTES = 25 * 1024 * 1024
 MAX_PDF_PAGINAS = 120
 MAX_PDFS = 10               # le todos os PDFs da pagina do item (edital primeiro), ate 10
 REGRA_VERSAO = 3            # mude para checar de novo todos os itens
-EM_PARALELO = 4
+EM_PARALELO = 6
 REFAZER_POR_VEZ = 40        # resumos antigos refeitos por feed em cada execucao             # itens resumidos ao mesmo tempo (downloads em paralelo)
 CABECALHOS = {
     "User-Agent": ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "

@@ -51,7 +51,7 @@
 # "arquivo.xml?v=N". O site entrega o mesmo arquivo com ou sem o ?v=, mas para o
 # CommaFeed cada versao e um feed novo, baixado do zero. Para forcar o CommaFeed
 # a baixar tudo de novo, troque o numero, reimporte o OPML e apague os antigos.
-versao_feeds: 2
+versao_feeds: 3
 
 
 # Termos que identificam o Nordeste (palavra inteira: "UFS" não casa com "UFSC").
@@ -70,6 +70,48 @@ nordeste: &nordeste
    ufdpar, uespi, ufma, uema, univasf, ifpe, ifpb, ifrn, ifce, ifba, ifal, ifs, ifpi, ifma,
    "if sertão", "if baiano", cetene, "crcn-ne"]
 
+# Critérios do ranking (estrelas). Cada feed usa uma lista deles no campo
+# "ranking". Nenhum critério tira item do feed: só soma pontos.
+# Estrelas: ★★★★★ 22+ pontos (alta), ★★★★☆ 15+ (boa), ★★★☆☆ 9+ (média),
+# ★★☆☆☆ 4+ (baixa), ★☆☆☆☆ até 3 (muito baixa). Cada critério soma uma vez.
+criterios:
+  - &c_area {motivo: "estado sólido / matéria condensada / magnetismo", pontos: 10,
+     termos: ["estado sólido", "matéria condensada", "condensed matter", magnetismo, magnétic,
+              magnetic, spintrôn, spintron, magnon, "materiais quânticos", "física de materiais",
+              "física dos materiais", "ciência dos materiais", "física experimental",
+              "baixas temperaturas", "física aplicada", "ressonância magnética",
+              "propriedades eletrônicas"]}
+  - &c_fis_geral {motivo: "física geral / básica", pontos: 5,
+     termos: ["física geral", "física básica", "física fundamental", "física moderna",
+              "física clássica", eletromagnetismo, "laboratório de física"]}
+  - &c_teorica {motivo: "teórica / métodos matemáticos", pontos: 3,
+     termos: ["física teórica", "física matemática", "métodos matemáticos", "mecânica quântica",
+              "geometria diferencial", "física computacional"]}
+  - &c_ensino {motivo: "ensino de física", pontos: 2,
+     termos: ["ensino de física", "licenciatura em física"]}
+  - &c_distante {motivo: "área distante", pontos: -5,
+     termos: [astronomia, astrofísica, cosmologia, "física médica", radioterapia, radiologia,
+              "física nuclear", "partículas elementares", "altas energias", biofísica, geofísica,
+              oceanografia]}
+  - &c_magisterio {motivo: "magistério superior", pontos: 6,
+     termos: ["magistério superior", "professor adjunto", "professor efetivo"]}
+  - &c_ebtt {motivo: "EBTT", pontos: 2,
+     termos: [ebtt, "ensino básico, técnico e tecnológico", "ensino básico técnico"]}
+  - &c_substituto {motivo: "substituto / temporário", pontos: -4,
+     termos: [substitut, temporári, "contrato por tempo determinado"]}
+  - &c_pe {motivo: "Pernambuco", pontos: 6,
+     termos: [pernambuco, recife, ufpe, ufrpe, ufape, upe, ifpe, univasf, "if sertão", petrolina,
+              caruaru, garanhuns, "serra talhada", "vitória de santo antão"]}
+  - &c_ne {motivo: "Nordeste", pontos: 3, termos: *nordeste}
+  - &c_doutorado {motivo: "pede doutorado", pontos: 2, termos: [doutorado, "título de doutor"]}
+  - &c_posdoc {motivo: "pós-doutorado / fixação de doutores", pontos: 4,
+     termos: ["pós-doutorado", "pós doutorado", "pós-doutoral", "pós-doc", postdoc, "post-doc",
+              postdoctoral, pdj, pds, pnpd, pipd, profix, fixação, "pesquisador visitante",
+              "jovens pesquisadores", "jovem pesquisador", "desenvolvimento científico regional"]}
+  - &c_vaga_fisica {motivo: "vaga de Física", pontos: 8,
+     termos: ["de física", "em física", "física geral", "física básica", "física experimental",
+              "física teórica", "ciências físicas", physics]}
+
 feeds:
 
   # ==================== CAPES ====================
@@ -80,6 +122,8 @@ feeds:
     item: ["#content-core a", "#content a", "main a"]
     resumir: true
     max_pdfs: 3           # as páginas da CAPES têm muitos PDFs; lê só os 3 primeiros (edital antes)
+    descartar_encerrados: true
+    oculto: true          # só alimenta "Editais CAPES e CNPq"
     arquivo: "capes-editais"
 
   # ==================== CEV/UECE ====================
@@ -95,6 +139,19 @@ feeds:
                         "envio da documentação", "reimpressão", "alteração de dados",
                         "recuperação de"]
     data_no_texto: true
+    aba: concursos
+    etiqueta: "SEDUC-CE"
+    ranking_nome: "Importância"     # aqui as estrelas dizem o quanto o documento importa
+    ranking:
+      - {motivo: "resultado final / convocação", pontos: 12,
+         termos: ["resultado final", convocação, nomeação, homologação, lotação]}
+      - {motivo: "edital / retificação / cronograma", pontos: 8,
+         termos: [edital, retificação, retifica, cronograma, aditivo]}
+      - {motivo: "prova / gabarito / resultado", pontos: 6,
+         termos: [gabarito, resultado, "local de prova", "locais de prova", ensalamento, prova]}
+      - {motivo: "comunicado", pontos: 3, termos: [comunicado, aviso, informativo]}
+      - {motivo: "Física", pontos: 6, termos: ["física", physics]}
+      - {motivo: "outra disciplina (Ed. Física)", pontos: -6, termos: ["educação física"]}
     arquivo: "cev-uece-seduc-2026"
 
   # ==================== CNPq ====================
@@ -115,7 +172,41 @@ feeds:
     resumir: true
     max_pdfs: 3
     descartar_encerrados: true
+    oculto: true          # só alimenta "Editais CAPES e CNPq"
     arquivo: "cnpq-editais"
+
+  # ==================== Editais CAPES e CNPq (feed juntado) ====================
+  # Junta os dois feeds acima, depois de cada um passar pelas próprias regras.
+  - nome: "Editais CAPES e CNPq"
+    grupo: "Oportunidades"
+    url: "https://www.gov.br/cnpq/pt-br/chamadas/abertas-para-submissao"
+    juntar: ["capes-editais", "cnpq-editais"]
+    aba: editais
+    etiqueta_por_fonte: {capes-editais: "CAPES", cnpq-editais: "CNPq"}
+    max_no_feed: 200
+    ranking:
+      - {motivo: "pós-doc / jovem doutor / fixação", pontos: 10,
+         termos: ["pós-doutorado", "pós doutorado", "pós-doutoral", "pós-doc", pdj, pds, pnpd,
+                  "jovem pesquisador", "jovens pesquisadores", "jovens doutores", "recém-doutor",
+                  "recém doutor", fixação, "desenvolvimento científico regional", dcr,
+                  "pesquisador visitante", "conhecimento brasil", "atração de"]}
+      - {motivo: "projeto de pesquisa / Universal", pontos: 6,
+         termos: [universal, "auxílio à pesquisa", "apoio a projetos", "projetos de pesquisa",
+                  "pesquisa básica"]}
+      - {motivo: "física / exatas / materiais", pontos: 6,
+         termos: ["de física", "em física", "ciências físicas", "ciências exatas", "exatas e da terra",
+                  materiais, nanotecnologia, nanociência, quântic, spintrôn, magnet, semicondutor,
+                  fotônica]}
+      - {motivo: "internacional / mobilidade", pontos: 3,
+         termos: [mobilidade, internacional, exterior, print, visitante]}
+      - {motivo: "equipamentos / infraestrutura", pontos: 3,
+         termos: [equipamentos, infraestrutura, multiusuário]}
+      - *c_ne
+      - {motivo: "fora do seu perfil", pontos: -5,
+         termos: ["educação básica", "ensino médio", "iniciação científica", pibic, pibid,
+                  "residência pedagógica", "mestrado profissional", saúde, agropecuári, olimpíada,
+                  "doutorado sanduíche"]}
+    arquivo: "editais-capes-cnpq"
 
   # ==================== Concursos de Física (feed único) ====================
   # Junta quatro fontes num feed só:
@@ -228,54 +319,25 @@ feeds:
       licenciatura: true
       mostrar_trecho: true
     resumir: true
-    # Ranking por afinidade: NAO tira nenhum edital do feed. So poe estrelas no
-    # título (★★★★★ alta, 22+ pontos; ★★★★☆ boa, 15 a 21; ★★★☆☆ média, 9 a 14;
-    # ★★☆☆☆ baixa, 4 a 8; ★☆☆☆☆ muito baixa, até 3), uma linha
-    # "Afinidade ..." no topo do resumo e gera a página docs/concursos-fisica-ranking.html
-    # com todos os editais do feed em ordem. Cada critério soma uma vez.
-    ranking:
-      - motivo: "estado sólido / matéria condensada / magnetismo"
-        pontos: 10
-        termos: ["estado sólido", "matéria condensada", magnetismo, magnétic, spintrônica,
-                 "física de materiais", "física dos materiais", "ciência dos materiais",
-                 "física experimental", "baixas temperaturas", "física aplicada",
-                 "ressonância magnética", "propriedades eletrônicas"]
-      - motivo: "física geral / básica"
-        pontos: 5
-        termos: ["física geral", "física básica", "física fundamental", "física moderna",
-                 "física clássica", eletromagnetismo, "laboratório de física"]
-      - motivo: "teórica / métodos matemáticos"
-        pontos: 3
-        termos: ["física teórica", "física matemática", "métodos matemáticos",
-                 "mecânica quântica", "geometria diferencial", "física computacional"]
-      - motivo: "ensino de física"
-        pontos: 2
-        termos: ["ensino de física", "licenciatura em física"]
-      - motivo: "área distante"
-        pontos: -5
-        termos: [astronomia, astrofísica, cosmologia, "física médica", radioterapia,
-                 radiologia, "física nuclear", "partículas elementares", "altas energias",
-                 biofísica, geofísica, oceanografia]
-      - motivo: "magistério superior"
-        pontos: 6
-        termos: ["magistério superior", "professor adjunto", "professor efetivo"]
-      - motivo: "EBTT"
-        pontos: 2
-        termos: [ebtt, "ensino básico, técnico e tecnológico", "ensino básico técnico"]
-      - motivo: "substituto / temporário"
-        pontos: -4
-        termos: [substitut, temporári, "contrato por tempo determinado"]
-      - motivo: "Pernambuco"
-        pontos: 6
-        termos: [pernambuco, recife, ufpe, ufrpe, ufape, upe, ifpe, univasf, "if sertão",
-                 petrolina, caruaru, garanhuns, "serra talhada", "vitória de santo antão"]
-      - motivo: "Nordeste"
-        pontos: 3
-        termos: *nordeste
-      - motivo: "pede doutorado"
-        pontos: 2
-        termos: [doutorado, "título de doutor"]
+    oculto: true          # só alimenta "Oportunidades em Física"
     arquivo: "concursos-fisica"
+
+  # ==================== Oportunidades em Física (feed juntado) ====================
+  # Concursos de Física + Pós-doc em Física (Nordeste), cada um com as próprias
+  # regras (checagem de Física, Nordeste, encerrados). O mesmo item nas duas
+  # fontes aparece uma vez só.
+  - nome: "Oportunidades em Física"
+    grupo: "Oportunidades"
+    url: "https://valorfinal.com.br/concursos"
+    juntar: ["concursos-fisica", "posdoc-fisica"]
+    aba: concursos
+    etiqueta: "Física"
+    aba_por_fonte: {posdoc-fisica: posdocs}
+    etiqueta_por_fonte: {posdoc-fisica: "Física (NE)"}
+    max_no_feed: 200
+    ranking: [*c_area, *c_fis_geral, *c_teorica, *c_ensino, *c_distante, *c_magisterio,
+              *c_ebtt, *c_substituto, *c_pe, *c_ne, *c_doutorado, *c_posdoc]
+    arquivo: "oportunidades-fisica"
 
   # ==================== ICTi Itaú ====================
 
@@ -287,6 +349,19 @@ feeds:
     contem: ["doutor"]
     nao_contem: ["doutorando"]
     resumir: true
+    descartar_encerrados: true
+    aba: posdocs
+    etiqueta: "ICTi Itaú"
+    ranking:
+      - {motivo: "física / materiais / quântica", pontos: 10,
+         termos: ["de física", "em física", physics, quântic, quantum, materiais, magnet, spintrôn,
+                  nanotecnologia, semicondutor, fotônica, "matéria condensada"]}
+      - {motivo: "computação / engenharia", pontos: 3,
+         termos: [computação, "ciência de dados", engenharia, "inteligência artificial", simulação]}
+      - *c_pe
+      - *c_ne
+      - {motivo: "área distante", pontos: -5,
+         termos: [saúde, agro, finanças, economia, "ciências sociais", direito, marketing]}
     arquivo: "icti-bolsas-doutores"
 
   # ==================== Oportunidades Docentes ====================
@@ -316,6 +391,19 @@ feeds:
                       "pós-doc", "pesquisadores", "doutores"]
     descartar_encerrados: true
     resumir: true
+    aba: concursos
+    etiqueta: "Docentes"
+    # pelo título: pós-doc vai para a aba Pós-docs; chamada, bolsa, prêmio e
+    # trabalho extra (Inep, MEC) vão para Editais
+    aba_se_tiver:
+      posdocs: ["pós-doutorado", "pós doutorado", "pós-doutoral", "pós-doc", postdoc, pdj,
+                "pesquisador visitante", "jovens pesquisadores", "fixação"]
+      editais: [chamada, "edital universal", prêmio, bolsas, bolsista, avaliador, elaborar,
+                elaboração, colaboradores, "banco de questões"]
+    ranking: [*c_vaga_fisica, *c_area, *c_distante, *c_magisterio, *c_ebtt, *c_substituto,
+              *c_pe, *c_ne, *c_doutorado, *c_posdoc,
+              {motivo: "trabalho extra pago (Inep, MEC)", pontos: 2,
+               termos: [avaliador, elaborador, "banco de questões", formador]}]
     arquivo: "oportunidades-docentes"
 
   # ==================== Farmácia ====================
@@ -339,6 +427,19 @@ feeds:
     ano_atual_ou_seguinte: true
     resumir: true
     descartar_encerrados: true
+    aba: concursos
+    etiqueta: "Farmácia"
+    ranking:
+      - {motivo: "farmacêutico (nível superior)", pontos: 6,
+         termos: [farmacêutic, "farmácia hospitalar", bioquímic]}
+      - {motivo: "técnico / auxiliar", pontos: -3, termos: ["técnico em farmácia", "auxiliar de farmácia"]}
+      - {motivo: "docência", pontos: 4, termos: [professor, docente, magistério]}
+      - {motivo: "órgão federal ou estadual", pontos: 4,
+         termos: [universidade, "instituto federal", ebserh, "hospital universitário", tribunal,
+                  "governo do estado", "secretaria estadual", federal]}
+      - *c_substituto
+      - *c_pe
+      - *c_ne
     arquivo: "pci-farmacia"
 
   # ==================== Pós-doc em Física (Nordeste) ====================
@@ -394,14 +495,14 @@ feeds:
       termos: ["magnetismo", "magnético", "magnética", "spintrônica", "spintronics", "spin ", "spin-", "spins",
                "neuromórfic", "neuromorphic", "matéria condensada", "condensed matter",
                "magnon", "materiais quânticos", "quantum materials", "nanomateriais", "fotônica"]
-      # estes ganham uma estrela no título
+      # termos de destaque (fazem o sistema ler também os PDFs para achá-los)
       destacar: ["magnetismo", "magnétic", "magnetic", "spintrôn", "spintron", "spin ", "spin-", "spins",
                  "neuromórf", "neuromorph", "magnon", "skyrmion", "memristor",
                  "ferromagn", "antiferromagn", "magnetorresist", "magnetoimped"]
-      prefixo_destaque: "⭐ "
     resumir: true
     max_pdfs: 4
     descartar_encerrados: true
+    oculto: true          # só alimenta "Oportunidades em Física"
     arquivo: "posdoc-fisica"
 
   # ==================== Artigos do dia ====================
@@ -448,7 +549,7 @@ feeds:
     rss: true
     artigos: true
     diario: true
-    max_por_dia: 5
+    max_por_dia: 5        # título com estrelas: ★★★★★ 30+ pontos, ★★★★☆ 20+, ★★★☆☆ 12+, ★★☆☆☆ 6+
     dias_na_fila: 7       # quem não entra no dia concorre de novo por até 7 dias
     ano_atual_ou_seguinte: false
     max_por_pagina: 200

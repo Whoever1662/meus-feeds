@@ -2,7 +2,7 @@
 """Gera feeds RSS a partir de paginas web usando seletores CSS.
 
 Le a lista de paginas em feeds.yml, extrai os itens de cada uma e grava
-um arquivo RSS por pagina em docs/, alem de um docs/index.html com os links.
+um arquivo RSS por pagina em docs/, alem do site (docs/index.html e as fichas\nem docs/e/, feitas pelo paginas.py).
 Guarda em docs/estado.json a data em que cada item foi visto pela primeira
 vez, para que o leitor de RSS mostre os itens novos na ordem certa.
 """
@@ -16,6 +16,7 @@ import re
 import sys
 import time
 import unicodedata
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import parse_qs, urljoin, urlparse
 from xml.sax.saxutils import escape, quoteattr
@@ -24,6 +25,7 @@ import requests
 import yaml
 from bs4 import BeautifulSoup
 
+import paginas
 import resumir
 
 RAIZ = Path(__file__).resolve().parent
@@ -958,7 +960,40 @@ FAIXAS_AFINIDADE = [(22, 5, "alta"), (15, 4, "boa"), (9, 3, "média"),
                     (4, 2, "baixa"), (float("-inf"), 1, "muito baixa")]
 
 
-def pontuar_itens(itens, criterios):
+SITE = {"base": "", "entradas": []}    # endereco do site e itens das abas (preenchidos no main)
+
+
+def _aba_do_item(cfg, it):
+    """Aba do site (concursos, editais, posdocs) e etiqueta do item."""
+    fonte = it.get("_fonte")
+    aba = (cfg.get("aba_por_fonte") or {}).get(fonte) or cfg.get("aba", "concursos")
+    titulo_n = _norm_tema(it.get("_titulo_base") or it.get("titulo") or "")
+    for outra, termos in (cfg.get("aba_se_tiver") or {}).items():
+        if _tem_tema(titulo_n, como_lista(termos)):
+            aba = outra
+            break
+    etiqueta = (cfg.get("etiqueta_por_fonte") or {}).get(fonte) or cfg.get("etiqueta") or cfg["nome"]
+    return aba, etiqueta
+
+
+def guardar_para_site(cfg, itens, estado):
+    """Separa os itens pontuados para as abas do site (sem os encerrados)."""
+    cache = estado.get("_resumos", {})
+    for it in itens:
+        reg = cache.get(it["link"])
+        if resumir.encerrado(reg) or "_pontos" not in it:
+            continue
+        aba, etiqueta = _aba_do_item(cfg, it)
+        fim = resumir.prazo(reg)
+        SITE["entradas"].append({
+            "aba": aba, "etiqueta": etiqueta, "feed": cfg["nome"], "guid": it["guid"],
+            "titulo": re.sub(r"^\[[^\]]{1,25}\]\s*", "", it.get("_titulo_base") or it["titulo"]),
+            "link": it["link"], "pontos": it["_pontos"], "estrelas": it["_estrelas"],
+            "nivel": it["_nivel"], "motivos": it["_motivos"], "ranking_nome": it["_ranking_nome"],
+            "fim": fim[0] if fim else None, "registro": reg, "descricao_html": it.get("descricao_html")})
+
+
+def pontuar_itens(itens, criterios, nome="Afinidade"):
     """Da a cada item uma pontuacao de afinidade, sem tirar nenhum do feed.
 
     Cada criterio ("motivo", "pontos", "termos") soma seus pontos uma vez se
@@ -974,49 +1009,74 @@ def pontuar_itens(itens, criterios):
                 motivos.append(f"{c.get('motivo', '?')} ({c.get('pontos', 0):+d})")
         n, nivel = next((n, nome) for limite, n, nome in FAIXAS_AFINIDADE if pontos >= limite)
         estrelas = "★" * n + "☆" * (5 - n)
-        it["_pontos"], it["_motivos"], it["_nivel"] = pontos, motivos, nivel
+        it["_pontos"], it["_motivos"], it["_nivel"], it["_estrelas"] = pontos, motivos, nivel, n
+        it["_ranking_nome"] = nome
+        it["_titulo_base"] = it["titulo"]
         it["titulo"] = f"{estrelas} {it['titulo']}"
-        cabeca = (f"<p><b>Afinidade {nivel}</b> ({pontos} pontos)"
-                  + (f" · {escape('; '.join(motivos))}" if motivos else "") + "</p>")
+        ficha = (f' · <a href="{escape(SITE["base"])}e/{it["guid"]}.html">ficha completa</a>'
+                 if SITE.get("base") and it.get("guid") else "")
+        cabeca = (f"<p><b>{escape(nome)} {nivel}</b> ({pontos} pontos)"
+                  + (f" · {escape('; '.join(motivos))}" if motivos else "") + ficha + "</p>")
         if it.get("descricao_html"):
             it["descricao_html"] = cabeca + it["descricao_html"]
         else:
             it["descricao_html"] = cabeca + (f"<p>{escape(it['descricao'])}</p>" if it.get("descricao") else "")
 
 
-def escrever_ranking(cfg, slug, itens, estado):
-    """Pagina com TODOS os itens atuais do feed, do mais ao menos afim."""
+def ler_feed_gerado(slug):
+    """Le de volta um .xml ja gerado em docs/ (itens com guid, data e resumo)."""
+    arq = SAIDA / f"{slug}.xml"
+    if not arq.exists():
+        return []
+    itens = []
+    for el in ET.parse(arq).getroot().iter("item"):
+        quando = el.findtext("pubDate")
+        try:
+            data = email.utils.parsedate_to_datetime(quando).timestamp() if quando else None
+        except (TypeError, ValueError):
+            data = None
+        itens.append({"titulo": el.findtext("title") or "", "link": el.findtext("link") or "",
+                      "guid": el.findtext("guid") or None, "data": data,
+                      "descricao": "", "descricao_html": el.findtext("description") or ""})
+    return itens
+
+
+def montar_juntado(cfg, estado):
+    """Feed que junta outros feeds ja prontos ("juntar": lista de arquivos).
+
+    Cada fonte passa antes por todas as suas regras (checagem de Fisica, resumo,
+    descarte de encerrados). Se uma fonte falhar nesta execucao, entra o que ela
+    tinha da vez anterior, porque o juntado le o .xml de cada fonte."""
+    slug = cfg.get("arquivo") or slugify(cfg["nome"])
+    itens, vistos = [], set()
+    for fonte in como_lista(cfg["juntar"]):
+        for it in ler_feed_gerado(fonte):
+            chaves = {it["guid"], normalizar_link(it["link"])} - {None}
+            if chaves & vistos:
+                continue                  # o mesmo edital em duas fontes: fica uma vez
+            vistos |= chaves
+            it["_fonte"] = fonte
+            itens.append(it)
     cache = estado.get("_resumos", {})
-    def fim(it):
-        valor = (cache.get(it["link"]) or {}).get("fim_inscricao")   # (timestamp, e_periodo)
-        return (valor[0] if isinstance(valor, (list, tuple)) else valor) or 0
-    ordem = sorted(itens, key=lambda it: (-it["_pontos"], fim(it) or 9e12))
-    linhas = []
-    for pos, it in enumerate(ordem, 1):
-        prazo = (datetime.datetime.fromtimestamp(fim(it)).strftime("até %d/%m/%Y")
-                 if fim(it) else "prazo não identificado")
-        linhas.append(
-            f"<tr><td>{pos}</td><td>{it['_pontos']}</td>"
-            f"<td><a href='{escape(it['link'])}'>{escape(it['titulo'])}</a>"
-            f"<br><small>{escape('; '.join(it['_motivos']) or 'nenhum critério')}</small></td>"
-            f"<td>{prazo}</td></tr>")
-    agora_br = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3)))
-    (SAIDA / f"{slug}-ranking.html").write_text(
-        "<!DOCTYPE html><html lang='pt-BR'><meta charset='utf-8'>"
-        "<meta name='viewport' content='width=device-width,initial-scale=1'>"
-        f"<title>Ranking: {escape(cfg['nome'])}</title>"
-        "<style>body{font-family:sans-serif;max-width:60rem;margin:auto;padding:1rem}"
-        "td,th{padding:.4rem;border-bottom:1px solid #ddd;vertical-align:top;text-align:left}"
-        "small{color:#555}</style>"
-        f"<h1>Ranking: {escape(cfg['nome'])}</h1>"
-        f"<p>{len(ordem)} editais no feed, do mais ao menos afim. Atualizado em "
-        f"{agora_br.strftime('%d/%m/%Y às %Hh%M')} (horário de Brasília). "
-        "<a href='index.html'>Voltar</a></p>"
-        "<table><tr><th>#</th><th>Pontos</th><th>Edital</th><th>Inscrições</th></tr>"
-        + "".join(linhas) + "</table></html>\n", encoding="utf-8")
+    itens = [it for it in itens if not resumir.encerrado(cache.get(it["link"]))]
+    if cfg.get("ranking") and itens:
+        pontuar_itens(itens, cfg["ranking"], cfg.get("ranking_nome", "Afinidade"))
+        guardar_para_site(cfg, itens, estado)
+    estado_feed = estado.setdefault(slug, {})
+    (SAIDA / f"{slug}.xml").write_text(xml_seguro(montar_rss(cfg, itens, estado_feed)), encoding="utf-8")
+    atuais = {it["guid"] for it in itens if it["guid"]}
+    limite = time.time() - 90 * 86400
+    estado[slug] = {k: v for k, v in estado_feed.items() if k in atuais or v > limite}
+    print(f"[OK] {cfg['nome']}: {len(itens)} itens de {len(como_lista(cfg['juntar']))} fontes -> docs/{slug}.xml")
+    return (cfg["nome"], slug, endereco_principal(cfg), cfg.get("grupo", "Outros"))
 
 
 # ------------------------------------------------------- artigos do dia
+
+# Faixas de afinidade dos artigos (pontos minimos, estrelas, nome). Escala
+# propria: tema central vale 10 (20 no titulo), tema geral 3, combinacao 8.
+FAIXAS_ARTIGOS = [(30, 5, "alta"), (20, 4, "boa"), (12, 3, "média"),
+                  (6, 2, "baixa"), (float("-inf"), 1, "muito baixa")]
 
 def artigos_do_dia(cfg, itens, estado):
     """Junta os artigos encontrados em todas as execucoes e, so na ultima
@@ -1063,10 +1123,11 @@ def artigos_do_dia(cfg, itens, estado):
         ranking = sorted(dados["fila"].values(), key=lambda a: (-a["_pontos"], -a.get("chegou", 0)))[:maximo]
         lote = []
         for pos, art in enumerate(ranking, 1):
-            nivel = "alta" if art["_pontos"] >= 20 else "média" if art["_pontos"] >= 8 else "baixa"
+            n, nivel = next((n, nome) for limite, n, nome in FAIXAS_ARTIGOS if art["_pontos"] >= limite)
+            estrelas = "★" * n + "☆" * (5 - n)
             topo = (f"<p><b>{pos}º de {len(ranking)} do dia</b> · afinidade {nivel} "
                     f"({art['_pontos']} pontos) · {escape(', '.join(art['_temas']))}</p>")
-            lote.append({"titulo": f"{pos}. {art['titulo']}", "link": art["link"],
+            lote.append({"titulo": f"{estrelas} {pos}. {art['titulo']}", "link": art["link"],
                          "descricao": art["descricao"], "descricao_html": topo + (art["descricao_html"] or ""),
                          # o 1o do dia fica no topo do leitor
                          "data": agora - pos, "guid": hashlib.sha1(art["link"].encode()).hexdigest()[:16]})
@@ -1232,6 +1293,7 @@ def main():
     estado = json.loads(ARQ_ESTADO.read_text()) if ARQ_ESTADO.exists() else {}
     SAIDA.mkdir(exist_ok=True)
     gerados, erros = [], 0
+    SITE["base"], SITE["entradas"] = endereco_do_site(config), []
 
     saude = estado.setdefault("_saude", {})
     avisos = estado.setdefault("_avisos", [])
@@ -1239,6 +1301,8 @@ def main():
 
     for cfg in config["feeds"]:
         slug = cfg.get("arquivo") or slugify(cfg["nome"])
+        if cfg.get("juntar"):
+            continue                    # montado depois, com os feeds que ele junta
         try:
             if cfg.get("tipo") == "dou":
                 itens, problema = processar_dou(cfg, estado)
@@ -1300,8 +1364,9 @@ def main():
                 print(f"[RESUMO] falhou em {cfg['nome']}: {exc}")
         if cfg.get("ranking") and itens:
             try:
-                pontuar_itens(itens, cfg["ranking"])
-                escrever_ranking(cfg, slug, itens, estado)
+                pontuar_itens(itens, cfg["ranking"], cfg.get("ranking_nome", "Afinidade"))
+                if not cfg.get("oculto"):
+                    guardar_para_site(cfg, itens, estado)
             except Exception as exc:  # ranking nunca derruba o feed
                 print(f"[RANKING] falhou em {cfg['nome']}: {exc}")
         estado_feed = estado.setdefault(slug, {})
@@ -1315,6 +1380,21 @@ def main():
         gerados.append((cfg["nome"], slug, endereco_principal(cfg), cfg.get("grupo", "Outros")))
         print(f"[OK] {cfg['nome']}: {len(itens)} itens -> docs/{slug}.xml")
         resumir._FONTES.clear()
+
+    for cfg in config["feeds"]:
+        if cfg.get("juntar"):
+            try:
+                gerados.append(montar_juntado(cfg, estado))
+            except Exception as exc:
+                print(f"[ERRO] {cfg['nome']}: {exc}", file=sys.stderr)
+                slug = cfg.get("arquivo") or slugify(cfg["nome"])
+                if (SAIDA / f"{slug}.xml").exists():
+                    gerados.append((cfg["nome"], slug, endereco_principal(cfg), cfg.get("grupo", "Outros")))
+    # Feeds "ocultos" so alimentam um feed juntado: o .xml continua sendo gerado
+    # (e o juntado le dele), mas nao aparece no site nem no OPML.
+    ocultos = {cfg.get("arquivo") or slugify(cfg["nome"]) for cfg in config["feeds"] if cfg.get("oculto")}
+    posicao = {(cfg.get("arquivo") or slugify(cfg["nome"])): i for i, cfg in enumerate(config["feeds"])}
+    gerados = sorted((g_ for g_ in gerados if g_[1] not in ocultos), key=lambda g_: posicao.get(g_[1], 999))
 
     # Remove do controle de saude feeds que sairam do feeds.yml.
     ativos = {cfg.get("arquivo") or slugify(cfg["nome"]) for cfg in config["feeds"]}
@@ -1337,33 +1417,17 @@ def main():
         VERSAO_ENDERECO["sufixo"] = f"?v={config['versao_feeds']}"
     base = endereco_do_site(config)
     escrever_opml(gerados, base)
-    secoes = "\n".join(
-        f"<h2>{escape(grupo)}</h2>\n<ul>\n"
-        + "\n".join(f'<li><a href="{slug}.xml{VERSAO_ENDERECO["sufixo"]}">{escape(nome)}</a></li>' for nome, slug, _ in feeds)
-        + "\n</ul>"
-        for grupo, feeds in agrupar(gerados).items()
-    )
     # Horario de Brasilia (UTC-3; o Brasil nao tem horario de verao desde 2019).
-    rankings = {}
-    for cfg in config["feeds"]:
-        s = cfg.get("arquivo") or slugify(cfg["nome"])
-        if cfg.get("ranking") and (SAIDA / f"{s}-ranking.html").exists():
-            rankings[s] = cfg["nome"]
     agora_br = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3)))
-    atualizado = agora_br.strftime("%d/%m/%Y às %Hh%M")
-    (SAIDA / "index.html").write_text(
-        "<!DOCTYPE html><html lang='pt-BR'><meta charset='utf-8'>"
-        "<title>Meus feeds</title><h1>Meus feeds</h1>"
-        f"<p><strong>Última atualização:</strong> {atualizado} (horário de Brasília). "
-        "Atualiza todo dia às 8h47, 12h47, 17h47 e 22h47.</p>"
-        "<p><a href='feeds.opml' download='meus-feeds.opml'>"
-        "Baixar todos os feeds (OPML)</a>, para importar de uma vez no leitor de RSS.</p>"
-        + ("<h2>Rankings</h2>\n<ul>\n" + "\n".join(
-            f'<li><a href="{s}-ranking.html">{escape(n)}, do mais ao menos afim</a></li>'
-            for s, n in rankings.items()) + "\n</ul>" if rankings else "")
-        + f"\n{secoes}\n</html>\n",
-        encoding="utf-8",
-    )
+    for velha in SAIDA.glob("*-ranking.html"):     # paginas de ranking antigas (viraram abas)
+        velha.unlink()
+    artigos = []
+    for a in (estado.get("_artigos_dia") or {}).get("publicados", [])[:30]:
+        m = re.search(r"\((-?\d+) pontos\)", a.get("descricao_html") or "")
+        n = next(n for limite, n, _ in FAIXAS_ARTIGOS if int(m.group(1)) >= limite) if m else 0
+        artigos.append(dict(a, _estrelas=n))
+    paginas.escrever_site(SAIDA, SITE["entradas"], artigos, agrupar(gerados),
+                          VERSAO_ENDERECO["sufixo"], agora_br.strftime("%d/%m/%Y às %Hh%M"))
     # Falha o job so se TODAS as paginas falharem (assim o GitHub avisa por e-mail).
     if gerados == [] and erros:
         sys.exit(1)

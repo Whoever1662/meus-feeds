@@ -25,7 +25,7 @@ from urllib.parse import urljoin
 import requests
 from bs4 import BeautifulSoup
 
-VERSAO = 5                  # suba quando mudar as regras, para refazer os resumos
+VERSAO = 6                  # suba quando mudar as regras, para refazer os resumos
 RESUMOS_PRIMEIRA_VEZ = 30   # na 1a geracao de um feed, resume so os 30 mais novos;
                             # depois disso, todo item novo e resumido, sem limite
 MAX_PDF_BYTES = 25 * 1024 * 1024
@@ -228,6 +228,28 @@ def links_de_pdf(html_pagina, base, texto_pagina=""):
     return ordem[:MAX_PDFS]
 
 
+def links_de_inscricao(html_pagina, base):
+    """Links da pagina que levam a inscricao (sistema do concurso, area do candidato)."""
+    sopa = BeautifulSoup(html_pagina, "html.parser")
+    achados = []
+    for a in sopa.find_all("a", href=True):
+        texto = limpar(a.get_text(" "))
+        alvo = sem_acento(texto + " " + a["href"])
+        if a["href"].startswith(("#", "mailto:", "javascript")) or ".pdf" in a["href"].lower():
+            continue
+        if re.search(r"inscri|candidat|inscreva|submissao|submeter|formulario|plataforma carlos chagas|sigaa|sigrh", alvo) \
+                and not re.search(r"isencao|resultado|homologa|recurso|consulta|deferid", alvo):
+            url = urljoin(base, a["href"])
+            if url.split("#")[0].rstrip("/") != base.split("#")[0].rstrip("/"):
+                achados.append((cortar(texto or url, 90), url))
+    vistos, saida = set(), []
+    for texto, url in achados:
+        if url not in vistos:
+            vistos.add(url)
+            saida.append([texto, url])
+    return saida[:5]
+
+
 def texto_do_pdf(url):
     import logging
     logging.getLogger("pypdf").setLevel(logging.ERROR)   # avisos de PDF mal formado poluem o log
@@ -291,7 +313,8 @@ def reunir(link, max_pdfs=None):
         resp.encoding = resp.apparent_encoding or resp.encoding
         pagina = texto_da_pagina(resp.text)
         fonte = {"pagina": pagina, "pdf": "", "pdfs": [],
-                 "pdfs_citados": links_de_pdf(resp.text, link, pagina)[:max_pdfs or MAX_PDFS]}
+                 "pdfs_citados": links_de_pdf(resp.text, link, pagina)[:max_pdfs or MAX_PDFS],
+                 "inscricao": links_de_inscricao(resp.text, link)}
     _FONTES[link] = fonte
     return fonte
 
@@ -721,6 +744,7 @@ def extrair(fonte, titulo, listagem=""):
         ("Regime", regime(norm)),
         ("Inscrições", evento(orig, norm, [r"periodo de inscric", r"inscricoes? (?:abertas|"
                                            r"(?:poderao ser|serao) (?:feitas|realizadas))",
+                                           r"(?:se )?inscrever(?:-se)?|inscreva-se|inscritos? ate",
                                            r"inscricoes?"])),
         ("Isenção da taxa", evento(orig, norm, [r"pedidos? de isencao", r"solicitacao de isencao",
                                                 r"isencao"])),
@@ -798,10 +822,10 @@ def enriquecer(itens, cfg, estado, novos=frozenset(), primeira_vez=False):
         if reg is not None and reg.get("sem_resumo") and link in novos and not primeira_vez:
             reg = None      # ficou sem resumo em outro feed; aqui e novo: resume agora
         if reg is not None:
-            # resumo antigo (sem a data de fim das inscricoes): refaz aos poucos,
-            # ate REFAZER_POR_VEZ por feed em cada execucao
-            if not (cfg.get("descartar_encerrados") and reg.get("html")
-                    and reg.get("versao", 0) < 5 and refazer < REFAZER_POR_VEZ):
+            # resumo de versao antiga, ou item que ficou sem resumo na primeira
+            # geracao do feed: refaz aos poucos, ate REFAZER_POR_VEZ por feed por execucao
+            velho = (reg.get("html") or reg.get("sem_resumo")) and reg.get("versao", 0) < VERSAO
+            if not (velho and not primeira_vez and refazer < REFAZER_POR_VEZ):
                 continue
             refazer += 1
         if primeira_vez and len(fila) >= RESUMOS_PRIMEIRA_VEZ:
@@ -1005,9 +1029,11 @@ def _resumir_seguro(item):
 MES_NUM = {m: i for i, m in enumerate(MESES.split("|"), 1)}
 
 
-def fim_das_inscricoes(valor):
+def fim_das_inscricoes(valor, referencia=None):
     """(timestamp do ultimo dia, e_periodo) a partir do campo "Inscricoes".
-    None quando nao da para saber com seguranca (sem ano, datas estranhas)."""
+    Sem ano escrito ("ate o dia 23 de dezembro"): usa o ano de `referencia`
+    (quando o resumo foi feito) ou o seguinte, se a data ficaria mais de 60
+    dias antes dela. None quando nao da para saber (datas estranhas)."""
     if not valor:
         return None
     v = sem_acento(valor)
@@ -1022,7 +1048,14 @@ def fim_das_inscricoes(valor):
     # "13/04 a 20/04/2026": a primeira data herda o ano da ultima
     ano_final = next((d[2] for d in reversed(datas) if d[2]), None)
     if ano_final is None:
-        return None
+        ref = datetime.datetime.fromtimestamp(referencia or time.time())
+        d, mes, _ = datas[-1]
+        ano_final = ref.year
+        try:
+            if datetime.datetime(ano_final, mes, d) < ref - datetime.timedelta(days=60):
+                ano_final += 1
+        except ValueError:
+            return None
     d, mes, ano = datas[-1]
     ano = ano or ano_final
     if ano < 100:
@@ -1034,19 +1067,55 @@ def fim_das_inscricoes(valor):
     return quando, len(datas) >= 2 or bool(re.search(r"\bate\b", v))
 
 
+def campos_do_registro(registro):
+    """Campos (rotulo, valor) de um resumo; resumos antigos so tem o HTML."""
+    registro = registro or {}
+    if registro.get("campos"):
+        return [tuple(c) for c in registro["campos"]]
+    campos = []
+    for m in re.finditer(r"<li><b>(.*?):</b>\s*(.*?)</li>(?=<li><b>|</ul>)", registro.get("html") or "", re.S):
+        valor = m.group(2)
+        if valor.startswith("<ul>"):
+            valor = [html.unescape(x) for x in re.findall(r"<li>(.*?)</li>", valor, re.S)]
+        else:
+            valor = html.unescape(re.sub(r"<[^>]+>", "", valor))
+        campos.append((html.unescape(m.group(1)), valor))
+    return campos
+
+
+def data_do_campo(registro, rotulo):
+    """(timestamp, e_periodo) da data de um campo do resumo, ou None."""
+    valor = dict(campos_do_registro(registro)).get(rotulo)
+    if not valor or isinstance(valor, list):
+        return None
+    return fim_das_inscricoes(valor, (registro or {}).get("quando"))
+
+
+def prazo(registro):
+    """Fim das inscricoes: o guardado ou, em resumo antigo, lido do HTML."""
+    fim = (registro or {}).get("fim_inscricao")
+    return tuple(fim) if fim else data_do_campo(registro, "Inscrições")
+
+
+def _plausivel(quando, agora):
+    return agora - 5 * 365 * 86400 < quando < agora + 2 * 365 * 86400
+
+
 def encerrado(registro, agora=None):
     """O resumo indica inscricoes ja encerradas? Periodo completo: encerrado
     depois do ultimo dia. Data unica (pode ser so o inicio): so depois de 45 dias.
     Datas absurdas (mais de 2 anos no futuro ou 5 no passado) sao ignoradas."""
-    fim = (registro or {}).get("fim_inscricao")
-    if not fim:
-        return False
     agora = agora or time.time()
-    quando, periodo = fim
-    if quando > agora + 2 * 365 * 86400 or quando < agora - 5 * 365 * 86400:
-        return False
-    folga = 86400 if periodo else 45 * 86400
-    return quando + folga < agora
+    fim = prazo(registro)
+    if fim:
+        quando, periodo = fim
+        if not _plausivel(quando, agora):
+            return False
+        folga = 86400 if periodo else 45 * 86400
+        return quando + folga < agora
+    # sem data de inscricao: se o resultado final ja saiu, a selecao acabou
+    final = data_do_campo(registro, "Resultado final")
+    return bool(final and _plausivel(final[0], agora) and final[0] + 86400 < agora)
 
 
 def resumir_link(item):
@@ -1071,5 +1140,9 @@ def resumir_link(item):
         return {"html": "", "quando": time.time(), "versao": VERSAO, "erro": "sem texto"}
     print(f"[RESUMO] {len(campos)} campos ({'com PDF' if fonte['pdfs'] else 'só página'}): "
           f"{cortar(titulo, 70)}")
-    return {"html": para_html(campos, fonte), "quando": time.time(), "versao": VERSAO,
-            "fim_inscricao": fim_das_inscricoes(dict(campos).get("Inscrições"))}
+    agora = time.time()
+    return {"html": para_html(campos, fonte), "quando": agora, "versao": VERSAO,
+            "campos": [[r, v] for r, v in campos],
+            "pdfs": (fonte.get("pdfs_citados") or fonte.get("pdfs") or [])[:8],
+            "inscricao": fonte.get("inscricao") or [],
+            "fim_inscricao": fim_das_inscricoes(dict(campos).get("Inscrições"), agora)}

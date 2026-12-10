@@ -27,5 +27,9 @@
     <outline text="Pós-doutorado" title="Pós-doutorado">
       <outline type="rss" text="Pós-doc em Física (Nordeste)" title="Pós-doc em Física (Nordeste)" xmlUrl="https://whoever1662.github.io/meus-feeds/posdoc-fisica.xml?v=2" htmlUrl="https://www.sbpmat.org.br/pt/category/oportunidades/"/>
     </outline>
+    <outline text="Artigos" title="Artigos">
+      <outline type="rss" text="Artigos - Destaques" title="Artigos - Destaques" xmlUrl="https://whoever1662.github.io/meus-feeds/artigos-destaques.xml?v=2" htmlUrl="http://feeds.aps.org/rss/recent/prl.xml"/>
+      <outline type="rss" text="Artigos - Magnetismo e Spintrônica" title="Artigos - Magnetismo e Spintrônica" xmlUrl="https://whoever1662.github.io/meus-feeds/artigos-magnetismo.xml?v=2" htmlUrl="http://feeds.aps.org/rss/recent/prl.xml"/>
+    </outline>
   </body>
 </opml>

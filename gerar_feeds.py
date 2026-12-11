@@ -1246,7 +1246,8 @@ def prazo_no_texto(texto, referencia=None):
 PCI = {"cliente": None, "mapa": {}, "extras": 0}
 CAMBIO = {"reais": {}}                # quanto vale cada moeda em reais (para salarios do exterior)
 PCI_BUSCAS_POR_ITEM = 15
-ESTADO_ATUAL = {}                # o estado da execucao (para as fontes "pci:" gravarem as datas)          # buscas extras por execucao, para itens do PCI fora das buscas gerais
+ESTADO_ATUAL = {}
+PREVISTOS = {"lista": []}                # o estado da execucao (para as fontes "pci:" gravarem as datas)          # buscas extras por execucao, para itens do PCI fora das buscas gerais
 
 
 def preparar_pci(config, estado):
@@ -1769,6 +1770,12 @@ def main():
         preparar_pci(config, estado)
     except Exception as exc:
         print(f"[PCI] {exc}")
+    try:
+        PREVISTOS["lista"] = previstos.montar(config, estado, PCI["cliente"], baixar_uma_vez)
+        n = len(estado.get("_previstos_avisos") or [])
+        print(f"[PREVISTOS] {len(PREVISTOS['lista'])} concursos previstos; {n} avisos dos últimos dias no feed de Física")
+    except Exception as exc:              # previstos nunca derrubam a rodada
+        print(f"[PREVISTOS] falhou: {exc}")
     baixar_tudo_antes([cfg for cfg in config["feeds"]
                        if not cfg.get("juntar") and cfg.get("tipo") != "dou"
                        and pode_pular(cfg, cfg.get("arquivo") or slugify(cfg["nome"]), estado) is None])
@@ -1791,6 +1798,8 @@ def main():
                 itens, problema = processar_dou(cfg, estado)
             else:
                 itens, brutos = ler_paginas(cfg)
+                if cfg.get("avisos_previstos"):       # mudancas nos concursos previstos (aba Fisica > Previstos)
+                    itens = previstos.itens_de_aviso(estado) + itens
                 # Quantos elementos o seletor achou ANTES dos filtros. Zero aqui
                 # indica que o site mudou ou bloqueou; zero depois dos filtros e normal.
                 problema = None if brutos else "a página não tem mais os itens esperados (o site pode ter mudado de layout)"
@@ -1978,7 +1987,7 @@ def main():
                           recorrentes=recorrentes.atualizar(estado, ARTIGOS_PUXADOS, SITE["entradas"]),
                           preparo=preparo.montar(config, estado, SITE["entradas"], PCI["cliente"]),
                           saude=dict(SAUDE_DET), arquivo=arquivo.atualizar(estado, SITE["entradas"]),
-                          previstos=previstos.montar(config, estado, PCI["cliente"], baixar_uma_vez))
+                          previstos=PREVISTOS["lista"])
     marcar_presentes(ARTIGOS_PUXADOS)
     limpeza.faxina(estado, PRESENTES["links"], PRESENTES["guids"])
     ARQ_ESTADO.write_text(json.dumps(estado, indent=1, sort_keys=True))

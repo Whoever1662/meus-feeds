@@ -13,6 +13,11 @@ A lista fica em feeds.yml, no bloco "previstos". Cada linha:
       pci: "SED MS"                                 (procura edital aberto no PCI; opcional)
       atualizado: "2026-12-11"                      (quando você conferiu a linha)
 
+Mudancas viram avisos no feed de Fisica (feed com "avisos_previstos: true"), por 7 dias:
+  - a situacao mudou (na linha do feeds.yml ou porque o PCI achou o edital);
+  - saiu noticia nova sobre o concurso (no maximo 1 por concurso a cada 12 h).
+Na primeira vez que uma linha e vista, nada vira aviso (so registra o que ja existe).
+
 A cada rodada o sistema:
   - busca as 3 notícias mais recentes de cada linha (cache de 12 h);
   - pergunta ao serviço oficial do PCI se já há edital aberto ou prestes a abrir
@@ -27,6 +32,9 @@ from email.utils import parsedate_to_datetime
 
 ORDEM = {"edital": 0, "autorizado": 1, "recursos": 2, "anunciado": 3, "encerrado": 9}
 CACHE_H = 12
+DIAS_AVISO = 7
+_ROTULO = {"edital": "edital publicado", "autorizado": "autorizado", "recursos": "cargos liberados",
+           "anunciado": "anunciado", "encerrado": "encerrado"}
 
 
 def _noticias(busca, baixar):
@@ -82,17 +90,28 @@ def montar(config, estado, cliente_pci, baixar):
     """Lista pronta para a pagina, na ordem: edital, autorizado, recursos, anunciado."""
     linhas = [x for x in config.get("previstos") or [] if isinstance(x, dict) and x.get("nome")]
     cache = estado.setdefault("_previstos", {})
+    avisos = estado.setdefault("_previstos_avisos", [])
     agora = time.time()
     saida = []
+
+    def avisar(titulo, link, texto, chave):
+        if link and not any(a["k"] == chave for a in avisos):
+            avisos.append({"t": titulo, "l": link, "x": texto, "d": agora, "k": chave})
     for x in linhas:
         nome = str(x["nome"])
         c = cache.get(nome) or {}
         if agora - c.get("q", 0) > CACHE_H * 3600:
-            novo = {"q": agora}
+            novo = {"q": agora, "s": c.get("s"), "v": c.get("v")}
             if x.get("noticias"):
                 novo["n"] = _noticias(str(x["noticias"]), baixar)
                 if novo["n"] is None:              # falhou: mantem as de antes
                     novo["n"] = c.get("n") or []
+                vistos = set(novo["v"] or [])
+                if novo["v"] is not None:          # ja conhecia esta linha: o que nao viu e novidade
+                    for n in [n for n in novo["n"] if n["l"] not in vistos][:1]:
+                        avisar(f"[Previsto] {nome}: nova notícia", n["l"],
+                               f"{n['t']}" + (f" ({n['f']})" if n.get("f") else ""), "n:" + n["l"])
+                novo["v"] = sorted(vistos | {n["l"] for n in novo["n"]})[-60:]
             if x.get("pci"):
                 achado = _no_pci(cliente_pci, str(x["pci"]))
                 novo["p"] = c.get("p") if achado is None else achado
@@ -104,8 +123,45 @@ def montar(config, estado, cliente_pci, baixar):
         item["pci_achado"] = c.get("p") or None
         if item["pci_achado"]:
             item["situacao"] = "edital"
+        antes = c.get("s")
+        if antes and antes != item["situacao"]:
+            pci = item["pci_achado"] or {}
+            if pci:
+                titulo = f"[Previsto] {nome}: " + ("edital encontrado, abre em breve" if pci.get("em_breve")
+                                                    else "edital encontrado, inscrições abertas")
+                texto = (f"{pci.get('titulo') or ''}. Inscrições de {_br(pci.get('inicio'))} a {_br(pci.get('fim'))}."
+                         + (f" {pci['vagas']}." if pci.get("vagas") else ""))
+            else:
+                titulo = f"[Previsto] {nome}: agora {_ROTULO.get(item['situacao'], item['situacao'])}"
+                texto = f"Situação mudou de {_ROTULO.get(antes, antes)} para " \
+                        f"{_ROTULO.get(item['situacao'], item['situacao'])}. {x.get('resumo') or ''}"
+            link = pci.get("link") or x.get("link") or ""
+            avisar(titulo, (link + "#" if link else "") and f"{link}#previsto-{item['situacao']}",
+                   texto.strip(), f"s:{nome}:{item['situacao']}")
+        c["s"] = item["situacao"]
+        if c.get("v") is None and "n" in c:
+            c["v"] = [n["l"] for n in c.get("n") or []]
+        cache[nome] = c
         saida.append(item)
     for velho in [k for k in cache if k not in {str(x["nome"]) for x in linhas}]:
         del cache[velho]
+    avisos[:] = [a for a in avisos if agora - a["d"] < DIAS_AVISO * 86400]
     saida.sort(key=lambda i: (ORDEM.get(i["situacao"], 5), i.get("tipo") or "", i["nome"]))
     return saida
+
+
+def _br(iso):
+    try:
+        return time.strftime("%d/%m/%Y", time.strptime(str(iso), "%Y-%m-%d"))
+    except (TypeError, ValueError):
+        return "?"
+
+
+def itens_de_aviso(estado):
+    """Avisos dos ultimos dias no formato de item de feed (entram no feed de Fisica)."""
+    saida = []
+    for a in estado.get("_previstos_avisos") or []:
+        saida.append({"titulo": a["t"], "link": a["l"], "descricao": a["x"], "data": a["d"],
+                      "_origem": "Previsto", "_inst": "", "_exigir": None, "_sem_checagem": True,
+                      "_sem_resumo": True, "_previsto": True})
+    return sorted(saida, key=lambda i: -i["data"])

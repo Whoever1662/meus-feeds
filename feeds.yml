@@ -241,6 +241,7 @@ feeds:
     # verificar_conteudo: no secret MEUS_SEGREDOS
     resumir: true
     oculto: true          # só alimenta "Oportunidades em Física"
+    avisos_previstos: true   # mudanças na aba Física > Previstos entram aqui como avisos (7 dias)
     arquivo: "concursos-fisica"
 
   # ==================== Oportunidades em Física (feed juntado) ====================

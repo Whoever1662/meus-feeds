@@ -86,6 +86,7 @@ previstos:
      link: "https://conhecimento.fgv.br/concursos/concursoseducsp27", noticias: "concurso SEE SP professor", atualizado: "2026-12-11"}
   - {nome: "Concurso Unificado do Maranhão (Seduc-MA)", tipo: escola, situacao: edital,
      resumo: "2.317 vagas, 123 de professor de Física. Banca FCC. Primeiro de quatro editais previstos.",
+     chaves: ["Unificado MA", "Seduc MA"],
      quando: "inscrições de 14/12/2026 a 29/01/2027; prova prevista para 04/04/2027",
      noticias: "Concurso Unificado Maranhão professor", atualizado: "2026-12-11"}
   - {nome: "SED-MS (rede estadual de Mato Grosso do Sul)", tipo: escola, situacao: autorizado,
@@ -94,6 +95,7 @@ previstos:
      quando: "edital previsto para 16/11/2026 atrasou; nova data a confirmar",
      noticias: "concurso SED MS professores edital", pci: "SED MS", atualizado: "2026-12-11"}
   - {nome: "Universidades estaduais da Bahia (UEFS, UESC, UNEB, UESB)", tipo: universidade, situacao: autorizado,
+     chaves: ["UEFS", "UESC", "UNEB", "UESB"],
      resumo: "Autorizações de 2026: UEFS 99, UESC 130, UNEB 20 e UESB 20 vagas (quantas são de professor, a confirmar).",
      noticias: "concurso UEFS OR UESC OR UESB OR UNEB professor", atualizado: "2026-12-11"}
   - {nome: "Universidades federais (Portarias MEC 844 e 845)", tipo: universidade, situacao: recursos,
@@ -134,6 +136,7 @@ previstos:
 
   # ---------- Farmácia (aba Farmácia > Previstos): só Nordeste ou nacionais ----------
   - {nome: "SES-MA no Concurso Unificado do Maranhão", aba: farmacia, tipo: saude, situacao: autorizado,
+     chaves: ["SES MA", "Unificado MA"],
      resumo: "945 vagas para a Secretaria de Saúde (189 imediatas e 756 em cadastro), com Farmacêutico entre os cargos de Especialista em Saúde. Banca FCC.",
      quando: "próximo edital do Unificado previsto para a segunda quinzena de dezembro de 2026",
      noticias: "Concurso Unificado Maranhão saúde SES", pci: "SES MA", atualizado: "2026-12-11"}
@@ -157,8 +160,29 @@ previstos:
      quando: "editais de cada universidade ao longo de 2027",
      noticias: "concurso técnico-administrativo farmacêutico universidade federal", atualizado: "2026-12-11"}
   - {nome: "Polícia Científica de Pernambuco", aba: farmacia, tipo: pericia, situacao: anunciado,
+     chaves: ["Politec PE"],
      resumo: "Novo concurso previsto no Plano Plurianual 2024-2027; áreas de Perito Criminal ainda a confirmar.",
      noticias: "concurso Politec PE perito", atualizado: "2026-12-11"}
+# Descoberta automática de novos previstos (cartões criados sozinhos a partir do Google Notícias).
+# Cada notícia vira a chave do órgão (Seduc PI = SEE PI = EDU-PI; SES/SESAB = SAUDE-<UF>), então várias
+# notícias do mesmo concurso viram um cartão só, e o que já está na lista acima é ignorado.
+# "anunciado" só vira cartão com 2 fontes; o feed recebe no máximo 3 cartões novos por aba a cada rodada.
+# Para barrar um órgão ou assunto: acrescente uma expressão em "ignorar" da aba.
+previstos_auto:
+  concursos:
+    regiao: nordeste_ou_nacional
+    buscas: ["concurso professores autorizado", "concurso professores comissão formada",
+             "concurso professores banca definida", "novo concurso professores previsto",
+             "concurso universidade professores efetivos autorizado", "concurso instituto federal professores previsto"]
+    exigir: "professor|docente|magisterio|educacao|seduc|\\bsee\\b|\\bsec\\b|\\bsed\\b|seec|universidade|instituto federal|\\bif[a-z]{1,6}\\b|\\bue[a-z]{1,4}\\b"
+    ignorar: []
+  farmacia:
+    regiao: nordeste_ou_nacional
+    buscas: ["concurso saúde autorizado", "concurso secretaria de saúde comissão formada",
+             "concurso saúde banca definida", "concurso farmacêutico previsto", "concurso hospital universitário previsto"]
+    exigir: "saude|farmac|hospital|ebserh|hu brasil|anvisa|lacen|hemo|\\bses\\b|sesa|sesau|sesab|sesap|vigilancia sanitaria|pericia|politec|pefoce"
+    ignorar: []
+
 feeds:
 
   # ==================== CAPES ====================

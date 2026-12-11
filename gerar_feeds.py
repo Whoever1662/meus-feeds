@@ -1771,7 +1771,8 @@ def main():
     except Exception as exc:
         print(f"[PCI] {exc}")
     try:
-        PREVISTOS["lista"] = previstos.montar(config, estado, PCI["cliente"], baixar_uma_vez)
+        PREVISTOS["lista"] = previstos.montar(config, estado, PCI["cliente"], baixar_uma_vez,
+                                              regiao_ok=abrange_nordeste_ou_nacional)
         n = len(estado.get("_previstos_avisos") or [])
         print(f"[PREVISTOS] {len(PREVISTOS['lista'])} concursos previstos; {n} avisos dos últimos dias nos feeds")
     except Exception as exc:              # previstos nunca derrubam a rodada

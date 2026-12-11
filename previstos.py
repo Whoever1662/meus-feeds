@@ -39,28 +39,7 @@ _ROTULO = {"edital": "edital publicado", "autorizado": "autorizado", "recursos":
 
 
 def _noticias(busca, baixar):
-    url = ("https://news.google.com/rss/search?hl=pt-BR&gl=BR&ceid=BR:pt-419&q="
-           + urllib.parse.quote(f"{busca} when:90d"))
-    try:
-        raiz = ET.fromstring(baixar(url).content)
-    except Exception as exc:                       # noqa: BLE001 - noticia e acessorio
-        print(f"[PREVISTOS] notícias de '{busca}' indisponíveis: {str(exc)[:80]}")
-        return None
-    saida = []
-    for it in raiz.iter("item"):
-        titulo = (it.findtext("title") or "").strip()
-        link = (it.findtext("link") or "").strip()
-        try:
-            quando = parsedate_to_datetime(it.findtext("pubDate") or "").timestamp()
-        except (TypeError, ValueError):
-            quando = 0
-        fonte = (it.findtext("source") or "").strip()
-        if titulo and link:
-            if fonte and titulo.endswith(" - " + fonte):
-                titulo = titulo[: -len(fonte) - 3]
-            saida.append({"t": titulo, "l": link, "d": quando, "f": fonte})
-    saida.sort(key=lambda x: -x["d"])
-    return saida[:3]
+    return _noticias_lista(busca, baixar, dias=90, maximo=3)
 
 
 def _sem_acento(txt):
@@ -87,7 +66,253 @@ def _no_pci(cliente, termo):
     return {}
 
 
-def montar(config, estado, cliente_pci, baixar):
+# ---------------------------------------------------------------- descoberta automatica
+# Buscas no Google Noticias (feeds.yml, bloco "previstos_auto") viram cartoes sozinhas.
+# Para nao duplicar nem encher o feed:
+#  - cada noticia e reduzida a uma CHAVE do orgao: "Concurso Seduc PI tem..." e "SEDUC-PI anuncia..."
+#    viram EDU-PI; SES/SESA/SESAU/SESAB do mesmo estado viram SAUDE-<UF>; UFRN, EBSERH... ficam como estao;
+#  - noticias da mesma chave se juntam num cartao so; chave que ja tem linha manual e ignorada;
+#  - "anunciado" so vira cartao com 2 fontes diferentes (boato de uma fonte so nao entra);
+#  - o feed so recebe aviso quando nasce um cartao ou quando a situacao sobe (anunciado ->
+#    autorizado -> edital), no maximo 3 cartoes novos por aba a cada rodada; nada na 1a rodada;
+#  - cartao sem noticia nova ha 90 dias, ou em "edital" ha 30 dias, sai sozinho.
+UFS = {"AC", "AL", "AM", "AP", "BA", "CE", "DF", "ES", "GO", "MA", "MG", "MS", "MT", "PA", "PB", "PE", "PI",
+       "PR", "RJ", "RN", "RO", "RR", "RS", "SC", "SE", "SP", "TO"}
+UFS_NE = {"AL", "BA", "CE", "MA", "PB", "PE", "PI", "RN", "SE"}
+_EDU = {"SEDUC", "SEE", "SEC", "SED", "SEEC", "SEDU", "SEDUCE", "SEED", "SEDF", "SEEDF"}
+_SAUDE = {"SES", "SESA", "SESAU", "SESAB", "SESAP", "SESAPI", "SESPA", "SESACRE", "SUSAM"}
+_SAUDE_UF = {"SESAB": "BA", "SESAPI": "PI", "SESAP": "RN", "SESPA": "PA", "SESACRE": "AC", "SUSAM": "AM"}
+_ESTADUAIS_NE = {"UEPB", "UERN", "UESPI", "UNEB", "UEFS", "UESC", "UESB", "UEMA", "UEMASUL", "UECE", "URCA",
+                 "UVA", "UPE", "UNCISAL", "UNEAL", "UFERSA", "UFOB", "UFRB", "UFSB", "UNILAB", "UFCA", "UFDPAR",
+                 "UNIVASF", "UFAPE", "IFPB", "IFPE", "IFCE", "IFRN", "IFBA", "IFBAIANO", "IFMA", "IFPI", "IFAL",
+                 "IFS", "IFSERTAOPE"}
+_CONHECIDOS = {"SEDUC", "SESAU", "SESAB", "SESA", "EBSERH", "ANVISA", "UNIFICADO", "FIOCRUZ", "HEMOBRAS",
+               "POLITEC", "PEFOCE", "SEDU", "SEDUCE", "SESAPI", "SESAP", "SESPA"}
+_VAZIAS = {"PUBLICO", "PUBLICOS", "DA", "DO", "DE", "DAS", "DOS", "NOVO", "NOVOS", "PARA", "O", "A", "OS", "AS",
+           "NA", "NO", "EM", "ESTADUAL", "FEDERAL"}
+_NAO_CHAVE = {"PROFESSOR", "PROFESSORES", "EDITAL", "SAUDE", "EDUCACAO", "PREFEITURA", "CAMARA", "TEM", "VAI",
+              "DEVE", "PODE", "SAI", "E", "COM", "PREVISTO", "AUTORIZADO", "CNU", "INSS"}
+_SIT_EDITAL = re.compile(r"edital (?:e |foi )?publicad|edital sai(?:u)?\b|saiu (?:o )?edital|inscric[oa]es? abert|"
+                         r"abre inscric|abre (?:novo )?concurso|lanca edital|publica edital|edital lancad")
+_SIT_AUTORIZ = re.compile(r"autoriz|banca (?:e |foi )?(?:definida|contratada|escolhida)|banca definida|"
+                          r"comissao (?:e |foi )?(?:formada|instituida|organizadora)|decreto")
+_PREVISAO = re.compile(r"autoriz|comissao|banca|previst|anunci|solicit|\bploa\b|\bloa\b|confirm|novo concurso|"
+                       r"edital (?:em|deve|sai|ate|previsto)|vai abrir|deve abrir|em breve|planej|governador|novo edital|"
+                       r"tera (?:novo )?(?:edital|concurso)|vai ter|deve ter|proximo (?:concurso|edital)|"
+                       r"secretari[oa] (?:anuncia|confirma)|" + _SIT_EDITAL.pattern)
+_FORA = re.compile(r"\bresultado|gabarito|convoca|nomea|nomeia|homolog|\brecursos?\b|aprovados|classifica|"
+                   r"apostila|como estudar|o que estudar|salario de|\bprefeitura|municipa|\bcamara\b|\bsemed\b|"
+                   r"\bsme\b|guarda municipal|vereador")
+
+
+def _tokens(texto):
+    return re.findall(r"[A-Za-zÀ-ÿ0-9][A-Za-zÀ-ÿ0-9/\-]*", texto)
+
+
+def _sigla(tok):
+    t = _sem_acento(tok).upper().replace("/", "-")
+    partes = [p for p in t.split("-") if p]
+    ok = all(sum(c.isupper() for c in parte) >= 2 or parte in UFS or parte in _CONHECIDOS
+             for parte in partes)
+    letras = sum(c.isupper() for c in tok)
+    return ok and (letras >= 2 or t in _CONHECIDOS or t in UFS), partes
+
+
+def chave_de(titulo):
+    """('EDU-PI', 'Seduc PI') a partir do titulo de uma noticia; None se nao der para saber o orgao."""
+    toks = _tokens(titulo)
+    baixos = [_sem_acento(t).lower() for t in toks]
+    inicios = [i + 1 for i, t in enumerate(baixos) if t in ("concurso", "concursos")] + [0]
+    for ini in inicios:
+        j = ini
+        while j < len(toks) and _sem_acento(toks[j]).upper() in _VAZIAS:
+            j += 1
+        pegos, partes = [], []
+        while j < len(toks) and len(pegos) < 3:
+            ok, ps = _sigla(toks[j])
+            if not ok:
+                break
+            pegos.append(toks[j])
+            partes += ps
+            j += 1
+        partes = [p for p in partes if p not in _NAO_CHAVE]
+        if not partes:
+            continue
+        uf = partes[-1] if partes[-1] in UFS and len(partes) > 1 else None
+        base = partes[:-1] if uf else partes
+        if not base:
+            continue
+        if base[0] in _EDU:
+            if not uf:
+                continue
+            return f"EDU-{uf}", " ".join(pegos)
+        if base[0] in _SAUDE:
+            uf = uf or _SAUDE_UF.get(base[0])
+            if not uf:
+                continue
+            return f"SAUDE-{uf}", " ".join(pegos)
+        return "-".join(base + ([uf] if uf else [])), " ".join(pegos)
+    return None
+
+
+def _chaves_manuais(x):
+    textos = [str(c) for c in x.get("chaves") or []] + [str(x.get("pci") or ""), str(x.get("nome") or "")]
+    saida = set()
+    for t in textos:
+        if t:
+            ch = chave_de("concurso " + t.replace("(", " ").replace(")", " "))
+            if ch:
+                saida.add(ch[0])
+    return saida
+
+
+def _situacao_titulo(t):
+    t = _sem_acento(t)
+    return "edital" if _SIT_EDITAL.search(t) else "autorizado" if _SIT_AUTORIZ.search(t) else "anunciado"
+
+
+def _tipo_da_chave(chave):
+    if chave.startswith("EDU-"):
+        return "escola"
+    if chave.startswith("SAUDE-"):
+        return "saude"
+    if chave.startswith("IF"):
+        return "instituto"
+    if chave.startswith("U"):
+        return "universidade"
+    return "federal" if chave in ("EBSERH", "ANVISA", "FIOCRUZ", "HEMOBRAS") else "nacional"
+
+
+def _regiao_da_chave(chave, titulo, regiao_ok):
+    partes = chave.split("-")
+    if partes[-1] in UFS and len(partes) > 1:
+        return partes[-1] in UFS_NE
+    if partes[0] in _ESTADUAIS_NE:
+        return True
+    return regiao_ok(_sem_acento(titulo)) if regiao_ok else True
+
+
+def _descobrir(config, estado, baixar, regiao_ok, manuais, cliente_pci, avisar, agora):
+    cfg_auto = config.get("previstos_auto") or {}
+    auto = estado.setdefault("_prev_auto", {"q": 0, "cards": {}, "iniciado": False})
+    cards = auto["cards"]
+    if agora - auto.get("q", 0) > CACHE_H * 3600:
+        auto["q"] = agora
+        novos_por_aba = {}
+        for aba, regra in cfg_auto.items():
+            if not isinstance(regra, dict):
+                continue
+            exigir = re.compile(_sem_acento(regra.get("exigir") or "."))
+            excluir = re.compile(_sem_acento(regra["excluir"])) if regra.get("excluir") else None
+            ignorar = [re.compile(_sem_acento(p)) for p in regra.get("ignorar") or []]
+            achados = []
+            for busca in regra.get("buscas") or []:
+                ns = _noticias_lista(str(busca), baixar, dias=30, maximo=30)
+                achados += ns or []
+            for n in achados:
+                t = _sem_acento(n["t"])
+                if not (exigir.search(t) and _PREVISAO.search(t)) or _FORA.search(t) or \
+                        (excluir and excluir.search(t)) or any(p.search(t) for p in ignorar):
+                    continue
+                ch = chave_de(n["t"])
+                if not ch or ch[0] in manuais.get(aba, set()):
+                    continue
+                if regra.get("regiao") == "nordeste_ou_nacional" and not _regiao_da_chave(ch[0], n["t"], regiao_ok):
+                    continue
+                if regra.get("regiao") != "nordeste_ou_nacional" and regra.get("so_nordeste_ou_nacional_se_uf"):
+                    if not _regiao_da_chave(ch[0], n["t"], None):
+                        continue
+                k = f"{aba}:{ch[0]}"
+                c = cards.setdefault(k, {"aba": aba, "chave": ch[0], "rotulo": ch[1], "n": [], "s": "anunciado",
+                                         "nasceu": None, "edital_desde": None, "visivel": False})
+                if n["l"] not in {x["l"] for x in c["n"]}:
+                    c["n"].append(n)
+            # avalia os cartoes desta aba
+            for k, c in cards.items():
+                if c["aba"] != aba:
+                    continue
+                c["n"] = sorted(c["n"], key=lambda x: -x["d"])[:12]
+                if not c["n"]:
+                    continue
+                rank = {"anunciado": 0, "autorizado": 1, "edital": 2}
+                sit = max((_situacao_titulo(x["t"]) for x in c["n"]), key=lambda s_: rank[s_])
+                fontes = {x.get("f") or x["l"] for x in c["n"]}
+                pode = sit != "anunciado" or len(fontes) >= 2
+                antes_vis, antes_sit = c["visivel"], c["s"]
+                if rank[sit] > rank.get(c["s"], 0):
+                    c["s"] = sit
+                if sit == "edital" and not c.get("edital_desde"):
+                    c["edital_desde"] = agora
+                if pode and not antes_vis:
+                    c["visivel"] = True
+                    c["nasceu"] = agora
+                    c["avisar"] = bool(auto.get("iniciado"))     # na 1a rodada so registra
+                elif antes_vis and c["s"] != antes_sit and auto.get("iniciado") and not c.get("avisar"):
+                    avisar(f"[Previsto] {c['rotulo']}: agora {_ROTULO.get(c['s'], c['s'])}", c["n"][0]["l"],
+                           c["n"][0]["t"], f"auto:{k}:{c['s']}", aba)
+        # avisos de cartoes novos: no maximo 3 por aba por rodada; o resto fica para as proximas
+        for k, c in sorted(cards.items(), key=lambda kv: -max((x["d"] for x in kv[1]["n"]), default=0)):
+            aba = c["aba"]
+            if c.get("visivel") and c.get("avisar") and novos_por_aba.get(aba, 0) < 3:
+                novos_por_aba[aba] = novos_por_aba.get(aba, 0) + 1
+                c["avisar"] = False
+                avisar(f"[Novo previsto] {c['rotulo']}: {c['n'][0]['t']}", c["n"][0]["l"],
+                       "Concurso previsto encontrado nas notícias (cartão criado automaticamente "
+                       f"na subpágina Previstos). Situação: {_ROTULO.get(c['s'], c['s'])}.", f"auto:{k}", aba)
+        auto["iniciado"] = True
+        # limpeza: sem noticia ha 90 dias, ou em edital ha 30 dias
+        for k in list(cards):
+            c = cards[k]
+            ultima = max((x["d"] for x in c["n"]), default=0)
+            if agora - ultima > 90 * 86400 or (c.get("edital_desde") and agora - c["edital_desde"] > 30 * 86400) \
+                    or c.get("chave") in manuais.get(c["aba"], set()):
+                del cards[k]
+    saida = []
+    for k, c in cards.items():
+        if not c.get("visivel"):
+            continue
+        pci_c = auto.setdefault("pci", {}).get(k) or {}
+        if agora - pci_c.get("q", 0) > CACHE_H * 3600:
+            achado = _no_pci(cliente_pci, c["rotulo"])
+            pci_c = {"q": agora, "p": pci_c.get("p") if achado is None else achado}
+            auto["pci"][k] = pci_c
+        ult = c["n"][0]
+        saida.append({"nome": c["rotulo"], "aba": c["aba"], "tipo": _tipo_da_chave(c["chave"]),
+                      "situacao": "edital" if pci_c.get("p") else c["s"], "auto": True,
+                      "resumo": ult["t"], "link": ult["l"], "noticias_achadas": c["n"][:3],
+                      "pci_achado": pci_c.get("p") or None,
+                      "atualizado": time.strftime("%Y-%m-%d", time.localtime(ult["d"] or agora))})
+    for k in [k for k in (auto.get("pci") or {}) if k not in cards]:
+        del auto["pci"][k]
+    return saida
+
+
+def _noticias_lista(busca, baixar, dias=90, maximo=3):
+    url = ("https://news.google.com/rss/search?hl=pt-BR&gl=BR&ceid=BR:pt-419&q="
+           + urllib.parse.quote(f"{busca} when:{dias}d"))
+    try:
+        raiz = ET.fromstring(baixar(url).content)
+    except Exception as exc:                       # noqa: BLE001 - noticia e acessorio
+        print(f"[PREVISTOS] notícias de '{busca}' indisponíveis: {str(exc)[:80]}")
+        return None
+    saida = []
+    for it in raiz.iter("item"):
+        titulo = (it.findtext("title") or "").strip()
+        link = (it.findtext("link") or "").strip()
+        try:
+            quando = parsedate_to_datetime(it.findtext("pubDate") or "").timestamp()
+        except (TypeError, ValueError):
+            quando = 0
+        fonte = (it.findtext("source") or "").strip()
+        if titulo and link:
+            if fonte and titulo.endswith(" - " + fonte):
+                titulo = titulo[: -len(fonte) - 3]
+            saida.append({"t": titulo, "l": link, "d": quando, "f": fonte})
+    saida.sort(key=lambda x: -x["d"])
+    return saida[:maximo]
+
+
+def montar(config, estado, cliente_pci, baixar, regiao_ok=None):
     """Lista pronta para a pagina, na ordem: edital, autorizado, recursos, anunciado."""
     linhas = [x for x in config.get("previstos") or [] if isinstance(x, dict) and x.get("nome")]
     cache = estado.setdefault("_previstos", {})
@@ -148,6 +373,13 @@ def montar(config, estado, cliente_pci, baixar):
         saida.append(item)
     for velho in [k for k in cache if k not in {str(x["nome"]) for x in linhas}]:
         del cache[velho]
+    manuais = {}
+    for x in linhas:
+        manuais.setdefault(str(x.get("aba") or "concursos"), set()).update(_chaves_manuais(x))
+    try:
+        saida += _descobrir(config, estado, baixar, regiao_ok, manuais, cliente_pci, avisar, agora)
+    except Exception as exc:                       # noqa: BLE001 - descoberta nunca derruba a rodada
+        print(f"[PREVISTOS] descoberta automática falhou: {exc}")
     avisos[:] = [a for a in avisos if agora - a["d"] < DIAS_AVISO * 86400]
     saida.sort(key=lambda i: (ORDEM.get(i["situacao"], 5), i.get("tipo") or "", i["nome"]))
     return saida

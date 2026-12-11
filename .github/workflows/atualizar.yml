@@ -41,6 +41,7 @@ jobs:
         env:
           # temas, lugares e grupos seguidos (fora do repositorio publico)
           MEUS_SEGREDOS: ${{ secrets.MEUS_SEGREDOS }}
+          MEUS_SEGREDOS_2: ${{ secrets.MEUS_SEGREDOS_2 }}
           FORCAR: ${{ inputs.forcar }}
 
       - name: Publicar alteracoes

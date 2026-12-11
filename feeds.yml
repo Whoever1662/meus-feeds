@@ -132,6 +132,33 @@ previstos:
      quando: "em 2026: inscrições de 22/06 a 03/07 e prova em 20/09; a de 2027 deve seguir calendário parecido",
      noticias: "Prova Nacional Docente 2027", atualizado: "2026-12-11"}
 
+  # ---------- Farmácia (aba Farmácia > Previstos): só Nordeste ou nacionais ----------
+  - {nome: "SES-MA no Concurso Unificado do Maranhão", aba: farmacia, tipo: saude, situacao: autorizado,
+     resumo: "945 vagas para a Secretaria de Saúde (189 imediatas e 756 em cadastro), com Farmacêutico entre os cargos de Especialista em Saúde. Banca FCC.",
+     quando: "próximo edital do Unificado previsto para a segunda quinzena de dezembro de 2026",
+     noticias: "Concurso Unificado Maranhão saúde SES", pci: "SES MA", atualizado: "2026-12-11"}
+  - {nome: "SES-PE (Secretaria de Saúde de Pernambuco)", aba: farmacia, tipo: saude, situacao: autorizado,
+     resumo: "1.263 vagas autorizadas em julho de 2026, 283 delas de Analista em Saúde (carreira que inclui farmacêutico). Comissão formada em 25/08/2026.",
+     noticias: "concurso SES PE edital", pci: "SES PE", atualizado: "2026-12-11"}
+  - {nome: "EBSERH / HU Brasil (concurso nacional 2027)", aba: farmacia, tipo: federal, situacao: anunciado,
+     resumo: "Concurso nacional nas áreas Médica, Assistencial e Administrativa, para os hospitais universitários federais. Comissão formada em agosto; banca FGV.",
+     quando: "edital sem data; previsto para 2027",
+     noticias: "concurso EBSERH HU Brasil 2027 edital", pci: "EBSERH", atualizado: "2026-12-11"}
+  - {nome: "Ministério da Saúde", aba: farmacia, tipo: federal, situacao: anunciado,
+     resumo: "Concurso com 7.027 vagas pedido pelo ministério, com oportunidades para farmacêuticos (número ainda não definido).",
+     quando: "edital pode sair até abril de 2027",
+     link: "https://site.cff.org.br/noticia/Noticias-gerais/08/09/2026/concurso-da-saude-preve-7-027-vagas-e-inclui-oportunidades-para-farmaceuticos",
+     noticias: "concurso Ministério da Saúde 2027 edital", atualizado: "2026-12-11"}
+  - {nome: "Anvisa", aba: farmacia, tipo: federal, situacao: anunciado,
+     resumo: "A diretoria aprovou pedir autorização para novo concurso, com posse prevista para 2027 (Especialista em Regulação e Vigilância Sanitária).",
+     noticias: "concurso Anvisa 2027", atualizado: "2026-12-11"}
+  - {nome: "Universidades federais (técnico-administrativo farmacêutico)", aba: farmacia, tipo: universidade, situacao: recursos,
+     resumo: "9.991 cargos de técnico-administrativo distribuídos às federais em 8/12/2026 (Portarias MEC 844 e 845); farmacêutico é um desses cargos.",
+     quando: "editais de cada universidade ao longo de 2027",
+     noticias: "concurso técnico-administrativo farmacêutico universidade federal", atualizado: "2026-12-11"}
+  - {nome: "Polícia Científica de Pernambuco", aba: farmacia, tipo: pericia, situacao: anunciado,
+     resumo: "Novo concurso previsto no Plano Plurianual 2024-2027; áreas de Perito Criminal ainda a confirmar.",
+     noticias: "concurso Politec PE perito", atualizado: "2026-12-11"}
 feeds:
 
   # ==================== CAPES ====================
@@ -316,6 +343,7 @@ feeds:
     aba: farmacia
     etiqueta: "Farmácia"
     ranking: segredo        # critérios no secret MEUS_SEGREDOS
+    avisos_previstos: farmacia   # mudanças na aba Farmácia > Previstos entram aqui como avisos (7 dias)
     arquivo: "pci-farmacia"
 
   # ==================== FADE ====================

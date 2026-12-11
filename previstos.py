@@ -3,7 +3,8 @@
 A lista fica em feeds.yml, no bloco "previstos". Cada linha:
 
     - nome: "SED-MS (rede estadual)"
-      tipo: escola | universidade | instituto | militar | nacional
+      aba: concursos | farmacia                    (aba do site; padrao: concursos = Fisica)
+      tipo: escola | universidade | instituto | militar | nacional | saude | federal | pericia
       situacao: edital | autorizado | recursos | anunciado | encerrado
       resumo: "2 mil vagas de professor; Física entre as áreas"
       exigencia: "Licenciatura em Física"          (opcional)
@@ -13,7 +14,7 @@ A lista fica em feeds.yml, no bloco "previstos". Cada linha:
       pci: "SED MS"                                 (procura edital aberto no PCI; opcional)
       atualizado: "2026-12-11"                      (quando você conferiu a linha)
 
-Mudancas viram avisos no feed de Fisica (feed com "avisos_previstos: true"), por 7 dias:
+Mudancas viram avisos no feed da aba (feed com "avisos_previstos: <aba>"; true = concursos), por 7 dias:
   - a situacao mudou (na linha do feeds.yml ou porque o PCI achou o edital);
   - saiu noticia nova sobre o concurso (no maximo 1 por concurso a cada 12 h).
 Na primeira vez que uma linha e vista, nada vira aviso (so registra o que ja existe).
@@ -94,11 +95,12 @@ def montar(config, estado, cliente_pci, baixar):
     agora = time.time()
     saida = []
 
-    def avisar(titulo, link, texto, chave):
+    def avisar(titulo, link, texto, chave, aba):
         if link and not any(a["k"] == chave for a in avisos):
-            avisos.append({"t": titulo, "l": link, "x": texto, "d": agora, "k": chave})
+            avisos.append({"t": titulo, "l": link, "x": texto, "d": agora, "k": chave, "a": aba})
     for x in linhas:
         nome = str(x["nome"])
+        aba = str(x.get("aba") or "concursos")
         c = cache.get(nome) or {}
         if agora - c.get("q", 0) > CACHE_H * 3600:
             novo = {"q": agora, "s": c.get("s"), "v": c.get("v")}
@@ -110,7 +112,7 @@ def montar(config, estado, cliente_pci, baixar):
                 if novo["v"] is not None:          # ja conhecia esta linha: o que nao viu e novidade
                     for n in [n for n in novo["n"] if n["l"] not in vistos][:1]:
                         avisar(f"[Previsto] {nome}: nova notícia", n["l"],
-                               f"{n['t']}" + (f" ({n['f']})" if n.get("f") else ""), "n:" + n["l"])
+                               f"{n['t']}" + (f" ({n['f']})" if n.get("f") else ""), "n:" + n["l"], aba)
                 novo["v"] = sorted(vistos | {n["l"] for n in novo["n"]})[-60:]
             if x.get("pci"):
                 achado = _no_pci(cliente_pci, str(x["pci"]))
@@ -119,6 +121,7 @@ def montar(config, estado, cliente_pci, baixar):
             cache[nome] = c
         item = dict(x)
         item["situacao"] = str(x.get("situacao") or "anunciado")
+        item["aba"] = aba
         item["noticias_achadas"] = c.get("n") or []
         item["pci_achado"] = c.get("p") or None
         if item["pci_achado"]:
@@ -137,7 +140,7 @@ def montar(config, estado, cliente_pci, baixar):
                         f"{_ROTULO.get(item['situacao'], item['situacao'])}. {x.get('resumo') or ''}"
             link = pci.get("link") or x.get("link") or ""
             avisar(titulo, (link + "#" if link else "") and f"{link}#previsto-{item['situacao']}",
-                   texto.strip(), f"s:{nome}:{item['situacao']}")
+                   texto.strip(), f"s:{nome}:{item['situacao']}", aba)
         c["s"] = item["situacao"]
         if c.get("v") is None and "n" in c:
             c["v"] = [n["l"] for n in c.get("n") or []]
@@ -157,10 +160,12 @@ def _br(iso):
         return "?"
 
 
-def itens_de_aviso(estado):
-    """Avisos dos ultimos dias no formato de item de feed (entram no feed de Fisica)."""
+def itens_de_aviso(estado, aba="concursos"):
+    """Avisos dos ultimos dias da aba, no formato de item de feed."""
     saida = []
     for a in estado.get("_previstos_avisos") or []:
+        if (a.get("a") or "concursos") != aba:
+            continue
         saida.append({"titulo": a["t"], "link": a["l"], "descricao": a["x"], "data": a["d"],
                       "_origem": "Previsto", "_inst": "", "_exigir": None, "_sem_checagem": True,
                       "_sem_resumo": True, "_previsto": True})

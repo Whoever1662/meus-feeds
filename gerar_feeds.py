@@ -1773,7 +1773,7 @@ def main():
     try:
         PREVISTOS["lista"] = previstos.montar(config, estado, PCI["cliente"], baixar_uma_vez)
         n = len(estado.get("_previstos_avisos") or [])
-        print(f"[PREVISTOS] {len(PREVISTOS['lista'])} concursos previstos; {n} avisos dos últimos dias no feed de Física")
+        print(f"[PREVISTOS] {len(PREVISTOS['lista'])} concursos previstos; {n} avisos dos últimos dias nos feeds")
     except Exception as exc:              # previstos nunca derrubam a rodada
         print(f"[PREVISTOS] falhou: {exc}")
     baixar_tudo_antes([cfg for cfg in config["feeds"]
@@ -1798,8 +1798,9 @@ def main():
                 itens, problema = processar_dou(cfg, estado)
             else:
                 itens, brutos = ler_paginas(cfg)
-                if cfg.get("avisos_previstos"):       # mudancas nos concursos previstos (aba Fisica > Previstos)
-                    itens = previstos.itens_de_aviso(estado) + itens
+                if cfg.get("avisos_previstos"):       # mudancas nos concursos previstos (subpagina Previstos)
+                    aba_av = cfg["avisos_previstos"] if isinstance(cfg["avisos_previstos"], str) else "concursos"
+                    itens = previstos.itens_de_aviso(estado, aba_av) + itens
                 # Quantos elementos o seletor achou ANTES dos filtros. Zero aqui
                 # indica que o site mudou ou bloqueou; zero depois dos filtros e normal.
                 problema = None if brutos else "a página não tem mais os itens esperados (o site pode ter mudado de layout)"

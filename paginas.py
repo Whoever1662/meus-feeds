@@ -673,8 +673,10 @@ def _painel_acompanhando(itens, preparo=None):
 
 def _painel_itens(aba, itens, quadro=""):
     if not itens:
+        vazio = "<p class='vazio'>Nada aberto agora.</p>"
         return (f"<section class='painel' id='p-{aba}'><p class='intro'>{INTRO.get(aba, '')}</p>"
-                "<p class='vazio'>Nada aberto agora.</p></section>")
+                + (_subpaginas([("Lista <span class='n'>0</span>", vazio), quadro]) if quadro else vazio)
+                + "</section>")
     etiquetas = []
     for e in itens:
         if e["etiqueta"] not in etiquetas:
@@ -827,11 +829,20 @@ _SITUACAO = {"edital": ("Edital publicado", "ed"), "autorizado": ("Autorizado", 
              "recursos": ("Cargos liberados", "re"), "anunciado": ("Anunciado", "an"),
              "encerrado": ("Encerrado", "en")}
 _TIPO = {"escola": "Rede de ensino", "universidade": "Universidade", "instituto": "Instituto federal",
-         "militar": "Forças Armadas", "nacional": "Nacional"}
+         "militar": "Forças Armadas", "nacional": "Nacional", "saude": "Saúde estadual",
+         "federal": "Órgão federal", "pericia": "Perícia oficial"}
 
 
-def _quadro_previstos(previstos):
-    """Subpagina "Previstos" da aba Fisica."""
+_LEGENDA_PREV = {
+    "concursos": "Concursos de professor de Física que ainda não abriram (ou acabaram de abrir)",
+    "farmacia": "Concursos com vagas para farmacêutico, no Nordeste ou nacionais, que ainda não abriram "
+                "(ou acabaram de abrir)",
+}
+
+
+def _quadro_previstos(previstos, aba="concursos"):
+    """Subpagina "Previstos" de uma aba (Fisica, Farmacia)."""
+    previstos = [x for x in previstos or [] if (x.get("aba") or "concursos") == aba]
     if not previstos:
         return None
     cards = []
@@ -875,7 +886,7 @@ def _quadro_previstos(previstos):
     chips = "".join(f"<span class='prev-conta prev-{_SITUACAO.get(s, ('', 'an'))[1]}'>"
                     f"{_SITUACAO.get(s, (s, ''))[0]}: {n}</span>" for s, n in
                     sorted(contas.items(), key=lambda kv: list(_SITUACAO).index(kv[0]) if kv[0] in _SITUACAO else 9))
-    html_ = ("<p class='legenda prev-legenda'>Concursos de professor de Física que ainda não abriram (ou acabaram de abrir), "
+    html_ = (f"<p class='legenda prev-legenda'>{_LEGENDA_PREV.get(aba, 'Concursos previstos')}, "
              "do mais adiantado ao mais incerto. As notícias se atualizam sozinhas; quando o serviço oficial do PCI "
              "encontra o edital, o cartão muda para \"Inscrições abertas\".</p>"
              f"<div class='prev-contas'>{chips}</div><div class='prev-grade'>{''.join(cards)}</div>")
@@ -1207,7 +1218,7 @@ def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="",
     paineis = hoje_html + "".join(
         _painel_acompanhando(por_aba[aba], preparo) if aba == "acompanhando"
         else _painel_itens(aba, por_aba[aba], quadro_op if aba == "oportunidades"
-                           else (_quadro_previstos(previstos) or "") if aba == "concursos" else "")
+                           else (_quadro_previstos(previstos, aba) or ""))
         for aba in SECOES)
     corpo = (cabecalho("", "hoje", contagem, atualizado) + "<main>"
              + "<section class='painel' id='p-busca'><div class='busca-topo'><h2>Resultados</h2>"

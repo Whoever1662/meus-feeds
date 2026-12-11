@@ -160,19 +160,6 @@
     "link": "https://arxiv.org/abs/2612.14842",
     "titulo": "[arXiv mtrl-sci] Monte Carlo simulations of skyrmion formation and stability in edge-engineered $\\mathrm{NiI_2}$ nanoflakes"
    },
-   "https://arxiv.org/abs/2612.14883": {
-    "_pontos": 28,
-    "_temas": [
-     "altermagnet",
-     "antiferromagnet",
-     "spin Hall"
-    ],
-    "chegou": 1796937341.8103802,
-    "descricao": "We investigate bilayer Ni2I4 as a compensated A-type altermagnet using first-principles calculations, spin-group symmetry analysis, and a symmetry-constrained multiorbital Slater-Koster model. First-principles total-energy calculations reveal that the A-type antiferromagnetic (AFM) configuration is...",
-    "descricao_html": "<p><b>Autores:</b> Ajit Singh Jhala, Poorva Singh</p>\n<p>We investigate bilayer Ni2I4 as a compensated A-type altermagnet using first-principles calculations, spin-group symmetry analysis, and a symmetry-constrained multiorbital Slater-Koster model. First-principles total-energy calculations reveal that the A-type antiferromagnetic (AFM) configuration is energetically favored among the magnetic configurations considered. In the absence of spin-orbit coupling (SOC), the antiunitary spin-group operation TC2(110) enforces degeneracy along the Gamma-M diagonals of the Brillouin zone while allowing nonrelativistic spin splitting along Gamma-X and Gamma-Y. Along these spin-split directions, orbital-resolved first-principles calculations reveal avoided crossings involving hybridized Ni 3d_xy, 3d_xz, and 3d_yz states and I 5p_x and 5p_y states. A Slater-Koster model fitted to the Gamma-X dispersion reproduces the avoided crossings, while the corresponding Gamma-Y bands follow from symmetry without independent refitting. The avoided crossings originate from interlayer hybridization. Staggered exchange modifies the orbital character of the electronic states, producing different effective couplings and unequal gaps in the two spin channels. We verify the interlayer origin of the gaps by varying the interlayer hopping strength in the tight-binding model and the layer separation in first-principles calculations. Compression enhances the spin-resolved gaps, while increasing the layer separation suppresses them. With SOC, the relativistic magnetic symmetry forbids a net linear anomalous Hall response while allowing a finite spin Hall response. Wannier-based calculations show that the spin Hall conductivity sigma_xy is strongly enhanced upon lowering the Fermi level.</p>\n<p><i>arXiv cond-mat.mtrl-sci (preprint, sem revis\u00e3o por pares)</i></p>",
-    "link": "https://arxiv.org/abs/2612.14883",
-    "titulo": "[arXiv mtrl-sci] Microscopic Origin of Avoided Crossings and Tunable Spin Hall Response in Bilayer Altermagnet Ni2I4"
-   },
    "https://arxiv.org/abs/2612.14913": {
     "_pontos": 8,
     "_temas": [
@@ -838,34 +825,16 @@
     "link": "http://link.aps.org/doi/10.1103/2nqs-p41k",
     "titulo": "[PRB] Correlated route to antiferromagnetic spintronics"
    },
-   "https://link.aps.org/doi/10.1103/592n-zmb6": {
-    "_pontos": 29,
+   "https://link.aps.org/doi/10.1103/31c3-873d": {
+    "_pontos": 20,
     "_temas": [
-     "altermagnet",
-     "spintronic",
-     "spin Hall"
+     "altermagnet"
     ],
-    "chegou": 1796937341.8103802,
-    "descricao": "Altermagnets exhibit compensated collinear magnetic order with momentum-dependent spin splitting, attracting interest for spintronic applications. Here, using first-principles calculations and symmetry analysis, we identify ${\\mathrm{Mn}}_{2}$(${\\mathrm{PO}}_{4}$)O with spin group...",
-    "descricao_html": "<p><b>Autores:</b> Xiang-Feng Yang, Jun-Tao Ma, Kai-Yuan Zhang, Hua-Hua Fu</p>\n<p>Altermagnets exhibit compensated collinear magnetic order with momentum-dependent spin splitting, attracting interest for spintronic applications. Here, using first-principles calculations and symmetry analysis, we identify ${\\mathrm{Mn}}_{2}$(${\\mathrm{PO}}_{4}$)O with spin group ${F}^{\u22121}{d}^{1}{d\u2026</p>\n<p><i>Physical Review B</i></p>",
-    "link": "http://link.aps.org/doi/10.1103/592n-zmb6",
-    "titulo": "[PRB] Spin-resolved nodal line, spin-orbit-coupling-induced Weyl points, and associated intrinsic spin-Hall response in altermagnetic ${\\mathrm{Mn}}_{2}({\\mathrm{PO}}_{4})\\mathrm{O}$"
-   },
-   "https://link.aps.org/doi/10.1103/61pk-p3vr": {
-    "_pontos": 29,
-    "_temas": [
-     "magnon",
-     "magnonic",
-     "spin wave",
-     "antiferromagnet",
-     "spin current",
-     "antiferromagnet + magnon"
-    ],
-    "chegou": 1796937341.8103802,
-    "descricao": "The low-energy dynamics of antiferromagnetic spin waves map onto a massive Klein-Gordon scalar field, providing a solid-state platform for analog-horizon physics. We show that an inhomogeneous spin current generates an effective magnon flow capable of forming black- and white-hole horizons....",
-    "descricao_html": "<p><b>Autores:</b> David Galvez-Poblete, Rub\u00e9n M. Otxoa, Alvaro S. Nunez, Sebastian Allende</p>\n<p>The low-energy dynamics of antiferromagnetic spin waves map onto a massive Klein-Gordon scalar field, providing a solid-state platform for analog-horizon physics. We show that an inhomogeneous spin current generates an effective magnon flow capable of forming black- and white-hole horizons. Horizon-\u2026</p>\n<p><i>Physical Review Research</i></p>",
-    "link": "http://link.aps.org/doi/10.1103/61pk-p3vr",
-    "titulo": "[PR Research] Topological magnonic black-white hole crystal"
+    "chegou": 1796965136.5345154,
+    "descricao": "The growth of hexagonal MnTe \u2013 an altermagnet \u2018workhorse\u2019 material \u2013 is highly relevant for both fundamental research and potential device applications. Here, the authors investigate MnTe growth on various substrates, particularly van der Waals (vdW) materials with distinct properties, including...",
+    "descricao_html": "<p><b>Autores:</b> M. Dittmar, L. Hirnet, H. Haberkamm, F. Beisler, C.-W. Chuang, R. Ganser, P. Kagerer, M.-J. Huang, J. Buck, M. Hoesch, K. Rossnagel, M. \u00dcnzelmann e mais 1</p>\n<p>The growth of hexagonal MnTe \u2013 an altermagnet \u2018workhorse\u2019 material \u2013 is highly relevant for both fundamental research and potential device applications. Here, the authors investigate MnTe growth on various substrates, particularly van der Waals (vdW) materials with distinct properties, including topological surface states and ferromagnetism, opening pathways to interface-driven phenomena. It is demonstrated that vdW substrates enable the growth of \u03b1-MnTe on lattice-mismatched interfaces, potentially providing a general strategy applicable to other vdW materials. Furthermore, the authors identify surface superstructures and demonstrate their tunability through tellurium evaporation and thermal treatment, offering a potential handle to modify the surface electronic and magnetic structure.</p>\n<p><i>Physical Review Materials</i></p>",
+    "link": "http://link.aps.org/doi/10.1103/31c3-873d",
+    "titulo": "[PR Materials] Growth of altermagnetic $\u03b1\\text{\u2212}\\mathrm{MnTe}$ films: Substrate variation and surface modification"
    },
    "https://link.aps.org/doi/10.1103/68t8-y995": {
     "_pontos": 3,
@@ -877,18 +846,6 @@
     "descricao_html": "<p><b>Autores:</b> Hisakazu Matsuki, Guang Yang, Jiahui Xu, Vitaly N. Golovach, Yu He, Jiaxu Li, Alberto Hijano, Niladri Banerjee, Iuliia Alekhina, Nadia Stelmashenko, F. Sebastian Bergeret, Jason W. A. Robinson</p>\n<p>Magnetic insulators can control how electrons flow through a neighbouring metal, even though they carry no electrical current themselves. The authors demonstrate this in gold films sandwiched between europium sulfide layers. Increasing the gold thickness reveals a crossover from quantum interference to spin-dependent scattering, accompanied by a reversal in the magnetoresistance. The results identify magnetic exchange at the interfaces as the link between these transport regimes, offering a route to spintronic devices that manipulate electron spins without metallic ferromagnets.</p>\n<p><i>Physical Review Materials</i></p>",
     "link": "http://link.aps.org/doi/10.1103/68t8-y995",
     "titulo": "[PR Materials] Quantum-to-classical spin transport crossover in a heavy metal thin film induced by an interfacial exchange field"
-   },
-   "https://link.aps.org/doi/10.1103/6j6l-kb6x": {
-    "_pontos": 29,
-    "_temas": [
-     "altermagnet",
-     "antiferromagnet"
-    ],
-    "chegou": 1796937341.8103802,
-    "descricao": "A theoretical surface spin-group framework demonstrates that surface symmetry breaking in conventional antiferromagnets naturally induces two-dimensional altermagnetism across more than 150 candidate materials.",
-    "descricao_html": "<p><b>Autores:</b> Colin Lange, Rodrigo Jaeschke-Ubiergo, Atasi Chakraborty, Xanthe H. Verbeek, Libor \u0160mejkal, Jairo Sinova, Alexander Mook</p>\n<p>A theoretical surface spin-group framework demonstrates that surface symmetry breaking in conventional antiferromagnets naturally induces two-dimensional altermagnetism across more than 150 candidate materials.</p>\n<p><i>Physical Review X</i></p>",
-    "link": "http://link.aps.org/doi/10.1103/6j6l-kb6x",
-    "titulo": "[PRX] Emergent Altermagnetism at Surfaces of Antiferromagnets: Full Symmetry Classification and Material Identification"
    },
    "https://link.aps.org/doi/10.1103/6l9n-djww": {
     "_pontos": 6,
@@ -1216,18 +1173,6 @@
     "descricao_html": "<p><b>Autores:</b> M. Ebrahimi, Y. Huang, V. A. S. V. Bittencourt, A. Rashedi, A. Metelmann, J. P. Davis</p>\n<p>Active dissipation control via a feedback loop overcomes intrinsic magnetic losses, achieving strong coupling among photons, magnons, and phonons in cavity magnomechanics.</p>\n<p><i>Physical Review X</i></p>",
     "link": "http://link.aps.org/doi/10.1103/pbbp-bz28",
     "titulo": "[PRX] Overcoming Intrinsic Material Limitations through Cavity Feedback"
-   },
-   "https://link.aps.org/doi/10.1103/plh8-5ss1": {
-    "_pontos": 29,
-    "_temas": [
-     "altermagnet",
-     "spintronic"
-    ],
-    "chegou": 1796937341.8103802,
-    "descricao": "We introduce a minimal model of a two-dimensional lattice that, upon spontaneous symmetry breaking, simultaneously develops altermagnetic order, a finite electric polarization, and a spin-polarized transport response, all of which are controlled by an external electric field. By coupling a...",
-    "descricao_html": "<p><b>Autores:</b> Martin Latorre, Sebastian Allende, Alvaro S. Nunez</p>\n<p>We introduce a minimal model of a two-dimensional lattice that, upon spontaneous symmetry breaking, simultaneously develops altermagnetic order, a finite electric polarization, and a spin-polarized transport response, all of which are controlled by an external electric field. By coupling a dimerized\u2026</p>\n<p><i>Physical Review Letters</i></p>",
-    "link": "http://link.aps.org/doi/10.1103/plh8-5ss1",
-    "titulo": "[PRL] Electrically Switchable Spintronics in a Multiferroic Altermagnet"
    },
    "https://link.aps.org/doi/10.1103/psx6-43v5": {
     "_pontos": 6,
@@ -1698,6 +1643,46 @@
   },
   "publicados": [
    {
+    "data": 1796965135.5345154,
+    "descricao": "Altermagnets exhibit compensated collinear magnetic order with momentum-dependent spin splitting, attracting interest for spintronic applications. Here, using first-principles calculations and symmetry analysis, we identify ${\\mathrm{Mn}}_{2}$(${\\mathrm{PO}}_{4}$)O with spin group...",
+    "descricao_html": "<p><b>1\u00ba de 5 do dia</b> \u00b7 afinidade boa (29 pontos) \u00b7 altermagnet, spintronic, spin Hall</p><p><b>Autores:</b> Xiang-Feng Yang, Jun-Tao Ma, Kai-Yuan Zhang, Hua-Hua Fu</p>\n<p>Altermagnets exhibit compensated collinear magnetic order with momentum-dependent spin splitting, attracting interest for spintronic applications. Here, using first-principles calculations and symmetry analysis, we identify ${\\mathrm{Mn}}_{2}$(${\\mathrm{PO}}_{4}$)O with spin group ${F}^{\u22121}{d}^{1}{d\u2026</p>\n<p><i>Physical Review B</i></p>",
+    "guid": "47dcef6d71919cb7",
+    "link": "http://link.aps.org/doi/10.1103/592n-zmb6",
+    "titulo": "\u2605\u2605\u2605\u2605\u2606 1. [PRB] Spin-resolved nodal line, spin-orbit-coupling-induced Weyl points, and associated intrinsic spin-Hall response in altermagnetic ${\\mathrm{Mn}}_{2}({\\mathrm{PO}}_{4})\\mathrm{O}$"
+   },
+   {
+    "data": 1796965134.5345154,
+    "descricao": "The low-energy dynamics of antiferromagnetic spin waves map onto a massive Klein-Gordon scalar field, providing a solid-state platform for analog-horizon physics. We show that an inhomogeneous spin current generates an effective magnon flow capable of forming black- and white-hole horizons....",
+    "descricao_html": "<p><b>2\u00ba de 5 do dia</b> \u00b7 afinidade boa (29 pontos) \u00b7 magnon, magnonic, spin wave, antiferromagnet, spin current, antiferromagnet + magnon</p><p><b>Autores:</b> David Galvez-Poblete, Rub\u00e9n M. Otxoa, Alvaro S. Nunez, Sebastian Allende</p>\n<p>The low-energy dynamics of antiferromagnetic spin waves map onto a massive Klein-Gordon scalar field, providing a solid-state platform for analog-horizon physics. We show that an inhomogeneous spin current generates an effective magnon flow capable of forming black- and white-hole horizons. Horizon-\u2026</p>\n<p><i>Physical Review Research</i></p>",
+    "guid": "f0c695e9af1664ed",
+    "link": "http://link.aps.org/doi/10.1103/61pk-p3vr",
+    "titulo": "\u2605\u2605\u2605\u2605\u2606 2. [PR Research] Topological magnonic black-white hole crystal"
+   },
+   {
+    "data": 1796965133.5345154,
+    "descricao": "A theoretical surface spin-group framework demonstrates that surface symmetry breaking in conventional antiferromagnets naturally induces two-dimensional altermagnetism across more than 150 candidate materials.",
+    "descricao_html": "<p><b>3\u00ba de 5 do dia</b> \u00b7 afinidade boa (29 pontos) \u00b7 altermagnet, antiferromagnet</p><p><b>Autores:</b> Colin Lange, Rodrigo Jaeschke-Ubiergo, Atasi Chakraborty, Xanthe H. Verbeek, Libor \u0160mejkal, Jairo Sinova, Alexander Mook</p>\n<p>A theoretical surface spin-group framework demonstrates that surface symmetry breaking in conventional antiferromagnets naturally induces two-dimensional altermagnetism across more than 150 candidate materials.</p>\n<p><i>Physical Review X</i></p>",
+    "guid": "ea41dbf96d06aae1",
+    "link": "http://link.aps.org/doi/10.1103/6j6l-kb6x",
+    "titulo": "\u2605\u2605\u2605\u2605\u2606 3. [PRX] Emergent Altermagnetism at Surfaces of Antiferromagnets: Full Symmetry Classification and Material Identification"
+   },
+   {
+    "data": 1796965132.5345154,
+    "descricao": "We introduce a minimal model of a two-dimensional lattice that, upon spontaneous symmetry breaking, simultaneously develops altermagnetic order, a finite electric polarization, and a spin-polarized transport response, all of which are controlled by an external electric field. By coupling a...",
+    "descricao_html": "<p><b>4\u00ba de 5 do dia</b> \u00b7 afinidade boa (29 pontos) \u00b7 altermagnet, spintronic</p><p><b>Autores:</b> Martin Latorre, Sebastian Allende, Alvaro S. Nunez</p>\n<p>We introduce a minimal model of a two-dimensional lattice that, upon spontaneous symmetry breaking, simultaneously develops altermagnetic order, a finite electric polarization, and a spin-polarized transport response, all of which are controlled by an external electric field. By coupling a dimerized\u2026</p>\n<p><i>Physical Review Letters</i></p>",
+    "guid": "ec1bd60ca49341a2",
+    "link": "http://link.aps.org/doi/10.1103/plh8-5ss1",
+    "titulo": "\u2605\u2605\u2605\u2605\u2606 4. [PRL] Electrically Switchable Spintronics in a Multiferroic Altermagnet"
+   },
+   {
+    "data": 1796965131.5345154,
+    "descricao": "We investigate bilayer Ni2I4 as a compensated A-type altermagnet using first-principles calculations, spin-group symmetry analysis, and a symmetry-constrained multiorbital Slater-Koster model. First-principles total-energy calculations reveal that the A-type antiferromagnetic (AFM) configuration is...",
+    "descricao_html": "<p><b>5\u00ba de 5 do dia</b> \u00b7 afinidade boa (28 pontos) \u00b7 altermagnet, antiferromagnet, spin Hall</p><p><b>Autores:</b> Ajit Singh Jhala, Poorva Singh</p>\n<p>We investigate bilayer Ni2I4 as a compensated A-type altermagnet using first-principles calculations, spin-group symmetry analysis, and a symmetry-constrained multiorbital Slater-Koster model. First-principles total-energy calculations reveal that the A-type antiferromagnetic (AFM) configuration is energetically favored among the magnetic configurations considered. In the absence of spin-orbit coupling (SOC), the antiunitary spin-group operation TC2(110) enforces degeneracy along the Gamma-M diagonals of the Brillouin zone while allowing nonrelativistic spin splitting along Gamma-X and Gamma-Y. Along these spin-split directions, orbital-resolved first-principles calculations reveal avoided crossings involving hybridized Ni 3d_xy, 3d_xz, and 3d_yz states and I 5p_x and 5p_y states. A Slater-Koster model fitted to the Gamma-X dispersion reproduces the avoided crossings, while the corresponding Gamma-Y bands follow from symmetry without independent refitting. The avoided crossings originate from interlayer hybridization. Staggered exchange modifies the orbital character of the electronic states, producing different effective couplings and unequal gaps in the two spin channels. We verify the interlayer origin of the gaps by varying the interlayer hopping strength in the tight-binding model and the layer separation in first-principles calculations. Compression enhances the spin-resolved gaps, while increasing the layer separation suppresses them. With SOC, the relativistic magnetic symmetry forbids a net linear anomalous Hall response while allowing a finite spin Hall response. Wannier-based calculations show that the spin Hall conductivity sigma_xy is strongly enhanced upon lowering the Fermi level.</p>\n<p><i>arXiv cond-mat.mtrl-sci (preprint, sem revis\u00e3o por pares)</i></p>",
+    "guid": "596d0c15432dc7db",
+    "link": "https://arxiv.org/abs/2612.14883",
+    "titulo": "\u2605\u2605\u2605\u2605\u2606 5. [arXiv mtrl-sci] Microscopic Origin of Avoided Crossings and Tunable Spin Hall Response in Bilayer Altermagnet Ni2I4"
+   },
+   {
     "data": 1796937340.8103802,
     "descricao": "Controllable mode hybridization is a versatile means to engineer interactions between distinct degrees of freedom of spin waves, but previous demonstrations have been limited to symmetric cases. This study use phase-coherent, dual-tone Floquet driving to break the symmetry of magnon-photon...",
     "descricao_html": "<p><b>1\u00ba de 5 do dia</b> \u00b7 afinidade alta (65 pontos) \u00b7 cavity magnonic, cavity magnon, magnon photon, magnon, magnonic, spin wave</p><p><b>Autores:</b> Amin Pishehvar, Jayakrishnan M. P. Nair, Zixin Yan, Yu Jiang, Benedetta Flebus, Xufeng Zhang</p>\n<p>Controllable mode hybridization is a versatile means to engineer interactions between distinct degrees of freedom of spin waves, but previous demonstrations have been limited to symmetric cases. This study use phase-coherent, dual-tone Floquet driving to break the symmetry of magnon-photon hybridization, creating interference between multiple pathways with relative strengths controlled by the drive phase. This interference produces unequal Autler-Townes splittings for the two interacting modes, enabling continuously tunable asymmetric hybridization, and thus providing a programmable approach to engineering such interactions in driven and hybrid systems.</p>\n<p><i>Physical Review Applied</i></p>",
@@ -1738,14 +1723,19 @@
     "titulo": "\u2605\u2605\u2605\u2605\u2606 5. [PRL] Topologically Protected Surface Altermagnetism on Antiferromagnets"
    }
   ],
-  "ultima_vez": 1796937341.8103802,
-  "ultimo_dia": null,
+  "ultima_vez": 1796965136.5345154,
+  "ultimo_dia": "2026-12-10",
   "vistos": {
+   "https://arxiv.org/abs/2612.14883": 1796965136.5345154,
    "https://doi.org/10.1063/5.0352746": 1796937341.8103802,
    "https://doi.org/10.1063/5.0356457": 1796937341.8103802,
+   "https://link.aps.org/doi/10.1103/592n-zmb6": 1796965136.5345154,
+   "https://link.aps.org/doi/10.1103/61pk-p3vr": 1796965136.5345154,
+   "https://link.aps.org/doi/10.1103/6j6l-kb6x": 1796965136.5345154,
    "https://link.aps.org/doi/10.1103/9vy6-cs4t": 1796937341.8103802,
    "https://link.aps.org/doi/10.1103/d5tj-p9ms": 1796937341.8103802,
-   "https://link.aps.org/doi/10.1103/mkhw-ltd2": 1796937341.8103802
+   "https://link.aps.org/doi/10.1103/mkhw-ltd2": 1796937341.8103802,
+   "https://link.aps.org/doi/10.1103/plh8-5ss1": 1796965136.5345154
   }
  },
  "_avisos": [],
@@ -2827,6 +2817,7 @@
    "https://vejahistoria1.blogspot.com/2026/11/ufra-concurso-publico-para-professor-do.html": "08f474f301b80850",
    "https://vejahistoria1.blogspot.com/2026/11/ufrgs-concurso-publico-para-professores.html": "fb333bf807690c76",
    "https://vejahistoria1.blogspot.com/2026/11/ufsc-processo-seletivo-para-professor.html": "4447dbe399ab5162",
+   "https://vejahistoria1.blogspot.com/2026/12/ielsc-cadastramento-de-avaliadores-ad.html": "20163b6f6ea83729",
    "https://vejahistoria1.blogspot.com/2026/12/ifg-concurso-publico-para-professor-do.html": "0838f3cdebac6715",
    "https://vejahistoria1.blogspot.com/2026/12/udesc-concurso-publico-para-professores.html": "0c7cdf610d55d2f1",
    "https://vejahistoria1.blogspot.com/2026/12/ufabc-concurso-publico-para-professor.html": "84a422972dec8172",
@@ -5596,6 +5587,42 @@
     "https://uab.ufsc.br/wp-content/uploads/2026/11/Edital-Prof-Formador-5af-2-1.pdf"
    ],
    "quando": 1796937291.1325479,
+   "versao": 6
+  },
+  "https://vejahistoria1.blogspot.com/2026/12/ielsc-cadastramento-de-avaliadores-ad.html": {
+   "campos": [
+    [
+     "Institui\u00e7\u00e3o",
+     "Instituto Euvaldo Lodi de Santa Catarina"
+    ],
+    [
+     "Do que se trata",
+     "A iniciativa visa formar um banco de consultores altamente qualificados para realizar a an\u00e1lise t\u00e9cnica, independente e isenta de propostas, relat\u00f3rios e documentos vinculados ao Programa de Bolsas de Pesquisa, Desenvolvimento e Inova\u00e7\u00e3o (PD&I) e Ci\u00eancia, Tecnologia e Inova\u00e7\u00e3o (CT&I) da institui\u00e7\u00e3o."
+    ],
+    [
+     "Titula\u00e7\u00e3o exigida",
+     "Requisitos M\u00ednimos: T\u00edtulo de mestre ou doutor, curr\u00edculo atualizado na Plataforma Lattes e resid\u00eancia no Brasil"
+    ],
+    [
+     "Remunera\u00e7\u00e3o",
+     "R$ 250,00 (remunera\u00e7\u00e3o)"
+    ],
+    [
+     "Regime",
+     "dedica\u00e7\u00e3o exclusiva"
+    ]
+   ],
+   "en_v1": true,
+   "fim_inscricao": null,
+   "html": "<ul><li><b>Institui\u00e7\u00e3o:</b> Instituto Euvaldo Lodi de Santa Catarina</li><li><b>Do que se trata:</b> A iniciativa visa formar um banco de consultores altamente qualificados para realizar a an\u00e1lise t\u00e9cnica, independente e isenta de propostas, relat\u00f3rios e documentos vinculados ao Programa de Bolsas de Pesquisa, Desenvolvimento e Inova\u00e7\u00e3o (PD&amp;I) e Ci\u00eancia, Tecnologia e Inova\u00e7\u00e3o (CT&amp;I) da institui\u00e7\u00e3o.</li><li><b>Titula\u00e7\u00e3o exigida:</b> Requisitos M\u00ednimos: T\u00edtulo de mestre ou doutor, curr\u00edculo atualizado na Plataforma Lattes e resid\u00eancia no Brasil</li><li><b>Remunera\u00e7\u00e3o:</b> R$ 250,00 (remunera\u00e7\u00e3o)</li><li><b>Regime:</b> dedica\u00e7\u00e3o exclusiva</li></ul><p><i>Extra\u00eddo automaticamente de: p\u00e1gina. Confira sempre no edital.</i></p>",
+   "inscricao": [
+    [
+     "https://www.alura.com.br/imersao-agentes-ia-google?utm_source=buzzlead&utm_medium=link&utm...",
+     "https://www.alura.com.br/imersao-agentes-ia-google?utm_source=buzzlead&utm_medium=link&utm_content=WYYNOMN&utm_campaign=imersao-agentes-ia-google_inscricoes&utm_term=buzzlead"
+    ]
+   ],
+   "pdfs": [],
+   "quando": 1796965132.2198534,
    "versao": 6
   },
   "https://vejahistoria1.blogspot.com/2026/12/ifg-concurso-publico-para-professor-do.html": {
@@ -12377,55 +12404,55 @@
  "_ultima_leitura": {
   "acompanhando": {
    "cfg": "2c343bc3bc",
-   "quando": 1796948777.8925555
+   "quando": 1796965129.1295493
   },
   "artigos-do-dia": {
    "cfg": "b1cd9ea1cc",
-   "quando": 1796948783.180119
+   "quando": 1796965136.536455
   },
   "capes-editais": {
    "cfg": "cc2c530c25",
-   "quando": 1796948777.8397949
+   "quando": 1796965129.0732813
   },
   "cnpq-editais": {
    "cfg": "6666618de4",
-   "quando": 1796948777.971863
+   "quando": 1796965129.2332165
   },
   "concursos-fisica": {
    "cfg": "c382e0819e",
-   "quando": 1796948780.233579
+   "quando": 1796965131.556192
   },
   "fade-exatas": {
    "cfg": "51f1d5d9ce",
-   "quando": 1796948781.4420326
+   "quando": 1796965133.4984848
   },
   "fade-farmacia": {
    "cfg": "0deeb4abcb",
-   "quando": 1796948781.4471707
+   "quando": 1796965133.5051105
   },
   "icti-bolsas-doutores": {
    "cfg": "3842dbd5c0",
-   "quando": 1796948780.2859707
+   "quando": 1796965131.6266925
   },
   "oportunidades-docentes": {
    "cfg": "6067cdd22c",
-   "quando": 1796948780.3718252
+   "quando": 1796965132.2780123
   },
   "pci-farmacia": {
    "cfg": "16dc929a99",
-   "quando": 1796948781.4335353
+   "quando": 1796965133.487523
   },
   "posdoc-exterior": {
    "cfg": "6927fe0fa2",
-   "quando": 1796959350.8167372
+   "quando": 1796965133.5723376
   },
   "posdoc-fisica": {
    "cfg": "844316a2f3",
-   "quando": 1796957890.3049405
+   "quando": 1796965134.3985484
   },
   "serrapilheira": {
    "cfg": "8819a78660",
-   "quando": 1796948778.3454998
+   "quando": 1796965129.28093
   }
  },
  "_visto_site": {
@@ -12461,6 +12488,7 @@
   "1e675d589ffade00": 1796862249.0708659,
   "1f4f84563785ced7": 1796862249.0708659,
   "1f68c7eb61a87977": 1796862249.0708659,
+  "20163b6f6ea83729": 1796965136.7466662,
   "22b6dfdd7d42a2bc": 1796862249.0708659,
   "22c829292267d89c": 1796862249.0708659,
   "2342ff5e9df54897": 1796862249.0708659,
@@ -12780,6 +12808,7 @@
   "115df763206f16e8": 1796937306.9993625,
   "136b754e778770d5": 1796937298.9993625,
   "18db8b67188da654": 1796937322.9993625,
+  "20163b6f6ea83729": 1796965136.748531,
   "22c829292267d89c": 1796937308.9993625,
   "25a8d2051c5aa0fb": 1796937304.9993625,
   "2a2e6ea3a4a049b8": 1796937336.9993625,
@@ -12857,9 +12886,14 @@
  },
  "artigos-do-dia": {
   "05befb6026f54b09": 1796937340.8116744,
+  "47dcef6d71919cb7": 1796965136.535818,
+  "596d0c15432dc7db": 1796965132.535818,
   "93de6a0608dcbf82": 1796937337.8116744,
   "bdadacd2b7b21505": 1796937341.8116744,
   "d6495ded2b88b86e": 1796937338.8116744,
+  "ea41dbf96d06aae1": 1796965134.535818,
+  "ec1bd60ca49341a2": 1796965133.535818,
+  "f0c695e9af1664ed": 1796965135.535818,
   "f0dd91442f23d005": 1796937339.8116744
  },
  "capes-editais": {
@@ -12985,6 +13019,7 @@
   "0c7cdf610d55d2f1": 1796937294.3841133,
   "0cdbe649eac1e493": 1796937278.3841133,
   "18db8b67188da654": 1796937280.3841133,
+  "20163b6f6ea83729": 1796965132.2772548,
   "379bbdb97f39ef36": 1796937290.3841133,
   "4447dbe399ab5162": 1796937282.3841133,
   "5ab7f3d58759568a": 1796937285.3841133,

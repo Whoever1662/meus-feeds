@@ -6,15 +6,16 @@ pode ficar num arquivo segredos.yml ao lado do feeds.yml (o .gitignore nao deixa
 subir). Formato:
 
     feeds:                      # por "arquivo" do feed: completa a configuracao dele
-      concursos-fisica:
+      nome-do-feed:             # fontes (urls), filtros, ranking, temas...
+        urls: [...]
         ranking: [...]
-      artigos-do-dia:
-        temas: [...]
+    assuntos: [...]             # vocabulario da pagina de temas (ver recorrentes.py)
     autores_seguidos:           # artigos destes autores ganham destaque
       - "Eiji Saitoh"
       - "Gerrit E. W. Bauer"
 
-Sem o secret, o sistema funciona igual, so sem estrelas por tema e sem grupos seguidos.
+Sem o secret, os feeds marcados "privado" ficam de fora e o resto funciona igual,
+so sem estrelas por tema e sem grupos seguidos.
 """
 import os
 import pathlib
@@ -26,21 +27,44 @@ import yaml
 ARQUIVO_LOCAL = pathlib.Path(__file__).resolve().parent / "segredos.yml"
 
 
+# Um secret do GitHub aceita ate 48 KB; a configuracao pode ser dividida em ate tres
+# (MEUS_SEGREDOS, MEUS_SEGREDOS_2, MEUS_SEGREDOS_3). Cada um e um YAML completo.
+NOMES = ("MEUS_SEGREDOS", "MEUS_SEGREDOS_2", "MEUS_SEGREDOS_3")
+
+
+def _juntar(destino, novo):
+    for chave, valor in novo.items():
+        if chave == "feeds" and isinstance(valor, dict):
+            feeds = destino.setdefault("feeds", {})
+            for slug, extra in valor.items():
+                if isinstance(extra, dict):
+                    feeds.setdefault(slug, {}).update(extra)
+        elif chave == "autores_seguidos" and isinstance(valor, list):
+            destino.setdefault(chave, []).extend(valor)
+        else:
+            destino[chave] = valor
+
+
 def carregar(log=print):
-    texto = os.environ.get("MEUS_SEGREDOS", "")
-    origem = "secret MEUS_SEGREDOS"
-    if not texto.strip() and ARQUIVO_LOCAL.exists():
-        texto, origem = ARQUIVO_LOCAL.read_text(encoding="utf-8"), "segredos.yml"
-    if not texto.strip():
-        log("[SEGREDOS] sem MEUS_SEGREDOS: estrelas por tema e grupos seguidos desligados")
+    textos = [(n, os.environ.get(n, "")) for n in NOMES]
+    textos = [(f"secret {n}", t) for n, t in textos if t.strip()]
+    if not textos:              # no computador: segredos.yml, segredos_2.yml, segredos_3.yml
+        locais = [ARQUIVO_LOCAL.with_name(n) for n in ("segredos.yml", "segredos_2.yml", "segredos_3.yml")]
+        textos = [(a.name, a.read_text(encoding="utf-8")) for a in locais if a.exists()]
+    if not textos:
+        log("[SEGREDOS] sem MEUS_SEGREDOS: feeds pessoais, estrelas por tema e grupos seguidos desligados")
         return {}
-    try:
-        dados = yaml.safe_load(texto) or {}
-    except yaml.YAMLError as exc:
-        log(f"[SEGREDOS] {origem} com erro de YAML: {str(exc)[:120]}")
-        return {}
-    log(f"[SEGREDOS] lidos de {origem}: {len(dados.get('feeds') or {})} feeds, "
-        f"{len(dados.get('autores_seguidos') or [])} autores seguidos")
+    dados = {}
+    for origem, texto in textos:
+        try:
+            parte = yaml.safe_load(texto) or {}
+        except yaml.YAMLError as exc:
+            log(f"[SEGREDOS] {origem} com erro de YAML: {str(exc)[:160]}")
+            continue
+        if isinstance(parte, dict):
+            _juntar(dados, parte)
+    log(f"[SEGREDOS] lidos de {', '.join(o for o, _ in textos)}: {len(dados.get('feeds') or {})} feeds, "
+        f"{len(dados.get('assuntos') or [])} assuntos, {len(dados.get('autores_seguidos') or [])} autores seguidos")
     return dados
 
 
@@ -59,6 +83,18 @@ def aplicar(config, dados, slugify):
             cfg.update(extra)
         if cfg.get("ranking") == "segredo":
             cfg["ranking"] = RANKING_NEUTRO
+    # feed "privado": fontes e filtros so no segredo; sem eles, o feed fica de fora
+    fora = [c for c in config.get("feeds") or []
+            if c.get("privado") and not (c.get("url") or c.get("urls") or c.get("juntar"))]
+    if fora:
+        print(f"[SEGREDOS] sem fontes no secret, ficam de fora: {', '.join(c['nome'] for c in fora)}")
+    config["feeds"] = [c for c in config.get("feeds") or [] if c not in fora]
+    feitos = {c.get("arquivo") or slugify(c["nome"]) for c in config["feeds"]}
+    for c in config["feeds"]:
+        if c.get("juntar"):
+            c["juntar"] = [f for f in (c["juntar"] if isinstance(c["juntar"], list) else [c["juntar"]])
+                           if f in feitos]
+    config["feeds"] = [c for c in config["feeds"] if not ("juntar" in c and not c["juntar"])]
 
 
 # ---------------------------------------------------------------- autores seguidos

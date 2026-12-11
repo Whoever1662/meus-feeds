@@ -1328,7 +1328,10 @@ def itens_do_pci(sub, estado=None):
             continue
         d = c.get("datas") or {}
         inicio, fim = pci_mcp._data(d.get("inicio")), pci_mcp._data(d.get("fim"))
-        cache[link] = {"i": inicio, "f": fim, "q": round(time.time())}
+        # guardado junto com as datas: o feed juntado (que relê o .xml) também mostra o cargo
+        cache[link] = {"i": inicio, "f": fim, "q": round(time.time()), "c": cargos[:12],
+                       "v": c.get("vagas_salario") or "", "fo": c.get("formacao") or "",
+                       "uf": c.get("uf") or ""}
         situacao = ("abre em " + _data_br_iso(d.get("inicio"))) if d.get("em_breve") else (
             "inscrições abertas" if d.get("aberto") else "")
         partes = [f"Cargos: {'; '.join(cargos[:8])}" + (f" (e mais {len(cargos) - 8})" if len(cargos) > 8 else ""),
@@ -1355,6 +1358,7 @@ def guardar_para_site(cfg, itens, estado):
             continue                 # Acompanhando: os documentos do concurso nunca saem
         fim, inicio = resumir.prazo(reg), None
         oficial = datas_oficiais_pci(it.get("link"), it.get("titulo"), estado)
+        pci_info = (estado.get("_pci") or {}).get((it.get("link") or "").split("#")[0])
         if oficial:                  # datas do proprio PCI: valem mais que as lidas do texto
             inicio, fim = oficial[0], (oficial[1], True)
         elif fim and not fim[1]:
@@ -1378,7 +1382,9 @@ def guardar_para_site(cfg, itens, estado):
             "link": it["link"], "pontos": it["_pontos"], "estrelas": it["_estrelas"],
             "nivel": it["_nivel"], "motivos": it["_motivos"], "ranking_nome": it["_ranking_nome"],
             "fim": fim[0] if fim else None, "inicio": inicio, "registro": reg,
-            "cargos": it.get("_cargos_pci") or [],
+            "cargos": it.get("_cargos_pci") or (pci_info or {}).get("c") or [],
+            "pci_vagas": (pci_info or {}).get("v") or "",
+            "pci_formacao": (pci_info or {}).get("fo") or "",
             "salario_brl": (cambio.salario_em_reais(dict(resumir.campos_do_registro(reg)).get("Remuneração"),
                                                      CAMBIO["reais"]) if cfg.get("aba") == "oportunidades" else None),
             "descricao_html": it.get("descricao_html"), "publicado": it.get("data"),
@@ -1737,6 +1743,7 @@ def main():
     dados_segredos = segredos.carregar()               # termos pessoais fora do repositorio
     segredos.aplicar(config, dados_segredos, slugify)
     SEGUIDOS["obj"] = segredos.Seguidos(dados_segredos.get("autores_seguidos"))
+    recorrentes.configurar(dados_segredos.get("assuntos"), dados_segredos.get("assuntos_gerais"))
     limpar_diagnostico()
     estado = json.loads(ARQ_ESTADO.read_text()) if ARQ_ESTADO.exists() else {}
     SAIDA.mkdir(exist_ok=True)

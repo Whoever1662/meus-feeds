@@ -51,8 +51,8 @@ def _em_reais(eur):
 _MOEDA = [(r"\bchf\b|\bfr\.", "chf"), (r"£|\bgbp\b|\bpounds?\b", "gbp"), (r"€|\beur\b|\beuros?\b", "eur"),
           (r"\bsek\b", "sek"), (r"\bnok\b", "nok"), (r"\bdkk\b", "dkk"), (r"\bpln\b|\bzl\b|zł", "pln"),
           (r"\bczk\b|\bkc\b|kč", "czk"), (r"\bjpy\b|¥|\byen\b", "jpy"), (r"\bcny\b|\brmb\b|\byuan\b", "cny"),
-          (r"\bkrw\b|₩", "krw"), (r"\bsgd\b|s\$", "sgd"), (r"\bhkd\b|hk\$", "hkd"), (r"\bils\b|₪|\bnis\b", "ils"),
-          (r"\bnzd\b|nz\$", "nzd"), (r"\bhuf\b", "huf"), (r"\bcad\b|c\$", "cad"), (r"\baud\b|a\$", "aud"),
+          (r"\bkrw\b|₩", "krw"), (r"\bsgd\b|(?<![a-z])s\$", "sgd"), (r"\bhkd\b|hk\$", "hkd"), (r"\bils\b|₪|\bnis\b", "ils"),
+          (r"\bnzd\b|nz\$", "nzd"), (r"\bhuf\b", "huf"), (r"\bcad\b|(?<![a-z])c\$", "cad"), (r"\baud\b|(?<![a-z])a\$", "aud"),
           (r"\busd\b|us\$|\$", "usd")]
 _NUM = re.compile(r"(\d{1,3}(?:[.,\s ]\d{3})+(?:[.,]\d{1,2})?|\d+(?:[.,]\d+)?)\s*(k\b|mil\b|thousand)?", re.I)
 _ANO = re.compile(r"per year|per annum|p\.\s?a\.|annual|yearly|/\s?year|/\s?yr|a year|ao ano|por ano|anual", re.I)
@@ -80,6 +80,8 @@ def salario_em_reais(texto, reais):
     if not texto or not reais:
         return None
     baixo = texto.lower()
+    if re.search(r"r\s?\$|\breais\b|\bbrl\b", baixo):
+        return None                           # ja esta em reais: nada a converter
     moeda = next((m for padrao, m in _MOEDA if re.search(padrao, baixo)), None)
     if not moeda or moeda not in reais or _HORA.search(baixo):
         return None

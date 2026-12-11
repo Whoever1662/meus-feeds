@@ -11,6 +11,7 @@ ultimos 30 dias; com 60 dias de historico, setas dizem o que subiu ou caiu no ul
 mes em relacao a media do periodo.
 """
 import hashlib
+import json
 import re
 import time
 import unicodedata
@@ -19,153 +20,76 @@ JANELA_DIAS = 183      # 6 meses
 RECENTE_DIAS = 30
 MAXIMO = 120     # mostra todos os assuntos que apareceram
 
-# (assunto, termos). Texto comparado sem acento e em minusculas.
-ASSUNTOS = [
-    ("Magnetismo curvilíneo", r"curvilinear|curvilineo|curved magnet|curvature[- ](?:induced|driven)|geometry[- ]induced"),
-    ("Cavity magnonics", r"cavity magnon|magnon[- ]polariton|magnon[- ]photon"),
-    ("Mágnons / ondas de spin", r"magnon|spin waves?|ondas? de spin|magnonic"),
-    ("Spintrônica", r"spintronic|spintronica|spin[- ]orbit|spin[- ]hall|spin current|corrente de spin|"
-                    r"spin pumping|bombeamento de spin|spin[- ]transfer|spin[- ]polari[sz]"),
-    ("Spin caloritrônica", r"spin seebeck|caloritronic|caloritronica|anomalous nernst|nernst"),
-    ("Antiferromagnetos / altermagnetos", r"antiferromagn|altermagn"),
-    ("Ressonância magnética (FMR, EPR, RMN)", r"ferromagnetic resonance|ressonancia ferromagnetica|\bfmr\b|"
-                                               r"\bafmr\b|\bepr\b|\besr\b|\bnmr\b|\brmn\b|magnetic resonance|"
-                                               r"ressonancia magnetica"),
-    ("Magnetoimpedância (GMI)", r"magneto-?impedanc|magnetoimpedanc|\bgmi\b"),
-    ("YIG / granadas", r"\byig\b|garnet|granada"),
-    ("Skyrmions, paredes de domínio, vórtices", r"skyrmion|domain wall|parede de dominio|vortex|vortice|"
-                                                r"spin textur|textura"),
-    ("Memórias e junções túnel (MTJ, MRAM)", r"tunnel junction|juncao tunel|\bmtj\b|\bmram\b|racetrack"),
-    ("Nanomagnetismo e nanoestruturas", r"nanomagnet|nanostruct|nanoestrutur|nanowire|nanofio|nanopartic|"
-                                        r"nanoparticul|3d nano"),
-    ("Magnetismo (geral)", r"magnet"),
-    ("Materiais 2D / van der Waals", r"\b2d (?:material|magnet|semicond)|two-dimensional|bidimension|"
-                                     r"van der waals|graphene|grafeno|\bmos2\b|tmd"),
-    ("Materiais quânticos e topológicos", r"quantum material|materiais quanticos|topolog|weyl|dirac"),
-    ("Supercondutividade", r"supercondu"),
-    ("Informação e computação quântica", r"qubit|quantum comput|quantum information|computacao quantica|"
-                                         r"informacao quantica|quantum technolog|tecnologias quanticas"),
-    ("Sensores quânticos, NV, magnetometria", r"quantum sens|nv cent|centros? nv|magnetometr|magnetic sensor|"
-                                              r"sensores? magnetic|sensing"),
-    ("Computação neuromórfica / memristores", r"neuromorph|neuromorf|memrist|reservoir comput|"
-                                              r"unconventional comput|in-memory comput"),
-    ("Dinâmica ultrarrápida / THz", r"ultrafast|ultrarrapid|terahertz|\bthz\b|femtosecond|femtossegund"),
-    ("Magneto-ótica", r"magneto-?optic|magneto-?otic|\bkerr\b|\bmoke\b|faraday rotation"),
-    ("Fotônica, ótica e plasmônica", r"photonic|fotonic|optical|optica|\botica|laser|plasmon|metamaterial|"
-                                     r"metassuperf|metasurface"),
-    ("Filmes finos e crescimento", r"thin films?|filmes? finos?|epitax|sputter|\bmbe\b|pulsed laser|"
-                                   r"heterostructur|heteroestrutur|multilayer|multicamada"),
-    ("Nanofabricação e dispositivos", r"nanofabric|lithograph|litograf|cleanroom|sala limpa|device|"
-                                      r"dispositiv"),
-    ("Ferroelétricos e multiferroicos", r"ferroelectr|ferroeletr|multiferroic|multiferroico|piezo"),
-    ("Óxidos e perovskitas", r"\boxides?\b|\boxidos?\b|perovskit"),
-    ("Semicondutores", r"semicondu"),
-    ("Simulação, DFT e micromagnetismo", r"first[- ]principles|primeiros principios|\bdft\b|density functional|"
-                                         r"funcional da densidade|ab initio|micromagnet|simulat|simulac|"
-                                         r"monte carlo|molecular dynamics|dinamica molecular|computational"),
-    ("IA e aprendizado de máquina", r"machine learning|deep learning|neural network|redes? neura|"
-                                    r"artificial intelligence|inteligencia artificial|aprendizado de maquina|"
-                                    r"\bai\b|\bia\b|\bllm"),
-    ("Raios X, síncrotron e nêutrons", r"x-ray|raios?[- ]x|synchrotron|sincrotron|neutron|neutron|sirius|xmcd|"
-                                       r"arpes"),
-    ("Baixas temperaturas e criogenia", r"cryogen|criogen|low temperatur|baixas? temperatura|millikelvin|"
-                                        r"dilution refrig"),
-    ("Energia (baterias, solar, hidrogênio)", r"batter|bateri|energy storage|armazenamento de energia|"
-                                              r"photovolt|fotovolt|solar|hydrogen|hidrogenio|fuel cell|"
-                                              r"celulas? a combustivel|electrochem|eletroquim|catalys|catalis"),
-    ("Biomedicina e saúde", r"biomedic|medical|medic|saude|cancer|hyperthermia|hipertermia|drug|farmac|"
-                            r"clinic|biolog"),
-    ("Física estatística e sistemas complexos", r"statistical physics|fisica estatistica|complex systems?|"
-                                                r"sistemas complexos|non-equilibrium|fora do equilibrio"),
-    ("Altas energias, astro e cosmologia", r"astrophys|astrofis|cosmolog|high energy|altas energias|"
-                                           r"particle physics|yang-mills|gravitation|gravitac"),
-    # --- mais assuntos de magnetismo e materiais
-    ("Anisotropia e exchange bias", r"anisotrop|exchange bias|exchange coupling|acoplamento de troca"),
-    ("Dzyaloshinskii-Moriya e magnetismo quiral", r"dzyaloshinskii|\bdmi\b|chiral magnet|magnetismo quiral|helimagnet"),
-    ("Frustração, spin ice e líquidos de spin", r"frustrat|frustrac|spin ice|spin liquid|liquidos? de spin|kagome|"
-                                                r"pyrochlore|pirocloro|triangular lattice"),
-    ("Torque spin-órbita e chaveamento", r"spin[- ]orbit torque|\bsot\b|spin[- ]transfer torque|\bstt\b|"
-                                         r"magnetization switching|chaveamento|switching"),
-    ("Orbitrônica", r"orbitronic|orbital hall|orbital torque|orbital angular momentum|orbitronica"),
-    ("Magnetorresistência e spin valves", r"magnetoresist|magnetorresist|spin valve|\bgmr\b|\btmr\b|\bamr\b"),
-    ("Efeitos Hall (anômalo, topológico, quântico)", r"hall effect|efeito hall|anomalous hall|hall anomalo|"
-                                                     r"quantum hall|topological hall"),
-    ("Magnetocalórico", r"magnetocaloric|magnetocalor"),
-    ("Magnetoelástico e ondas acústicas", r"magnetostrict|magnetostric|magnetoelastic|magnetoelast|"
-                                          r"magnetoacoustic|surface acoustic|acoustic wave|onda acustica"),
-    ("Ímãs permanentes e ferritas", r"permanent magnet|imas? permanentes?|hard magnet|ferrite|ferrita|coercivit|"
-                                    r"coercivid|nd2fe14b|smco"),
-    ("Ligas de Heusler e ligas magnéticas", r"heusler|soft magnetic|amorphous|amorf|permalloy|\bnife\b|"
-                                            r"\bcofeb\b|magnetic alloy|ligas? magnetic"),
-    ("Manganitas e magnetorresistência colossal", r"manganit|colossal magnetores|double perovskite"),
-    ("Terras raras", r"rare[- ]earth|terras? raras?|lanthan|lantan|gadolin|\bdy\b"),
-    ("Magnetismo molecular e MOFs", r"single[- ]molecule magnet|molecular magnet|spin[- ]crossover|"
-                                    r"metal[- ]organic|\bmofs?\b|magnetismo molecular|coordination polymer"),
-    ("Ferrofluidos e nanopartículas magnéticas", r"ferrofluid|magnetic nanopartic|nanoparticulas? magnetic|"
-                                                 r"magnetic fluid|fluido magnetico"),
-    ("Micro-ondas, RF e cavidades", r"microwave|micro-?ondas|radio[- ]?frequenc|radiofrequenc|\brf\b|resonator|"
-                                    r"ressonador|cavity|cavidade|coplanar|waveguide|guia de onda"),
-    ("Transporte elétrico", r"electronic transport|electrical transport|transporte eletr|resistivit|resistividad|"
-                            r"conductance|condutancia|mobility|mobilidade"),
-    ("Fônons e transporte térmico", r"phonon|fonon|thermal conductiv|condutividade termica|thermal transport|"
-                                    r"transporte termico|heat transport"),
-    ("Termoeletricidade", r"thermoelectr|termoeletr|peltier"),
-    ("Interfaces e heteroestruturas", r"interfac|heterostructur|heteroestrutur|superlattice|superrede"),
-    ("Rashba e acoplamento spin-órbita", r"rashba|edelstein|spin[- ]orbit coupling|acoplamento spin[- ]orbita|"
-                                        r"spin[- ]momentum locking"),
-    # --- outras areas da fisica
-    ("Fortemente correlacionados e muitos corpos", r"strongly correlated|fortemente correlac|many[- ]body|"
-                                                   r"muitos corpos|hubbard|kondo|\bmott\b|heavy fermion"),
-    ("Transições de fase e criticalidade", r"phase transition|transic(?:ao|oes) de fase|critical behavio|"
-                                           r"criticalidade|critical exponent|expoente critico"),
-    ("Fase de Berry e geometria", r"berry phase|berry curvature|fase de berry|geometric phase|fase geometrica|"
-                                  r"differential geometry|geometria diferencial|gauge field"),
-    ("Microscopia (STM, AFM, MFM, TEM)", r"microscop|\bstm\b|\bafm\b|\bmfm\b|\btem\b|\bsem\b(?= image)|"
-                                         r"lorentz micro|electron holograph"),
-    ("Espectroscopia (Raman, IR, Brillouin)", r"raman|infrared|infravermelh|spectroscop|espectroscop|brillouin|"
-                                              r"\bbls\b|photoemission|fotoemiss"),
-    ("Pontos quânticos e nanocristais", r"quantum dots?|pontos? quanticos?|nanocrystal|nanocrist"),
-    ("Optoeletrônica e éxcitons", r"exciton|excit[oô]n|optoelectron|optoeletron|photodetector|fotodetector|"
-                                  r"light[- ]emitting|\bleds?\b|electroluminesc"),
-    ("Ótica quântica e emaranhamento", r"quantum optic|otica quantica|single[- ]photon|foton unico|entangle|"
-                                       r"emaranhament|squeez|cavity qed|circuit qed"),
-    ("Átomos frios e íons aprisionados", r"cold atom|atomos frios|ultracold|bose[- ]einstein|optical lattice|"
-                                         r"trapped ion|ion trap|rydberg"),
-    ("Matéria mole, polímeros e coloides", r"soft matter|materia mole|polymer|polimer|colloid|coloid|"
-                                           r"liquid crystal|cristal liquido|hydrogel|hidrogel|\bgels?\b"),
-    ("Biofísica", r"biophys|biofisic|protein|proteina|\bdna\b|membran|molecular motor"),
-    ("Fluidos e turbulência", r"turbulen|hydrodynamic|hidrodinamic|navier|fluid dynamic|dinamica de fluidos"),
-    ("Dinâmica não linear, caos e sólitons", r"chaos|chaotic|\bcaos\b|caotic|nonlinear dynamic|"
-                                            r"dinamica nao linear|soliton|soliton|bifurcat|bifurcac"),
-    ("Física de plasmas", r"\bplasma(?!on|s? membran)|plasmas\b|tokamak|fusion plasma"),
-    ("Física médica e radiação", r"medical physics|fisica medica|radiotherap|radioterap|dosimetr|radiolog|"
-                                 r"radiation therapy|protecao radiologica"),
-    ("Geofísica e paleomagnetismo", r"geophys|geofisic|paleomagnet|rock magnet|seismic|sismic"),
-    ("Clima, ambiente e sustentabilidade", r"climat|clima\b|environment|ambient|sustainab|sustentab|"
-                                           r"carbon capture|captura de carbono"),
-    # --- vagas em geral
-    ("Engenharia", r"engenharia|engineering|engineer"),
-    ("Química", r"chemistry|quimica|chemical|quimic"),
-    ("Inovação e transferência de tecnologia", r"inovac|innovation|startup|empreend|transferencia de tecnologia|"
-                                               r"technology transfer|patente|patent"),
-    ("Gestão e administração", r"gestao|administrac|management|project manager|gerente|coordenac"),
-    ("Física nuclear e de partículas", r"nuclear|particle physics|fisica de particulas|hadron|neutrino"),
-    ("Software, dados e computação", r"software|desenvolvimento de sistemas|python|\bdados\b|data science|"
-                                     r"ciencia de dados|analytics|\bbi\b|cloud|nuvem|computacao|computing|"
-                                     r"programac|devops|backend|frontend"),
-    ("Cooperação internacional", r"cooperac|internacional|international|bilateral|intercambio|exchange program"),
-    ("Ensino e divulgação", r"\bensino\b|teaching|educacao|educacional|divulgac|outreach"),
+# Vocabulario generico, usado quando o secret MEUS_SEGREDOS nao traz "assuntos".
+# A lista de verdade (com os assuntos de interesse) fica no secret:
+#     assuntos:                       # [nome, expressao regular]; texto sem acento, minusculo
+#       - ["Assunto A", "termo1|termo2"]
+#     assuntos_gerais:                # o geral so conta se nenhum especifico apareceu
+#       "Assunto geral": ["Especifico 1", "Especifico 2"]
+ASSUNTOS_PADRAO = [
+    ('Magnetismo', 'magnet'),
+    ('Materiais 2D / van der Waals', '\\b2d (?:material|magnet|semicond)|two-dimensional|bidimension|van der waals|graphene|grafeno|\\bmos2\\b|tmd'),
+    ('Materiais quânticos e topológicos', 'quantum material|materiais quanticos|topolog|weyl|dirac'),
+    ('Supercondutividade', 'supercondu'),
+    ('Informação e computação quântica', 'qubit|quantum comput|quantum information|computacao quantica|informacao quantica|quantum technolog|tecnologias quanticas'),
+    ('Dinâmica ultrarrápida / THz', 'ultrafast|ultrarrapid|terahertz|\\bthz\\b|femtosecond|femtossegund'),
+    ('Fotônica, ótica e plasmônica', 'photonic|fotonic|optical|optica|\\botica|laser|plasmon|metamaterial|metassuperf|metasurface'),
+    ('Filmes finos e crescimento', 'thin films?|filmes? finos?|epitax|sputter|\\bmbe\\b|pulsed laser|heterostructur|heteroestrutur|multilayer|multicamada'),
+    ('Nanofabricação e dispositivos', 'nanofabric|lithograph|litograf|cleanroom|sala limpa|device|dispositiv'),
+    ('Ferroelétricos e multiferroicos', 'ferroelectr|ferroeletr|multiferroic|multiferroico|piezo'),
+    ('Óxidos e perovskitas', '\\boxides?\\b|\\boxidos?\\b|perovskit'),
+    ('Semicondutores', 'semicondu'),
+    ('IA e aprendizado de máquina', 'machine learning|deep learning|neural network|redes? neura|artificial intelligence|inteligencia artificial|aprendizado de maquina|\\bai\\b|\\bia\\b|\\bllm'),
+    ('Raios X, síncrotron e nêutrons', 'x-ray|raios?[- ]x|synchrotron|sincrotron|neutron|neutron|sirius|xmcd|arpes'),
+    ('Energia (baterias, solar, hidrogênio)', 'batter|bateri|energy storage|armazenamento de energia|photovolt|fotovolt|solar|hydrogen|hidrogenio|fuel cell|celulas? a combustivel|electrochem|eletroquim|catalys|catalis'),
+    ('Biomedicina e saúde', 'biomedic|medical|medic|saude|cancer|hyperthermia|hipertermia|drug|farmac|clinic|biolog'),
+    ('Física estatística e sistemas complexos', 'statistical physics|fisica estatistica|complex systems?|sistemas complexos|non-equilibrium|fora do equilibrio'),
+    ('Altas energias, astro e cosmologia', 'astrophys|astrofis|cosmolog|high energy|altas energias|particle physics|yang-mills|gravitation|gravitac'),
+    ('Efeitos Hall (anômalo, topológico, quântico)', 'hall effect|efeito hall|anomalous hall|hall anomalo|quantum hall|topological hall'),
+    ('Transporte elétrico', 'electronic transport|electrical transport|transporte eletr|resistivit|resistividad|conductance|condutancia|mobility|mobilidade'),
+    ('Fônons e transporte térmico', 'phonon|fonon|thermal conductiv|condutividade termica|thermal transport|transporte termico|heat transport'),
+    ('Interfaces e heteroestruturas', 'interfac|heterostructur|heteroestrutur|superlattice|superrede'),
+    ('Fortemente correlacionados e muitos corpos', 'strongly correlated|fortemente correlac|many[- ]body|muitos corpos|hubbard|kondo|\\bmott\\b|heavy fermion'),
+    ('Transições de fase e criticalidade', 'phase transition|transic(?:ao|oes) de fase|critical behavio|criticalidade|critical exponent|expoente critico'),
+    ('Microscopia (STM, AFM, MFM, TEM)', 'microscop|\\bstm\\b|\\bafm\\b|\\bmfm\\b|\\btem\\b|\\bsem\\b(?= image)|lorentz micro|electron holograph'),
+    ('Espectroscopia (Raman, IR, Brillouin)', 'raman|infrared|infravermelh|spectroscop|espectroscop|brillouin|\\bbls\\b|photoemission|fotoemiss'),
+    ('Pontos quânticos e nanocristais', 'quantum dots?|pontos? quanticos?|nanocrystal|nanocrist'),
+    ('Optoeletrônica e éxcitons', 'exciton|excit[oô]n|optoelectron|optoeletron|photodetector|fotodetector|light[- ]emitting|\\bleds?\\b|electroluminesc'),
+    ('Ótica quântica e emaranhamento', 'quantum optic|otica quantica|single[- ]photon|foton unico|entangle|emaranhament|squeez|cavity qed|circuit qed'),
+    ('Átomos frios e íons aprisionados', 'cold atom|atomos frios|ultracold|bose[- ]einstein|optical lattice|trapped ion|ion trap|rydberg'),
+    ('Matéria mole, polímeros e coloides', 'soft matter|materia mole|polymer|polimer|colloid|coloid|liquid crystal|cristal liquido|hydrogel|hidrogel|\\bgels?\\b'),
+    ('Biofísica', 'biophys|biofisic|protein|proteina|\\bdna\\b|membran|molecular motor'),
+    ('Fluidos e turbulência', 'turbulen|hydrodynamic|hidrodinamic|navier|fluid dynamic|dinamica de fluidos'),
+    ('Dinâmica não linear, caos e sólitons', 'chaos|chaotic|\\bcaos\\b|caotic|nonlinear dynamic|dinamica nao linear|soliton|soliton|bifurcat|bifurcac'),
+    ('Física de plasmas', '\\bplasma(?!on|s? membran)|plasmas\\b|tokamak|fusion plasma'),
+    ('Física médica e radiação', 'medical physics|fisica medica|radiotherap|radioterap|dosimetr|radiolog|radiation therapy|protecao radiologica'),
+    ('Clima, ambiente e sustentabilidade', 'climat|clima\\b|environment|ambient|sustainab|sustentab|carbon capture|captura de carbono'),
+    ('Engenharia', 'engenharia|engineering|engineer'),
+    ('Química', 'chemistry|quimica|chemical|quimic'),
+    ('Inovação e transferência de tecnologia', 'inovac|innovation|startup|empreend|transferencia de tecnologia|technology transfer|patente|patent'),
+    ('Gestão e administração', 'gestao|administrac|management|project manager|gerente|coordenac'),
+    ('Física nuclear e de partículas', 'nuclear|particle physics|fisica de particulas|hadron|neutrino'),
+    ('Software, dados e computação', 'software|desenvolvimento de sistemas|python|\\bdados\\b|data science|ciencia de dados|analytics|\\bbi\\b|cloud|nuvem|computacao|computing|programac|devops|backend|frontend'),
+    ('Cooperação internacional', 'cooperac|internacional|international|bilateral|intercambio|exchange program'),
+    ('Ensino e divulgação', '\\bensino\\b|teaching|educacao|educacional|divulgac|outreach'),
 ]
-_ASSUNTOS_RE = [(nome, re.compile(p)) for nome, p in ASSUNTOS]
-_INDICE = {nome: i for i, (nome, _) in enumerate(ASSUNTOS)}
-VERSAO = 5        # suba ao mudar a lista ASSUNTOS (a contagem guarda o numero de cada assunto)
-_ESPECIFICOS_DE_MAGNETISMO = {nome for nome, _ in ASSUNTOS[:ASSUNTOS.index(
-    next(x for x in ASSUNTOS if x[0] == "Magnetismo (geral)"))]} | {
-    "Anisotropia e exchange bias", "Dzyaloshinskii-Moriya e magnetismo quiral",
-    "Frustração, spin ice e líquidos de spin", "Torque spin-órbita e chaveamento", "Magnetorresistência e spin valves",
-    "Magnetocalórico", "Magnetoelástico e ondas acústicas", "Ímãs permanentes e ferritas",
-    "Ligas de Heusler e ligas magnéticas", "Manganitas e magnetorresistência colossal", "Magnetismo molecular e MOFs",
-    "Ferrofluidos e nanopartículas magnéticas", "Magneto-ótica", "Geofísica e paleomagnetismo"}
+
+# versao antiga da contagem (lista anterior, guardada no secret): preserva o historico
+_HASH_DA_VERSAO_5 = "81317cf979"
+
+
+def configurar(lista=None, gerais=None):
+    """Define o vocabulario (do secret, se houver) e recalcula as expressoes."""
+    global ASSUNTOS, _ASSUNTOS_RE, _INDICE, _GERAIS, VERSAO
+    ASSUNTOS = [(str(n), str(p)) for n, p in (lista or ASSUNTOS_PADRAO)]
+    _ASSUNTOS_RE = [(nome, re.compile(p)) for nome, p in ASSUNTOS]
+    _INDICE = {nome: i for i, (nome, _) in enumerate(ASSUNTOS)}
+    _GERAIS = {str(g): set(map(str, esp or [])) for g, esp in (gerais or {}).items()}
+    h = hashlib.sha1(json.dumps([list(x) for x in ASSUNTOS], ensure_ascii=False).encode()).hexdigest()[:10]
+    VERSAO = 5 if h == _HASH_DA_VERSAO_5 else f"6-{h}"   # lista mudou: a contagem recomeca
+
+
+configurar()
 
 
 def _norm(texto):
@@ -174,12 +98,13 @@ def _norm(texto):
 
 
 def assuntos(texto):
-    """Assuntos de um item. "Magnetismo (geral)" so entra se nenhum assunto magnetico
-    mais especifico apareceu (para nao contar tudo duas vezes)."""
+    """Assuntos de um item. Um assunto geral (assuntos_gerais) so entra se nenhum dos
+    especificos dele apareceu (para nao contar tudo duas vezes)."""
     t = _norm(texto)
     achados = [nome for nome, rx in _ASSUNTOS_RE if rx.search(t)]
-    if "Magnetismo (geral)" in achados and _ESPECIFICOS_DE_MAGNETISMO & set(achados):
-        achados.remove("Magnetismo (geral)")
+    for geral, especificos in _GERAIS.items():
+        if geral in achados and especificos & set(achados):
+            achados.remove(geral)
     return achados
 
 

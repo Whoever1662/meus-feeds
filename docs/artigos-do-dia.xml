@@ -3,13 +3,13 @@
 <title>Artigos do dia</title>
 <link>http://feeds.aps.org/rss/recent/prl.xml</link>
 <description>Feed gerado de http://feeds.aps.org/rss/recent/prl.xml</description>
-<lastBuildDate>Fri, 11 Dec 2026 18:39:07 GMT</lastBuildDate>
+<lastBuildDate>Fri, 11 Dec 2026 18:55:51 GMT</lastBuildDate>
 <item>
 <title>★★★★★ 1. [PR Applied] Asymmetric mode hybridization in Floquet cavity magnonics</title>
 <link>http://link.aps.org/doi/10.1103/d5tj-p9ms</link>
 <guid isPermaLink="false">bdadacd2b7b21505</guid>
-<pubDate>Fri, 11 Dec 2026 14:13:42 GMT</pubDate>
-<description>&lt;p&gt;&lt;b&gt;1º de 5 do dia&lt;/b&gt; · afinidade alta (65 pontos) · cavity magnonic, cavity magnon, magnon photon, magnon, magnonic, spin wave&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Amin Pishehvar, Jayakrishnan M. P. Nair, Zixin Yan, Yu Jiang, Benedetta Flebus, Xufeng Zhang&lt;/p&gt;
+<pubDate>Fri, 11 Dec 2026 18:55:50 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;1º de 5 do dia&lt;/b&gt; · afinidade alta (77 pontos) · grupo seguido, cavity magnonic, cavity magnon, magnon photon, magnon, magnonic&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Amin Pishehvar, Jayakrishnan M. P. Nair, Zixin Yan, Yu Jiang, Benedetta Flebus, Xufeng Zhang&lt;/p&gt;
 &lt;p&gt;Controllable mode hybridization is a versatile means to engineer interactions between distinct degrees of freedom of spin waves, but previous demonstrations have been limited to symmetric cases. This study use phase-coherent, dual-tone Floquet driving to break the symmetry of magnon-photon hybridization, creating interference between multiple pathways with relative strengths controlled by the drive phase. This interference produces unequal Autler-Townes splittings for the two interacting modes, enabling continuously tunable asymmetric hybridization, and thus providing a programmable approach to engineering such interactions in driven and hybrid systems.&lt;/p&gt;
 &lt;p&gt;&lt;i&gt;Physical Review Applied&lt;/i&gt;&lt;/p&gt;</description>
 </item>
@@ -17,36 +17,36 @@
 <title>★★★★★ 2. [J. Appl. Phys.] Quantum theory of magnon splitting in altermagnetic MnF2: Exchange and dipolar contributions</title>
 <link>https://doi.org/10.1063/5.0356457</link>
 <guid isPermaLink="false">05befb6026f54b09</guid>
-<pubDate>Fri, 11 Dec 2026 14:13:41 GMT</pubDate>
-<description>&lt;p&gt;&lt;b&gt;2º de 5 do dia&lt;/b&gt; · afinidade alta (40 pontos) · altermagnet, magnon, spin wave, antiferromagnet, antiferromagnet + magnon&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Roberto L. Rodríguez-Suárez, Sergio M. Rezende&lt;/p&gt;
+<pubDate>Fri, 11 Dec 2026 18:55:49 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;2º de 5 do dia&lt;/b&gt; · afinidade alta (52 pontos) · grupo seguido, altermagnet, magnon, spin wave, antiferromagnet, antiferromagnet + magnon&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Roberto L. Rodríguez-Suárez, Sergio M. Rezende&lt;/p&gt;
 &lt;p&gt;For over half a century, MnF2 has been regarded as a prototypical antiferromagnet. Recently, however, the observation of chiral magnon splitting by inelastic neutron scattering (INS) has established it as an altermagnet. Here, we present an analytical quantum spin-wave theory for MnF2 that reproduces the magnon dispersion relations measured by inelastic neutron scattering (INS), including the magnon-band splittings observed along selected high-symmetry directions of the Brillouin zone. We show that these splittings are due to two distinct neighbor exchange interactions (J7a ≠ J7b), and an additional contribution from the long-range magnetic dipolar interaction, whose contribution dominates the magnon splitting in parts of the Brillouin zone. Unlike previous numerical treatments, our analytical approach yields explicit expressions that separate the exchange and dipolar contributions and are consistent with the available experimental data and previous numerical calculations.&lt;/p&gt;
 &lt;p&gt;&lt;i&gt;Journal of Applied Physics&lt;/i&gt;&lt;/p&gt;</description>
 </item>
 <item>
-<title>★★★★★ 3. [APL] Physical reservoir computing via a unified spin–orbit torque device</title>
-<link>https://doi.org/10.1063/5.0352746</link>
-<guid isPermaLink="false">f0dd91442f23d005</guid>
-<pubDate>Fri, 11 Dec 2026 14:13:40 GMT</pubDate>
-<description>&lt;p&gt;&lt;b&gt;3º de 5 do dia&lt;/b&gt; · afinidade alta (30 pontos) · spin orbit torque, reservoir computing + magnet, reservoir computing + spin&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Jianjun Lu, Shunqi Xu, Min Song, Zhe Guo, Liu Yang, Jinsen Chen, Chenxi Zhou, Qianbing Zhu, Maokang Shen, Kaifeng Dong, Long You&lt;/p&gt;
-&lt;p&gt;Physical reservoir computing (RC) is a high-efficiency computing paradigm for processing the temporal information. However, the RC system requires volatile fading memory for the reservoir layer and nonvolatile weight storage for the readout layer, making it challenging to implement with a unified device structure. Here, we demonstrate an RC system fully realized by spin–orbit torque (SOT) devices. For the reservoir layer, a vertical magnetic field applied to a field-free SOT switching device induces magnetization relaxation based on a domain nucleation reversal mechanism, yielding exponential fading memory with excellent repeatability. For the readout layer, the nonvolatile gradual switching of the same SOT device mimics synaptic long-term plasticity, while its sigmoid-like current-dependent response serves as a neuron. A handwritten digit recognition task is performed using the all-SOT RC system, yielding a high recognition accuracy of 87.2%.&lt;/p&gt;
-&lt;p&gt;&lt;i&gt;Applied Physics Letters&lt;/i&gt;&lt;/p&gt;</description>
-</item>
-<item>
-<title>★★★★★ 4. [PR Applied] Geometry-driven magnetization reversal and spin-wave dynamics in permalloy artificial anti–spin ice lattices</title>
+<title>★★★★★ 3. [PR Applied] Geometry-driven magnetization reversal and spin-wave dynamics in permalloy artificial anti–spin ice lattices</title>
 <link>http://link.aps.org/doi/10.1103/mkhw-ltd2</link>
 <guid isPermaLink="false">d6495ded2b88b86e</guid>
-<pubDate>Fri, 11 Dec 2026 14:13:39 GMT</pubDate>
-<description>&lt;p&gt;&lt;b&gt;4º de 5 do dia&lt;/b&gt; · afinidade alta (30 pontos) · geometry induced, magnon, magnonic, spin wave, geometr + magnon&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Szymon P. Oramus, Riccardo Fornari, Gianluca Gubbiotti, Adekunle O. Adeyeye&lt;/p&gt;
+<pubDate>Fri, 11 Dec 2026 18:55:48 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;3º de 5 do dia&lt;/b&gt; · afinidade alta (42 pontos) · grupo seguido, geometry induced, magnon, magnonic, spin wave, geometr + magnon&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Szymon P. Oramus, Riccardo Fornari, Gianluca Gubbiotti, Adekunle O. Adeyeye&lt;/p&gt;
 &lt;p&gt;Antiartificial spin ice (AASI), realized through spin-ice-derived antidot lattices of stadium-shaped holes in continuous Permalloy (${\text{Ni}}_{81}{\text{Fe}}_{19}$) films, provides a powerful route for embedding geometry-induced magnetic anisotropy within a connected magnonic medium. Here, homoge…&lt;/p&gt;
 &lt;p&gt;&lt;i&gt;Physical Review Applied&lt;/i&gt;&lt;/p&gt;</description>
 </item>
 <item>
-<title>★★★★☆ 5. [PRL] Topologically Protected Surface Altermagnetism on Antiferromagnets</title>
-<link>http://link.aps.org/doi/10.1103/9vy6-cs4t</link>
-<guid isPermaLink="false">93de6a0608dcbf82</guid>
-<pubDate>Fri, 11 Dec 2026 14:13:38 GMT</pubDate>
-<description>&lt;p&gt;&lt;b&gt;5º de 5 do dia&lt;/b&gt; · afinidade boa (29 pontos) · altermagnet, antiferromagnet&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Valentin Leeb, Peru d’Ornellas, Fernando de Juan, Adolfo G. Grushin&lt;/p&gt;
-&lt;p&gt;Altermagnetism (AM) and its associated spin-transport phenomena are typically linked to spin-split electronic band structures in bulk materials. However, the crystal surface has a reduced symmetry with respect to the bulk, which can induce AM at the surface of conventional antiferromagnets (AFMs)—a …&lt;/p&gt;
-&lt;p&gt;&lt;i&gt;Physical Review Letters&lt;/i&gt;&lt;/p&gt;</description>
+<title>★★★★★ 4. [PRX] Emergent Altermagnetism at Surfaces of Antiferromagnets: Full Symmetry Classification and Material Identification</title>
+<link>http://link.aps.org/doi/10.1103/6j6l-kb6x</link>
+<guid isPermaLink="false">ea41dbf96d06aae1</guid>
+<pubDate>Fri, 11 Dec 2026 18:55:47 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;4º de 5 do dia&lt;/b&gt; · afinidade alta (41 pontos) · grupo seguido, altermagnet, antiferromagnet&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Colin Lange, Rodrigo Jaeschke-Ubiergo, Atasi Chakraborty, Xanthe H. Verbeek, Libor Šmejkal, Jairo Sinova, Alexander Mook&lt;/p&gt;
+&lt;p&gt;A theoretical surface spin-group framework demonstrates that surface symmetry breaking in conventional antiferromagnets naturally induces two-dimensional altermagnetism across more than 150 candidate materials.&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;Physical Review X&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>★★★★★ 5. [PRB] Roughness-robust surface altermagnetism in $\mathcal{PT}$ antiferromagnets</title>
+<link>http://link.aps.org/doi/10.1103/smwc-qymx</link>
+<guid isPermaLink="false">f0d7b65ea32b1630</guid>
+<pubDate>Fri, 11 Dec 2026 18:55:46 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;5º de 5 do dia&lt;/b&gt; · afinidade alta (38 pontos) · grupo seguido, altermagnet, antiferromagnet&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; K. D. Belashchenko&lt;/p&gt;
+&lt;p&gt;Real surfaces are rough, and most probes average over many atomic terraces. Here, the author shows which surfaces of antiferromagnets exhibit altermagnetic spin splitting after this averaging. A complete symmetry classification singles out 𝒫𝒯-symmetric antiferromagnets and reveals that roughness can either erase the splitting found on flat terraces or produce an altermagnetic pattern at surfaces whose flat terminations are uncompensated.&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;Physical Review B&lt;/i&gt;&lt;/p&gt;</description>
 </item>
 </channel></rss>

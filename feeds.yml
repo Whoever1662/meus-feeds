@@ -76,47 +76,18 @@ nordeste: &nordeste
    ufdpar, uespi, ufma, uema, univasf, ifpe, ifpb, ifrn, ifce, ifba, ifal, ifs, ifpi, ifma,
    "if sertão", "if baiano", cetene, "crcn-ne"]
 
-# Critérios do ranking (estrelas). Cada feed usa uma lista deles no campo
-# "ranking". Nenhum critério tira item do feed: só soma pontos.
-# Estrelas: ★★★★★ 22+ pontos (alta), ★★★★☆ 15+ (boa), ★★★☆☆ 9+ (média),
-# ★★☆☆☆ 4+ (baixa), ★☆☆☆☆ até 3 (muito baixa). Cada critério soma uma vez.
-criterios:
-  - &c_area {motivo: "estado sólido / matéria condensada / magnetismo", pontos: 10,
-     termos: ["estado sólido", "matéria condensada", "condensed matter", magnetismo, magnétic,
-              magnetic, spintrôn, spintron, magnon, "materiais quânticos", "física de materiais",
-              "física dos materiais", "ciência dos materiais", "física experimental",
-              "baixas temperaturas", "física aplicada", "ressonância magnética",
-              "propriedades eletrônicas"]}
-  - &c_fis_geral {motivo: "física geral / básica", pontos: 5,
-     termos: ["física geral", "física básica", "física fundamental", "física moderna",
-              "física clássica", eletromagnetismo, "laboratório de física"]}
-  - &c_teorica {motivo: "teórica / métodos matemáticos", pontos: 3,
-     termos: ["física teórica", "física matemática", "métodos matemáticos", "mecânica quântica",
-              "geometria diferencial", "física computacional"]}
-  - &c_ensino {motivo: "ensino de física", pontos: 2,
-     termos: ["ensino de física", "licenciatura em física"]}
-  - &c_distante {motivo: "área distante", pontos: -5,
-     termos: [astronomia, astrofísica, cosmologia, "física médica", radioterapia, radiologia,
-              "física nuclear", "partículas elementares", "altas energias", biofísica, geofísica,
-              oceanografia]}
-  - &c_magisterio {motivo: "magistério superior", pontos: 6,
-     termos: ["magistério superior", "professor adjunto", "professor efetivo"]}
-  - &c_ebtt {motivo: "EBTT", pontos: 2,
-     termos: [ebtt, "ensino básico, técnico e tecnológico", "ensino básico técnico"]}
-  - &c_substituto {motivo: "substituto / temporário", pontos: -4,
-     termos: [substitut, temporári, "contrato por tempo determinado"]}
-  - &c_pe {motivo: "local preferido", pontos: 6,
-     termos: [pernambuco, recife, ufpe, ufrpe, ufape, upe, ifpe, univasf, "if sertão", petrolina,
-              caruaru, garanhuns, "serra talhada", "vitória de santo antão"]}
-  - &c_ne {motivo: "região preferida", pontos: 3, termos: *nordeste}
-  - &c_doutorado {motivo: "pede doutorado", pontos: 2, termos: [doutorado, "título de doutor"]}
-  - &c_posdoc {motivo: "pós-doutorado / fixação de doutores", pontos: 4,
-     termos: ["pós-doutorado", "pós doutorado", "pós-doutoral", "pós-doc", postdoc, "post-doc",
-              postdoctoral, pdj, pds, pnpd, pipd, profix, fixação, "pesquisador visitante",
-              "jovens pesquisadores", "jovem pesquisador", "desenvolvimento científico regional"]}
-  - &c_vaga_fisica {motivo: "vaga de Física", pontos: 8,
-     termos: ["de física", "em física", "física geral", "física básica", "física experimental",
-              "física teórica", "ciências físicas", physics]}
+# Critérios do ranking (estrelas) e temas dos artigos: ficam no secret MEUS_SEGREDOS
+# do GitHub (ou em segredos.yml no computador), fora do repositório público.
+
+# Datas oficiais de inscricao do PCI Concursos (servidor MCP publico deles, so leitura):
+# corrigem os prazos lidos do texto das noticias do PCI. Cada busca e uma consulta por
+# atualizacao; itens que nao aparecerem aqui sao procurados pelo orgao (ate 15 por vez).
+pci_oficial:
+  # Os feeds de Física e Farmácia consultam o serviço direto (fonte "pci:").
+  # Aqui ficam buscas extras, só para corrigir o prazo de itens do PCI vindos de
+  # outras fontes (ex.: Oportunidades Docentes).
+  buscas:
+    - {tipo: cargo, valor: "professor"}
 
 feeds:
 
@@ -143,9 +114,14 @@ feeds:
   # linha quais links pegar:  item: "a[href*='/arquivos/']"
   - nome: "Concursos que acompanho"
     grupo: "Oportunidades"
+    # Cada linha pode ter também (opcional): prova: "AAAA-MM-DD" (data da prova),
+    # programa: "link do conteúdo programático" (vira a lista de tópicos para marcar),
+    # topicos: ["...", "..."] (lista própria) e provas_pci: "termo" (provas anteriores no PCI).
     urls:
       - {nome: "SEDUC-CE 2026", url: "https://www.cev.uece.br/concursoseduc2026/",
-         item: "a[href*='/wp-content/uploads/'], a[href*='/concs/']"}
+         item: "a[href*='/wp-content/uploads/'], a[href*='/concs/']",
+         # preparação (opcional): prova: "AAAA-MM-DD", programa: "link do PDF", topicos: [..]
+         provas_pci: "física SEDUC CE"}
     # links que costumam ser documentos do concurso
     item: "a[href$='.pdf'], a[href$='.PDF'], a[href*='.pdf?'], a[href*='edital'], a[href*='comunicado'],
            a[href*='resultado'], a[href*='convoca'], a[href*='retifica'], a[href*='gabarito'],
@@ -224,29 +200,7 @@ feeds:
     aba: oportunidades
     etiqueta: "Editais e bolsas"
     max_no_feed: 200
-    ranking:
-      - {motivo: "pós-doc / jovem doutor / fixação", pontos: 10,
-         termos: ["pós-doutorado", "pós doutorado", "pós-doutoral", "pós-doc", pdj, pds, pnpd,
-                  "jovem pesquisador", "jovens pesquisadores", "jovens doutores", "recém-doutor",
-                  "recém doutor", fixação, "desenvolvimento científico regional", dcr,
-                  "jovens cientistas", "jovem cientista", "início de carreira", "early career",
-                  "pesquisador visitante", "conhecimento brasil", "atração de"]}
-      - {motivo: "projeto de pesquisa / Universal", pontos: 6,
-         termos: [universal, "auxílio à pesquisa", "apoio a projetos", "projetos de pesquisa",
-                  "pesquisa básica"]}
-      - {motivo: "física / exatas / materiais", pontos: 6,
-         termos: ["de física", "em física", "ciências físicas", "ciências exatas", "exatas e da terra",
-                  materiais, nanotecnologia, nanociência, quântic, spintrôn, magnet, semicondutor,
-                  fotônica]}
-      - {motivo: "internacional / mobilidade", pontos: 3,
-         termos: [mobilidade, internacional, exterior, print, visitante]}
-      - {motivo: "equipamentos / infraestrutura", pontos: 3,
-         termos: [equipamentos, infraestrutura, multiusuário]}
-      - *c_ne
-      - {motivo: "fora do perfil", pontos: -5,
-         termos: ["educação básica", "ensino médio", "iniciação científica", pibic, pibid,
-                  "residência pedagógica", "mestrado profissional", saúde, agropecuári, olimpíada,
-                  "doutorado sanduíche"]}
+    ranking: segredo        # critérios no secret MEUS_SEGREDOS
     arquivo: "editais-capes-cnpq"
 
   # ==================== Concursos de Física (feed único) ====================
@@ -320,10 +274,29 @@ feeds:
       - {url: "http://cmop.ufs.br/pagina/33060-editais-concursos-e-selecoes-docentes-2026", rotulo: "UFS", rotulo_e_instituicao: true}
       - {url: "https://concursos.ifpb.edu.br/", rotulo: "IFPB", rotulo_e_instituicao: true}
       - {url: "https://www.ifpb.edu.br/concursopublico/professor", rotulo: "IFPB", rotulo_e_instituicao: true}
-      # PCI Concursos: a notícia também é aberta e checada (a página "física" do PCI
-      # inclui vagas de Educação Física)
+      # PCI Concursos pelo serviço oficial: todos os concursos do país com cargo de
+      # Física, filtrados pelo CARGO exato (fica de fora Educação Física, Terapia de
+      # disfunções físicas, Físico-química...) e sem órgãos municipais. Já vem com
+      # cargos, vagas, salário e datas oficiais. Se o serviço falhar, lê a página.
+      - rotulo: "PCI"
+        pci:
+          cargo: "física"
+          cargo_sim: "\\bf[ií]sic[ao]\\b"
+          cargo_nao: "educa[cç][aã]o f[ií]sica|\\bed\\.? ?f[ií]sica|atividade f[ií]sica|exerc[ií]cio f[ií]sico|educador f[ií]sico|preparador f[ií]sico|condicionamento f[ií]sico|aptid[aã]o f[ií]sica|avalia[cç][aã]o f[ií]sica|terapia|fisioterap|disfun|f[ií]sico-?qu[ií]mic|espa[cç]o f[ií]sico|defici[eê]n|deficiente f[ií]sico|propriedades f[ií]sicas|reabilita"
+          orgao_nao: "prefeitura|c[aâ]mara (?:municipal|de vereadores)|munic[ií]p|municipal|cons[oó]rcio|semed|seduce|samae|saae|secretaria municipal|vereadores"
+        url: "https://www.pciconcursos.com.br/vagas/fisica"
+        item: "a[href*='/noticias/']"
+        titulo_atributo: "title"
+        contexto: auto
+        contem: []
+        nao_contem: ["prefeitura", "consórcio", "municipa", "municipio", "vereadores", "semed"]
+        excluir_se_apenas:
+          - {termo: "educação física", salvo_se_tiver: ["física", "físico"]}
+          - {termo: "ed. física", salvo_se_tiver: ["física", "físico"]}
+      # reserva antiga (só se o serviço do PCI estiver fora): páginas raspadas e checadas
       - &pci_fisica
         url: "https://www.pciconcursos.com.br/vagas/fisica"
+        so_sem_pci: true
         rotulo: "PCI"
         item: "a[href*='/noticias/']"
         titulo_atributo: "title"
@@ -355,10 +328,7 @@ feeds:
     ano_atual_ou_seguinte: true
     max_itens: 800        # muitas páginas; a checagem de Física filtra depois
     descartar_encerrados: true   # sai o edital cujas inscrições já terminaram
-    verificar_conteudo:
-      fisica: true
-      licenciatura: true
-      mostrar_trecho: true
+    # verificar_conteudo: no secret MEUS_SEGREDOS
     resumir: true
     oculto: true          # só alimenta "Oportunidades em Física"
     arquivo: "concursos-fisica"
@@ -376,8 +346,7 @@ feeds:
     aba_por_fonte: {posdoc-fisica: oportunidades}
     etiqueta_por_fonte: {posdoc-fisica: "Pós-doc"}
     max_no_feed: 200
-    ranking: [*c_area, *c_fis_geral, *c_teorica, *c_ensino, *c_distante, *c_magisterio,
-              *c_ebtt, *c_substituto, *c_pe, *c_ne, *c_doutorado, *c_posdoc]
+    ranking: segredo        # critérios no secret MEUS_SEGREDOS
     arquivo: "oportunidades-fisica"
 
   # ==================== ICTi Itaú ====================
@@ -393,16 +362,7 @@ feeds:
     descartar_encerrados: true
     aba: oportunidades
     etiqueta: "FADE e ICTi Itaú"
-    ranking:
-      - {motivo: "física / materiais / quântica", pontos: 10,
-         termos: ["de física", "em física", physics, quântic, quantum, materiais, magnet, spintrôn,
-                  nanotecnologia, semicondutor, fotônica, "matéria condensada"]}
-      - {motivo: "computação / engenharia", pontos: 3,
-         termos: [computação, "ciência de dados", engenharia, "inteligência artificial", simulação]}
-      - *c_pe
-      - *c_ne
-      - {motivo: "área distante", pontos: -5,
-         termos: [saúde, agro, finanças, economia, "ciências sociais", direito, marketing]}
+    ranking: segredo        # critérios no secret MEUS_SEGREDOS
     arquivo: "icti-bolsas-doutores"
 
   # ==================== Oportunidades Docentes ====================
@@ -447,10 +407,7 @@ feeds:
       "Editais e bolsas": [chamada, "edital universal", prêmio, bolsas, bolsista, fomento]
       "Docentes temporários": [substitut, temporári, visitante, "processo seletivo", "seleção simplificada",
                       contratação]
-    ranking: [*c_vaga_fisica, *c_area, *c_distante, *c_magisterio, *c_ebtt, *c_substituto,
-              *c_pe, *c_ne, *c_doutorado, *c_posdoc,
-              {motivo: "trabalho extra pago (Inep, MEC)", pontos: 2,
-               termos: [avaliador, elaborador, "banco de questões", formador]}]
+    ranking: segredo        # critérios no secret MEUS_SEGREDOS
     arquivo: "oportunidades-docentes"
 
   # ==================== Farmácia ====================
@@ -458,11 +415,20 @@ feeds:
   - nome: "Concursos de Farmácia"
     grupo: "Oportunidades"
     urls:
-      - "https://www.pciconcursos.com.br/vagas/farmaceutico"
-      - "https://www.pciconcursos.com.br/vagas/farmaceutico-bioquimico"
-      - "https://www.pciconcursos.com.br/vagas/farmacia"
-      - "https://www.pciconcursos.com.br/vagas/tecnico-em-farmacia"
-      - "https://www.pciconcursos.com.br/vagas/professor-farmacia"
+      # PCI pelo serviço oficial: cargo exato de Farmácia, Nordeste ou abrangência
+      # nacional, sem órgãos municipais; já com datas oficiais. Reserva: a página.
+      - pci:
+          cargo: "farmac"
+          cargo_sim: "farmac"
+          cargo_nao: "ag[eê]ncia|atendente de farm|auxiliar de farm"
+          orgao_nao: "prefeitura|c[aâ]mara (?:municipal|de vereadores)|munic[ií]p|municipal|cons[oó]rcio|semed|samae|saae|secretaria municipal|vereadores"
+          regioes: [nordeste]
+        url: "https://www.pciconcursos.com.br/vagas/farmaceutico"
+      - {url: "https://www.pciconcursos.com.br/vagas/farmaceutico", so_sem_pci: true}
+      - {url: "https://www.pciconcursos.com.br/vagas/farmaceutico-bioquimico", so_sem_pci: true}
+      - {url: "https://www.pciconcursos.com.br/vagas/farmacia", so_sem_pci: true}
+      - {url: "https://www.pciconcursos.com.br/vagas/tecnico-em-farmacia", so_sem_pci: true}
+      - {url: "https://www.pciconcursos.com.br/vagas/professor-farmacia", so_sem_pci: true}
       - url: "https://news.google.com/rss/search?hl=pt-BR&gl=BR&ceid=BR:pt-419&q=%22concurso%20p%C3%BAblico%22%20%28%22farmac%C3%AAutico%22%20OR%20%22farmac%C3%AAutico%20bioqu%C3%ADmico%22%20OR%20%22farm%C3%A1cia%22%29%20%28edital%20OR%20%22aberto%22%20OR%20%22inscri%C3%A7%C3%B5es%22%29%20%28Nordeste%20OR%20Bahia%20OR%20Alagoas%20OR%20Pernambuco%20OR%20Sergipe%20OR%20Para%C3%ADba%20OR%20Cear%C3%A1%20OR%20Maranh%C3%A3o%20OR%20Piau%C3%AD%20OR%20%22Rio%20Grande%20do%20Norte%22%29"
         rotulo: "Notícias"
         rss: true
@@ -482,17 +448,7 @@ feeds:
     descartar_encerrados: true
     aba: farmacia
     etiqueta: "Farmácia"
-    ranking:
-      - {motivo: "farmacêutico (nível superior)", pontos: 6,
-         termos: [farmacêutic, "farmácia hospitalar", bioquímic]}
-      - {motivo: "técnico / auxiliar", pontos: -3, termos: ["técnico em farmácia", "auxiliar de farmácia"]}
-      - {motivo: "docência", pontos: 4, termos: [professor, docente, magistério]}
-      - {motivo: "órgão federal ou estadual", pontos: 4,
-         termos: [universidade, "instituto federal", ebserh, "hospital universitário", tribunal,
-                  "governo do estado", "secretaria estadual", federal]}
-      - *c_substituto
-      - *c_pe
-      - *c_ne
+    ranking: segredo        # critérios no secret MEUS_SEGREDOS
     arquivo: "pci-farmacia"
 
   # ==================== FADE ====================
@@ -525,16 +481,7 @@ feeds:
     descartar_encerrados: true
     aba: oportunidades
     etiqueta: "FADE e ICTi Itaú"
-    ranking:
-      - {motivo: "física / materiais / quântica", pontos: 10,
-         termos: [física, materiais, quântic, magnet, spintrôn, "estado sólido", nanotecnologia]}
-      - {motivo: "pesquisa / bolsa de pesquisa", pontos: 5,
-         termos: [pesquisador, "bolsista de pesquisa", "pesquisa e desenvolvimento", "P&D", "projeto de pesquisa"]}
-      - {motivo: "computação / dados", pontos: 4,
-         termos: [computação, "ciência de dados", "cientista de dados", "inteligência artificial",
-                  "machine learning", simulação, modelagem, software, sistemas]}
-      - *c_doutorado
-      - {motivo: "nível superior / pós-graduação", pontos: 2, termos: [mestrado, "pós-graduação", "nível superior"]}
+    ranking: segredo        # critérios no secret MEUS_SEGREDOS
     arquivo: "fade-exatas"
 
   - nome: "FADE - Farmácia e saúde"
@@ -554,13 +501,7 @@ feeds:
     descartar_encerrados: true
     aba: farmacia
     etiqueta: "FADE"
-    ranking:
-      - {motivo: "farmácia / bioquímica", pontos: 10,
-         termos: [farmac, bioquímic, "análises clínicas", medicamento, toxicolog, "assistência farmacêutica"]}
-      - {motivo: "laboratório / pesquisa", pontos: 5,
-         termos: [laboratório, pesquisador, "bolsista de pesquisa", microbiolog, biotecnolog, "controle de qualidade"]}
-      - {motivo: "saúde em geral", pontos: 2, termos: [saúde, hospital, enfermag, nutrição]}
-      - {motivo: "estágio", pontos: -2, termos: ["estágio", "estagio"]}
+    ranking: segredo        # critérios no secret MEUS_SEGREDOS
     arquivo: "fade-farmacia"
 
   # ==================== Pós-docs no exterior ====================
@@ -596,25 +537,7 @@ feeds:
     max_no_feed: 60
     aba: oportunidades
     etiqueta: "Pós-doc exterior"
-    ranking:
-      - {motivo: "tema principal", pontos: 10,
-         termos: [magnon, magnonic, magnonics, spintronic, spintronics, "spin current", "spin pumping",
-                  "spin seebeck", "spin caloritronics", antiferromagnet, antiferromagnetic, altermagnet,
-                  "ferromagnetic resonance", "magnetic resonance", fmr, "magnetization dynamics",
-                  curvilinear, magnetoimpedance, "cavity magnon", "spin wave", "spin waves"]}
-      - {motivo: "magnetismo / matéria condensada", pontos: 6,
-         termos: [magnetism, magnetic, nanomagnetism, "condensed matter", "quantum materials", "2d materials",
-                  "thin film", "thin films", "spin", "van der waals", superconduct]}
-      - {motivo: "experimental", pontos: 3,
-         termos: [experimental, experiment, measurement, cryogenic, "low temperature", "low-temperature",
-                  spectroscopy, fabrication, microwave]}
-      - {motivo: "teoria / geometria", pontos: 2, termos: [theory, theoretical, geometry, topological, simulation]}
-      - {motivo: "Europa (bolsas e mobilidade mais fáceis)", pontos: 2,
-         termos: [germany, france, spain, portugal, italy, netherlands, austria, switzerland, sweden, denmark,
-                  "united kingdom", belgium, czech, poland]}
-      - {motivo: "área distante", pontos: -5,
-         termos: [astrophysics, cosmology, "particle physics", nuclear, biology, biomedical, "machine learning engineer",
-                  finance]}
+    ranking: segredo        # critérios no secret MEUS_SEGREDOS
     local_no_titulo: true     # "Postdoc in 3D Nanomagnetism · Vienna, Austria"
     arquivo: "posdoc-exterior"
 
@@ -649,7 +572,7 @@ feeds:
       - {url: "https://www.sbfisica.org.br/v1/sbf/anuncios-da-sbf/?format=feed&type=rss", rotulo: "SBF",
          rss: true, resumir_links: true, contem: *posdoc}
       # INCTs das áreas do ranking: de todo o Brasil (as estrelas ordenam por tema e lugar).
-      # SpinNanoMag (spintrônica e nanomagnetismo; UFPE é membro): a página de editais
+      # SpinNanoMag (spintrônica e nanomagnetismo): a página de editais
       # só tem editais do próprio INCT (bolsas de pós-doc, DTI...), entra tudo.
       - {url: "https://www.inctspinanomag.org/editais", rotulo: "INCT SpinNanoMag",
          item: "a[href*='_files/ugd/']", contexto: bloco, checar: false}
@@ -691,16 +614,7 @@ feeds:
         rss: true
         checar: false
         nao_contem: ["educação física"]
-    verificar_conteudo:
-      fisica: true
-      # também entram vagas sem a palavra "física", mas destes temas
-      termos: ["magnetismo", "magnético", "magnética", "spintrônica", "spintronics", "spin ", "spin-", "spins",
-               "neuromórfic", "neuromorphic", "matéria condensada", "condensed matter",
-               "magnon", "materiais quânticos", "quantum materials", "nanomateriais", "fotônica"]
-      # termos de destaque (fazem o sistema ler também os PDFs para achá-los)
-      destacar: ["magnetismo", "magnétic", "magnetic", "spintrôn", "spintron", "spin ", "spin-", "spins",
-                 "neuromórf", "neuromorph", "magnon", "skyrmion", "memristor",
-                 "ferromagn", "antiferromagn", "magnetorresist", "magnetoimped"]
+    # verificar_conteudo: no secret MEUS_SEGREDOS
     resumir: true
     max_pdfs: 4
     descartar_encerrados: true
@@ -757,25 +671,7 @@ feeds:
     max_por_pagina: 200
     max_itens: 2000
     # temas centrais do seu trabalho (10 pontos)
-    temas_fortes: ["curvilinear", "curved magnetic", "curved magnet", "curvature induced",
-                  "curvature driven", "geometry induced", "geometrically induced",
-                  "magnetic nanotube", "Mobius", "antiferromagnetic resonance", "AFMR",
-                  "uniaxial antiferromagnet", "easy axis antiferromagnet",
-                  "magnetoimpedance", "magneto impedance", "GMI",
-                  "spin Seebeck", "cavity magnonic", "cavity magnon", "magnon polariton",
-                  "magnon photon", "altermagnet"]
     # temas gerais (3 pontos)
-    temas: ["magnon", "magnonic", "spin wave", "magnetization dynamics",
-           "ferromagnetic resonance", "FMR", "Gilbert damping", "Landau Lifshitz",
-           "antiferromagnet", "ferrimagnet", "Dzyaloshinskii", "skyrmion", "spintronic",
-           "spin current", "spin pumping", "spin Hall", "spin orbit torque",
-           "spin transfer torque", "spin caloritronic", "orbitronic", "orbital Hall",
-           "pure spin", "YIG", "yttrium iron garnet"]
+    # temas: no secret MEUS_SEGREDOS
     # combinações (8 pontos)
-    temas_juntos: [["fluoride", "antiferromagnet"], ["fluoride", "magnon"], ["antiferromagnet", "magnon"], ["antiferromagnet", "spin pumping"],
-                  ["antiferromagnet", "terahertz"], ["curv", "magnon"], ["curv", "spin wave"],
-                  ["geometr", "magnon"], ["neuromorphic", "spin"], ["neuromorphic", "magnet"],
-                  ["reservoir computing", "magnet"], ["reservoir computing", "spin"]]
-    nao_temas: ["magnetar", "magnetosphere", "magnetohydrodynamic", "black hole", "neutron star",
-                "solar wind", "magnetic resonance imaging", "galaxy", "tokamak"]
     arquivo: "artigos-do-dia"

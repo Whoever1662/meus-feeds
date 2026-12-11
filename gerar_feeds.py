@@ -25,8 +25,13 @@ import requests
 import yaml
 from bs4 import BeautifulSoup
 
+import arquivo
+import cambio
 import limpeza
+import pci_mcp
 import paginas
+import preparo
+import segredos
 import recorrentes
 import resumir
 
@@ -484,7 +489,12 @@ def repo_url():
     return f"https://github.com/{repo}" if repo else ""
 
 
-def registrar_saude(cfg, slug, problema, saude, avisos, novos_alertas):
+# detalhes por feed para a pagina saude.html (ultima leitura boa, itens, ultimo erro)
+SAUDE_DET = {}
+SAUDE_PARCIAL = {}        # paginas de um feed com varias fontes que falharam nesta execucao
+
+
+def registrar_saude(cfg, slug, problema, saude, avisos, novos_alertas, n=None):
     """Conta execucoes seguidas com problema e gera avisos na hora certa.
 
     Avisa uma vez quando o feed chega a FALHAS_PARA_ALERTA execucoes seguidas
@@ -492,6 +502,16 @@ def registrar_saude(cfg, slug, problema, saude, avisos, novos_alertas):
     """
     agora = time.time()
     falhas = saude.get(slug, 0)
+    det = SAUDE_DET.setdefault(slug, {})
+    det.update({"nome": cfg["nome"], "url": endereco_principal(cfg), "grupo": cfg.get("grupo", "Outros"),
+                "lido": round(agora)})
+    if problema:
+        det.update({"erro": problema[:200], "erro_q": round(agora)})
+    else:
+        det["ok"] = round(agora)
+        if n is not None:
+            det["n"] = n
+    det["parciais"] = [str(f)[:160] for f in SAUDE_PARCIAL.get(slug, [])]
     if problema:
         falhas += 1
         saude[slug] = falhas
@@ -876,8 +896,11 @@ def baixar_tudo_antes(feeds):
     pedidos). Depois, cada feed so le o que ja esta na memoria."""
     from concurrent.futures import ThreadPoolExecutor
     enderecos = []
+    pci_ok = bool(PCI["cliente"]) and PCI["cliente"].ok is not False
     for cfg in feeds:
         for e in como_lista(cfg.get("urls")) or [cfg.get("url")]:
+            if isinstance(e, dict) and (e.get("pci") or e.get("so_sem_pci")) and pci_ok:
+                continue                 # vem do servico oficial do PCI; a pagina so e reserva
             url = e["url"] if isinstance(e, dict) else e
             if url and url not in enderecos:
                 enderecos.append(url)
@@ -1072,6 +1095,9 @@ def _achados(texto, termos):
 
 # todo artigo lido das revistas nesta execucao, antes de qualquer filtro (para "Temas mais recorrentes")
 ARTIGOS_PUXADOS = []
+# autores cujos artigos sempre entram, com destaque (lista no secret MEUS_SEGREDOS)
+SEGUIDOS = {"obj": segredos.Seguidos([])}
+PONTOS_GRUPO_SEGUIDO = 12
 
 
 def _montar_artigo(titulo, link, autores, abstract, data, cfg):
@@ -1083,7 +1109,8 @@ def _montar_artigo(titulo, link, autores, abstract, data, cfg):
     ARTIGOS_PUXADOS.append({"link": link, "titulo": titulo, "descricao": (abstract or "")[:1500]})
     t_tit = _norm_tema(titulo)
     texto = _norm_tema(titulo + " " + abstract)
-    if _tem_tema(texto, como_lista(cfg.get("nao_temas"))):
+    seguidos = SEGUIDOS["obj"].quem(autores) if SEGUIDOS["obj"] else []
+    if not seguidos and _tem_tema(texto, como_lista(cfg.get("nao_temas"))):
         return None
     pontos, temas_vistos = 0, []
     for lista, peso in ((como_lista(cfg.get("temas_fortes")), 10), (como_lista(cfg.get("temas")), 3)):
@@ -1094,6 +1121,9 @@ def _montar_artigo(titulo, link, autores, abstract, data, cfg):
         if all(_tem_tema(texto, [t]) for t in grupo):
             pontos += 8 * (2 if all(_tem_tema(t_tit, [t]) for t in grupo) else 1)
             temas_vistos.append(" + ".join(grupo))
+    if seguidos:                          # grupo seguido: entra sempre, com bonus
+        pontos += PONTOS_GRUPO_SEGUIDO
+        temas_vistos.insert(0, "grupo seguido")
     if not temas_vistos:
         return None                       # nao toca em nenhum tema seu
     pontos += cfg.get("revista_bonus", 0)
@@ -1110,7 +1140,8 @@ def _montar_artigo(titulo, link, autores, abstract, data, cfg):
         partes.append(f"<p><i>{escape(revista)}</i></p>")
     return {"titulo": titulo, "link": link, "descricao": cortar_texto(abstract, 300),
             "descricao_html": "\n".join(partes), "data": data,
-            "_pontos": pontos, "_temas": temas_vistos[:6], "_temas_todos": temas_vistos}
+            "_pontos": pontos, "_temas": temas_vistos[:6], "_temas_todos": temas_vistos,
+            "_seguido": bool(seguidos)}
 
 
 # ------------------------------------------------- ranking de concursos
@@ -1208,6 +1239,110 @@ def prazo_no_texto(texto, referencia=None):
     return resumir.fim_das_inscricoes("ate " + m.group(1), referencia) if m else None
 
 
+# ---- datas oficiais do PCI (servidor MCP publico do proprio PCI) ----
+PCI = {"cliente": None, "mapa": {}, "extras": 0}
+CAMBIO = {"reais": {}}                # quanto vale cada moeda em reais (para salarios do exterior)
+PCI_BUSCAS_POR_ITEM = 15
+ESTADO_ATUAL = {}                # o estado da execucao (para as fontes "pci:" gravarem as datas)          # buscas extras por execucao, para itens do PCI fora das buscas gerais
+
+
+def preparar_pci(config, estado):
+    """Uma rodada de buscas gerais no PCI (feeds.yml: pci_oficial.buscas)."""
+    cfg = config.get("pci_oficial") or {}
+    if cfg.get("desligado"):
+        return
+    PCI["cliente"] = pci_mcp.Cliente()
+    PCI["cliente"]._iniciar()             # ja sabe se o servico responde (as fontes "pci:" dependem disso)
+    buscas = [(b.get("tipo", "cargo"), b["valor"]) for b in cfg.get("buscas") or [] if b.get("valor")]
+    PCI["mapa"] = pci_mcp.datas_dos_concursos(PCI["cliente"], buscas) if buscas else {}
+    if PCI["mapa"]:
+        print(f"[PCI] datas oficiais de {len(PCI['mapa'])} concursos")
+    cache = estado.setdefault("_pci", {})
+    for link, d in PCI["mapa"].items():
+        cache[link] = {"i": d["inicio"], "f": d["fim"], "q": round(time.time())}
+
+
+def datas_oficiais_pci(link, titulo, estado):
+    """(inicio, fim) oficiais de uma noticia do PCI, ou None."""
+    if "pciconcursos.com.br/noticias/" not in (link or ""):
+        return None
+    link = link.split("#")[0]
+    cache = estado.setdefault("_pci", {})
+    reg = cache.get(link)
+    if reg and time.time() - reg["q"] < 20 * 3600:
+        return (reg["i"], reg["f"]) if reg.get("f") else None
+    cli = PCI["cliente"]
+    if cli and cli.ok is not False and PCI["extras"] < PCI_BUSCAS_POR_ITEM:
+        # busca pelo orgao do titulo ("UFRN - RN abre ..." -> "UFRN", uf rn)
+        m = re.match(r"\s*(?:[★☆]{5}\s*)?(?:\[[^\]]*\]\s*)?(.+?)\s+[-–]\s+([A-Z]{2})\b", titulo or "")
+        if m:
+            PCI["extras"] += 1
+            orgao = re.sub(r"\s+", " ", m.group(1))[:60]
+            achados = pci_mcp.datas_dos_concursos(cli, [("termo", orgao)], uf=m.group(2).lower())
+            for l2, d in achados.items():
+                cache[l2] = {"i": d["inicio"], "f": d["fim"], "q": round(time.time())}
+            if link not in achados:
+                cache[link] = {"i": None, "f": None, "q": round(time.time())}
+            reg = cache.get(link)
+    if reg and reg.get("f"):
+        return reg["i"], reg["f"]
+    return None
+
+
+def _data_br_iso(txt):
+    try:
+        return time.strftime("%d/%m/%Y", time.strptime(txt, "%Y-%m-%d"))
+    except (TypeError, ValueError):
+        return ""
+
+
+def itens_do_pci(sub, estado=None):
+    """Itens de uma fonte "pci:" (servico oficial do PCI), ja filtrados pelo CARGO.
+
+    feeds.yml:  pci: {cargo: "física", cargo_sim: "regex", cargo_nao: "regex",
+                      orgao_nao: "regex", regioes: [nordeste, ...]}
+    Devolve None se o servico nao respondeu (o leitor usa a pagina "url" como reserva)."""
+    p = sub.get("pci") or {}
+    cli = PCI["cliente"]
+    if not cli or cli.ok is False or not p.get("cargo"):
+        return None
+    r = cli.chamar("buscar_por_cargo", cargo=p["cargo"])
+    if r is None or "data" not in r:
+        return None
+    sim = re.compile(p.get("cargo_sim") or ".", re.I)
+    nao = re.compile(p["cargo_nao"], re.I) if p.get("cargo_nao") else None
+    orgao_nao = re.compile(p["orgao_nao"], re.I) if p.get("orgao_nao") else None
+    regioes = {x.upper() for x in como_lista(p.get("regioes"))}
+    cache = estado.setdefault("_pci", {}) if estado is not None else {}
+    itens = []
+    for c in r.get("data") or []:
+        cargos = [x for x in c.get("cargos") or [] if sim.search(x) and not (nao and nao.search(x))]
+        noticia = c.get("noticia") or {}
+        link = (noticia.get("link") or "").split("#")[0]
+        if not cargos or not link:
+            continue
+        if orgao_nao and (orgao_nao.search(c.get("titulo") or "") or orgao_nao.search(noticia.get("titulo") or "")):
+            continue
+        if regioes and (c.get("regiao") or "").upper() not in regioes and not \
+                abrange_nordeste_ou_nacional(sem_acento(noticia.get("titulo") or "").lower()):
+            continue
+        d = c.get("datas") or {}
+        inicio, fim = pci_mcp._data(d.get("inicio")), pci_mcp._data(d.get("fim"))
+        cache[link] = {"i": inicio, "f": fim, "q": round(time.time())}
+        situacao = ("abre em " + _data_br_iso(d.get("inicio"))) if d.get("em_breve") else (
+            "inscrições abertas" if d.get("aberto") else "")
+        partes = [f"Cargos: {'; '.join(cargos[:8])}" + (f" (e mais {len(cargos) - 8})" if len(cargos) > 8 else ""),
+                  c.get("vagas_salario") or "", f"Formação: {c['formacao']}" if c.get("formacao") else "",
+                  f"Inscrições de {_data_br_iso(d.get('inicio'))} a {_data_br_iso(d.get('fim'))}"
+                  if d.get("inicio") and d.get("fim") else "", situacao, (d.get("texto") or "").lower(),
+                  f"{c.get('uf') or ''} · {(c.get('regiao') or '').title()}"]
+        descricao = ". ".join(x for x in partes if x)
+        itens.append({"titulo": noticia.get("titulo") or c.get("titulo") or "", "link": link,
+                      "descricao": descricao, "data": inicio if inicio and inicio < time.time() else time.time(),
+                      "_cargos_pci": cargos})
+    return itens
+
+
 def guardar_para_site(cfg, itens, estado):
     """Separa os itens pontuados para as abas do site (sem os encerrados)."""
     cache = estado.get("_resumos", {})
@@ -1219,7 +1354,10 @@ def guardar_para_site(cfg, itens, estado):
         if not acompanhando and resumir.encerrado(reg):
             continue                 # Acompanhando: os documentos do concurso nunca saem
         fim, inicio = resumir.prazo(reg), None
-        if fim and not fim[1]:
+        oficial = datas_oficiais_pci(it.get("link"), it.get("titulo"), estado)
+        if oficial:                  # datas do proprio PCI: valem mais que as lidas do texto
+            inicio, fim = oficial[0], (oficial[1], True)
+        elif fim and not fim[1]:
             # data solta ("Inscricoes: 11 de dezembro de 2026"), sem "ate" nem periodo:
             # quase sempre e o INICIO. Nao vira prazo final (nem tira o item do site).
             inicio, fim = fim[0], None
@@ -1240,6 +1378,9 @@ def guardar_para_site(cfg, itens, estado):
             "link": it["link"], "pontos": it["_pontos"], "estrelas": it["_estrelas"],
             "nivel": it["_nivel"], "motivos": it["_motivos"], "ranking_nome": it["_ranking_nome"],
             "fim": fim[0] if fim else None, "inicio": inicio, "registro": reg,
+            "cargos": it.get("_cargos_pci") or [],
+            "salario_brl": (cambio.salario_em_reais(dict(resumir.campos_do_registro(reg)).get("Remuneração"),
+                                                     CAMBIO["reais"]) if cfg.get("aba") == "oportunidades" else None),
             "descricao_html": it.get("descricao_html"), "publicado": it.get("data"),
             # sem prazo: sai em 1 semana; Acompanhando: nunca sai
             "dias_sem_prazo": 0 if acompanhando else DIAS_SEM_PRAZO})
@@ -1251,6 +1392,8 @@ def pontuar_itens(itens, criterios, nome="Afinidade"):
     Cada criterio ("motivo", "pontos", "termos") soma seus pontos uma vez se
     qualquer termo aparecer no titulo, na listagem ou no resumo do edital.
     A pontuacao vira um rotulo no titulo (estrelas) e uma linha no topo do resumo."""
+    if not isinstance(criterios, list):      # "ranking: segredo" sem o secret: sem estrelas por tema
+        criterios = segredos.RANKING_NEUTRO
     for it in itens:
         resumo = BeautifulSoup(it.get("descricao_html") or "", "html.parser").get_text(" ")
         texto = _norm_tema(" ".join((it.get("titulo") or "", it.get("descricao") or "", resumo)))
@@ -1349,7 +1492,7 @@ def artigos_do_dia(cfg, itens, estado):
         if link in dados["vistos"] or link in dados["fila"]:
             continue
         dados["fila"][link] = {k: it.get(k) for k in ("titulo", "link", "descricao", "descricao_html",
-                                                       "_pontos", "_temas")}
+                                                       "_pontos", "_temas", "_seguido")}
         dados["fila"][link]["chegou"] = agora
     # quem esta na fila ha mais de DIAS_NA_FILA dias sai (e nao volta)
     dias = cfg.get("dias_na_fila", 7)
@@ -1385,7 +1528,8 @@ def artigos_do_dia(cfg, itens, estado):
             lote.append({"titulo": f"{estrelas} {pos}. {art['titulo']}", "link": art["link"],
                          "descricao": art["descricao"], "descricao_html": topo + (art["descricao_html"] or ""),
                          # o 1o do dia fica no topo do leitor
-                         "data": agora - pos, "guid": hashlib.sha1(art["link"].encode()).hexdigest()[:16]})
+                         "data": agora - pos, "guid": hashlib.sha1(art["link"].encode()).hexdigest()[:16],
+                         "_seguido": bool(art.get("_seguido"))})
         # so os publicados saem da fila; os outros concorrem de novo amanha
         # (ate completar DIAS_NA_FILA dias na fila)
         publicados_links = {a["link"] for a in ranking}
@@ -1464,10 +1608,18 @@ def ler_paginas(cfg):
     listas, brutos, falhas = [], 0, []
     # Baixa todas as paginas do feed em paralelo (sites diferentes ao mesmo tempo;
     # o mesmo site continua com intervalo entre pedidos).
-    enderecos = [(e["url"] if isinstance(e, dict) else e) for e in urls]
+    # fontes "pci:" usam o servico oficial; a pagina "url" so e baixada se ele falhar,
+    # e as paginas marcadas "so_sem_pci" (reserva) so entram quando ele falha
+    pci_ok = bool(PCI["cliente"]) and PCI["cliente"].ok is not False
+    if pci_ok:
+        urls = [e for e in urls if not (isinstance(e, dict) and e.get("so_sem_pci"))]
+    enderecos = [None if (isinstance(e, dict) and e.get("pci") and pci_ok) else (e["url"] if isinstance(e, dict) else e)
+                 for e in urls]
     from concurrent.futures import ThreadPoolExecutor
 
     def baixar(url):
+        if url is None:
+            return None, None
         try:
             return baixar_uma_vez(url), None
         except Exception as exc:
@@ -1482,31 +1634,41 @@ def ler_paginas(cfg):
         rotulo = ajustes.pop("rotulo", None) or ajustes.pop("nome", None)
         sub = dict(cfg, **ajustes)
         try:
-            if erro is not None:
+            do_pci = itens_do_pci(sub, ESTADO_ATUAL.get("estado")) if sub.get("pci") else None
+            if sub.get("pci") and do_pci is None and resp is None and erro is None:
+                resp = baixar_uma_vez(url)        # servico do PCI falhou: pagina de reserva
+            if do_pci is not None:
+                achados = do_pci
+                for it in achados:
+                    it["_sem_checagem"] = True    # o cargo ja diz que e da area: nao precisa abrir a noticia
+            elif erro is not None:
                 raise erro
-            resp.encoding = resp.apparent_encoding or resp.encoding
-            if sub.get("crossref"):
+            if do_pci is not None:
+                pass
+            elif sub.get("crossref"):
                 achados = itens_de_crossref(resp.json(), sub)
             elif sub.get("rss"):
                 achados = itens_de_rss(resp.content, sub)
             else:
+                resp.encoding = resp.apparent_encoding or resp.encoding
                 achados = extrair_itens(resp.text, sub)
             for it in achados:
                 it["_origem"] = rotulo or ""
                 # rotulo que e o nome da instituicao (ex.: UFC); "PCI" ou "AC" nao sao
                 it["_inst"] = (rotulo or "") if sub.get("rotulo_e_instituicao") else ""
                 it["_exigir"] = sub.get("exigir")
-                it["_sem_checagem"] = sub.get("checar") is False
+                it["_sem_checagem"] = it.get("_sem_checagem") or sub.get("checar") is False
                 # link do Google Noticias nao abre sem navegador; feed de site comum ("resumir_links") abre
                 it["_sem_resumo"] = bool(sub.get("rss")) and not sub.get("resumir_links")
                 if rotulo:
                     it["titulo"] = f"[{rotulo}] {it['titulo']}"
             listas.append(achados)
-            brutos += (len(achados) or 1) if (sub.get("rss") or sub.get("crossref")) else \
+            brutos += (len(achados) or 1) if (do_pci is not None or sub.get("rss") or sub.get("crossref")) else \
                 len(selecionar(BeautifulSoup(resp.text, "html.parser"), sub))
         except Exception as exc:
             falhas.append(f"{url}: {exc}")
             print(f"[ERRO] {cfg['nome']} ({url}): {exc}", file=sys.stderr)
+    SAUDE_PARCIAL[cfg.get("arquivo") or slugify(cfg["nome"])] = falhas[:6]
     if len(falhas) == len(urls):
         raise RuntimeError("; ".join(falhas)[:300])
     itens, vistos = [], set()
@@ -1552,10 +1714,10 @@ def escrever_feeds_das_abas(estado, base):
 def apagar_feeds_antigos(config):
     """Apaga de docs/ os .xml de feeds que sairam do feeds.yml."""
     ativos = {cfg.get("arquivo") or slugify(cfg["nome"]) for cfg in config["feeds"]} | {"avisos"}
-    for arquivo in SAIDA.glob("*.xml"):
-        if arquivo.stem not in ativos and not arquivo.stem.startswith("aba-"):
-            arquivo.unlink()
-            print(f"[OK] feed removido do site: {arquivo.name}")
+    for arq_xml in SAIDA.glob("*.xml"):
+        if arq_xml.stem not in ativos and not arq_xml.stem.startswith("aba-"):
+            arq_xml.unlink()
+            print(f"[OK] feed removido do site: {arq_xml.name}")
 
 
 def limpar_diagnostico():
@@ -1572,6 +1734,9 @@ def limpar_diagnostico():
 
 def main():
     config = yaml.safe_load((RAIZ / "feeds.yml").read_text(encoding="utf-8"))
+    dados_segredos = segredos.carregar()               # termos pessoais fora do repositorio
+    segredos.aplicar(config, dados_segredos, slugify)
+    SEGUIDOS["obj"] = segredos.Seguidos(dados_segredos.get("autores_seguidos"))
     limpar_diagnostico()
     estado = json.loads(ARQ_ESTADO.read_text()) if ARQ_ESTADO.exists() else {}
     SAIDA.mkdir(exist_ok=True)
@@ -1580,9 +1745,20 @@ def main():
     SITE["ocultar"] = [str(t) for t in config.get("ocultar") or []]
 
     saude = estado.setdefault("_saude", {})
+    SAUDE_DET.clear()
+    SAUDE_DET.update(estado.setdefault("_saude_det", {}))
     avisos = estado.setdefault("_avisos", [])
     novos_alertas = []
 
+    ESTADO_ATUAL["estado"] = estado
+    try:
+        CAMBIO["reais"] = cambio.taxas(estado)
+    except Exception as exc:
+        print(f"[CAMBIO] {exc}")
+    try:
+        preparar_pci(config, estado)
+    except Exception as exc:
+        print(f"[PCI] {exc}")
     baixar_tudo_antes([cfg for cfg in config["feeds"]
                        if not cfg.get("juntar") and cfg.get("tipo") != "dou"
                        and pode_pular(cfg, cfg.get("arquivo") or slugify(cfg["nome"]), estado) is None])
@@ -1613,7 +1789,9 @@ def main():
             erros += 1
             itens, problema = None, f"erro ao acessar a página ({str(exc)[:150]})"
 
-        registrar_saude(cfg, slug, problema, saude, avisos, novos_alertas)
+        registrar_saude(cfg, slug, problema, saude, avisos, novos_alertas,
+                        n=(brutos if cfg.get("tipo") != "dou" and itens is not None and isinstance(brutos, int)
+                           else (len(itens) if itens is not None else None)))
 
         if itens is None:
             if (SAIDA / f"{slug}.xml").exists():
@@ -1719,6 +1897,7 @@ def main():
     for slug in list(saude):
         if slug not in ativos:
             del saude[slug]
+    estado["_saude_det"] = {s: d for s, d in SAUDE_DET.items() if s in ativos}
     del avisos[:-30]   # guarda so os 30 avisos mais recentes
     escrever_avisos(avisos)
     gerados.insert(0, ("Avisos do sistema", "avisos", repo_url(), "Sistema"))
@@ -1786,7 +1965,9 @@ def main():
     paginas.escrever_site(SAIDA, SITE["entradas"], artigos,
                           {"principais": [avisos_feed] + principais + artigos_feed, "por_fonte": por_fonte},
                           VERSAO_ENDERECO["sufixo"], atualizado, SITE["base"],
-                          recorrentes=recorrentes.atualizar(estado, ARTIGOS_PUXADOS, SITE["entradas"]))
+                          recorrentes=recorrentes.atualizar(estado, ARTIGOS_PUXADOS, SITE["entradas"]),
+                          preparo=preparo.montar(config, estado, SITE["entradas"], PCI["cliente"]),
+                          saude=dict(SAUDE_DET), arquivo=arquivo.atualizar(estado, SITE["entradas"]))
     marcar_presentes(ARTIGOS_PUXADOS)
     limpeza.faxina(estado, PRESENTES["links"], PRESENTES["guids"])
     ARQ_ESTADO.write_text(json.dumps(estado, indent=1, sort_keys=True))

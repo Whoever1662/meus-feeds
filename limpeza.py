@@ -55,6 +55,7 @@ def faxina(estado, links, guids, log=print):
 
     limpar("resumos", estado.get("_resumos"), vivo)
     limpar("checagens de conteúdo", estado.get("_conteudo"), vivo)
+    limpar("datas do PCI", estado.get("_pci"), vivo)
     limpar("visto no site", estado.get("_visto_site"), vivo_guid)
     artigos = estado.get("_artigos_dia") or {}
     limpar("artigos já vistos", artigos.get("vistos"), vivo)

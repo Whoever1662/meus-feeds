@@ -8,6 +8,7 @@ Recebe os itens ja pontuados (estrelas) e os resumos guardados, e gera:
 Nao baixa nada: so formata o que o gerar_feeds.py ja juntou.
 """
 import datetime
+import hashlib
 import html
 import re
 import time
@@ -96,7 +97,7 @@ transition:border-color .15s,box-shadow .15s;position:relative}
 .tag{background:var(--cinza2);color:var(--sub);border-radius:6px;padding:2px 8px}
 .prazo{border-radius:6px;padding:2px 8px;font-weight:600}
 .prazo.ok{background:var(--verde2);color:var(--verde)}
-.prazo.urgente{background:var(--verm2);color:var(--verm)}
+.salario-brl{color:#1b5e20}.docs{margin:0;padding-left:18px}.prazo.urgente{background:var(--verm2);color:var(--verm)}
 .prazo.nd{background:var(--cinza2);color:var(--sub);font-weight:400}
 .acao{border:0;background:none;color:var(--acento);font:inherit;font-size:.84rem;cursor:pointer;padding:5px 6px}.hoje-topo h1{font-size:1.7rem;margin:4px 0 2px;letter-spacing:-.01em}.hoje-topo p{color:var(--sub);margin:0 0 16px}.bloco{margin:22px 0 8px}.bloco-topo{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}.bloco-topo h2{font-size:1.05rem;margin:0}.bloco-topo .qtd{color:var(--novo);font-weight:700;font-size:.85rem}.bloco-topo a{margin-left:auto;font-size:.85rem}.linhas{background:var(--sup);border:1px solid var(--borda);border-radius:14px;padding:4px 16px}.linha{display:flex;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--borda);font-size:.92rem}.linha:last-child{border-bottom:0}.linha .quando2{color:var(--sub);font-size:.8rem;min-width:84px}.linha a{color:var(--tinta);flex:1}.linha .prazo,.linha .tag{font-size:.75rem}.nada{color:var(--sub);background:var(--sup);border:1px dashed var(--borda);border-radius:14px;padding:14px 16px;font-size:.9rem}.lista-compacta{background:var(--sup);border:1px solid var(--borda);border-radius:14px;overflow:hidden}.card.compacto{display:flex;align-items:center;gap:12px;border:0;border-bottom:1px solid var(--borda);border-radius:0;margin:0;padding:10px 14px}.card.compacto:last-child{border-bottom:0}.card.compacto:hover{box-shadow:none;background:var(--bg)}.card.compacto.s5{border-left:6px solid var(--s5);background:var(--s5bg);box-shadow:none}.card.compacto.s4{border-left:5px solid var(--s4);background:var(--s4bg)}.card.compacto.s3{border-left:4px solid var(--s3)}.card.compacto.s2{border-left:4px solid var(--s2)}.card.compacto.s1{border-left:4px solid transparent}.card.compacto .estrelas{font-size:.8rem;letter-spacing:0;white-space:nowrap}.card.compacto h3{margin:0;flex:1;font-size:.93rem;font-weight:600;min-width:0}.card.compacto .meta{flex-wrap:nowrap}@media (max-width:760px){.card.compacto{flex-wrap:wrap;gap:4px 10px}.card.compacto h3{flex:1 1 100%!important;order:2}.card.compacto .meta{order:3;flex-wrap:wrap}.card.compacto .ocultar{order:1;margin-left:auto}}.motivos{font-size:.78rem;color:var(--sub);margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vazio{color:var(--sub);padding:30px;text-align:center;background:var(--sup);border:1px dashed var(--borda);border-radius:14px}
@@ -121,7 +122,7 @@ padding:9px 14px;font-weight:600;font-size:.9rem;margin-top:8px}
 .grade{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;align-items:start}.grade>*{min-width:0}main{overflow-wrap:anywhere}@media (max-width:900px){.grade{grid-template-columns:minmax(0,1fr)}.lateral{position:static}}
 .lateral{position:sticky;top:70px}
 .grande{font-size:1.05rem}
-.temas li{margin:4px 0}.temas-art{margin-bottom:14px}.temas-art summary{cursor:pointer;list-style:none}.temas-art summary h2{display:inline}.temas-art ol{list-style:none;margin:8px 0 0;padding:0}.temas-art li{display:grid;grid-template-columns:minmax(0,15rem) 1fr 2.2rem;gap:10px;align-items:center;margin:5px 0;font-size:.88rem}.temas-art .nome{white-space:normal;overflow-wrap:anywhere;line-height:1.3;font-weight:500}.temas-art .barra{height:8px;border-radius:4px;background:var(--cinza2);overflow:hidden}.temas-art .barra span{display:block;height:100%;background:linear-gradient(90deg,var(--s4),var(--s5))}.temas-art .n{text-align:right;color:var(--sub);font-variant-numeric:tabular-nums}.temas-art summary{display:flex;align-items:center;gap:10px}.temas-art summary .qtd{color:var(--sub);font-size:.85rem}.paginas-abas{display:flex;gap:4px;border-bottom:2px solid var(--borda);margin:4px 0 16px;overflow-x:auto}.paginas-abas .pag{border:0;background:none;font:inherit;font-weight:700;font-size:.95rem;color:var(--sub);padding:10px 16px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap;display:flex;gap:6px;align-items:center}.paginas-abas .pag .n{background:var(--cinza2);border-radius:999px;padding:1px 7px;font-size:.75rem;font-weight:600}.paginas-abas .pag.ativa{color:var(--tinta);border-bottom-color:var(--acento)}.subpagina{display:none}.subpagina.ativa{display:block}.temas-topo{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px}.temas-topo h2{margin:0;font-size:1.1rem;text-transform:none;letter-spacing:0;color:var(--tinta)}.temas-topo .qtd{color:var(--sub);font-size:.85rem}.temas-art .n small{display:block;font-size:.7rem;color:var(--sub)}.temas-art li{grid-template-columns:minmax(0,1fr) 4.2rem 4.2rem!important;grid-template-areas:'nome n6 n30' 'barra n6 n30';column-gap:12px!important;row-gap:4px!important;margin:0!important;padding:8px 0;border-bottom:1px solid var(--borda)}.temas-art li:last-child{border-bottom:0}.temas-art li>.nome{grid-area:nome}.temas-art li>.barra{grid-area:barra;align-self:center}.temas-art li>.n:not(.ult30){grid-area:n6;align-self:center}.temas-art li>.ult30{grid-area:n30;align-self:center}.temas-art li.cab{padding:0 0 6px}.temas-art li.cab>.n{white-space:nowrap;align-self:end}.temas-art .ult30{color:var(--tinta);font-weight:600;text-align:right}.temas-art .legenda{text-align:left}.temas-art li.cab{font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;color:var(--sub);margin-bottom:2px}.temas-art li.cab .n{color:var(--sub);font-weight:600}@media (max-width:560px){.temas-art li{grid-template-columns:minmax(0,1fr) 3.6rem 3.4rem!important;column-gap:8px!important}}.temas-duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}@media (max-width:420px){.temas-duas{grid-template-columns:1fr}}.subabas{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin:6px 0 8px;scrollbar-width:thin}.subaba{flex:0 0 auto;border:1px solid var(--borda);background:var(--sup);color:var(--tinta);border-radius:999px;padding:8px 14px;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px}.subaba .n{background:var(--cinza2);border-radius:999px;padding:1px 7px;font-size:.75rem;color:var(--sub)}.subaba .mais{background:var(--novo);color:#fff;border-radius:999px;padding:1px 7px;font-size:.72rem}.subaba.ativa{background:var(--tinta);color:var(--sup);border-color:var(--tinta)}.subaba.ativa .n{background:rgba(255,255,255,.2);color:var(--sup)}.concurso{display:none}.concurso.ativo{display:block}.concurso-topo{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px;margin:6px 0 12px}.concurso-topo h2{margin:0;font-size:1.2rem}.concurso-topo .qtd{color:var(--sub);font-size:.85rem}.concurso-topo .inverter{margin-left:auto}.linha-tempo{list-style:none;margin:0;padding:0 0 0 22px;position:relative}.linha-tempo:before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--borda)}.linha-tempo>li{position:relative;margin:0 0 12px}.linha-tempo>li:before{content:'';position:absolute;left:-20px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--sup);border:2px solid var(--acento)}.linha-tempo>li .quando{display:block;font-size:.78rem;font-weight:700;color:var(--sub);margin:0 0 4px;font-variant-numeric:tabular-nums}.linha-tempo>li .card{margin:0}.linha-tempo>li .quando{text-align:left}.linha-tempo .meta>.tag:first-child{display:none}.linha-tempo>li:has(.card.oculto){display:none}.linha1{flex-wrap:wrap;row-gap:4px}.linha1>*{white-space:nowrap;flex:0 0 auto}@media (max-width:560px){.dia-artigos.destaque{padding:10px 8px;border-radius:14px}.dia-artigos .card{padding:12px 12px}.dia-artigos .linha1{gap:8px}}.autores{font-size:.84rem;color:var(--tinta);margin:-2px 0 6px;line-height:1.4}.autores .mais-aut{color:var(--sub);font-size:.78rem;white-space:nowrap}.dia-artigos{margin:18px 0}.dia-artigos .dia-topo{display:flex;align-items:baseline;gap:10px;margin:0 0 8px}.dia-artigos .dia-topo h2{margin:0;font-size:1rem;color:var(--tinta);text-transform:none;letter-spacing:0}.dia-artigos .dia-topo .qtd{color:var(--sub);font-size:.85rem}.dia-artigos.destaque{padding:14px;border-radius:16px;background:linear-gradient(135deg,rgba(255,196,0,.14),rgba(26,127,55,.08));border:2px solid var(--s5)}.dia-artigos.destaque .dia-topo h2{font-size:1.15rem;color:var(--tinta)}.dia-artigos.destaque .dia-topo h2::before{content:'★ ';color:var(--s5)}.dia-artigos:not(.destaque) .card{opacity:.82}.dia-artigos:not(.destaque) .card:hover{opacity:1}.temas-art .sobe{color:#1a7f37;font-size:.75em}.temas-art .desce{color:#b42318;font-size:.75em}
+.temas li{margin:4px 0}.temas-art{margin-bottom:14px}.temas-art summary{cursor:pointer;list-style:none}.temas-art summary h2{display:inline}.temas-art ol{list-style:none;margin:8px 0 0;padding:0}.temas-art li{display:grid;grid-template-columns:minmax(0,15rem) 1fr 2.2rem;gap:10px;align-items:center;margin:5px 0;font-size:.88rem}.temas-art .nome{white-space:normal;overflow-wrap:anywhere;line-height:1.3;font-weight:500}.temas-art .barra{height:8px;border-radius:4px;background:var(--cinza2);overflow:hidden}.temas-art .barra span{display:block;height:100%;background:linear-gradient(90deg,var(--s4),var(--s5))}.temas-art .n{text-align:right;color:var(--sub);font-variant-numeric:tabular-nums}.temas-art summary{display:flex;align-items:center;gap:10px}.temas-art summary .qtd{color:var(--sub);font-size:.85rem}.paginas-abas{display:flex;gap:4px;border-bottom:2px solid var(--borda);margin:4px 0 16px;overflow-x:auto}.paginas-abas .pag{border:0;background:none;font:inherit;font-weight:700;font-size:.95rem;color:var(--sub);padding:10px 16px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap;display:flex;gap:6px;align-items:center}.paginas-abas .pag .n{background:var(--cinza2);border-radius:999px;padding:1px 7px;font-size:.75rem;font-weight:600}.paginas-abas .pag.ativa{color:var(--tinta);border-bottom-color:var(--acento)}.subpagina{display:none}.subpagina.ativa{display:block}.temas-topo{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px}.temas-topo h2{margin:0;font-size:1.1rem;text-transform:none;letter-spacing:0;color:var(--tinta)}.temas-topo .qtd{color:var(--sub);font-size:.85rem}.temas-art .n small{display:block;font-size:.7rem;color:var(--sub)}.temas-art li{grid-template-columns:minmax(0,1fr) 4.2rem 4.2rem!important;grid-template-areas:'nome n6 n30' 'barra n6 n30';column-gap:12px!important;row-gap:4px!important;margin:0!important;padding:8px 0;border-bottom:1px solid var(--borda)}.temas-art li:last-child{border-bottom:0}.temas-art li>.nome{grid-area:nome}.temas-art li>.barra{grid-area:barra;align-self:center}.temas-art li>.n:not(.ult30){grid-area:n6;align-self:center}.temas-art li>.ult30{grid-area:n30;align-self:center}.temas-art li.cab{padding:0 0 6px}.temas-art li.cab>.n{white-space:nowrap;align-self:end}.temas-art .ult30{color:var(--tinta);font-weight:600;text-align:right}.temas-art .legenda{text-align:left}.temas-art li.cab{font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;color:var(--sub);margin-bottom:2px}.temas-art li.cab .n{color:var(--sub);font-weight:600}@media (max-width:560px){.temas-art li{grid-template-columns:minmax(0,1fr) 3.6rem 3.4rem!important;column-gap:8px!important}}.temas-duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}@media (max-width:420px){.temas-duas{grid-template-columns:1fr}}.busca{flex:1 1 16rem;max-width:22rem;margin-left:auto}.busca input{width:100%;border:0;border-radius:999px;padding:9px 14px;font:inherit;font-size:.9rem;background:rgba(255,255,255,.16);color:#fff;outline:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}.busca input::placeholder{color:rgba(255,255,255,.75)}.busca input:focus{background:#fff;color:var(--tinta)}.busca input:focus::placeholder{color:var(--sub)}#p-busca{display:none}body.buscando main>.painel{display:none!important}body.buscando #p-busca{display:block!important}.busca-topo{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:6px 0 10px}.busca-topo h2{margin:0}.busca-topo .qtd{color:var(--sub)}.busca-topo .acao{margin-left:auto}.busca-aba{margin:18px 0 8px;font-size:1rem}.busca-aba .qtd{color:var(--sub);font-weight:400;font-size:.85rem}.tabela-saude{overflow-x:auto}.tabela-saude table{width:100%;border-collapse:collapse;background:var(--sup);border-radius:14px;overflow:hidden}.tabela-saude th,.tabela-saude td{padding:10px 12px;border-bottom:1px solid var(--borda);text-align:left;vertical-align:top;font-size:.9rem}.tabela-saude th{font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;color:var(--sub)}.tabela-saude td.n{text-align:right;font-variant-numeric:tabular-nums}.tabela-saude td:first-child{white-space:nowrap}.tabela-saude .bola{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:#2e7d32}.tabela-saude tr.aviso .bola{background:#f9a825}.tabela-saude tr.erro .bola{background:#c62828}.tabela-saude tr.erro td{background:#fff5f5}.tabela-saude .erro{color:#b71c1c;font-size:.8rem;margin-top:4px;overflow-wrap:anywhere}.grafico-meses{display:flex;align-items:flex-end;gap:6px;height:120px;padding-top:6px;overflow-x:auto}.mes-barra{flex:0 0 2.6rem;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}.mes-barra span{display:block;width:70%;min-height:3px;border-radius:4px 4px 0 0;background:linear-gradient(180deg,var(--s5),var(--s4))}.mes-barra small{font-size:.68rem;color:var(--sub);margin-top:4px;white-space:nowrap}.arq{list-style:none;margin:0;padding:0}.arq li{padding:8px 0;border-bottom:1px solid var(--borda)}.arq li:last-child{border-bottom:0}.arq .estrelas{color:var(--s5)}.arq-mes h2 .qtd{color:var(--sub);font-weight:400;font-size:.85rem}@media (max-width:560px){.busca{flex-basis:100%;max-width:none;order:3}.tabela-saude td,.tabela-saude th{padding:8px}}.preparo{display:grid;grid-template-columns:11rem 1fr;gap:14px;align-items:start;background:var(--sup);border:1px solid var(--borda);border-radius:16px;padding:14px;margin:6px 0 16px;box-shadow:0 1px 2px rgba(0,0,0,.04)}.contagem{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:12px;padding:14px 8px;background:linear-gradient(135deg,var(--tinta),#2b4a9a);color:#fff;min-height:7.5rem}.contagem b{font-size:2.4rem;line-height:1;font-variant-numeric:tabular-nums}.contagem span{font-size:.85rem;margin-top:4px}.contagem small{font-size:.72rem;opacity:.8;margin-top:6px}.contagem.sem{background:var(--cinza2);color:var(--tinta)}.contagem.sem code{font-size:.7rem}.preparo .legenda{text-align:left;margin:6px 0 0}.prep-lado{display:flex;flex-direction:column;gap:10px;min-width:0}.prep-lado>.acao{align-self:flex-start}.topicos summary,.provas-ant summary{cursor:pointer;font-weight:600}.topicos summary{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}.topicos .prog{font-weight:400;color:var(--sub);font-size:.85rem}.topicos summary .barra{flex:1 1 8rem;height:8px;border-radius:4px;background:var(--cinza2);overflow:hidden;min-width:6rem}.topicos summary .barra span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--s4),var(--s5));transition:width .2s}.topicos ol{margin:8px 0 0;padding-left:0;list-style:none;columns:2 18rem;column-gap:18px}.topicos li{break-inside:avoid;margin:0 0 6px}.topicos label{display:flex;gap:8px;align-items:flex-start;cursor:pointer;font-size:.9rem;line-height:1.35}.topicos input{margin-top:3px;flex:0 0 auto}.topicos input:checked+span{color:var(--sub);text-decoration:line-through}.provas-ant ul{margin:8px 0 0;padding-left:18px}.provas-ant li{margin:4px 0;font-size:.9rem}.provas-ant .pts{display:block;font-size:.78rem}@media (max-width:560px){.preparo{grid-template-columns:1fr}.contagem{flex-direction:row;gap:8px;min-height:0;padding:10px;flex-wrap:wrap}.contagem b{font-size:1.8rem}.contagem small{flex-basis:100%;margin-top:0}}.subabas{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin:6px 0 8px;scrollbar-width:thin}.subaba{flex:0 0 auto;border:1px solid var(--borda);background:var(--sup);color:var(--tinta);border-radius:999px;padding:8px 14px;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px}.subaba .n{background:var(--cinza2);border-radius:999px;padding:1px 7px;font-size:.75rem;color:var(--sub)}.subaba .mais{background:var(--novo);color:#fff;border-radius:999px;padding:1px 7px;font-size:.72rem}.subaba.ativa{background:var(--tinta);color:var(--sup);border-color:var(--tinta)}.subaba.ativa .n{background:rgba(255,255,255,.2);color:var(--sup)}.concurso{display:none}.concurso.ativo{display:block}.concurso-topo{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px;margin:6px 0 12px}.concurso-topo h2{margin:0;font-size:1.2rem}.concurso-topo .qtd{color:var(--sub);font-size:.85rem}.concurso-topo .inverter{margin-left:auto}.linha-tempo{list-style:none;margin:0;padding:0 0 0 22px;position:relative}.linha-tempo:before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--borda)}.linha-tempo>li{position:relative;margin:0 0 12px}.linha-tempo>li:before{content:'';position:absolute;left:-20px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--sup);border:2px solid var(--acento)}.linha-tempo>li .quando{display:block;font-size:.78rem;font-weight:700;color:var(--sub);margin:0 0 4px;font-variant-numeric:tabular-nums}.linha-tempo>li .card{margin:0}.linha-tempo>li .quando{text-align:left}.linha-tempo .meta>.tag:first-child{display:none}.linha-tempo>li:has(.card.oculto){display:none}.linha1{flex-wrap:wrap;row-gap:4px}.linha1>*{white-space:nowrap;flex:0 0 auto}@media (max-width:560px){.dia-artigos.destaque{padding:10px 8px;border-radius:14px}.dia-artigos .card{padding:12px 12px}.dia-artigos .linha1{gap:8px}}.prazo.abre{background:#fff4d6;color:#7a5200;border-color:#f3d48a}.cargos{font-size:.82rem;color:var(--tinta);margin-top:6px;font-weight:600}.prazo-fecha{background:#c62828;color:#fff;font-weight:800;border-radius:999px;padding:3px 10px;font-size:.78rem;letter-spacing:.01em;box-shadow:0 0 0 3px rgba(198,40,40,.15)}.tag.salario{background:#e8f5e9;color:#1b5e20;border-color:#c8e6c9;font-weight:700}.selo-grupo{background:#5b3fd1;color:#fff;border-radius:999px;padding:2px 9px;font-size:.7rem;font-weight:700;letter-spacing:.02em}.autores{font-size:.84rem;color:var(--tinta);margin:-2px 0 6px;line-height:1.4}.autores .mais-aut{color:var(--sub);font-size:.78rem;white-space:nowrap}.dia-artigos{margin:18px 0}.dia-artigos .dia-topo{display:flex;align-items:baseline;gap:10px;margin:0 0 8px}.dia-artigos .dia-topo h2{margin:0;font-size:1rem;color:var(--tinta);text-transform:none;letter-spacing:0}.dia-artigos .dia-topo .qtd{color:var(--sub);font-size:.85rem}.dia-artigos.destaque{padding:14px;border-radius:16px;background:linear-gradient(135deg,rgba(255,196,0,.14),rgba(26,127,55,.08));border:2px solid var(--s5)}.dia-artigos.destaque .dia-topo h2{font-size:1.15rem;color:var(--tinta)}.dia-artigos.destaque .dia-topo h2::before{content:'★ ';color:var(--s5)}.dia-artigos:not(.destaque) .card{opacity:.82}.dia-artigos:not(.destaque) .card:hover{opacity:1}.temas-art .sobe{color:#1a7f37;font-size:.75em}.temas-art .desce{color:#b42318;font-size:.75em}
 /* calendario */
 .mes{background:var(--sup);border:1px solid var(--borda);border-radius:14px;padding:14px;margin-bottom:18px}
 .mes h2{margin:2px 4px 12px;font-size:1.25rem}
@@ -209,6 +210,13 @@ document.querySelectorAll('.paginas-abas').forEach(function(barra){var p=barra.p
  bs=barra.querySelectorAll('.pag'),ss=[].filter.call(p.children,function(c){return c.classList.contains('subpagina')});
  bs.forEach(function(b){b.onclick=function(){bs.forEach(function(x){x.classList.toggle('ativa',x==b)});
   ss.forEach(function(s){s.classList.toggle('ativa',s.dataset.p==b.dataset.p)})}})});
+(function(){var ls={};try{ls=JSON.parse(localStorage.getItem('topicos')||'{}')}catch(e){}
+ document.querySelectorAll('.preparo .topicos').forEach(function(d){
+  var cs=d.querySelectorAll('input[type=checkbox]');
+  function conta(){var n=0;cs.forEach(function(c){if(c.checked)n++});d.querySelector('.feitos').textContent=n;
+   d.querySelector('summary .barra span').style.width=(cs.length?100*n/cs.length:0)+'%'}
+  cs.forEach(function(c){c.checked=!!ls[c.dataset.k];c.onchange=function(){if(c.checked)ls[c.dataset.k]=1;else delete ls[c.dataset.k];
+   try{localStorage.setItem('topicos',JSON.stringify(ls))}catch(e){};conta()}});conta()})})();
 (function(){var p=document.getElementById('p-acompanhando');if(!p)return;
  var bs=p.querySelectorAll('.subaba'),cs=p.querySelectorAll('.concurso');
  function ver(i){bs.forEach(function(b){b.classList.toggle('ativa',b.dataset.c==i)});
@@ -283,7 +291,16 @@ def selo_prazo(ts, rotulo="inscrições até", passou="encerrado"):
 
 def selo_item(e):
     """Prazo do item; sem prazo, diz em quantos dias ele sai do site."""
+    if e.get("fim") and e.get("inicio") and dia_de(e["inicio"]) > hoje():
+        # ainda nao abriu (dado oficial do PCI)
+        return (f"<span class='prazo abre' title='inscrições de {data_br(e['inicio'])} a {data_br(e['fim'])}'>"
+                f"abre {data_br(e['inicio'])[:5]} · até {data_br(e['fim'])[:5]}</span>")
     if e.get("fim"):
+        dias = (dia_de(e["fim"]) - hoje()).days
+        if e.get("aba") == "oportunidades" and 0 <= dias <= 14:
+            # pos-docs e bolsas: o prazo perto do fim fica bem visivel
+            texto = "fecha HOJE" if dias == 0 else ("fecha amanhã" if dias == 1 else f"fecha em {dias} dias")
+            return f"<span class='prazo-fecha' title='inscrições até {data_br(e['fim'])}'>⏰ {texto}</span>"
         return selo_prazo(e["fim"])
     if e.get("inicio") and e["inicio"] > time.time() - 86400:
         return f"<span class='prazo nd'>inscrições a partir de {data_br(e['inicio'])}</span>"
@@ -321,6 +338,9 @@ def cabecalho(raiz, ativa, contagem, atualizado):
             f"<a class='marca' href='{raiz}index.html'><span class='logo'>★</span>"
             "<span><b class='serif'>Meus feeds</b><small>Concursos, editais, pós-docs e artigos, "
             "em ordem de afinidade</small></span></a>"
+            f"<form class='busca' action='{raiz}index.html' role='search'>"
+            "<input type='search' name='q' id='busca' placeholder='Buscar em todas as abas…' "
+            "autocomplete='off' aria-label='Buscar em todas as abas'></form>"
             f"<div class='quando'><span class='pulso'></span><b>Atualizado em {esc(atualizado)}</b><br>"
             f"próxima atualização às {proxima_atualizacao()}</div></div></header>"
             f"<nav class='abas-faixa'><div class='abas'>{''.join(links)}</div></nav>")
@@ -330,10 +350,13 @@ RODAPE = ("<footer class='rodape-site'><div><img src='{raiz}favicon.svg' alt='' 
           "<b>Meus feeds</b> · gerado automaticamente a partir de páginas públicas · "
           "confira sempre o edital oficial</div><div>"
           "<a href='{raiz}index.html#hoje'>Hoje</a> · <a href='{raiz}calendario.html'>Calendário</a> · "
+          "<a href='{raiz}arquivo.html'>Arquivo</a> · <a href='{raiz}saude.html'>Saúde das fontes</a> · "
           "<a href='{raiz}index.html#feeds'>Feeds RSS</a> · <a href='#'>topo ↑</a></div></footer>")
 
 
 def pagina(titulo, corpo, scripts="", raiz=""):
+    if "id='busca'" in corpo and "JS_BUSCA" not in scripts and "p-busca" not in corpo:
+        scripts = (scripts or "") + "/*JS_BUSCA*/" + JS_BUSCA
     return ("<!DOCTYPE html><html lang='pt-BR'><head><meta charset='utf-8'>"
             "<meta name='viewport' content='width=device-width,initial-scale=1'>"
             "<meta name='color-scheme' content='light dark'><meta name='theme-color' content='#16215a'>"
@@ -454,6 +477,11 @@ def ficha(e, contagem, atualizado):
                 continue                     # campo que veio vazio ("Pré-Requisitos:")
             valor_html = ("<ul>" + "".join(f"<li>{esc(v)}</li>" for v in valor) + "</ul>"
                           if isinstance(valor, list) else esc(valor))
+            if rotulo == "Remuneração" and e.get("salario_brl"):
+                valor_html += (f"<br><b class='salario-brl'>{esc(e['salario_brl'])}</b> "
+                               "<span class='pts'>(câmbio do BCE, aproximado)</span>")
+            if rotulo == "Documentos pedidos" and isinstance(valor, str):
+                valor_html = "<ul class='docs'>" + "".join(f"<li>{esc(v.strip())}</li>" for v in valor.split(";")) + "</ul>"
             info.append(f"<dt>{esc(rotulo)}</dt><dd>{valor_html}</dd>")
         if info:
             meio.append("<div class='secao'><h2>Sobre a vaga</h2><dl>" + "".join(info) + "</dl></div>")
@@ -484,6 +512,18 @@ def _card_compacto(e):
             "</div>")
 
 
+def _cargos_curto(cargos):
+    """'PROFESSOR SUBSTITUTO - FÍSICA GERAL' -> 'Física geral'; junta os repetidos."""
+    vistos = []
+    for c in cargos:
+        parte = c.split(" - ", 1)[-1] if " - " in c else c
+        parte = parte.strip().capitalize()
+        if parte not in vistos:
+            vistos.append(parte)
+    texto = " · ".join(vistos[:4]) + (f" · +{len(vistos) - 4}" if len(vistos) > 4 else "")
+    return "Cargo: " + texto if len(vistos) == 1 else "Cargos: " + texto
+
+
 def _selo_local(e):
     """Cidade e pais da vaga (pos-doc no exterior), se o resumo achou."""
     local = dict(resumir.campos_do_registro(e.get("registro") or {})).get("Local")
@@ -501,7 +541,10 @@ def _card(e):
             "<button class='ocultar' title='Tirar este item do site (neste navegador)'>✕</button>"
             f"<h3><a href='e/{e['guid']}.html'>{esc(e['titulo'])}</a></h3>"
             f"<div class='meta'><span class='tag'>{esc(e['etiqueta'])}</span>"
-            + selo_item(e) + _selo_local(e) + "</div>"
+            + selo_item(e) + _selo_local(e)
+            + (f"<span class='tag salario' title='convertido pelo câmbio do BCE; valor bruto aproximado'>"
+               f"{esc(e['salario_brl'])}</span>" if e.get("salario_brl") else "") + "</div>"
+            + (f"<div class='cargos'>{esc(_cargos_curto(e['cargos']))}</div>" if e.get("cargos") else "")
             + (f"<div class='motivos' title='{esc('; '.join(e['motivos']))}'>{esc(' · '.join(e['motivos']))}</div>"
                if e.get("motivos") else "")
             + "</div>")
@@ -516,17 +559,68 @@ def _com_divisores(ordem, novos):
             + "<div class='divisor'>Anteriores</div>" + "".join(_card(e) for e in ordem if not e.get("novo")))
 
 
-def _painel_acompanhando(itens):
+def _bloco_preparo(nome, prep):
+    """Topo da subaba: contagem regressiva, programa, topicos para marcar, provas anteriores."""
+    if not prep:
+        return ""
+    partes = []
+    if prep.get("prova"):
+        dias = (dia_de(prep["prova"]) - hoje()).days
+        if dias > 0:
+            grande = f"<b>{dias}</b><span>dia{'s' if dias != 1 else ''} até a prova</span>"
+        elif dias == 0:
+            grande = "<b>Hoje</b><span>é o dia da prova</span>"
+        else:
+            grande = f"<b>{-dias}</b><span>dia{'s' if dias != -1 else ''} desde a prova</span>"
+        partes.append(f"<div class='contagem'>{grande}<small>{data_br(prep['prova'])}"
+                      + (f" · {esc(prep['fonte_prova'])}" if prep.get("fonte_prova") else "") + "</small></div>")
+    else:
+        partes.append("<div class='contagem sem'><b>?</b><span>prova ainda sem data</span>"
+                      "<small>ponha <code>prova: \"AAAA-MM-DD\"</code> no feeds.yml quando sair</small></div>")
+    lado = []
+    if url_segura(prep.get("programa")):
+        lado.append(f"<a class='acao' href='{esc(prep['programa'])}'>Programa da prova ↗</a>")
+    topicos = prep.get("topicos") or []
+    if topicos:
+        itens_ = "".join(
+            f"<li><label><input type='checkbox' data-k='{hashlib.sha1((nome + t).encode()).hexdigest()[:10]}'>"
+            f"<span>{esc(t)}</span></label></li>" for t in topicos)
+        lado.append(f"<details class='topicos' open><summary>Tópicos do programa <span class='prog'>"
+                    f"<span class='feitos'>0</span> de {len(topicos)} estudados</span>"
+                    f"<span class='barra'><span></span></span></summary>"
+                    + ("<p class='legenda'>Tirados automaticamente do programa; confira no PDF.</p>"
+                       if prep.get("topicos_auto") else "")
+                    + f"<ol>{itens_}</ol></details>")
+    provas = prep.get("provas") or []
+    if provas:
+        linhas = "".join(f"<li><a href='{esc(l)}'>{esc(d)}</a><span class='pts'>{esc(o)} · {esc(str(a or ''))}"
+                         + (f" · {esc(org)}" if org else "") + "</span></li>"
+                         for d, o, a, org, l in provas if url_segura(l))
+        lado.append(f"<details class='provas-ant'><summary>Provas anteriores com gabarito ({len(provas)})</summary>"
+                    f"<ul>{linhas}</ul><p class='legenda'>Do acervo do PCI Concursos (busca: "
+                    f"“{esc(prep.get('busca_provas', ''))}”).</p></details>")
+    if not lado:
+        lado.append("<p class='legenda'>Para a preparação completa, acrescente nesta linha do feeds.yml: "
+                    "<code>programa</code> (link do conteúdo programático), <code>topicos</code> (lista) e "
+                    "<code>provas_pci</code> (ex.: \"professor física\").</p>")
+    return f"<div class='preparo' data-c='{esc(nome)}'>" + partes[0] + "<div class='prep-lado'>" + "".join(lado) + "</div></div>"
+
+
+def _painel_acompanhando(itens, preparo=None):
     """Uma subaba por concurso; dentro, os documentos em ordem cronologica (linha do tempo)."""
     aba = "acompanhando"
+    preparo = preparo or {}
     intro = f"<p class='intro'>{INTRO[aba]}</p>" if aba in INTRO else ""
-    if not itens:
+    if not itens and not preparo:
         return (f"<section class='painel' id='p-{aba}'>{intro}"
                 "<p class='vazio'>Nenhum concurso acompanhado. Acrescente uma linha em feeds.yml.</p></section>")
     concursos = []
     for e in itens:
         if e["etiqueta"] not in concursos:
             concursos.append(e["etiqueta"])
+    for nome in preparo:                # concurso ainda sem documentos tambem ganha subaba
+        if nome not in concursos:
+            concursos.append(nome)
 
     def quando(e):
         return e.get("publicado") or e.get("visto") or 0
@@ -549,6 +643,7 @@ def _painel_acompanhando(itens):
             dica = "data do documento" if e.get("publicado") else "quando apareceu na página"
             linhas.append(f"<li><span class='quando' title='{dica}'>{rotulo}</span>{_card(e)}</li>")
         paineis.append(f"<div class='concurso{' ativo' if i == inicial else ''}' data-c='{i}'>"
+                       + _bloco_preparo(nome, preparo.get(nome)) +
                        f"<div class='concurso-topo'><h2>{esc(nome)}</h2>"
                        f"<span class='qtd'>{len(docs)} documentos"
                        + (f" · último em {data_br(ultimo)}" if ultimo else "") + "</span>"
@@ -651,7 +746,8 @@ def _card_artigo(a, novo):
     n = a.get("_estrelas") or len((m.group(1) or "").replace("☆", ""))
     return (f"<div class='card s{n}{' novo' if novo else ''}' data-id='{esc(chave)}'><div class='linha1'>"
             f"<span class='estrelas'>{nota}</span><span>{quando}</span>"
-            + ("<span class='selo-novo'>NOVO HOJE</span>" if novo else "") + "</div>"
+            + ("<span class='selo-novo'>NOVO HOJE</span>" if novo else "")
+            + ("<span class='selo-grupo'>grupo seguido</span>" if a.get("_seguido") else "") + "</div>"
             f"<h3><a href='{esc(url_segura(a.get('link')))}'>{esc(titulo)}</a></h3>"
             + _autores_artigo(a)
             + f"<div class='motivos' style='white-space:normal'>{esc((a.get('descricao') or '')[:280])}</div></div>")
@@ -845,7 +941,133 @@ def _ics(eventos, base):
 
 # ---------------------------------------------------------------- tudo
 
-def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="", recorrentes=None):
+def _pagina_saude(det, contagem, atualizado):
+    """saude.html: cada fonte, a ultima leitura boa, quantos itens trouxe e o ultimo erro."""
+    agora = time.time()
+
+    def quando(ts):
+        if not ts:
+            return "nunca"
+        h = (agora - ts) / 3600
+        return "agora há pouco" if h < 1 else (f"há {h:.0f} h" if h < 48 else f"há {h / 24:.0f} dias")
+
+    linhas = []
+    for slug, d in sorted(det.items(), key=lambda kv: (not (kv[1].get("erro_q", 0) > kv[1].get("ok", 0)),
+                                                       kv[1].get("grupo", ""), kv[1].get("nome", ""))):
+        com_erro = d.get("erro_q", 0) > d.get("ok", 0)
+        parciais = d.get("parciais") or []
+        estado_ = ("erro" if com_erro else "aviso" if parciais or d.get("n") == 0 else "ok")
+        rotulo = {"erro": "com problema", "aviso": "atenção", "ok": "funcionando"}[estado_]
+        detalhe = ""
+        if com_erro:
+            detalhe = f"<div class='erro'>{esc(d.get('erro', ''))}</div>"
+        elif parciais:
+            detalhe = ("<div class='erro'>" + "<br>".join(esc(x) for x in parciais) + "</div>")
+        elif d.get("n") == 0:
+            detalhe = "<div class='erro'>A página abriu, mas não trouxe nenhum item.</div>"
+        nome = (f"<a href='{esc(d['url'])}'>{esc(d.get('nome', slug))}</a>" if url_segura(d.get("url"))
+                else esc(d.get("nome", slug)))
+        linhas.append(f"<tr class='{estado_}'><td><span class='bola'></span>{rotulo}</td><td>{nome}"
+                      f"<div class='pts'>{esc(d.get('grupo', ''))}</div>{detalhe}</td>"
+                      f"<td>{quando(d.get('ok'))}</td><td class='n'>{d.get('n', '–')}</td></tr>")
+    problemas = sum(1 for d in det.values() if d.get("erro_q", 0) > d.get("ok", 0))
+    resumo = (f"<p class='intro'><b>{len(det)}</b> fontes · <b>{problemas}</b> com problema agora. "
+              "Uma fonte com problema costuma ser um site que mudou de layout ou ficou fora do ar; "
+              "o resto do site continua funcionando. Itens = elementos que a página trouxe antes dos filtros.</p>")
+    corpo = (cabecalho("", "", contagem, atualizado) + "<main><div class='ficha-topo'>"
+             "<a class='voltar' href='index.html#hoje'>← Início</a><h1 class='serif'>Saúde das fontes</h1>"
+             f"{resumo}</div><div class='tabela-saude'><table><thead><tr><th>Situação</th><th>Fonte</th>"
+             "<th>Última leitura boa</th><th>Itens</th></tr></thead><tbody>" + "".join(linhas)
+             + "</tbody></table></div></main>")
+    return pagina("Saúde das fontes · Meus feeds", corpo)
+
+
+NOMES_ABA = {"concursos": "Física", "farmacia": "Farmácia", "oportunidades": "Oportunidades"}
+
+
+def _pagina_arquivo(lista, contagem, atualizado):
+    """arquivo.html: itens de 4 e 5 estrelas que sairam do site, por mes."""
+    abas = [a for a in ("concursos", "farmacia", "oportunidades") if any(v.get("a") == a for v in lista)]
+    chips = ("<button class='chip ativo' data-a=''>Todos <span class='qtd'>" + str(len(lista)) + "</span></button>"
+             + "".join(f"<button class='chip' data-a='{a}'>{NOMES_ABA.get(a, a)} <span class='qtd'>"
+                       f"{sum(1 for v in lista if v.get('a') == a)}</span></button>" for a in abas))
+    por_mes, grafico = {}, {}
+    for v in lista:
+        mes = datetime.datetime.fromtimestamp(v.get("saiu") or time.time(), FUSO).strftime("%Y-%m")
+        por_mes.setdefault(mes, []).append(v)
+        grafico[mes] = grafico.get(mes, 0) + 1
+    meses_pt = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
+    maior = max(grafico.values(), default=1)
+    barras = "".join(f"<div class='mes-barra' title='{n} itens'><span style='height:{100 * n / maior:.0f}%'></span>"
+                     f"<small>{meses_pt[int(m[5:]) - 1]}/{m[2:4]}</small></div>"
+                     for m, n in sorted(grafico.items())[-24:])
+    blocos = []
+    for mes in sorted(por_mes, reverse=True):
+        nome_mes = f"{meses_pt[int(mes[5:]) - 1]}/{mes[:4]}"
+        itens_ = []
+        for v in por_mes[mes]:
+            datas = []
+            if v.get("f"):
+                datas.append(f"prazo {data_br(v['f'])}")
+            if v.get("p"):
+                datas.append(f"apareceu {data_br(v['p'])}")
+            extra = " · ".join(x for x in (v.get("i"), v.get("loc")) if x)
+            itens_.append(f"<li data-a='{esc(v.get('a') or '')}'><span class='estrelas'>{estrelas(v.get('s') or 0)}</span> "
+                          + (f"<a href='{esc(v['l'])}'>{esc(v.get('t'))}</a>" if url_segura(v.get("l")) else esc(v.get("t")))
+                          + f"<div class='pts'>{esc(NOMES_ABA.get(v.get('a'), v.get('a') or ''))} · "
+                          f"{esc(v.get('et') or '')}" + (f" · {esc(extra)}" if extra else "")
+                          + (f" · {' · '.join(datas)}" if datas else "") + "</div></li>")
+        blocos.append(f"<div class='secao arq-mes'><h2>{nome_mes} <span class='qtd'>{len(por_mes[mes])}</span></h2>"
+                      f"<ul class='arq'>{''.join(itens_)}</ul></div>")
+    vazio = ("<p class='vazio'>Ainda vazio: os itens de 4 e 5 estrelas entram aqui quando saem do site "
+             "(prazo vencido, encerrado ou uma semana sem prazo).</p>") if not lista else ""
+    js = ("document.querySelectorAll('.chip[data-a]').forEach(function(c){c.onclick=function(){"
+          "document.querySelectorAll('.chip[data-a]').forEach(function(x){x.classList.toggle('ativo',x==c)});"
+          "document.querySelectorAll('.arq li').forEach(function(li){li.style.display=(!c.dataset.a||li.dataset.a==c.dataset.a)?'':'none'});"
+          "document.querySelectorAll('.arq-mes').forEach(function(b){b.style.display=b.querySelector('li:not([style*=none])')?'':'none'})}});")
+    corpo = (cabecalho("", "", contagem, atualizado) + "<main><div class='ficha-topo'>"
+             "<a class='voltar' href='index.html#hoje'>← Início</a><h1 class='serif'>Arquivo</h1>"
+             "<p class='intro'>Concursos, pós-docs e oportunidades de 4 e 5 estrelas que já saíram do site, "
+             "guardados por 2 anos. Mostra com que frequência e em que época a sua área abre vagas.</p></div>"
+             + (f"<div class='secao'><h2>Itens arquivados por mês</h2><div class='grafico-meses'>{barras}</div></div>"
+                if barras else "")
+             + f"<div class='ferramentas'>{chips}</div>{vazio}" + "".join(blocos) + "</main>")
+    return pagina("Arquivo · Meus feeds", corpo, js)
+
+
+JS_BUSCA = r'''
+(function(){var inp=document.getElementById('busca');if(!inp)return;
+ var res=document.getElementById('p-busca');
+ var q0=new URLSearchParams(location.search).get('q');if(q0)inp.value=q0;
+ if(!res)return;                     /* outras paginas: o formulario leva ao indice com ?q= */
+ inp.form.onsubmit=function(e){e.preventDefault()};
+ function norm(s){return (s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()}
+ var nomes={};document.querySelectorAll('.abas a[data-aba]').forEach(function(a){nomes[a.dataset.aba]=a.childNodes[0].textContent.trim()});
+ var t;function busca(){var q=norm(inp.value).trim(),box=res.querySelector('.busca-res');
+  if(q.length<2){document.body.classList.remove('buscando');box.innerHTML='';return}
+  var palavras=q.split(/\s+/),total=0,html=document.createDocumentFragment();
+  document.querySelectorAll('main > .painel').forEach(function(p){
+   var aba=p.id.replace('p-','');if(aba=='busca'||aba=='hoje'||aba=='feeds')return;
+   var achados=[];p.querySelectorAll('.card').forEach(function(c){var tx=norm(c.textContent);
+    if(palavras.every(function(w){return tx.indexOf(w)>=0}))achados.push(c)});
+   if(!achados.length)return;total+=achados.length;
+   var h=document.createElement('h3');h.className='busca-aba';h.innerHTML='<a href="#'+aba+'">'+(nomes[aba]||aba)+'</a> <span class="qtd">'+achados.length+'</span>';
+   html.appendChild(h);var l=document.createElement('div');l.className='lista';
+   achados.forEach(function(c){var k=c.cloneNode(true);k.classList.remove('oculto');l.appendChild(k)});html.appendChild(l)});
+  box.innerHTML='';box.appendChild(html);
+  res.querySelector('.qtd').textContent=total+(total==1?' item':' itens');
+  if(!total)box.innerHTML='<p class="vazio">Nada encontrado para “'+inp.value.replace(/</g,'')+'”.</p>';
+  document.body.classList.add('buscando');window.scrollTo(0,0)}
+ inp.addEventListener('input',function(){clearTimeout(t);t=setTimeout(busca,150)});
+ inp.addEventListener('keydown',function(e){if(e.key==='Escape'){inp.value='';busca()}});
+ res.querySelector('.limpar-busca').onclick=function(){inp.value='';busca();inp.focus()};
+ res.addEventListener('click',function(e){var a=e.target.closest('.busca-aba a');if(a){inp.value='';busca()}});
+ if(q0)busca()})();
+'''
+
+
+def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="", recorrentes=None, preparo=None,
+                  saude=None, arquivo=None):
     """Grava index.html, calendario.html/.ics e as fichas; apaga fichas de itens que sairam."""
     por_aba = {aba: [e for e in entradas if e["aba"] == aba] for aba, _ in ABAS}
     contagem = {aba: len(v) for aba, v in por_aba.items() if v}
@@ -868,6 +1090,8 @@ def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="",
         (saida / "temas.html").unlink()
     eventos = eventos_de(entradas)
     (saida / "calendario.html").write_text(_calendario(eventos, contagem, atualizado, base), encoding="utf-8")
+    (saida / "saude.html").write_text(_pagina_saude(saude or {}, contagem, atualizado), encoding="utf-8")
+    (saida / "arquivo.html").write_text(_pagina_arquivo(arquivo or [], contagem, atualizado), encoding="utf-8")
     (saida / "calendario.ics").write_text(_ics(eventos, base), encoding="utf-8")
 
     unicos = {e["guid"]: e for e in entradas}.values()
@@ -891,10 +1115,13 @@ def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="",
                                 "(concursos não entram).")
                  + "</div>")
     paineis = hoje_html + "".join(
-        _painel_acompanhando(por_aba[aba]) if aba == "acompanhando"
+        _painel_acompanhando(por_aba[aba], preparo) if aba == "acompanhando"
         else _painel_itens(aba, por_aba[aba], quadro_op if aba == "oportunidades" else "")
         for aba in SECOES)
-    corpo = (cabecalho("", "hoje", contagem, atualizado) + "<main>" + paineis
+    corpo = (cabecalho("", "hoje", contagem, atualizado) + "<main>"
+             + "<section class='painel' id='p-busca'><div class='busca-topo'><h2>Resultados</h2>"
+               "<span class='qtd'></span><button class='acao limpar-busca'>limpar busca ✕</button></div>"
+               "<div class='busca-res'></div></section>" + paineis
              + _painel_artigos(artigos, recorrentes) + _painel_feeds(grupos, sufixo)
              + "<p class='legenda'><span class='chave-s' style='background:var(--s5)'></span>★★★★★ alta (destaque)"
                "<span class='chave-s' style='background:var(--s4)'></span>★★★★☆ boa"
@@ -903,4 +1130,4 @@ def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="",
                "O ponto verde marca o que é novo. "
                "Itens com poucas estrelas não saem; saem só os de inscrição encerrada. "
                "</p></main>")
-    (saida / "index.html").write_text(pagina("Meus feeds", corpo, JS_INDEX), encoding="utf-8")
+    (saida / "index.html").write_text(pagina("Meus feeds", corpo, JS_INDEX + JS_BUSCA), encoding="utf-8")

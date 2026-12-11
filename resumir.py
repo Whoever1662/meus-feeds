@@ -948,6 +948,38 @@ _FIM_EN = (r"(?:lab\s*/\s*company|host institution|institution|university|employ
            r"job description|description|requirements|qualifications|how to apply)\s*:")
 
 
+# Documentos que a vaga pede (pos-doc no Brasil ou no exterior)
+_DOCUMENTOS = [
+    ("CV", r"\bcv\b|curriculum vitae|\bresume\b|curriculo(?! lattes)"),
+    ("currículo Lattes", r"lattes"),
+    ("carta de apresentação", r"cover letter|motivation letter|letter of motivation|letter of interest|"
+                              r"carta de (?:apresentacao|motivacao|intencao|interesse)"),
+    ("cartas de recomendação", r"(?:recommendation|reference|referee|support) letters?|letters? of (?:recommendation|"
+                               r"reference|support)|(?:names?|contacts?|contact details) (?:and [a-z ]+ )?of "
+                               r"(?:two|three|2|3|at least two|at least three) (?:referees|references)|"
+                               r"cartas? de (?:recomendacao|referencia)"),
+    ("projeto ou plano de pesquisa", r"research (?:statement|proposal|plan|interests statement)|statement of research|"
+                                     r"projeto de pesquisa|plano de (?:trabalho|pesquisa)|proposta de pesquisa"),
+    ("lista de publicações", r"publication list|list of publications|lista de publicacoes|producao cientifica"),
+    ("diplomas e históricos", r"transcripts?|copy of (?:the )?(?:phd|doctoral) (?:diploma|certificate)|"
+                              r"diploma|historico escolar"),
+]
+_QUANTAS_CARTAS = re.compile(r"\b(two|three|2|3|duas|tres)\b[^.]{0,40}(?:letters?|referees?|references|cartas)")
+
+
+def documentos_pedidos(norm):
+    achados = []
+    for nome, padrao in _DOCUMENTOS:
+        if re.search(padrao, norm):
+            if nome == "cartas de recomendação":
+                m = _QUANTAS_CARTAS.search(norm)
+                if m:
+                    n = {"two": "2", "duas": "2", "three": "3", "tres": "3"}.get(m.group(1), m.group(1))
+                    nome = f"{n} cartas de recomendação"
+            achados.append(nome)
+    return "; ".join(achados) if len(achados) >= 2 else None
+
+
 def campos_em_ingles(orig):
     """{rotulo: valor} dos campos em ingles de uma vaga. Vazio se nao parecer vaga em ingles."""
     achados = {}
@@ -1013,6 +1045,9 @@ def extrair(fonte, titulo, listagem=""):
         pos = next((i for i, (r, _) in enumerate(campos) if r == "Instituição"), 0) + 1
         extras = [(r, en[r]) for r in ("Local", "Início", "Duração", "Contato", "Site do grupo") if en.get(r)]
         campos = campos[:pos] + extras + campos[pos:]
+    docs = documentos_pedidos(norm)
+    if docs and not dict(campos).get("Documentos pedidos"):
+        campos.append(("Documentos pedidos", docs))
     d = dict(campos)
     if d.get("Titulação exigida") and d.get("Titulação exigida") == d.get("Cargo e vagas"):
         m = re.search(r"(?i)requisitos?\s*(?:m[ií]nimos?)?\s*:\s*(.+)", d["Titulação exigida"])
@@ -1082,7 +1117,7 @@ def enriquecer(itens, cfg, estado, novos=frozenset(), primeira_vez=False):
                 # falha passageira (site fora, 429): tenta de novo depois de 12 h
                 reg.get("erro") and not reg.get("html") and reg.get("quando", 0) < time.time() - 12 * 3600) or (
                 # vaga no exterior lida antes de existirem os campos em ingles (cidade, laboratorio...)
-                re.search(r"magnetism\.eu|nature\.com/naturecareers", link) and not reg.get("en_v1"))
+                re.search(r"magnetism\.eu|nature\.com/naturecareers", link) and not reg.get("en_v2"))
             if not (velho and not primeira_vez and refazer < REFAZER_POR_VEZ):
                 continue
             refazer += 1
@@ -1406,7 +1441,7 @@ def resumir_link(item):
     print(f"[RESUMO] {len(campos)} campos ({'com PDF' if fonte['pdfs'] else 'só página'}): "
           f"{cortar(titulo, 70)}")
     agora = time.time()
-    return {"html": para_html(campos, fonte), "quando": agora, "versao": VERSAO, "en_v1": True,
+    return {"html": para_html(campos, fonte), "quando": agora, "versao": VERSAO, "en_v1": True, "en_v2": True,
             "campos": [[r, v] for r, v in campos],
             "pdfs": (fonte.get("pdfs_citados") or fonte.get("pdfs") or [])[:8],
             "inscricao": fonte.get("inscricao") or [],

@@ -464,6 +464,31 @@
     "link": "https://doi.org/10.1088/1361-6463/aeca57",
     "titulo": "[J. Phys. D] Spatially selective exchange coupling and gate voltage control of spin filtering and thermoelectric performance in silicene/germanene heteronanoribbons"
    },
+   "https://doi.org/10.1088/1361-6463/aeccf2": {
+    "_pontos": 12,
+    "_temas": [
+     "magnon",
+     "ferromagnetic resonance",
+     "Landau Lifshitz"
+    ],
+    "chegou": 1796948783.1788344,
+    "descricao": "Compact solidly mounted resonators (SMRs) provide a promising platform for integrating acoustic phonons and magnetic excitations, although the observability of phonon\u2013magnon hybridization is strongly influenced by dissipation. In this work, we theoretically investigate field-tunable phonon\u2013magnon...",
+    "descricao_html": "<p><b>Autores:</b> Shih-Jye Sun, Yu-Chen Hsieh, Re-Ching Lin, Kuo-Sheng Kao, Hua-Shu Hsu</p>\n<p>Compact solidly mounted resonators (SMRs) provide a promising platform for integrating acoustic phonons and magnetic excitations, although the observability of phonon\u2013magnon hybridization is strongly influenced by dissipation. In this work, we theoretically investigate field-tunable phonon\u2013magnon coupling in a FeGaB/15\u00b0-tilted-AlN/Mo/Bragg-reflector/Si SMR. An electromechanical transfer-matrix model is combined with linearized Landau\u2013Lifshitz\u2013Gilbert dynamics, while the microscopic coupling strength is determined from the overlap of independently zero-point-normalized shear-strain and out-of-plane magnetization fluctuations. The FeGaB ferromagnetic resonance is tuned into resonance with the 1.318 GHz thickness-shear phonon mode at an in-plane hard-axis magnetic field of 20.197 G, yielding a coupling rate of 15.28 MHz. Although the ideal lossless model predicts an avoided-crossing gap of 30.56 MHz, the damping-inclusive non-Hermitian analysis reveals no real-frequency splitting at zero detuning. This behavior arises because the microscopic coupling remains below the exceptional-point threshold of 45.39 MHz, owing to the large magnon linewidth of 182.87 MHz compared with the phonon linewidth of 1.32 MHz. Consequently, a cooperativity of approximately 3.86 does not guarantee a spectrally resolved hybrid-mode doublet. These findings highlight the critical role of magnetic dissipation in limiting observable phonon\u2013magnon hybridization and identify reduced magnetic damping as a key requirement for achieving resolvable mode splitting in compact magnetoacoustic resonators.</p>\n<p><i>Journal of Physics D: Applied Physics</i></p>",
+    "link": "https://doi.org/10.1088/1361-6463/aeccf2",
+    "titulo": "[J. Phys. D] Field-Tunable Phonon-Magnon Hybridization in a FeGaB/Tilted-AlN Solidly Mounted Resonator"
+   },
+   "https://doi.org/10.1088/1361-6463/aeccf3": {
+    "_pontos": 23,
+    "_temas": [
+     "altermagnet",
+     "spin current"
+    ],
+    "chegou": 1796948783.1788344,
+    "descricao": "We theoretically demonstrate that off-resonant circularly polarized light gates the band topology of a hexagonal-lattice altermagnet through the photon helicity rather than through the spin sector. For a Bernevig-Hughes-Zhang model with d-wave altermagnetic exchange we derive the Floquet renor...",
+    "descricao_html": "<p><b>Autores:</b> Gang Liu, Xiangjiang Li, Mengmeng Lv, Zhouyu Tong, Dongpo Chen</p>\n<p>We theoretically demonstrate that off-resonant circularly polarized light gates the band topology of a hexagonal-lattice altermagnet through the photon helicity rather than through the spin sector. For a Bernevig-Hughes-Zhang model with d-wave altermagnetic exchange we derive the Floquet renor malization by a high-frequency expansion validated against exact single-period propagator numerics: the velocity and mass corrections are spin independent, the helicity alone selects the gap closure, and the only spin-dependent term is a sub-percent velocity anisotropy. Crossing the closure drives a topological-to-trivial transition that appears simultaneously in three channels: a collapse of the Berry-curvature dipole at the transition, a resonant circular photogalvanic response carried by the static E2 exchange (spin polarization up to 0.78 at an 8 : 1 spin-current ratio), and a two-terminal ribbon helicity gate with quantized three-stage conductance (two-spin, single-spin filter, and fully off) that is immune to scalar disorder and edge roughness. A 100% spin-polarized Berry-curvature-dipole window of 3.96 meV persists to room temperature as a charge nonlinear Hall effect, and scaling laws fix the operating window up to J0 = 160 meV. Anchored to the magnetic groups of MnTe and CrSb, the model predicts nonlinear-Hall voltages of order 0.1 mV and photocurrents of tens of nanoamperes at moderate probe intensities, with the Floquet pump delivered as a separate mid-infrared beam.</p>\n<p><i>Journal of Physics D: Applied Physics</i></p>",
+    "link": "https://doi.org/10.1088/1361-6463/aeccf3",
+    "titulo": "[J. Phys. D] Floquet-engineered helical spin polarization and nonlinear Hall effect in altermagnetic hexagonal ribbons"
+   },
    "https://doi.org/10.1088/1361-648x/aebd32": {
     "_pontos": 6,
     "_temas": [
@@ -11689,51 +11714,51 @@
  "_ultima_leitura": {
   "acompanhando": {
    "cfg": "2c343bc3bc",
-   "quando": 1796943138.2379613
+   "quando": 1796948777.8925555
   },
   "artigos-do-dia": {
    "cfg": "b1cd9ea1cc",
-   "quando": 1796943175.0704842
+   "quando": 1796948783.180119
   },
   "capes-editais": {
    "cfg": "cc2c530c25",
-   "quando": 1796943138.1838765
+   "quando": 1796948777.8397949
   },
   "cnpq-editais": {
    "cfg": "6666618de4",
-   "quando": 1796943138.3926432
+   "quando": 1796948777.971863
   },
   "concursos-fisica": {
    "cfg": "c382e0819e",
-   "quando": 1796943150.202729
+   "quando": 1796948780.233579
   },
   "fade-exatas": {
    "cfg": "51f1d5d9ce",
-   "quando": 1796943172.1616218
+   "quando": 1796948781.4420326
   },
   "fade-farmacia": {
    "cfg": "0deeb4abcb",
-   "quando": 1796943172.1727
+   "quando": 1796948781.4471707
   },
   "icti-bolsas-doutores": {
    "cfg": "3842dbd5c0",
-   "quando": 1796943150.292987
+   "quando": 1796948780.2859707
   },
   "oportunidades-docentes": {
    "cfg": "6067cdd22c",
-   "quando": 1796943150.4406316
+   "quando": 1796948780.3718252
   },
   "pci-farmacia": {
    "cfg": "16dc929a99",
-   "quando": 1796943159.9532342
+   "quando": 1796948781.4335353
   },
   "posdoc-fisica": {
    "cfg": "d7989b3884",
-   "quando": 1796943172.6117375
+   "quando": 1796948781.7545345
   },
   "serrapilheira": {
    "cfg": "8819a78660",
-   "quando": 1796943139.4399753
+   "quando": 1796948778.3454998
   }
  },
  "_visto_site": {

@@ -35,6 +35,17 @@
     "link": "https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.80073?af=R",
     "titulo": "[Adv. Funct. Mater.] Emergent Exchange Bias in Ultra\u2010Thin La0.67Sr0.33MnO3 Films Driven by Ferro\u2010 Antiferromagnetic Phase Coexistence"
    },
+   "https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.80169?af=R": {
+    "_pontos": 16,
+    "_temas": [
+     "neuromorphic + magnet"
+    ],
+    "chegou": 1796989935.1063404,
+    "descricao": "Advanced Functional Materials, EarlyView.",
+    "descricao_html": "<p><b>Autores:</b> Chen\u2010Yu Yang, Ming\u2010Chun Hong, Shi\u2010Xi Kong, Hsin\u2010Han Lee, Guan\u2010Long Chen, Sin\u2010You Huang, Chiao\u2010Yun Lo, Yu\u2010Ho Kao, Tsai\u2010Yu Wu, Yi\u2010Hui Su, Shih\u2010Ching Chiu, Cheng\u2010Yi Shih e mais 9</p>\n<p>Advanced Functional Materials, EarlyView.</p>\n<p><i>Advanced Functional Materials</i></p>",
+    "link": "https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.80169?af=R",
+    "titulo": "[Adv. Funct. Mater.] STT\u2010MRAM Spiking Sensor for Neuromorphic Cross\u2010Modal Magneto\u2010Thermal Perception"
+   },
    "https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.75391?af=R": {
     "_pontos": 6,
     "_temas": [
@@ -67,6 +78,30 @@
     "descricao_html": "<p><b>Autores:</b> Muhammad Hassan Shaikh, Kenji Watanabe, Takashi Taniguchi, Chitraleema Chakraborty</p>\n<p>Advanced Materials, Volume 38, Issue 68, 4 December 2026.</p>\n<p><i>Advanced Materials</i></p>",
     "link": "https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.75898?af=R",
     "titulo": "[Adv. Mater.] Optically Tunable Chiral Magnetic States and Exchange Engineering via Charge\u2010Transfer Excitation in a van der Waals Antiferromagnet CrPS4 (Adv. Mater. 68/2026)"
+   },
+   "https://arxiv.org/abs/2501.00096": {
+    "_pontos": 13,
+    "_temas": [
+     "magnon",
+     "antiferromagnet",
+     "antiferromagnet + magnon"
+    ],
+    "chegou": 1796989935.1063404,
+    "descricao": "We present a multimethod investigation of the recently reported quantum spin liquid (QSL) phase in the spin-$1/2$ Heisenberg antiferromagnet on the Shastry-Sutherland lattice. Using density-matrix renormalization group (DMRG) and exact diagonalization, we find evidence that this QSL is continuously...",
+    "descricao_html": "<p><b>Autores:</b> Atanu Maity, Francesco Ferrari, Sylvain Capponi, Karlo Penc, Janik Potten, Tobias M\\\"uller, Andreas Feuerpfeil, Ronny Thomale, Jong Yeon Lee, Rhine Samajdar, Yasir Iqbal</p>\n<p>We present a multimethod investigation of the recently reported quantum spin liquid (QSL) phase in the spin-$1/2$ Heisenberg antiferromagnet on the Shastry-Sutherland lattice. Using density-matrix renormalization group (DMRG) and exact diagonalization, we find evidence that this QSL is continuously connected, without an intervening phase transition, to the QSL in the square-lattice $J_1$-$J_2$ Heisenberg antiferromagnet. To identify this phase, we carry out a projective symmetry group classification of fermionic mean-field Ans\\\"atze on the Shastry-Sutherland lattice, which yields 46 U(1) and 80 $\\mathbb{Z}_2$ classes, map these Ans\\\"atze to those on the square lattice, and identify the counterpart of the square-lattice $\\mathbb{Z}_2$ Dirac QSL (Z2A$zz$13). Using variational Monte Carlo with Gutzwiller-projected wavefunctions, improved by Lanczos steps, we find excellent agreement in energies and correlation functions between a gapless (Dirac) $\\mathbb{Z}_2$ spin liquid with only a few variational parameters and neural-network quantum states and DMRG. Within a unified variational family connecting the spin liquid to the adjacent N\\'eel and plaquette valence-bond-crystal states, we locate the two phase boundaries from finite-size scaling of the order parameters and correlation-ratio crossings, and find that both order parameters vanish continuously. Finally, we apply the recently developed Keldysh formulation of the pseudo-fermion functional renormalization group to compute the dynamical spin structure factor. The resulting spectra exhibit a broad continuum of low-energy excitations around $(\\pi,\\pi)$ instead of sharp magnon modes, consistent with a gapless spin liquid with fractionalized excitations. Our identification of a $d$-wave pairing $\\mathbb{Z}_2$ Dirac QSL is consistent with recent signatures of QSL behavior in Pr$_2$Ga$_2$BeO$_7$ and makes predictions for future experiments.</p>\n<p><i>arXiv cond-mat.mtrl-sci (preprint, sem revis\u00e3o por pares)</i></p>",
+    "link": "https://arxiv.org/abs/2501.00096",
+    "titulo": "[arXiv mtrl-sci] Evidence for a $\\mathbb{Z}_{2}$ Dirac spin liquid in the generalized Shastry-Sutherland model"
+   },
+   "https://arxiv.org/abs/2503.13351": {
+    "_pontos": 2,
+    "_temas": [
+     "spintronic"
+    ],
+    "chegou": 1796989935.1063404,
+    "descricao": "As a fundamental physical phenomenon, achieving and controlling a large anomalous Hall effect (AHE) is crucial for advancing the understanding of topological physics and for developing applied technologies in spintronics. The recently discovered topological Kagome metal $A$V$_3$Sb$_5$ ($A =$ K, Rb,...",
+    "descricao_html": "<p><b>Autores:</b> Xinmin Wang, Peipei Wang, Zhuang Xu, Fan Chen, Jian Lyu, Mingquan He, Haijing Zhang, Yu Feng, Liyuan Zhang, Michel Kenzelmann, Junying Shen, Xin Tong</p>\n<p>As a fundamental physical phenomenon, achieving and controlling a large anomalous Hall effect (AHE) is crucial for advancing the understanding of topological physics and for developing applied technologies in spintronics. The recently discovered topological Kagome metal $A$V$_3$Sb$_5$ ($A =$ K, Rb, Cs)exhibits a significant AHE along with charge density wave (CDW) and superconductivity, providing an ideal platform to study the interactions between nontrivial band topology, CDW, and superconductivity. In this study, we systematically investigated the evolution of CDW, superconductivity, and AHE in electron (Mn)-doped Cs(V$_{1-x}$Mn$_x$)$_3$Sb$_5$ single crystals. The experimental results show that electron doping rapidly suppresses superconductivity, while the CDW order remains relatively robust. Meanwhile, a significantly enhanced AHE, with a maximum anomalous Hall conductivity (AHC) of ~25331 \\Ohm ^{-1}\\cm^{-1} and an anomalous Hall angle of 6.66% occurs at a relatively low doping level of $x = 0.03$. Based on the Tian-Ye-Jin (TYJ) scaling model, such a significant enhancement AHC is mainly dominated by the skew scattering. We speculated enhanced skew scattering between electrons and Mn originating from the strengthened spin-orbital coupling. Our finding provides important guidance for the design and development of transverse transport properties in topological Kagome materials.</p>\n<p><i>arXiv cond-mat.mtrl-sci (preprint, sem revis\u00e3o por pares)</i></p>",
+    "link": "https://arxiv.org/abs/2503.13351",
+    "titulo": "[arXiv mtrl-sci] Enhanced anomalous Hall effect in the topological Kagome metal Cs(V$_{1-x}$Mn$_x$)$_3$Sb$_5$"
    },
    "https://arxiv.org/abs/2607.03352": {
     "_pontos": 2,
@@ -112,6 +147,30 @@
     "descricao_html": "<p><b>Autores:</b> Xujia Gong, Amar Fakhredine, Hosein Alavi-Rad, Mahyar Hassani-Vasmejani, Xing Ming, Xiangang Wan, Carmine Autieri, Meysam Bagheri Tagani, Sahar Izadi Vishkayi</p>\n<p>Point defects in altermagnets can create phases absent in the pristine host by selectively breaking crystal symmetries. Combining symmetry analysis, first-principles calculations, and Hamiltonian modeling, we identify how point impurities modify the altermagnetic phase. Using the pristine d- wave altermagnetic monolayer V2Se2O as a testbed, we identify three distinct classes of impurities: those that preserve spin-momentum locking, those that induce a hybrid-parity state associated with Edelstein spin conversion, and those that produce a metallic ferrimagnetic state with an anomalous Hall effect. We further discuss the robustness of two-dimensional altermagnets against point impurities. Results for other two-dimensional systems, such as Mn4N2 and 2H-FeBr3, reveal the same symmetry-based control across distinct lattices and parent spin harmonics, establishing defect geometry as a general route for engineering spin textures and transport properties.</p>\n<p><i>arXiv cond-mat.mtrl-sci (preprint, sem revis\u00e3o por pares)</i></p>",
     "link": "https://arxiv.org/abs/2608.17788",
     "titulo": "[arXiv mtrl-sci] Defect Geometry Selects Polar and Anomalous Hall Phases in Two-Dimensional Altermagnets"
+   },
+   "https://arxiv.org/abs/2609.17063": {
+    "_pontos": 10,
+    "_temas": [
+     "antiferromagnet",
+     "fluoride + antiferromagnet"
+    ],
+    "chegou": 1796989935.1063404,
+    "descricao": "Muon-spin rotation and relaxation (muSR) is a sensitive local probe for investigating magnetic order, spin dynamics, superconductivity, and emergent electronic phases. Quantitative muSR analysis requires accurate knowledge of the implanted positive muon (mu+) stopping site, conventionally...",
+    "descricao_html": "<p><b>Autores:</b> A. Pandey, K. Sharma, S. Ghosh, G. Roy, T. Basu</p>\n<p>Muon-spin rotation and relaxation (muSR) is a sensitive local probe for investigating magnetic order, spin dynamics, superconductivity, and emergent electronic phases. Quantitative muSR analysis requires accurate knowledge of the implanted positive muon (mu+) stopping site, conventionally determined using computationally demanding density functional theory (DFT+mu) calculations. Here, we introduce MEOWN (Muon Engine for Optimized Weighted Networks), a Python-based, physics-informed framework for efficient muon-site prediction. MEOWN combines a Polarizable Unperturbed Electrostatic Potential (P-UEP) model, crystallographic space-group and Wyckoff symmetry analysis, a lightweight three-dimensional convolutional neural network (3D-CNN), trust-region Newton optimization, and multi-stage machine-learned interatomic potential and tight-binding relaxation methods, including MACE-MH-1, CHGNet, dxtb/GFN1-xTB, and xtbloom/GFN2-xTB, to account for host-lattice relaxation and muon-induced distortions. The framework incorporates electrostatic interactions, dielectric and Thomas-Fermi screening, ionic polarization, overlap repulsion, and zero-point energy. It also calculates electronic and nuclear dipolar magnetic fields directly from magnetic CIF (.mcif) data, enabling predictions of zero-field muSR precession frequencies. We benchmark MEOWN across eleven compounds spanning helimagnets, ionic and antiferromagnetic fluorides, iron-pnictide superconductors, 6H-perovskite ruthenates, and layered rare-earth tellurides. MEOWN reproduces established DFT+mu and experimental muon stopping sites and local magnetic fields, typically within an hour on standard desktop hardware, offering an efficient and accessible alternative for quantitative muSR investigations.</p>\n<p><i>arXiv cond-mat.mtrl-sci (preprint, sem revis\u00e3o por pares)</i></p>",
+    "link": "https://arxiv.org/abs/2609.17063",
+    "titulo": "[arXiv mtrl-sci] Development of a Physics-Informed Neural Framework, MEOWN, for Rapid Prediction of Muon Stopping Sites in Crystalline Materials, for understanding Quantum Magnet employing Muon Spectroscopy"
+   },
+   "https://arxiv.org/abs/2611.18779": {
+    "_pontos": 8,
+    "_temas": [
+     "magnon",
+     "spin wave"
+    ],
+    "chegou": 1796989935.1063404,
+    "descricao": "A spin wave in a filling-one quantum Hall ferromagnet is neutral but carries an electric dipole perpendicular to its momentum. A periodic electrostatic potential can therefore guide spin waves along parallel channels. A narrow channel brings two spin waves closer together and strengthens their...",
+    "descricao_html": "<p><b>Autores:</b> Manas Kaushik Das</p>\n<p>A spin wave in a filling-one quantum Hall ferromagnet is neutral but carries an electric dipole perpendicular to its momentum. A periodic electrostatic potential can therefore guide spin waves along parallel channels. A narrow channel brings two spin waves closer together and strengthens their exchange attraction. We prove that this attraction binds a pair at every transverse Bloch momentum in a clean, strongly screened guide in the range studied. Separating the constituent electrons and holes into charged groups costs more energy than making two distant spin waves. An analytic trial state has energy below even this lower breakup threshold. Either spin wave can hop to a neighbouring channel to move farther from the other. The two amplitudes reinforce each other at zero total transverse momentum and cancel at the edge of the Brillouin zone. At each of two gate periods we calculate an effective attraction from the electronic interaction at the zone edge. We use it with the dispersion of a single spin wave to predict binding at the zone centre and at three intermediate momenta. The predictions closely track separate electronic variational calculations across both momentum scans. We predict how the energy and momentum dependence of the line for adding a second spin wave would reveal the binding energy and pair size. In the isolated-channel model, two Gaussian spin-flip modes matched to the pair size put most of the internal spectral weight in the pair line. We also calculate the breakup spectrum produced by modulating the gate.</p>\n<p><i>arXiv cond-mat.mes-hall (preprint, sem revis\u00e3o por pares)</i></p>",
+    "link": "https://arxiv.org/abs/2611.18779",
+    "titulo": "[arXiv mes-hall] Magnon binding in a quantum Hall ferromagnet with a periodic electric field"
    },
    "https://arxiv.org/abs/2612.07746": {
     "_pontos": 11,
@@ -229,6 +288,218 @@
     "descricao_html": "<p><b>Autores:</b> Debopriyo Ghosh, Devvrat Tiwari, Subhashish Banerjee</p>\n<p>Heat and spin currents are central to quantum thermodynamics and transport, but they are expectation values of the system state, not what an experiment records. A detector monitoring the environment instead records quanta, whose statistics are given by full counting statistics (FCS). We compare heat and spin currents with the currents measured by photodetection of the bath, and derive exact relations between them. We study a driven qubit and two coupled qubits in local squeezed thermal baths, and two qubits decaying collectively into a common squeezed bath. In all models the heat current into a qubit is half its frequency times its spin current, unless a drive stores energy. In a squeezed bath, counting each emission and absorption of the qubit as a click is not physical as the no-click probability turns negative and conditional states leave the Bloch ball, although the average current looks reasonable. A consistent unraveling counts Bogoliubov quanta, which an ideal detector registers after a phase-sensitive amplifier removes the squeezing. With it we obtain the FCS, homodyne currents, and exact relations between photocurrent and spin current, valid at all times. Without squeezing the detector counts the spin current exactly; with squeezing a photocurrent persists even when no heat flows, so its sign does not reveal the direction of heat flow. For a common bath, the inter-qubit current is invisible to the detectors, and a dark pair state reduces the photocurrent below half its independent-qubit value. For a spin-boson bath with memory, heat and spin currents stay proportional, but a negative decay rate prevents a standard photocurrent.</p>\n<p><i>arXiv cond-mat.mes-hall (preprint, sem revis\u00e3o por pares)</i></p>",
     "link": "https://arxiv.org/abs/2612.15480",
     "titulo": "[arXiv mes-hall] How squeezing shapes the relations between heat, spin, and photocurrents in open quantum systems"
+   },
+   "https://arxiv.org/abs/2612.15613": {
+    "_pontos": 19,
+    "_temas": [
+     "magnon",
+     "Landau Lifshitz",
+     "antiferromagnet",
+     "antiferromagnet + magnon"
+    ],
+    "chegou": 1796989935.1063404,
+    "descricao": "We investigate nonreciprocal surface acoustic wave (SAW) propagation in synthetic antiferromagnets (SAFs) consisting of CoFeB/Ru/CoFeB trilayers, in which the interlayer exchange coupling between the ferromagnetic layers is controlled by the Ru spacer thickness. SAW transmission measurements reveal...",
+    "descricao_html": "<p><b>Autores:</b> Hiroki Matsumoto, Tomohiro Taniguchi, Takuya Kawada, Masashi Kawaguchi, Masamitsu Hayashi</p>\n<p>We investigate nonreciprocal surface acoustic wave (SAW) propagation in synthetic antiferromagnets (SAFs) consisting of CoFeB/Ru/CoFeB trilayers, in which the interlayer exchange coupling between the ferromagnetic layers is controlled by the Ru spacer thickness. SAW transmission measurements reveal that both the resonance field and linewidth depend on the SAW propagation direction. Calculations based on the Landau-Lifshitz-Gilbert (LLG) equations reproduce the directional dependence and show that the asymmetric magnon dispersion arising from interlayer dipolar coupling is enhanced by interlayer exchange coupling. Consistent with the calculations, we find that the SAW nonreciprocity becomes more pronounced with increasing interlayer exchange coupling. These results clarify the role of interlayer exchange coupling in nonreciprocal SAW propagation in SAFs and demonstrate that the nonreciprocity can be controlled by varying the spacer thickness.</p>\n<p><i>arXiv cond-mat.mtrl-sci (preprint, sem revis\u00e3o por pares)</i></p>",
+    "link": "https://arxiv.org/abs/2612.15613",
+    "titulo": "[arXiv mtrl-sci] Exchange-tunable nonreciprocal surface acoustic waves in synthetic antiferromagnets"
+   },
+   "https://arxiv.org/abs/2612.15645": {
+    "_pontos": 5,
+    "_temas": [
+     "spin wave",
+     "skyrmion"
+    ],
+    "chegou": 1796989935.1063404,
+    "descricao": "In the electronic Wigner crystal, the spin ordering is determined by an interplay between different ring exchange processes. In the presence of time reversal symmetry breaking, as arises in valley-polarized Wigner crystals in multilayer graphene, these ring exchange processes produce a chiral term...",
+    "descricao_html": "<p><b>Autores:</b> Aatmaj Rajesh, Ahmed E. Fahmy, Austin Merkel, Brian Skinner</p>\n<p>In the electronic Wigner crystal, the spin ordering is determined by an interplay between different ring exchange processes. In the presence of time reversal symmetry breaking, as arises in valley-polarized Wigner crystals in multilayer graphene, these ring exchange processes produce a chiral term in the spin Hamiltonian. Here we study the classical ground states of this Hamiltonian and find an intricate phase diagram that includes a cascade of skyrmion crystal phases. We develop an analytical description of these phases from which we obtain the full phase diagram and point to distinctive features in the magnetic susceptibility. We then use spin wave theory to understand the breaking of certain classically degenerate states and to comment on thermodynamic measurements that can distinguish different phases. We comment in detail on the application of our results to ongoing experiments in rhombohedral graphene.</p>\n<p><i>arXiv cond-mat.mes-hall (preprint, sem revis\u00e3o por pares)</i></p>",
+    "link": "https://arxiv.org/abs/2612.15645",
+    "titulo": "[arXiv mes-hall] Chiral Spin Textures on a Triangular Lattice: Application to Valley-Polarized Wigner Crystals"
+   },
+   "https://arxiv.org/abs/2612.15814": {
+    "_pontos": 5,
+    "_temas": [
+     "antiferromagnet",
+     "ferrimagnet"
+    ],
+    "chegou": 1796989935.1063404,
+    "descricao": "We present a comprehensive investigation of the structural, electronic, and magnetic properties of the Ca2-xLaxMnRuO6 (x = 0, 0.5, 1.0) double perovskites. Ca2MnRuO6 exhibits half-metallic behavior, in which antiferromagnetic coupling between Mn and Ru gives rise to ferrimagnetism below 206 K,...",
+    "descricao_html": "<p><b>Autores:</b> A. G. Silva, L. S. I. Veiga, M. Delgado-Jaime, H. V. S. Pessoni, M. Boldrin, M. R. Soares, K. Alc\\^antara, E. Granado, A. R. C. Gonzaga, E. M. Bittar, R. B. Pontes, L. Bufai\\c{c}al</p>\n<p>We present a comprehensive investigation of the structural, electronic, and magnetic properties of the Ca2-xLaxMnRuO6 (x = 0, 0.5, 1.0) double perovskites. Ca2MnRuO6 exhibits half-metallic behavior, in which antiferromagnetic coupling between Mn and Ru gives rise to ferrimagnetism below 206 K, while electrical transport measurements reveal intergrain tunneling magnetoresistance. Substitution of 25% of Ca2+ with La3+ primarily increases the electronic occupation of the Mn 3d states, resulting in a remarkable enhancement of Tc while preserving full spin polarization. Further electron doping increases the occupation of Mn 3d states but leads to a significant reduction in Tc and the suppression of spin-polarized conductivity. Consequently, CaLaMnRuO6 transitions into a non-half-metallic state with narrow-gap insulating behavior. Our results indicate that, despite carrier injection into the transition-metal sublattices, La substitution drives a crossover from a wide-bandwidth to a narrow-bandwidth regime. This behavior highlights the crucial role of Mn e_g--Ru t_{2g} orbital hybridization in determining the magnetotransport response and Fermi-level spin polarization across this series.</p>\n<p><i>arXiv cond-mat.mtrl-sci (preprint, sem revis\u00e3o por pares)</i></p>",
+    "link": "https://arxiv.org/abs/2612.15814",
+    "titulo": "[arXiv mtrl-sci] The impact of electron doping on the magnetotransport of half-metallic Ca2-xLaxMnRuO6 double-perovskites"
+   },
+   "https://arxiv.org/abs/2612.15856": {
+    "_pontos": 17,
+    "_temas": [
+     "magnon",
+     "magnonic",
+     "spin wave",
+     "yttrium iron garnet"
+    ],
+    "chegou": 1796989935.1063404,
+    "descricao": "Majority gates are an efficient building block for unconventional computing, since a single gate can replace about ten transistors in electronics. Several spin-wave majority gates have been demonstrated, but most of them encode the logic states in the phase, which gives unequal output amplitudes...",
+    "descricao_html": "<p><b>Autores:</b> Fabian Majcen, Boris Valenta, Rostyslav O. Serha, Noura Zenbaa, Ihor I. Syvorotka, Claas Abert, Dieter Suess, Franz Vilsmeier, Florian Bruckner, Andrii V. Chumak</p>\n<p>Majority gates are an efficient building block for unconventional computing, since a single gate can replace about ten transistors in electronics. Several spin-wave majority gates have been demonstrated, but most of them encode the logic states in the phase, which gives unequal output amplitudes for the same logic state and prevents direct cascading. Alternatively, in amplitude encoding, the inputs are switched on or off, and the output represents logic 0 when it is low (below 10% of the maximum transmission) and logic 1 when it is high (above 90%). A majority gate must give a low output when none or one of its inputs is active and the same high output when two or three are active. In a linear medium, however, two outputs that are low individually cannot superpose to a high output. An amplitude-encoded majority gate therefore requires a nonlinear medium, whose response is too complex for direct design. Here, we demonstrate that inverse design overcomes this complexity and realizes a three-input majority gate in the nonlinear regime with equal output levels for the same logic state. The gate is trained directly in the experiment, where a reconfigurable magnetic field landscape, written by a 7 x 7 array of current coils onto a 30-micrometer-thick yttrium iron garnet film, is optimized by an evolutionary algorithm. All input states meet the 90/10 condition over a bandwidth of 0.71 MHz, and both a control optimization in the linear regime and a power study confirm that the nonlinearity is required. Inverse design in the nonlinear regime thus opens a route to the cascading of magnonic logic elements.</p>\n<p><i>arXiv cond-mat.mes-hall (preprint, sem revis\u00e3o por pares)</i></p>",
+    "link": "https://arxiv.org/abs/2612.15856",
+    "titulo": "[arXiv mes-hall] Inverse-designed amplitude-encoded magnonic majority gate"
+   },
+   "https://arxiv.org/abs/2612.15881": {
+    "_pontos": 2,
+    "_temas": [
+     "magnon"
+    ],
+    "chegou": 1796989935.1063404,
+    "descricao": "Self-energies beyond $GW$ that are built from the two-particle correlation function, such as the electron--hole T-matrix self-energy $GT^{\\rm eh}$, capture exchange and electron--hole ladder effects, including electron--magnon scattering in magnets, but their four-point quantities have restricted...",
+    "descricao_html": "<p><b>Autores:</b> Xuance Jiang, Vojtech Vlcek</p>\n<p>Self-energies beyond $GW$ that are built from the two-particle correlation function, such as the electron--hole T-matrix self-energy $GT^{\\rm eh}$, capture exchange and electron--hole ladder effects, including electron--magnon scattering in magnets, but their four-point quantities have restricted them to small systems. We present a general stochastic real-time framework that never forms these four-point quantities. Real-time propagation computes only the action of the two-particle response on a random source, and a final contraction turns this action into a sample of the self-energy. The required sources are nonlocal and non-Hermitian, and each is decomposed into two Hermitian parts that are propagated with standard time-dependent Hartree, Fock, or Hartree--Fock equations. Their linear response solves the corresponding Bethe--Salpeter-type equation in the time domain. Separating the excitation, the kernel, and the final contraction yields a modular construction of $GW$, SOSEX, and $GT^{\\rm eh}$ contributions. For Ar, two stochastic representations of the same single-bubble diagram agree, and molecular ionization energies reproduce the SOSEX-induced increase found in a deterministic $GW$+SOSEX reference. Spin-resolved $GT^{\\rm eh}$ calculations for Ni with a constant-dielectric model interaction resolve the majority--minority asymmetry expected from electron--magnon scattering, and the wall time per source sample grows approximately linearly up to 8640 valence electrons. The framework thus brings self-energies beyond $GW$ to system sizes far beyond those of conventional four-point implementations.</p>\n<p><i>arXiv cond-mat.mtrl-sci (preprint, sem revis\u00e3o por pares)</i></p>",
+    "link": "https://arxiv.org/abs/2612.15881",
+    "titulo": "[arXiv mtrl-sci] Stochastic Self-Energies for Thousands of Electrons: A Unified Framework from the Two-Particle Correlation Function"
+   },
+   "https://arxiv.org/abs/2612.15983": {
+    "_pontos": 5,
+    "_temas": [
+     "magnon",
+     "spin wave"
+    ],
+    "chegou": 1796989935.1063404,
+    "descricao": "We predict a self-oscillating magnetic Bragg mirror formed by a pinned chiral soliton lattice. Micromagnetic simulations with CrNb$_3$S$_6$ parameters show that monochromatic spin-wave pumping deforms the lattice front and destabilizes a collective phason mode. On the same pump-periodic background,...",
+    "descricao_html": "<p><b>Autores:</b> Shuai Zhang, Mingwei Wu, Jiarui Niu, Zeyi Zhu, Haoxiang Xu, Mengdi Yin, Ronghua Liu</p>\n<p>We predict a self-oscillating magnetic Bragg mirror formed by a pinned chiral soliton lattice. Micromagnetic simulations with CrNb$_3$S$_6$ parameters show that monochromatic spin-wave pumping deforms the lattice front and destabilizes a collective phason mode. On the same pump-periodic background, replacing the full micromagnetic sideband response by its instantaneous limit stabilizes the front mode at the tested drives, establishing the essential role of retarded magnon backaction. Coupled-mode theory relates the delayed feedback to magnon population relaxation and broad, overlapping front resonances. An exact dissipative energy balance identifies net Stokes scattering as the power source sustaining the oscillation. Front and radiating phason branches exhibit distinct frequency dependences on lattice length. The reflected frequency comb provides a spectral readout of this motion, with spacing tunable by drive amplitude at fixed pump frequency.</p>\n<p><i>arXiv cond-mat.mes-hall (preprint, sem revis\u00e3o por pares)</i></p>",
+    "link": "https://arxiv.org/abs/2612.15983",
+    "titulo": "[arXiv mes-hall] Self-Oscillating Magnetic Bragg Mirror"
+   },
+   "https://arxiv.org/abs/2612.16003": {
+    "_pontos": 8,
+    "_temas": [
+     "magnon",
+     "Landau Lifshitz"
+    ],
+    "chegou": 1796989935.1063404,
+    "descricao": "A pinned chiral soliton lattice reflects magnons and supports collective displacements of its kinks. We show how the force exerted by the reflected magnons destabilizes a phason and sets the spacing of a frequency comb. In a coupled-mode theory, a displacement scatters the pump into sidebands whose...",
+    "descricao_html": "<p><b>Autores:</b> Shuai Zhang, Mingwei Wu, Jiarui Niu, Zeyi Zhu, Haoxiang Xu, Mengdi Yin, Ronghua Liu</p>\n<p>A pinned chiral soliton lattice reflects magnons and supports collective displacements of its kinks. We show how the force exerted by the reflected magnons destabilizes a phason and sets the spacing of a frequency comb. In a coupled-mode theory, a displacement scatters the pump into sidebands whose propagation gives the radiation force a retarded component. An independent Floquet analysis of the micromagnetic dynamics shows that replacing the sideband response by its instantaneous value restores positive damping to the front mode. In the coupled-mode theory, both relaxation of the driven front and overlapping magnon resonances contribute to the delay. For quasiperiodic Landau--Lifshitz--Gilbert motion with zero degree of the magnetization map at each cell, we derive an exact spectral balance between net Stokes transfer and dissipation in the slow motion. This balance counts sidebands absorbed inside the lattice as well as those that reach a lead. The same scattering vertex weakens at finite displacement and limits the amplitude in the reduced theory. The termination selects among standing phasons in short lattices, while a distinct branch emits a damped phason wave in long lattices. Its comb spacing consequently departs from the inverse-length scaling of a standing mode.</p>\n<p><i>arXiv cond-mat.mes-hall (preprint, sem revis\u00e3o por pares)</i></p>",
+    "link": "https://arxiv.org/abs/2612.16003",
+    "titulo": "[arXiv mes-hall] Retarded magnon backaction and mode selection in a chiral soliton lattice"
+   },
+   "https://arxiv.org/abs/2612.16019": {
+    "_pontos": 2,
+    "_temas": [
+     "antiferromagnet"
+    ],
+    "chegou": 1796989935.1063404,
+    "descricao": "We develop an efficient variational Kohn-Sham (KS) inversion method for solids within the projector augmented-wave (PAW) formalism. By maximizing the Wu-Yang functional around a fixed reference potential, the method couples the smooth and one-center PAW potentials through a single grid-based...",
+    "descricao_html": "<p><b>Autores:</b> Yi Shi, Yi Yang, Xin-Zheng Li</p>\n<p>We develop an efficient variational Kohn-Sham (KS) inversion method for solids within the projector augmented-wave (PAW) formalism. By maximizing the Wu-Yang functional around a fixed reference potential, the method couples the smooth and one-center PAW potentials through a single grid-based correction with exact gradients. With high-wavevector regularization and standard quasi-Newton optimization, the formulation converges rapidly for both nonmagnetic and spin-polarized crystals. Benchmark calculations are performed for bulk Si, MgO, Al, ferromagnetic Ni, and antiferromagnetic NiO using target densities from diverse exchange-correlation (xc) functionals. The resulting inversions accurately recover all-electron densities, local xc potentials, variational kinetic energies, KS band structures, and xc derivative discontinuities.</p>\n<p><i>arXiv cond-mat.mtrl-sci (preprint, sem revis\u00e3o por pares)</i></p>",
+    "link": "https://arxiv.org/abs/2612.16019",
+    "titulo": "[arXiv mtrl-sci] Efficient Kohn-Sham Inversion for Solids"
+   },
+   "https://arxiv.org/abs/2612.16147": {
+    "_pontos": 5,
+    "_temas": [
+     "antiferromagnet"
+    ],
+    "chegou": 1796989935.1063404,
+    "descricao": "We investigate the control of spin-selective Floquet topology and anomalous transverse responses in a compensated honeycomb antiferromagnet illuminated by counter-rotating bichromatic circularly polarized light. The relative phase and amplitude of the second harmonic reshape the Floquet mass,...",
+    "descricao_html": "<p><b>Autores:</b> Mudasir Shah, Laiba Saifullah, Muzamil Shah</p>\n<p>We investigate the control of spin-selective Floquet topology and anomalous transverse responses in a compensated honeycomb antiferromagnet illuminated by counter-rotating bichromatic circularly polarized light. The relative phase and amplitude of the second harmonic reshape the Floquet mass, causing the two staggered-exchange spin sectors to undergo distinct band inversions. Exact one-period evolution yields $C=0,1,2$ Chern phases, including two $C=1$ states in which opposite conserved spin sectors carry the chiral boundary channel. Valley-gap transitions, full-zone ribbon spectra, and quasienergy-gap winding calculations consistently characterize these topological sectors. We further study the anomalous Hall, Nernst, and thermal Hall response kernels of the light-dressed effective bands. Their spin- and valley-dependent profiles reveal how optical control redistributes Berry curvature, producing different finite-doping responses even for configurations with identical total Chern numbers. The low-temperature limits recover the Chern-band Hall and Wiedemann--Franz relations within the equilibrium-occupation approximation. These results link phase-controlled spin-selective topology to the geometric structure of transverse thermoelectric and thermal responses.</p>\n<p><i>arXiv cond-mat.mes-hall (preprint, sem revis\u00e3o por pares)</i></p>",
+    "link": "https://arxiv.org/abs/2612.16147",
+    "titulo": "[arXiv mes-hall] Spin-Selective Floquet Topology and Anomalous Transverse Transport in Bicircularly Driven Honeycomb Antiferromagnets"
+   },
+   "https://arxiv.org/abs/2612.16170": {
+    "_pontos": 22,
+    "_temas": [
+     "altermagnet",
+     "antiferromagnet"
+    ],
+    "chegou": 1796989935.1063404,
+    "descricao": "Altermagnets, collinear antiferromagnets whose electronic bands show momentum-dependent spin splitting without spin-orbit coupling, have attracted much interest because they exhibit ferromagnet-like responses despite zero net magnetization. Since they are defined without spin-orbit coupling,...",
+    "descricao_html": "<p><b>Autores:</b> Takahiro Misawa, Kota Ido, Takashi Koretsune</p>\n<p>Altermagnets, collinear antiferromagnets whose electronic bands show momentum-dependent spin splitting without spin-orbit coupling, have attracted much interest because they exhibit ferromagnet-like responses despite zero net magnetization. Since they are defined without spin-orbit coupling, whereas topological insulators usually rely on it, altermagnets seem incompatible with topological insulating states. Here, by ab initio calculations, we show that the block-type antiferromagnet K$_3$Fe$_2$Se$_4$, in its collinear limit, hosts both altermagnetism and nontrivial band topology characterized by a quantized spin-resolved Zak phase. A key to realizing this coexistence is the emergent spin-polarized Su-Schrieffer-Heeger chain induced by the block-type antiferromagnetic order. Consequently, spin-polarized edge states appear when the chains are cut at the long Fe-Fe bonds. We confirm that the spin splitting and edge states remain nearly unchanged under the experimentally observed canting. Our findings identify collinear block order as a route to the coexistence of nontrivial band topology and altermagnetism.</p>\n<p><i>arXiv cond-mat.mtrl-sci (preprint, sem revis\u00e3o por pares)</i></p>",
+    "link": "https://arxiv.org/abs/2612.16170",
+    "titulo": "[arXiv mtrl-sci] Topological altermagnetism in K$_3$Fe$_2$Se$_4$"
+   },
+   "https://arxiv.org/abs/2612.16304": {
+    "_pontos": 9,
+    "_temas": [
+     "altermagnet"
+    ],
+    "chegou": 1796989935.1063404,
+    "descricao": "Quantum geometry (QG) has attracted widespread attention in recent years due to its rich physical properties. In intrinsic transport, it characterizes how current responds to electric and optical fields. In this work, we extend the conventional QG parameter space by defining generalized quantum...",
+    "descricao_html": "<p><b>Autores:</b> Timsy T. Lin, Zhi-Chun Ouyang, Jin-Xin Hu, K. T. Law</p>\n<p>Quantum geometry (QG) has attracted widespread attention in recent years due to its rich physical properties. In intrinsic transport, it characterizes how current responds to electric and optical fields. In this work, we extend the conventional QG parameter space by defining generalized quantum geometry (G-QG). This enables the generation of transport signals for a richer set of physical quantities. Specifically, we characterize the fingerprints of different altermagnetic orders using rectification. Meanwhile, first-principles calculations demonstrate that an appropriately chosen rectification construction can also reveal crystalline symmetries. Finally, we discuss the utility of G-QG-based rectification in identifying magnetic symmetry along with evaluating spin and orbital magnetization contributions in symmetry-protected Weyl semimetals. These results highlight the importance of establishing G-QG as a design principle for rectifiers capable of detecting internal properties across multiple systems.</p>\n<p><i>arXiv cond-mat.mes-hall (preprint, sem revis\u00e3o por pares)</i></p>",
+    "link": "https://arxiv.org/abs/2612.16304",
+    "titulo": "[arXiv mes-hall] Generalized quantum geometric rectifier with auxiliary fields"
+   },
+   "https://arxiv.org/abs/2612.16445": {
+    "_pontos": 2,
+    "_temas": [
+     "orbitronic"
+    ],
+    "chegou": 1796989935.1063404,
+    "descricao": "Heterointerfaces of 5d transition metal oxides offer a highly promising platform for emergent quantum phenomena; however, achieving high carrier mobility simultaneously with giant spin-orbit coupling (SOC) remains a major experimental challenge. In this work, we report the observation of giant...",
+    "descricao_html": "<p><b>Autores:</b> Yasar K. Arafath, Sarath Mohan, P. N. Santhosh, Prasanta Kumar Muduli</p>\n<p>Heterointerfaces of 5d transition metal oxides offer a highly promising platform for emergent quantum phenomena; however, achieving high carrier mobility simultaneously with giant spin-orbit coupling (SOC) remains a major experimental challenge. In this work, we report the observation of giant Rashba spin splitting and ultra-high carrier mobility in epitaxial SrTaO$_3$ (STA) thin films grown on SrTiO$_3$ (STO) substrate. We observe a giant positive magnetoresistance approaching 1200 % at 2 K (9 T) in the coherently strained films deposited under optimized oxygen-deficient conditions. Non-linear Hall effect measurements at low temperatures reveal multi-channel conduction, uncovering the presence of a high-mobility hole-like interfacial two-dimensional gas (2DEG) with an exceptionally high carrier mobility of $\\sim 3000\\text{ cm}^2\\text{V}^{-1}\\text{s}^{-1}$, conducting in parallel with the electron-like STA bulk and oxygen-deficient STO substrate. Furthermore, low-field magnetoresistance measurements exhibit a pronounced weak antilocalization (WAL) effect. Analysis of the WAL data using the Hikami-Larkin-Nagaoka model yields a giant interfacial Rashba spin-orbit coupling parameter of $\\alpha_R \\approx 1.2 \\times 10^{-12} \\text{ eV}\\cdot\\text{m}$, ranking among the highest reported for oxide heterointerfaces. These results establish STA/STO as a high-mobility platform with exceptionally strong spin-orbit coupling, offering new pathways for oxide-based spin-orbitronic devices.</p>\n<p><i>arXiv cond-mat.mes-hall (preprint, sem revis\u00e3o por pares)</i></p>",
+    "link": "https://arxiv.org/abs/2612.16445",
+    "titulo": "[arXiv mes-hall] Giant Rashba-type spin splitting and high-mobility transport at the $\\text{SrTaO}_3/\\text{SrTiO}_3$ heterointerface"
+   },
+   "https://arxiv.org/abs/2612.16484": {
+    "_pontos": 22,
+    "_temas": [
+     "altermagnet",
+     "antiferromagnet"
+    ],
+    "chegou": 1796989935.1063404,
+    "descricao": "First-principles calculations show that Janus Cr2XYO (X/Y = S, Se, Te) monolayers, which are thermally, dynamically, and mechanically stable and retain the Neel antiferromagnetic order together with the nonrelativistic spin splitting, combine five responses, namely piezovalley, piezomagnetism,...",
+    "descricao_html": "<p><b>Autores:</b> Kai Cheng, Liuzhen He, Sandong Guo, Yan Su, Xue Jiang, Jijun Zhao</p>\n<p>First-principles calculations show that Janus Cr2XYO (X/Y = S, Se, Te) monolayers, which are thermally, dynamically, and mechanically stable and retain the Neel antiferromagnetic order together with the nonrelativistic spin splitting, combine five responses, namely piezovalley, piezomagnetism, piezoelectricity, piezomagneto-optics, and piezo-Hall, all governed by a single uniaxial strain. The C4zT symmetry of the P4'm'm magnetic space group keeps the X and Y valleys degenerate, and the uniaxial strain removes this symmetry and produces a valley polarization of up to 272 meV in Cr2STeO. With hole doping, the same strain saturates the net magnetization at 0.02 uB per unit cell in Cr2SeTeO, the saturation efficiency being governed by the valence-band spin splitting (767 meV) rather than by the valley polarization alone. Janus formation breaks the out-of-plane mirror and spatial-inversion symmetries, yielding an intrinsic out-of-plane polarization with e31 = 90.26 pC/m and d31 = 0.81 pm/V in Cr2STeO. Most importantly, the diagonal mirror and C4zT forbid both the magneto-optical and anomalous Hall channels at zero strain; uniaxial strain lowers the magnetic group to Pm'm'2 and opens both channels, with polar Kerr rotations of 44.9-63.6 mdeg and anomalous Hall conductivities of 151-302 S cm-1. Because all five responses originate from the same symmetry breaking, they are programmable along a single strain path.</p>\n<p><i>arXiv cond-mat.mtrl-sci (preprint, sem revis\u00e3o por pares)</i></p>",
+    "link": "https://arxiv.org/abs/2612.16484",
+    "titulo": "[arXiv mtrl-sci] Symmetry-driven Multipiezo Effect with Five Coexisting Responses in Janus Cr2XYO Altermagnets"
+   },
+   "https://arxiv.org/abs/2612.16598": {
+    "_pontos": 5,
+    "_temas": [
+     "antiferromagnet"
+    ],
+    "chegou": 1796989935.1063404,
+    "descricao": "Layered antiferromagnets provide a unique platform for exploring magnetic polymorphism arising from the layer degree of freedom, where increasing layer number leads to a rapidly expanding landscape of layer-dependent magnetic configurations. Identifying these magnetic polymorphs is essential for...",
+    "descricao_html": "<p><b>Autores:</b> Hang Zhou, Jie Hou, Zi-Hao Feng, Peng Li, Wenjian Lu, Yuping Sun, Rui-Chun Xiao, Ding-Fu Shao</p>\n<p>Layered antiferromagnets provide a unique platform for exploring magnetic polymorphism arising from the layer degree of freedom, where increasing layer number leads to a rapidly expanding landscape of layer-dependent magnetic configurations. Identifying these magnetic polymorphs is essential for understanding the microscopic origin of magnetic switching, symmetry breaking, and emergent functionalities in layered magnets. Here, we show that cooperative optical probing by combining the magneto-optical Kerr effect (MOKE) and second-harmonic generation (SHG) enables the detection of magnetic polymorphism in A-type layered antiferromagnets. Through effective-model analysis and first-principles calculations, we demonstrate that MOKE selectively probes the net magnetization, whereas SHG provides complementary information on layer-dependent magnetic configurations due to its sensitivity on symmetry. Applying this approach to few-layer CrSBr, we show that distinct magnetic polymorphs exhibit unique optical fingerprints and can be identified by combining of these two optical responses. Our work establishes an order-parameter-selective optical strategy for decoding layer-dependent magnetic states in van der Waals antiferromagnets.</p>\n<p><i>arXiv cond-mat.mtrl-sci (preprint, sem revis\u00e3o por pares)</i></p>",
+    "link": "https://arxiv.org/abs/2612.16598",
+    "titulo": "[arXiv mtrl-sci] Cooperative optical probing of magnetic polymorphism in A-type layered antiferromagnets"
+   },
+   "https://arxiv.org/abs/2612.16711": {
+    "_pontos": 2,
+    "_temas": [
+     "spin Hall"
+    ],
+    "chegou": 1796989935.1063404,
+    "descricao": "How much information about nonequilibrium quantum correlations can be accessed through charge-current noise? Although quantum shot noise probes correlations in mesoscopic conductors, its sign may not reveal qualitative changes induced by inelastic relaxation. We investigate zero-frequency...",
+    "descricao_html": "<p><b>Autores:</b> Sachiraj Mishra, Colin Benjamin</p>\n<p>How much information about nonequilibrium quantum correlations can be accessed through charge-current noise? Although quantum shot noise probes correlations in mesoscopic conductors, its sign may not reveal qualitative changes induced by inelastic relaxation. We investigate zero-frequency charge-current cross-correlations in four-terminal quantum Hall (QH) and quantum spin Hall (QSH) systems coupled to probes that induce tunable inelastic scattering. We consider voltage probes (VP), which impose zero net charge current, and voltage-temperature probes (VTP), which additionally impose zero net heat current. In the energy-independent-scattering and linear-response regime, we derive an exact analytical relation between shot-noise and $\\Delta_T$-noise cross-correlations. Although both observables arise from the same probe-induced reservoir-pair correlations, their distinct weights produce different signatures of inelastic relaxation. Additional probe-mediated contributions can drive $\\Delta_T$-noise cross-correlations through a sign reversal even when the corresponding shot-noise correlation remains sign-definite. In particular, the VP shot-noise cross-correlation remains negative as transport evolves from coherent to increasingly inelastic, whereas the nonlocal $\\Delta_T$-noise correlation reverses sign for both VP and VTP configurations. Thus, conventional shot-noise signs can miss qualitative changes in nonequilibrium current correlations that are revealed by $\\Delta_T$ noise. Our results establish $\\Delta_T$ noise as a sensitive complement to charge shot noise for probing inelastic relaxation and nonequilibrium quantum correlations.</p>\n<p><i>arXiv cond-mat.mes-hall (preprint, sem revis\u00e3o por pares)</i></p>",
+    "link": "https://arxiv.org/abs/2612.16711",
+    "titulo": "[arXiv mes-hall] $\\Delta_T$ noise reveals sign change in non-local correlations when shot noise does not"
+   },
+   "https://arxiv.org/abs/2612.16822": {
+    "_pontos": 22,
+    "_temas": [
+     "altermagnet",
+     "spin current"
+    ],
+    "chegou": 1796989935.1063404,
+    "descricao": "Altermagnetism is characterized by distinctive momentum-dependent spin splitting, yet identifying its real-space signatures in two-dimensional materials remains challenging. In this Letter, we show that the momentum-dependent spin splitting can be converted into a mesoscopic real-space fingerprint...",
+    "descricao_html": "<p><b>Autores:</b> Xing-Yao Guo, Xizhi Fu, Jin-Xin Hu</p>\n<p>Altermagnetism is characterized by distinctive momentum-dependent spin splitting, yet identifying its real-space signatures in two-dimensional materials remains challenging. In this Letter, we show that the momentum-dependent spin splitting can be converted into a mesoscopic real-space fingerprint by subjecting the altermagnet to an electrostatic superlattice potential. For a $d$-wave altermagnet, the spin-polarized local density of states exhibits a characteristic $d$-wave spatial pattern within each supercell. This mesoscopic pattern offers a new route to identifying altermagnetic order by spin-polarized scanning tunneling microscopy without resolving the atomic-scale magnetic sublattices. Beyond this equilibrium spin signature, local spin photocurrents can be induced in the altermagnetic superlattice by spatially uniform illumination. Depending on the light polarization, these spin photocurrents form distinct spatial textures, including novel nanoscale vortices. Our results therefore establish artificial superlattices as a platform for real-space identification of altermagnetic order and optical control of spin-current textures.</p>\n<p><i>arXiv cond-mat.mes-hall (preprint, sem revis\u00e3o por pares)</i></p>",
+    "link": "https://arxiv.org/abs/2612.16822",
+    "titulo": "[arXiv mes-hall] Altermagnetic Superlattice: Imaging Real-Space Spin Signatures"
+   },
+   "https://arxiv.org/abs/2612.16970": {
+    "_pontos": 5,
+    "_temas": [
+     "spin Hall"
+    ],
+    "chegou": 1796989935.1063404,
+    "descricao": "We compute the charge and spin Hall viscosities of monolayer jacutingaite (Pt$_2$HgSe$_3$), a large-gap Kane--Mele quantum spin Hall (QSH) insulator, under a perpendicular gate field and off-resonant circularly polarized light. Closed-form Kubo results for each spin--valley Dirac flavor show that,...",
+    "descricao_html": "<p><b>Autores:</b> Tran C. Phong, Le T. T. Phuong</p>\n<p>We compute the charge and spin Hall viscosities of monolayer jacutingaite (Pt$_2$HgSe$_3$), a large-gap Kane--Mele quantum spin Hall (QSH) insulator, under a perpendicular gate field and off-resonant circularly polarized light. Closed-form Kubo results for each spin--valley Dirac flavor show that, unlike the quantized Hall conductivity, the Hall viscosities are not piecewise constant: their cutoff-independent part is a sum of Chern numbers weighted by the squared Dirac masses. This has three consequences. First, inside the QSH phase, where the dc Hall conductivity vanishes, the charge Hall viscosity grows linearly with the light-induced Haldane mass and reverses sign with helicity, so weak, experimentally accessible drives already produce an odd viscosity. Second, the Hall viscosities are continuous across every topological transition. The transitions appear instead as jumps in their second derivatives with respect to gate and light, fixed exactly by the changes of the total, spin and valley Chern numbers. Rashba coupling shifts the transition between the QSH and trivial phases to weaker gate fields and makes this jump non-quantized. Third, in doped samples, the dependence of the charge (spin) Hall viscosity on the chemical potential gives a cutoff-free measure of the Floquet mass (the intrinsic spin--orbit coupling). We also show that the strain-induced pseudo-gauge field of the honeycomb lattice adds a contribution proportional to the Chern number. This contribution dominates the phonon Hall viscosity probed by surface acoustic waves, so phonon and electron-fluid probes measure different quantities. The results apply to all buckled honeycomb QSH insulators. Compared with silicene, germanene and stanene, Pt$_2$HgSe$_3$ gives the largest mass-resolved signal.</p>\n<p><i>arXiv cond-mat.mtrl-sci (preprint, sem revis\u00e3o por pares)</i></p>",
+    "link": "https://arxiv.org/abs/2612.16970",
+    "titulo": "[arXiv mtrl-sci] Charge and spin Hall viscosities of light-driven monolayer jacutingaite Pt$_2$HgSe$_3$: Dirac-mass resolution beyond the Hall conductivity"
+   },
+   "https://arxiv.org/abs/2612.16975": {
+    "_pontos": 18,
+    "_temas": [
+     "magnetization dynamics",
+     "reservoir computing + magnet"
+    ],
+    "chegou": 1796989935.1063404,
+    "descricao": "Physical reservoir computing (PRC) utilizes a physical system to perform computation and can be efficiently used in edge devices due to their non-linear and complex dynamics. In this work, an irregular array of shape-anisotropic dipole-coupled planar nanomagnets is used to perform complex tasks...",
+    "descricao_html": "<p><b>Autores:</b> Md Fahim F Chowdhury, Prosenjit Das, Md Mahadi Rajib, Jayasimha Atulasimha</p>\n<p>Physical reservoir computing (PRC) utilizes a physical system to perform computation and can be efficiently used in edge devices due to their non-linear and complex dynamics. In this work, an irregular array of shape-anisotropic dipole-coupled planar nanomagnets is used to perform complex tasks efficiently. The input nanomagnet is driven by the input data for a specific task encoded by its anisotropy and controls its magnetization dynamics. The input nanomagnet is proximal to other nanoscale magnets and therefore couples to them through a strong dipole-interaction. Overall, the magnetization dynamics of this system provides nonlinearity, temporal delay, and facilitates higher-dimensional transformations of the input signals. To evaluate the computational capabilities in dynamical systems, we performed nonlinear autoregressive moving average (NARMA) and Lorenz attractor time series tasks with high accuracy. We also show a pattern recognition task with 5 math symbols with accuracy better than 90% illustrating that the same nanomagnet based reservoir is capable of multiple prediction and classification tasks. The ease of design, fabrication, and simplicity of operation presented by this device gives the potential to be implemented readily in edge computing devices, while its versatility in performing different predication and classifications tasks demonstrates its universality in applications by just retraining the output layer with linear regression. Furthermore, we show that defects do not significantly degrade the performance of the reservoir. This establishes the feasibility of practical nanomagnetic reservoirs for a wide range of edge applications</p>\n<p><i>arXiv cond-mat.mes-hall (preprint, sem revis\u00e3o por pares)</i></p>",
+    "link": "https://arxiv.org/abs/2612.16975",
+    "titulo": "[arXiv mes-hall] Universal physical reservoir computing with dipole-coupled nanoscale magnets"
    },
    "https://doi.org/10.1063/5.0345295": {
     "_pontos": 3,
@@ -918,6 +1189,29 @@
     "link": "http://link.aps.org/doi/10.1103/bpdl-4qxq",
     "titulo": "[PR Materials] Catalytic underlayer induced hydrogen modulation of magnetization compensation temperature in ferrimagnet"
    },
+   "https://link.aps.org/doi/10.1103/cj76-jc8c": {
+    "_pontos": 20,
+    "_temas": [
+     "altermagnet"
+    ],
+    "chegou": 1796989935.1063404,
+    "descricao": "We propose a Floquet approach to generate higher-order topological corner states in multilayer quantum anomalous Hall systems with altermagnetic order. The interplay of periodic driving and altermagnetism generates opposite Chern numbers across different layers. In the presence of interlayer...",
+    "descricao_html": "<p><b>Autores:</b> Cheng-Ming Miao, Yu-Hao Wan, Qing-Feng Sun</p>\n<p>We propose a Floquet approach to generate higher-order topological corner states in multilayer quantum anomalous Hall systems with altermagnetic order. The interplay of periodic driving and altermagnetism generates opposite Chern numbers across different layers. In the presence of interlayer couplin\u2026</p>\n<p><i>Physical Review B</i></p>",
+    "link": "http://link.aps.org/doi/10.1103/cj76-jc8c",
+    "titulo": "[PRB] Floquet-induced higher-order topological phase transitions in altermagnetic multilayers"
+   },
+   "https://link.aps.org/doi/10.1103/cnbr-1n8f": {
+    "_pontos": 12,
+    "_temas": [
+     "antiferromagnet",
+     "spintronic"
+    ],
+    "chegou": 1796989935.1063404,
+    "descricao": "The occurrence of a finite mismatch between the up and down spin energy channels through the application of an electric field, leading to the production of a spin-polarized current from an unpolarized incident beam in antiferromagnetic materials, has already been established. In the present work,...",
+    "descricao_html": "<p><b>Autores:</b> Suparna Sarkar, Santanu K. Maiti</p>\n<p>The occurrence of a finite mismatch between the up and down spin energy channels through the application of an electric field, leading to the production of a spin-polarized current from an unpolarized incident beam in antiferromagnetic materials, has already been established. In the present work, ho\u2026</p>\n<p><i>Physical Review B</i></p>",
+    "link": "http://link.aps.org/doi/10.1103/cnbr-1n8f",
+    "titulo": "[PRB] Spintronics in an antiferromagnetic helix: Spin-dependent transport with a nonuniform distribution of magnetic moments"
+   },
    "https://link.aps.org/doi/10.1103/d2gk-rgrc": {
     "_pontos": 14,
     "_temas": [
@@ -999,6 +1293,17 @@
     "descricao_html": "<p><b>Autores:</b> Takumi Yamazaki, Keita Ito, Weida Yin, Theo Balland, Likun Chen, Rie Y. Umetsu, Takuo Ohkochi, Takeshi Seki</p>\n<p>This study investigates the impact of a Pt underlayer on the antiferromagnetic properties of epitaxial NiO(001) films, focusing on the antiferromagnetic domain structure and interfacial exchange coupling. Two types of epitaxial NiO films were prepared: one directly deposited on an MgO(001) substrate\u2026</p>\n<p><i>Physical Review Materials</i></p>",
     "link": "http://link.aps.org/doi/10.1103/gf5b-4ny4",
     "titulo": "[PR Materials] Modulating antiferromagnetic domains and interfacial exchange coupling in epitaxial NiO(001) films by Pt underlayer insertion"
+   },
+   "https://link.aps.org/doi/10.1103/gszs-ddx6": {
+    "_pontos": 6,
+    "_temas": [
+     "spin current"
+    ],
+    "chegou": 1796989935.1063404,
+    "descricao": "We compare first-principles electronic structure and quasithermal spin transport in periodic Co/Pt, Fe/Pt, Ni/Pt, and an ordered ${\\mathrm{Co}}_{40}{\\mathrm{Fe}}_{40}{\\mathrm{B}}_{20}/\\mathrm{Pt}$ supercell model. With a common relaxation time, minority-spin-dominated total density of states...",
+    "descricao_html": "<p><b>Autores:</b> N. V. Bezvikonnyi, A. I. Kartsev, P. A. Zhilyaev, A. M. Buryakov</p>\n<p>We compare first-principles electronic structure and quasithermal spin transport in periodic Co/Pt, Fe/Pt, Ni/Pt, and an ordered ${\\mathrm{Co}}_{40}{\\mathrm{Fe}}_{40}{\\mathrm{B}}_{20}/\\mathrm{Pt}$ supercell model. With a common relaxation time, minority-spin-dominated total density of states coexist\u2026</p>\n<p><i>Physical Review B</i></p>",
+    "link": "http://link.aps.org/doi/10.1103/gszs-ddx6",
+    "titulo": "[PRB] Directional spin polarization and quasithermal spin-current response in ferromagnet/Pt superlattices"
    },
    "https://link.aps.org/doi/10.1103/gzp7-1nvx": {
     "_pontos": 9,
@@ -1221,6 +1526,17 @@
     "link": "http://link.aps.org/doi/10.1103/q16q-5dv8",
     "titulo": "[PR Materials] Spiral-cycloidal-spin structure in the $\\mathit{ab}$ plane and field-induced metamagnetic transitions in coupled orbital/charge-ordered CaSm manganite"
    },
+   "https://link.aps.org/doi/10.1103/q39f-b32w": {
+    "_pontos": 6,
+    "_temas": [
+     "antiferromagnet"
+    ],
+    "chegou": 1796989935.1063404,
+    "descricao": "The interplay of charge density waves (CDWs) and magnetism is a characteristic of layered van der Waals (vdW) metals. Here, the authors use neutron diffraction to identify two antiferromagnetic phases in vdW HoTe 3 . Both magnetic phases share a striped, up\u2013up\u2013down\u2013down spin pattern within a single...",
+    "descricao_html": "<p><b>Autores:</b> Weiyi Yun, Karin Kobayashi, Ryota Nakano, Ryo Misawa, Rinsuke Yamada, Shun Akatsuka, Yoshichika \u014cnuki, Priya Ranjan Baral, Sebastian Esser, Hiraku Saito, Ryoji Kiyanagi, Takashi Ohhara e mais 3</p>\n<p>The interplay of charge density waves (CDWs) and magnetism is a characteristic of layered van der Waals (vdW) metals. Here, the authors use neutron diffraction to identify two antiferromagnetic phases in vdW HoTe 3 . Both magnetic phases share a striped, up\u2013up\u2013down\u2013down spin pattern within a single vdW layer. The stacking pattern of the stripes changes from vertical to tilted on cooling. Unlike in DyTe 3 and TbTe 3 , the authors find no evidence for CDW-coupled magnetism in HoTe 3 .</p>\n<p><i>Physical Review B</i></p>",
+    "link": "http://link.aps.org/doi/10.1103/q39f-b32w",
+    "titulo": "[PRB] Stripe antiferromagnetism in the van der Waals metal ${\\mathrm{HoTe}}_{3}$ decoupled from charge density wave order"
+   },
    "https://link.aps.org/doi/10.1103/qm2t-r5jq": {
     "_pontos": 6,
     "_temas": [
@@ -1301,6 +1617,17 @@
     "descricao_html": "<p><b>Autores:</b> K. D. Belashchenko</p>\n<p>Real surfaces are rough, and most probes average over many atomic terraces. Here, the author shows which surfaces of antiferromagnets exhibit altermagnetic spin splitting after this averaging. A complete symmetry classification singles out \ud835\udcab\ud835\udcaf-symmetric antiferromagnets and reveals that roughness can either erase the splitting found on flat terraces or produce an altermagnetic pattern at surfaces whose flat terminations are uncompensated.</p>\n<p><i>Physical Review B</i></p>",
     "link": "http://link.aps.org/doi/10.1103/smwc-qymx",
     "titulo": "[PRB] Roughness-robust surface altermagnetism in $\\mathcal{PT}$ antiferromagnets"
+   },
+   "https://link.aps.org/doi/10.1103/th22-7ycv": {
+    "_pontos": 6,
+    "_temas": [
+     "skyrmion"
+    ],
+    "chegou": 1796989935.1063404,
+    "descricao": "We investigate the skyrmion excited states atop the $\\mathrm{SU}(4)$ quantum Hall ferromagnetic ground state at filling factor $\u03bd=\u22121$ in monolayer graphene. The competition among short-range anisotropic interactions, the Zeeman coupling, and sublattice symmetry-breaking potential gives rise to four...",
+    "descricao_html": "<p><b>Autores:</b> Jincheng An, Ajit C. Balram, Ganpathy Murthy</p>\n<p>We investigate the skyrmion excited states atop the $\\mathrm{SU}(4)$ quantum Hall ferromagnetic ground state at filling factor $\u03bd=\u22121$ in monolayer graphene. The competition among short-range anisotropic interactions, the Zeeman coupling, and sublattice symmetry-breaking potential gives rise to four \u2026</p>\n<p><i>Physical Review B</i></p>",
+    "link": "http://link.aps.org/doi/10.1103/th22-7ycv",
+    "titulo": "[PRB] Skyrmion excitations in the $\u03bd=\u22121$ quantum Hall state in monolayer graphene"
    },
    "https://link.aps.org/doi/10.1103/wdr9-8pfy": {
     "_pontos": 6,
@@ -2104,6 +2431,13 @@
    "quando": 1796937137.8869007,
    "trecho": ""
   },
+  "https://valorfinal.com.br/concursos/edital/fundacao-universidade-federal-do-amapa__13-2026": {
+   "assinatura": "38df2617c3",
+   "destaque": false,
+   "ok": false,
+   "quando": 1796989864.0961125,
+   "trecho": ""
+  },
   "https://valorfinal.com.br/concursos/edital/fundacao-universidade-federal-do-pampa__351-2026": {
    "assinatura": "38df2617c3",
    "destaque": false,
@@ -2559,6 +2893,13 @@
    "quando": 1796937158.157005,
    "trecho": ""
   },
+  "https://www.pciconcursos.com.br/noticias/ufma-ma-abre-concurso-publico-com-40-vagas-para-professores-do-magisterio-superior-na-classe-a": {
+   "assinatura": "38df2617c3",
+   "destaque": false,
+   "ok": true,
+   "quando": 1796989863.9829257,
+   "trecho": "...sor de Engenharia Qu\u00edmica, Modelagem, Simula\u00e7\u00e3o, S\u00edntese, Otimiza\u00e7\u00e3o e Controle de Processos (1 vaga) Professor de Engenharia de Transportes (1 vaga) Professor de F\u00edsica da Mat\u00e9ria Condensada Experimental (1 vaga) Centro de Ci\u00eancias Sociais, campus de S\u00e3o Lu\u00eds Professor de Teoria Econ\u00f4mica (1 vaga) Professor de Did\u00e1tica e Metod..."
+  },
   "https://www.pciconcursos.com.br/noticias/ufmg-abre-concurso-para-docente-na-area-de-nutricao-em-esporte-e-exercicio-fisico": {
    "assinatura": "38df2617c3",
    "destaque": false,
@@ -2766,6 +3107,7 @@
    "https://pciconcursos.com.br/noticias/uerr-rr-abre-selecao-para-professores-temporarios-em-diversas-areas-e-cidades": "f0936aa8d1316bd3",
    "https://pciconcursos.com.br/noticias/ufabc-sp-abre-concurso-publico-para-professores": "e5bec6b1f22867f4",
    "https://pciconcursos.com.br/noticias/ufersa-rn-abre-processo-seletivo-com-16-vagas-para-professor-visitante": "e42bf84ea24d31a9",
+   "https://pciconcursos.com.br/noticias/ufma-ma-abre-concurso-publico-com-40-vagas-para-professores-do-magisterio-superior-na-classe-a": "77936c9cbe98275f",
    "https://pciconcursos.com.br/noticias/ufmt-mt-abre-concurso-publico-com-86-vagas-para-professores-em-5-campi": "c3cfb716ba2ecf5a",
    "https://pciconcursos.com.br/noticias/ufpb-abre-vagas-para-professor-visitante-com-salarios-de-ate-26-3-mil": "f0c965573d6285e1",
    "https://pciconcursos.com.br/noticias/ufrn-rn-abre-processo-seletivo-para-docente-com-36-vagas-e-reserva": "cb1a90939f6ab6a2",
@@ -2899,6 +3241,7 @@
    "https://pciconcursos.com.br/noticias/famesp-abre-13-processos-seletivos-para-diversas-areas": "1f68c7eb61a87977",
    "https://pciconcursos.com.br/noticias/famesp-sp-abre-processos-seletivos-para-diversas-areas-em-bauru": "868cec6b39860519",
    "https://pciconcursos.com.br/noticias/famesp-sp-abre-processos-seletivos-para-diversos-cargos-em-bauru-e-botucatu": "1d8c42959ea8b1cd",
+   "https://pciconcursos.com.br/noticias/feas-de-curitiba-pr-abre-dois-processos-seletivos-com-31-vagas-e-cadastro-reserva": "92372de078b07daa",
    "https://pciconcursos.com.br/noticias/fersb-sp-abre-processo-seletivo-com-salarios-de-ate-4-1-mil": "93d1ca5110d531fd",
    "https://pciconcursos.com.br/noticias/fsvc-ba-abre-processo-seletivo-para-diversos-cargos-na-area-da-saude": "a338c174e50f95af",
    "https://pciconcursos.com.br/noticias/funcamp-sp-abre-vagas-para-nutricionista-clinica-e-auxiliar-de-farmacia-no-hc-e-hes": "14fe5af09682a21f",
@@ -5245,10 +5588,35 @@
    "versao": 6
   },
   "https://vejahistoria1.blogspot.com/2025/11/inova-talentos-seleciona-graduandos.html": {
-   "erro": "vejahistoria1.blogspot.com pediu para esperar (429); fica para a pr\u00f3xima rodada",
-   "fora_do_ar": false,
-   "html": "",
-   "quando": 1796937273.3565407,
+   "campos": [
+    [
+     "Institui\u00e7\u00e3o",
+     "Instituto Euvaldo Lodi"
+    ],
+    [
+     "Do que se trata",
+     "anunciou 252 vagas abertas em projetos de Pesquisa, Desenvolvimento e Inova\u00e7\u00e3o (PD&I) em grandes empresas nacionais."
+    ],
+    [
+     "Cargo e vagas",
+     "Inova Talentos anunciou 252 vagas abertas em projetos de Pesquisa, Desenvolvimento e Inova\u00e7\u00e3o (PD&I) em grandes empresas nacionais."
+    ],
+    [
+     "Remunera\u00e7\u00e3o",
+     "R$ 12.000,00 (at\u00e9)"
+    ]
+   ],
+   "en_v1": true,
+   "fim_inscricao": null,
+   "html": "<ul><li><b>Institui\u00e7\u00e3o:</b> Instituto Euvaldo Lodi</li><li><b>Do que se trata:</b> anunciou 252 vagas abertas em projetos de Pesquisa, Desenvolvimento e Inova\u00e7\u00e3o (PD&amp;I) em grandes empresas nacionais.</li><li><b>Cargo e vagas:</b> Inova Talentos anunciou 252 vagas abertas em projetos de Pesquisa, Desenvolvimento e Inova\u00e7\u00e3o (PD&amp;I) em grandes empresas nacionais.</li><li><b>Remunera\u00e7\u00e3o:</b> R$ 12.000,00 (at\u00e9)</li></ul><p><i>Extra\u00eddo automaticamente de: p\u00e1gina. Confira sempre no edital.</i></p>",
+   "inscricao": [
+    [
+     "https://www.alura.com.br/imersao-agentes-ia-google?utm_source=buzzlead&utm_medium=link&utm...",
+     "https://www.alura.com.br/imersao-agentes-ia-google?utm_source=buzzlead&utm_medium=link&utm_content=WYYNOMN&utm_campaign=imersao-agentes-ia-google_inscricoes&utm_term=buzzlead"
+    ]
+   ],
+   "pdfs": [],
+   "quando": 1796989884.7175627,
    "versao": 6
   },
   "https://vejahistoria1.blogspot.com/2026/06/fapesp-processo-para-selecao-de.html": {
@@ -5336,17 +5704,17 @@
    "versao": 6
   },
   "https://vejahistoria1.blogspot.com/2026/08/mec-selecao-de-avalidares-para-o.html": {
-   "erro": "vejahistoria1.blogspot.com pediu para esperar (429); fica para a pr\u00f3xima rodada",
+   "erro": "429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://vejahistoria1.blogspot.com/2026/08/mec-selecao-de-avalidares-para-o.html&q=EgQUO96nGLjH79gGIi2qHIjYFJPX",
    "fora_do_ar": false,
    "html": "",
-   "quando": 1796937273.3564777,
+   "quando": 1796989880.6332526,
    "versao": 6
   },
   "https://vejahistoria1.blogspot.com/2026/10/inep-selecao-de-colaboradores-para.html": {
-   "erro": "vejahistoria1.blogspot.com pediu para esperar (429); fica para a pr\u00f3xima rodada",
+   "erro": "429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://vejahistoria1.blogspot.com/2026/10/inep-selecao-de-colaboradores-para.html&q=EgQUO96nGLTH79gGIi3_BAzZEE",
    "fora_do_ar": false,
    "html": "",
-   "quando": 1796937273.3564546,
+   "quando": 1796989876.739531,
    "versao": 6
   },
   "https://vejahistoria1.blogspot.com/2026/11/seduc-sp-concurso-publico-para.html": {
@@ -5464,10 +5832,64 @@
    "versao": 6
   },
   "https://vejahistoria1.blogspot.com/2026/11/ufabc-concurso-publico-para-professor.html": {
-   "erro": "429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://vejahistoria1.blogspot.com/2026/11/ufabc-concurso-publico-para-professor.html&q=EgQEmu6gGM2s7NgGIi2QcC1",
-   "fora_do_ar": false,
-   "html": "",
-   "quando": 1796937294.3264778,
+   "campos": [
+    [
+     "Institui\u00e7\u00e3o",
+     "Funda\u00e7\u00e3o Universidade Federal do ABC"
+    ],
+    [
+     "Do que se trata",
+     "A oportunidade \u00e9 voltada para docentes e pesquisadores interessados em ingressar na carreira do Magist\u00e9rio Superior em regime de Dedica\u00e7\u00e3o Exclusiva."
+    ],
+    [
+     "Cargo e vagas",
+     "A Funda\u00e7\u00e3o Universidade Federal do ABC (UFABC) anunciou a abertura do Concurso P\u00fablico regulado pelo Edital n\u00ba 53/2026 - REIT, destinado ao provimento de 79 vagas para o cargo de Professor Assistente - Classe A - N\u00edvel I"
+    ],
+    [
+     "Remunera\u00e7\u00e3o",
+     "R$ 13.753,96 (sal\u00e1rio) + R$ 6.397,19 (vencimento) + R$ 7.356,77 (RT)"
+    ],
+    [
+     "Regime",
+     "dedica\u00e7\u00e3o exclusiva, 40 h semanais"
+    ],
+    [
+     "Inscri\u00e7\u00f5es",
+     "30 de novembro de 2026 a 28 de janeiro de 2027"
+    ],
+    [
+     "Isen\u00e7\u00e3o da taxa",
+     "30 de novembro de 2026 a 29 de dezembro de 2026"
+    ],
+    [
+     "Taxa",
+     "R$ 240,00"
+    ],
+    [
+     "Etapas",
+     "prova escrita, defesa de projeto/memorial"
+    ],
+    [
+     "Data da prova",
+     "30 de novembro de 2026 a 28 de janeiro de 2027"
+    ]
+   ],
+   "en_v1": true,
+   "fim_inscricao": [
+    1801180740.0,
+    true
+   ],
+   "html": "<ul><li><b>Institui\u00e7\u00e3o:</b> Funda\u00e7\u00e3o Universidade Federal do ABC</li><li><b>Do que se trata:</b> A oportunidade \u00e9 voltada para docentes e pesquisadores interessados em ingressar na carreira do Magist\u00e9rio Superior em regime de Dedica\u00e7\u00e3o Exclusiva.</li><li><b>Cargo e vagas:</b> A Funda\u00e7\u00e3o Universidade Federal do ABC (UFABC) anunciou a abertura do Concurso P\u00fablico regulado pelo Edital n\u00ba 53/2026 - REIT, destinado ao provimento de 79 vagas para o cargo de Professor Assistente - Classe A - N\u00edvel I</li><li><b>Remunera\u00e7\u00e3o:</b> R$ 13.753,96 (sal\u00e1rio) + R$ 6.397,19 (vencimento) + R$ 7.356,77 (RT)</li><li><b>Regime:</b> dedica\u00e7\u00e3o exclusiva, 40 h semanais</li><li><b>Inscri\u00e7\u00f5es:</b> 30 de novembro de 2026 a 28 de janeiro de 2027</li><li><b>Isen\u00e7\u00e3o da taxa:</b> 30 de novembro de 2026 a 29 de dezembro de 2026</li><li><b>Taxa:</b> R$ 240,00</li><li><b>Etapas:</b> prova escrita, defesa de projeto/memorial</li><li><b>Data da prova:</b> 30 de novembro de 2026 a 28 de janeiro de 2027</li></ul><p><i>Extra\u00eddo automaticamente de: p\u00e1gina. <a href=\"https://arq.pciconcursos.com.br/ufabc-sp-abre-concurso-publico-para-professores/1707210/cec8dbdac0/edital_n_53_2026_1707210.pdf\">[PDF 1]</a> Confira sempre no edital.</i></p>",
+   "inscricao": [
+    [
+     "https://www.alura.com.br/imersao-agentes-ia-google?utm_source=buzzlead&utm_medium=link&utm...",
+     "https://www.alura.com.br/imersao-agentes-ia-google?utm_source=buzzlead&utm_medium=link&utm_content=WYYNOMN&utm_campaign=imersao-agentes-ia-google_inscricoes&utm_term=buzzlead"
+    ]
+   ],
+   "pdfs": [
+    "https://arq.pciconcursos.com.br/ufabc-sp-abre-concurso-publico-para-professores/1707210/cec8dbdac0/edital_n_53_2026_1707210.pdf"
+   ],
+   "quando": 1796989873.3927116,
    "versao": 6
   },
   "https://vejahistoria1.blogspot.com/2026/11/ufra-concurso-publico-para-professor-do.html": {
@@ -5531,10 +5953,48 @@
    "versao": 6
   },
   "https://vejahistoria1.blogspot.com/2026/11/ufrgs-concurso-publico-para-professores.html": {
-   "erro": "429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://vejahistoria1.blogspot.com/2026/11/ufrgs-concurso-publico-para-professores.html&q=EgQEmu6gGLis7NgGIi1n4",
-   "fora_do_ar": false,
-   "html": "",
-   "quando": 1796937273.3551266,
+   "campos": [
+    [
+     "Institui\u00e7\u00e3o",
+     "Universidade Federal do Rio Grande do Sul"
+    ],
+    [
+     "Do que se trata",
+     "Se voc\u00ea \u00e9 mestre ou doutor e busca estabilidade, plano de carreira s\u00f3lido e excel\u00eancia na doc\u00eancia p\u00fablica federal, esta \u00e9 uma oportunidade imperd\u00edvel para transformar o seu futuro profissional."
+    ],
+    [
+     "Remunera\u00e7\u00e3o",
+     "R$ 1.192,00 (aux\u00edlio)"
+    ],
+    [
+     "Regime",
+     "dedica\u00e7\u00e3o exclusiva, 40 h semanais, 20 h semanais"
+    ],
+    [
+     "Inscri\u00e7\u00f5es",
+     "02/12/2026"
+    ],
+    [
+     "Etapas",
+     "prova escrita, prova did\u00e1tica, prova pr\u00e1tica"
+    ]
+   ],
+   "en_v1": true,
+   "fim_inscricao": [
+    1796255940.0,
+    false
+   ],
+   "html": "<ul><li><b>Institui\u00e7\u00e3o:</b> Universidade Federal do Rio Grande do Sul</li><li><b>Do que se trata:</b> Se voc\u00ea \u00e9 mestre ou doutor e busca estabilidade, plano de carreira s\u00f3lido e excel\u00eancia na doc\u00eancia p\u00fablica federal, esta \u00e9 uma oportunidade imperd\u00edvel para transformar o seu futuro profissional.</li><li><b>Remunera\u00e7\u00e3o:</b> R$ 1.192,00 (aux\u00edlio)</li><li><b>Regime:</b> dedica\u00e7\u00e3o exclusiva, 40 h semanais, 20 h semanais</li><li><b>Inscri\u00e7\u00f5es:</b> 02/12/2026</li><li><b>Etapas:</b> prova escrita, prova did\u00e1tica, prova pr\u00e1tica</li></ul><p><i>Extra\u00eddo automaticamente de: p\u00e1gina. <a href=\"https://www.ufrgs.br/progesp/wp-content/uploads/ConcursosProcessosSeletivos/Magist%C3%A9rioEduca%C3%A7%C3%A3oSuperior/Concursos/2026/11-2026/1.Ed.AI-Cont.Prog/Edital-11-2026-%E2%80%94-Versao-consolidada-1.pdf\">[PDF 1]</a> Confira sempre no edital.</i></p>",
+   "inscricao": [
+    [
+     "https://www.alura.com.br/imersao-agentes-ia-google?utm_source=buzzlead&utm_medium=link&utm...",
+     "https://www.alura.com.br/imersao-agentes-ia-google?utm_source=buzzlead&utm_medium=link&utm_content=WYYNOMN&utm_campaign=imersao-agentes-ia-google_inscricoes&utm_term=buzzlead"
+    ]
+   ],
+   "pdfs": [
+    "https://www.ufrgs.br/progesp/wp-content/uploads/ConcursosProcessosSeletivos/Magist%C3%A9rioEduca%C3%A7%C3%A3oSuperior/Concursos/2026/11-2026/1.Ed.AI-Cont.Prog/Edital-11-2026-%E2%80%94-Versao-consolidada-1.pdf"
+   ],
+   "quando": 1796989929.308364,
    "versao": 6
   },
   "https://vejahistoria1.blogspot.com/2026/11/ufsc-processo-seletivo-para-professor.html": {
@@ -5706,10 +6166,64 @@
    "versao": 6
   },
   "https://vejahistoria1.blogspot.com/2026/12/udesc-concurso-publico-para-professores.html": {
-   "erro": "vejahistoria1.blogspot.com pediu para esperar (429); fica para a pr\u00f3xima rodada",
-   "fora_do_ar": false,
-   "html": "",
-   "quando": 1796937273.3566692,
+   "campos": [
+    [
+     "Institui\u00e7\u00e3o",
+     "Funda\u00e7\u00e3o Universidade do Estado de Santa Catarina"
+    ],
+    [
+     "Do que se trata",
+     "As oportunidades exigem gradua\u00e7\u00e3o e doutorado nas \u00e1reas especificadas, e tr\u00eas das vagas s\u00e3o reservadas para pessoas com defici\u00eancia ("
+    ],
+    [
+     "Cargo e vagas",
+     "(UDESC) divulgou edital de concurso p\u00fablico para o preenchimento de seis vagas efetivas de Professor Universit\u00e1rio."
+    ],
+    [
+     "Remunera\u00e7\u00e3o",
+     "R$ 10.946,92 (vencimento) + R$ 14.232,25 (vencimento) + R$ 987,80 (aux\u00edlio)"
+    ],
+    [
+     "Regime",
+     "40 h semanais"
+    ],
+    [
+     "Inscri\u00e7\u00f5es",
+     "4 de janeiro de 2027"
+    ],
+    [
+     "Isen\u00e7\u00e3o da taxa",
+     "4 e 15 de janeiro de 2027"
+    ],
+    [
+     "Taxa",
+     "R$ 250,00"
+    ],
+    [
+     "Etapas",
+     "prova escrita, prova did\u00e1tica, prova pr\u00e1tica, t\u00edtulos"
+    ],
+    [
+     "Data da prova",
+     "5 de abril de 2027"
+    ]
+   ],
+   "en_v1": true,
+   "fim_inscricao": [
+    1799107140.0,
+    false
+   ],
+   "html": "<ul><li><b>Institui\u00e7\u00e3o:</b> Funda\u00e7\u00e3o Universidade do Estado de Santa Catarina</li><li><b>Do que se trata:</b> As oportunidades exigem gradua\u00e7\u00e3o e doutorado nas \u00e1reas especificadas, e tr\u00eas das vagas s\u00e3o reservadas para pessoas com defici\u00eancia (</li><li><b>Cargo e vagas:</b> (UDESC) divulgou edital de concurso p\u00fablico para o preenchimento de seis vagas efetivas de Professor Universit\u00e1rio.</li><li><b>Remunera\u00e7\u00e3o:</b> R$ 10.946,92 (vencimento) + R$ 14.232,25 (vencimento) + R$ 987,80 (aux\u00edlio)</li><li><b>Regime:</b> 40 h semanais</li><li><b>Inscri\u00e7\u00f5es:</b> 4 de janeiro de 2027</li><li><b>Isen\u00e7\u00e3o da taxa:</b> 4 e 15 de janeiro de 2027</li><li><b>Taxa:</b> R$ 250,00</li><li><b>Etapas:</b> prova escrita, prova did\u00e1tica, prova pr\u00e1tica, t\u00edtulos</li><li><b>Data da prova:</b> 5 de abril de 2027</li></ul><p><i>Extra\u00eddo automaticamente de: p\u00e1gina. <a href=\"https://www.udesc.br/arquivos/udesc/id_cpmenu/24840/EDITAL_CP_08_2026___materia_certificada_DOE_17964206331963_24840.pdf\">[PDF 1]</a> Confira sempre no edital.</i></p>",
+   "inscricao": [
+    [
+     "https://www.alura.com.br/imersao-agentes-ia-google?utm_source=buzzlead&utm_medium=link&utm...",
+     "https://www.alura.com.br/imersao-agentes-ia-google?utm_source=buzzlead&utm_medium=link&utm_content=WYYNOMN&utm_campaign=imersao-agentes-ia-google_inscricoes&utm_term=buzzlead"
+    ]
+   ],
+   "pdfs": [
+    "https://www.udesc.br/arquivos/udesc/id_cpmenu/24840/EDITAL_CP_08_2026___materia_certificada_DOE_17964206331963_24840.pdf"
+   ],
+   "quando": 1796989864.7432451,
    "versao": 6
   },
   "https://vejahistoria1.blogspot.com/2026/12/ufabc-concurso-publico-para-professor.html": {
@@ -6049,42 +6563,121 @@
    "erro": "vejahistoria1.blogspot.com pediu para esperar (429); fica para a pr\u00f3xima rodada",
    "fora_do_ar": false,
    "html": "",
-   "quando": 1796937273.3566337,
+   "quando": 1796989876.7412128,
    "versao": 6
   },
   "https://vejahistoria1.blogspot.com/p/fapesp-selecao-de-bolsitas-para.html": {
-   "erro": "vejahistoria1.blogspot.com pediu para esperar (429); fica para a pr\u00f3xima rodada",
-   "fora_do_ar": false,
-   "html": "",
-   "quando": 1796937273.356561,
+   "campos": [
+    [
+     "Institui\u00e7\u00e3o",
+     "Funda\u00e7\u00e3o de Amparo \u00e0 Pesquisa do Estado de S\u00e3o Paulo"
+    ],
+    [
+     "Do que se trata",
+     "A excel\u00eancia acad\u00eamica e a pesquisa de ponta caminham juntas. Para candidatos que buscam a qualifica\u00e7\u00e3o m\u00e1xima e uma inser\u00e7\u00e3o de prest\u00edgio no universo acad\u00eamico, uma s\u00f3lida base de P\u00f3s-Gradua\u00e7\u00e3o \u00e9 essencial. Muitos profissionais procuram um Curso de Especializa\u00e7\u00e3o: Ex. Data Science, Pedagogia, E duc a \u00e7\u00e3o financeira..."
+    ],
+    [
+     "Remunera\u00e7\u00e3o",
+     "R$ 12.000,00 (at\u00e9)"
+    ]
+   ],
+   "en_v1": true,
+   "fim_inscricao": null,
+   "html": "<ul><li><b>Institui\u00e7\u00e3o:</b> Funda\u00e7\u00e3o de Amparo \u00e0 Pesquisa do Estado de S\u00e3o Paulo</li><li><b>Do que se trata:</b> A excel\u00eancia acad\u00eamica e a pesquisa de ponta caminham juntas. Para candidatos que buscam a qualifica\u00e7\u00e3o m\u00e1xima e uma inser\u00e7\u00e3o de prest\u00edgio no universo acad\u00eamico, uma s\u00f3lida base de P\u00f3s-Gradua\u00e7\u00e3o \u00e9 essencial. Muitos profissionais procuram um Curso de Especializa\u00e7\u00e3o: Ex. Data Science, Pedagogia, E duc a \u00e7\u00e3o financeira...</li><li><b>Remunera\u00e7\u00e3o:</b> R$ 12.000,00 (at\u00e9)</li></ul><p><i>Extra\u00eddo automaticamente de: p\u00e1gina. Confira sempre no edital.</i></p>",
+   "inscricao": [
+    [
+     "https://www.alura.com.br/imersao-agentes-ia-google?utm_source=buzzlead&utm_medium=link&utm...",
+     "https://www.alura.com.br/imersao-agentes-ia-google?utm_source=buzzlead&utm_medium=link&utm_content=WYYNOMN&utm_campaign=imersao-agentes-ia-google_inscricoes&utm_term=buzzlead"
+    ]
+   ],
+   "pdfs": [],
+   "quando": 1796989888.7798116,
    "versao": 6
   },
   "https://vejahistoria1.blogspot.com/p/fatec-sp-processo-seletivo-para.html": {
-   "erro": "vejahistoria1.blogspot.com pediu para esperar (429); fica para a pr\u00f3xima rodada",
-   "fora_do_ar": false,
-   "html": "",
-   "quando": 1796937273.3566146,
+   "campos": [
+    [
+     "Institui\u00e7\u00e3o",
+     "Fatec"
+    ],
+    [
+     "Do que se trata",
+     "A iniciativa busca atender \u00e0 necessidade de excepcional interesse p\u00fablico e oferece oportunidades para profissionais da educa\u00e7\u00e3o em diversas disciplinas."
+    ],
+    [
+     "Etapas",
+     "prova objetiva, memorial, t\u00edtulos"
+    ],
+    [
+     "Banca",
+     "OBJETIVA"
+    ]
+   ],
+   "en_v1": true,
+   "fim_inscricao": null,
+   "html": "<ul><li><b>Institui\u00e7\u00e3o:</b> Fatec</li><li><b>Do que se trata:</b> A iniciativa busca atender \u00e0 necessidade de excepcional interesse p\u00fablico e oferece oportunidades para profissionais da educa\u00e7\u00e3o em diversas disciplinas.</li><li><b>Etapas:</b> prova objetiva, memorial, t\u00edtulos</li><li><b>Banca:</b> OBJETIVA</li></ul><p><i>Extra\u00eddo automaticamente de: p\u00e1gina. Confira sempre no edital.</i></p>",
+   "inscricao": [
+    [
+     "https://urhsistemas.cps.sp.gov.br//dgsdad/SelecaoPublica/FATEC/PSS/inscricoesabertas.aspx",
+     "https://urhsistemas.cps.sp.gov.br//dgsdad/SelecaoPublica/FATEC/PSS/inscricoesabertas.aspx"
+    ],
+    [
+     "https://www.alura.com.br/imersao-agentes-ia-google?utm_source=buzzlead&utm_medium=link&utm...",
+     "https://www.alura.com.br/imersao-agentes-ia-google?utm_source=buzzlead&utm_medium=link&utm_content=WYYNOMN&utm_campaign=imersao-agentes-ia-google_inscricoes&utm_term=buzzlead"
+    ]
+   ],
+   "pdfs": [],
+   "quando": 1796989900.7856421,
    "versao": 6
   },
   "https://vejahistoria1.blogspot.com/p/uerj-concurso-publico-para-o-magisterio.html": {
-   "erro": "vejahistoria1.blogspot.com pediu para esperar (429); fica para a pr\u00f3xima rodada",
-   "fora_do_ar": false,
-   "html": "",
-   "quando": 1796937273.3565965,
+   "campos": [
+    [
+     "Institui\u00e7\u00e3o",
+     "Universidade do Estado do Rio de Janeiro"
+    ],
+    [
+     "Do que se trata",
+     "A carga hor\u00e1ria prevista para a fun\u00e7\u00e3o \u00e9 de 40 horas semanais, com remunera\u00e7\u00e3o mensal no valor de R$ 4.957,60 a R$ 6.581,01."
+    ],
+    [
+     "Remunera\u00e7\u00e3o",
+     "R$ 4.957,60 (remunera\u00e7\u00e3o) + R$ 6.581,01 (remunera\u00e7\u00e3o)"
+    ],
+    [
+     "Regime",
+     "40 h semanais"
+    ],
+    [
+     "Etapas",
+     "prova escrita, prova pr\u00e1tica"
+    ]
+   ],
+   "en_v1": true,
+   "fim_inscricao": null,
+   "html": "<ul><li><b>Institui\u00e7\u00e3o:</b> Universidade do Estado do Rio de Janeiro</li><li><b>Do que se trata:</b> A carga hor\u00e1ria prevista para a fun\u00e7\u00e3o \u00e9 de 40 horas semanais, com remunera\u00e7\u00e3o mensal no valor de R$ 4.957,60 a R$ 6.581,01.</li><li><b>Remunera\u00e7\u00e3o:</b> R$ 4.957,60 (remunera\u00e7\u00e3o) + R$ 6.581,01 (remunera\u00e7\u00e3o)</li><li><b>Regime:</b> 40 h semanais</li><li><b>Etapas:</b> prova escrita, prova pr\u00e1tica</li></ul><p><i>Extra\u00eddo automaticamente de: p\u00e1gina. Confira sempre no edital.</i></p>",
+   "inscricao": [
+    [
+     "https://www.alura.com.br/imersao-agentes-ia-google?utm_source=buzzlead&utm_medium=link&utm...",
+     "https://www.alura.com.br/imersao-agentes-ia-google?utm_source=buzzlead&utm_medium=link&utm_content=WYYNOMN&utm_campaign=imersao-agentes-ia-google_inscricoes&utm_term=buzzlead"
+    ]
+   ],
+   "pdfs": [],
+   "quando": 1796989896.7120612,
    "versao": 6
   },
   "https://vejahistoria1.blogspot.com/p/unesco-processo-seletivo-para-consultor.html": {
-   "erro": "vejahistoria1.blogspot.com pediu para esperar (429); fica para a pr\u00f3xima rodada",
+   "erro": "429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://vejahistoria1.blogspot.com/p/unesco-processo-seletivo-para-consultor.html&q=EgQUO96nGMTH79gGIi3Uhmn0YwQ",
    "fora_do_ar": false,
    "html": "",
-   "quando": 1796937273.3565793,
+   "quando": 1796989892.6943226,
    "versao": 6
   },
   "https://vejahistoria1.blogspot.com/p/unesp-concurso-publico-para-professor.html": {
    "erro": "vejahistoria1.blogspot.com pediu para esperar (429); fica para a pr\u00f3xima rodada",
    "fora_do_ar": false,
    "html": "",
-   "quando": 1796937273.3566513,
+   "quando": 1796989876.741236,
    "versao": 6
   },
   "https://www.fapepi.pi.gov.br/edital/edital-no-003-2026-programa-de-apoio-a-fixacao-de-doutores-no-brasil-profix-cb/": {
@@ -9613,6 +10206,57 @@
    "quando": 1796937314.1477966,
    "versao": 6
   },
+  "https://www.pciconcursos.com.br/noticias/feas-de-curitiba-pr-abre-dois-processos-seletivos-com-31-vagas-e-cadastro-reserva": {
+   "campos": [
+    [
+     "Institui\u00e7\u00e3o",
+     "Funda\u00e7\u00e3o Estatal de Aten\u00e7\u00e3o \u00e0 Sa\u00fade"
+    ],
+    [
+     "Do que se trata",
+     "Confira oportunidades para n\u00edveis m\u00e9dio, t\u00e9cnico e superior com ganhos que chegam a R$ 11.788,93 ou R$ 128,28 por hora. A sele\u00e7\u00e3o inclui an\u00e1lise de t\u00edtulos e experi\u00eancia profissional para contrata\u00e7\u00f5es via CLT."
+    ],
+    [
+     "Cargo e vagas",
+     "Feas de Curitiba - PR abre dois processos seletivos com 31 vagas e cadastro reserva"
+    ],
+    [
+     "Remunera\u00e7\u00e3o",
+     "R$ 4.092,08 (sal\u00e1rio) + R$ 11.788,93 (sal\u00e1rio) + R$ 128,28 (remunera\u00e7\u00e3o) + R$ 2.240,00 (sal\u00e1rio)"
+    ],
+    [
+     "Regime",
+     "40 h semanais"
+    ],
+    [
+     "Inscri\u00e7\u00f5es",
+     "11 de dezembro de 2026"
+    ],
+    [
+     "Taxa",
+     "gratuita"
+    ],
+    [
+     "Etapas",
+     "t\u00edtulos"
+    ]
+   ],
+   "en_v1": true,
+   "fim_inscricao": [
+    1797033540.0,
+    false
+   ],
+   "html": "<ul><li><b>Institui\u00e7\u00e3o:</b> Funda\u00e7\u00e3o Estatal de Aten\u00e7\u00e3o \u00e0 Sa\u00fade</li><li><b>Do que se trata:</b> Confira oportunidades para n\u00edveis m\u00e9dio, t\u00e9cnico e superior com ganhos que chegam a R$ 11.788,93 ou R$ 128,28 por hora. A sele\u00e7\u00e3o inclui an\u00e1lise de t\u00edtulos e experi\u00eancia profissional para contrata\u00e7\u00f5es via CLT.</li><li><b>Cargo e vagas:</b> Feas de Curitiba - PR abre dois processos seletivos com 31 vagas e cadastro reserva</li><li><b>Remunera\u00e7\u00e3o:</b> R$ 4.092,08 (sal\u00e1rio) + R$ 11.788,93 (sal\u00e1rio) + R$ 128,28 (remunera\u00e7\u00e3o) + R$ 2.240,00 (sal\u00e1rio)</li><li><b>Regime:</b> 40 h semanais</li><li><b>Inscri\u00e7\u00f5es:</b> 11 de dezembro de 2026</li><li><b>Taxa:</b> gratuita</li><li><b>Etapas:</b> t\u00edtulos</li></ul><p><i>Extra\u00eddo automaticamente de: p\u00e1gina. Confira sempre no edital.</i></p>",
+   "inscricao": [
+    [
+     "Prefeitura de S\u00e3o Gon\u00e7alo - RJ suspende cronograma e vai prorrogar inscri\u00e7\u00f5es de...",
+     "https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-goncalo-rj-suspende-cronograma-e-vai-prorrogar-inscricoes-de-concursos-para-guarda-municipal"
+    ]
+   ],
+   "pdfs": [],
+   "quando": 1796989931.0823433,
+   "versao": 6
+  },
   "https://www.pciconcursos.com.br/noticias/fersb-sp-abre-processo-seletivo-com-salarios-de-ate-4-1-mil": {
    "campos": [
     [
@@ -11647,6 +12291,61 @@
    "quando": 1796943145.3067942,
    "versao": 6
   },
+  "https://www.pciconcursos.com.br/noticias/ufma-ma-abre-concurso-publico-com-40-vagas-para-professores-do-magisterio-superior-na-classe-a": {
+   "campos": [
+    [
+     "Institui\u00e7\u00e3o",
+     "Universidade Federal do Maranh\u00e3o"
+    ],
+    [
+     "Do que se trata",
+     "UFMA - MA abre concurso p\u00fablico com 40 vagas para professores do magist\u00e9rio superior na classe A Oportunidades contemplam diversas \u00e1reas do conhecimento com sal\u00e1rios iniciais que chegam a R$ 13.753,96 para profissionais com gradua\u00e7\u00e3o e p\u00f3s-gradua\u00e7\u00e3o distribu\u00eddos em campi de v\u00e1rias cidades maranhenses."
+    ],
+    [
+     "Cargo e vagas",
+     "Professor de F\u00edsica da Mat\u00e9ria Condensada Experimental (1 vaga)"
+    ],
+    [
+     "Remunera\u00e7\u00e3o",
+     "R$ 13.753,96 (sal\u00e1rio) + R$ 3.518,45 (remunera\u00e7\u00e3o)"
+    ],
+    [
+     "Regime",
+     "dedica\u00e7\u00e3o exclusiva, 40 h semanais, 20 h semanais"
+    ],
+    [
+     "Inscri\u00e7\u00f5es",
+     "11 de dezembro de 2026 a 6 de janeiro de 2027"
+    ],
+    [
+     "Isen\u00e7\u00e3o da taxa",
+     "11 a 15 de dezembro de 2026"
+    ],
+    [
+     "Etapas",
+     "prova escrita, prova did\u00e1tica, prova pr\u00e1tica, defesa de projeto/memorial"
+    ],
+    [
+     "Data da prova",
+     "25 de janeiro"
+    ]
+   ],
+   "en_v1": true,
+   "fim_inscricao": [
+    1799279940.0,
+    true
+   ],
+   "html": "<ul><li><b>Institui\u00e7\u00e3o:</b> Universidade Federal do Maranh\u00e3o</li><li><b>Do que se trata:</b> UFMA - MA abre concurso p\u00fablico com 40 vagas para professores do magist\u00e9rio superior na classe A Oportunidades contemplam diversas \u00e1reas do conhecimento com sal\u00e1rios iniciais que chegam a R$ 13.753,96 para profissionais com gradua\u00e7\u00e3o e p\u00f3s-gradua\u00e7\u00e3o distribu\u00eddos em campi de v\u00e1rias cidades maranhenses.</li><li><b>Cargo e vagas:</b> Professor de F\u00edsica da Mat\u00e9ria Condensada Experimental (1 vaga)</li><li><b>Remunera\u00e7\u00e3o:</b> R$ 13.753,96 (sal\u00e1rio) + R$ 3.518,45 (remunera\u00e7\u00e3o)</li><li><b>Regime:</b> dedica\u00e7\u00e3o exclusiva, 40 h semanais, 20 h semanais</li><li><b>Inscri\u00e7\u00f5es:</b> 11 de dezembro de 2026 a 6 de janeiro de 2027</li><li><b>Isen\u00e7\u00e3o da taxa:</b> 11 a 15 de dezembro de 2026</li><li><b>Etapas:</b> prova escrita, prova did\u00e1tica, prova pr\u00e1tica, defesa de projeto/memorial</li><li><b>Data da prova:</b> 25 de janeiro</li></ul><p><i>Extra\u00eddo automaticamente de: p\u00e1gina. Confira sempre no edital.</i></p>",
+   "inscricao": [
+    [
+     "Prefeitura de S\u00e3o Gon\u00e7alo - RJ suspende cronograma e vai prorrogar inscri\u00e7\u00f5es de...",
+     "https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-goncalo-rj-suspende-cronograma-e-vai-prorrogar-inscricoes-de-concursos-para-guarda-municipal"
+    ]
+   ],
+   "pdfs": [],
+   "quando": 1796989864.1177568,
+   "versao": 6
+  },
   "https://www.pciconcursos.com.br/noticias/ufmt-mt-abre-concurso-publico-com-86-vagas-para-professores-em-5-campi": {
    "campos": [
     [
@@ -12404,55 +13103,55 @@
  "_ultima_leitura": {
   "acompanhando": {
    "cfg": "2c343bc3bc",
-   "quando": 1796965129.1295493
+   "quando": 1796989860.4519515
   },
   "artigos-do-dia": {
    "cfg": "b1cd9ea1cc",
-   "quando": 1796965136.536455
+   "quando": 1796989935.1086588
   },
   "capes-editais": {
    "cfg": "cc2c530c25",
-   "quando": 1796965129.0732813
+   "quando": 1796989860.3817563
   },
   "cnpq-editais": {
    "cfg": "6666618de4",
-   "quando": 1796965129.2332165
+   "quando": 1796989860.5848541
   },
   "concursos-fisica": {
    "cfg": "c382e0819e",
-   "quando": 1796965131.556192
+   "quando": 1796989864.1195033
   },
   "fade-exatas": {
    "cfg": "51f1d5d9ce",
-   "quando": 1796965133.4984848
+   "quando": 1796989931.1924474
   },
   "fade-farmacia": {
    "cfg": "0deeb4abcb",
-   "quando": 1796965133.5051105
+   "quando": 1796989931.2007456
   },
   "icti-bolsas-doutores": {
    "cfg": "3842dbd5c0",
-   "quando": 1796965131.6266925
+   "quando": 1796989864.2117066
   },
   "oportunidades-docentes": {
    "cfg": "6067cdd22c",
-   "quando": 1796965132.2780123
+   "quando": 1796989929.396429
   },
   "pci-farmacia": {
    "cfg": "16dc929a99",
-   "quando": 1796965133.487523
+   "quando": 1796989931.1783514
   },
   "posdoc-exterior": {
    "cfg": "6927fe0fa2",
-   "quando": 1796965133.5723376
+   "quando": 1796989931.2883058
   },
   "posdoc-fisica": {
    "cfg": "844316a2f3",
-   "quando": 1796965134.3985484
+   "quando": 1796989932.3905234
   },
   "serrapilheira": {
    "cfg": "8819a78660",
-   "quando": 1796965129.28093
+   "quando": 1796989860.8828518
   }
  },
  "_visto_site": {
@@ -12555,6 +13254,7 @@
   "75e6c1e9b844cbda": 1796862249.0708659,
   "76042dcad27bcac4": 1796862249.0708659,
   "7768e6a83b4aad51": 1796862249.0708659,
+  "77936c9cbe98275f": 1796989935.3738537,
   "782c18bff51cebc4": 1796862249.0708659,
   "783a0de59bf13f66": 1796862249.0708659,
   "7c65b530ad7cfce3": 1796862249.0708659,
@@ -12576,6 +13276,7 @@
   "900a477bee536b7b": 1796862249.0708659,
   "9043595f4d7d2bb0": 1796957119.7924666,
   "91d6823ba15077e9": 1796862249.0708659,
+  "92372de078b07daa": 1796989935.3738537,
   "93d1ca5110d531fd": 1796862249.0708659,
   "94beff4332b87962": 1796862249.0708659,
   "960fc7bf308256c1": 1796862249.0708659,
@@ -12687,6 +13388,7 @@
   "634393f4a755c33b": 1796937317.9978428,
   "6395143c028c3791": 1796937300.9978428,
   "6c466c17f5f58b81": 1796937336.9978428,
+  "77936c9cbe98275f": 1796989935.3748484,
   "7c65b530ad7cfce3": 1796937318.9978428,
   "84a422972dec8172": 1796937340.9978428,
   "8aadbf332e7c3088": 1796937322.9978428,
@@ -12770,6 +13472,7 @@
   "8816c9c814c612b2": 1796937332.9985344,
   "8d8a64b0dd22aa4e": 1796937325.9985344,
   "91d6823ba15077e9": 1796937304.9985344,
+  "92372de078b07daa": 1796989935.3757374,
   "93d1ca5110d531fd": 1796937318.9985344,
   "960fc7bf308256c1": 1796937310.9985344,
   "97e7c3213ebcf621": 1796937282.9985344,
@@ -12933,6 +13636,7 @@
   "6186a9738606d56e": 1796937230.929697,
   "634393f4a755c33b": 1796937211.929697,
   "6395143c028c3791": 1796937225.929697,
+  "77936c9cbe98275f": 1796989839.118391,
   "7c65b530ad7cfce3": 1796937212.929697,
   "871b9d0f46876082": 1796937213.929697,
   "8aadbf332e7c3088": 1796937222.929697,
@@ -13053,6 +13757,7 @@
   "6186a9738606d56e": 1796937338.9870121,
   "634393f4a755c33b": 1796937325.9870121,
   "6395143c028c3791": 1796937308.9870121,
+  "77936c9cbe98275f": 1796989935.3572476,
   "7c65b530ad7cfce3": 1796937326.9870121,
   "871b9d0f46876082": 1796937327.9870121,
   "884696d14b006ff4": 1796957093.7845473,
@@ -13141,6 +13846,7 @@
   "8816c9c814c612b2": 1796937306.3552155,
   "8d8a64b0dd22aa4e": 1796937298.3552155,
   "91d6823ba15077e9": 1796937276.3552155,
+  "92372de078b07daa": 1796989923.1768198,
   "93d1ca5110d531fd": 1796937290.3552155,
   "960fc7bf308256c1": 1796937282.3552155,
   "97e7c3213ebcf621": 1796937254.3552155,

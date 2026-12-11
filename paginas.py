@@ -19,7 +19,7 @@ ABAS = [("hoje", "Hoje"), ("acompanhando", "Acompanhando"), ("concursos", "Físi
         ("oportunidades", "Oportunidades"), ("artigos", "Artigos"), ("feeds", "Feeds")]
 SECOES = ("acompanhando", "concursos", "farmacia", "oportunidades")     # abas com itens (e secoes do Hoje)
 INTRO = {
-    "acompanhando": "Documentos dos concursos que você está acompanhando, do mais importante ao menos. "
+    "acompanhando": "Uma aba para cada concurso que você acompanha, com os documentos em ordem cronológica (as estrelas dizem o quanto cada um importa). "
                     "Para acompanhar outro, acrescente uma linha em <b>Concursos que acompanho</b> no feeds.yml.",
     "concursos": "Concursos de Física (federais e do Nordeste) e concursos docentes em geral.",
     "farmacia": "Concursos e vagas para Farmácia, mais as seleções da FADE na área de saúde.",
@@ -119,7 +119,7 @@ padding:9px 14px;font-weight:600;font-size:.9rem;margin-top:8px}
 .grade{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;align-items:start}.grade>*{min-width:0}main{overflow-wrap:anywhere}@media (max-width:900px){.grade{grid-template-columns:minmax(0,1fr)}.lateral{position:static}}
 .lateral{position:sticky;top:70px}
 .grande{font-size:1.05rem}
-.temas li{margin:4px 0}
+.temas li{margin:4px 0}.temas-art{margin-bottom:14px}.temas-art summary{cursor:pointer;list-style:none}.temas-art summary h2{display:inline}.temas-art ol{list-style:none;margin:8px 0 0;padding:0}.temas-art li{display:grid;grid-template-columns:minmax(0,15rem) 1fr 2.2rem;gap:10px;align-items:center;margin:5px 0;font-size:.88rem}.temas-art .nome{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.temas-art .barra{height:8px;border-radius:4px;background:var(--cinza2);overflow:hidden}.temas-art .barra span{display:block;height:100%;background:linear-gradient(90deg,var(--s4),var(--s5))}.temas-art .n{text-align:right;color:var(--sub);font-variant-numeric:tabular-nums}.temas-art summary{display:flex;align-items:center;gap:10px}.temas-art summary .qtd{color:var(--sub);font-size:.85rem}.subabas{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin:6px 0 8px;scrollbar-width:thin}.subaba{flex:0 0 auto;border:1px solid var(--borda);background:var(--sup);color:var(--tinta);border-radius:999px;padding:8px 14px;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px}.subaba .n{background:var(--cinza2);border-radius:999px;padding:1px 7px;font-size:.75rem;color:var(--sub)}.subaba .mais{background:var(--novo);color:#fff;border-radius:999px;padding:1px 7px;font-size:.72rem}.subaba.ativa{background:var(--tinta);color:var(--sup);border-color:var(--tinta)}.subaba.ativa .n{background:rgba(255,255,255,.2);color:var(--sup)}.concurso{display:none}.concurso.ativo{display:block}.concurso-topo{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px;margin:6px 0 12px}.concurso-topo h2{margin:0;font-size:1.2rem}.concurso-topo .qtd{color:var(--sub);font-size:.85rem}.concurso-topo .inverter{margin-left:auto}.linha-tempo{list-style:none;margin:0;padding:0 0 0 22px;position:relative}.linha-tempo:before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--borda)}.linha-tempo>li{position:relative;margin:0 0 12px}.linha-tempo>li:before{content:'';position:absolute;left:-20px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--sup);border:2px solid var(--acento)}.linha-tempo>li .quando{display:block;font-size:.78rem;font-weight:700;color:var(--sub);margin:0 0 4px;font-variant-numeric:tabular-nums}.linha-tempo>li .card{margin:0}.linha-tempo>li .quando{text-align:left}.linha-tempo .meta>.tag:first-child{display:none}.linha-tempo>li:has(.card.oculto){display:none}.dia-artigos{margin:18px 0}.dia-artigos .dia-topo{display:flex;align-items:baseline;gap:10px;margin:0 0 8px}.dia-artigos .dia-topo h2{margin:0;font-size:1rem;color:var(--tinta);text-transform:none;letter-spacing:0}.dia-artigos .dia-topo .qtd{color:var(--sub);font-size:.85rem}.dia-artigos.destaque{padding:14px;border-radius:16px;background:linear-gradient(135deg,rgba(255,196,0,.14),rgba(26,127,55,.08));border:2px solid var(--s5)}.dia-artigos.destaque .dia-topo h2{font-size:1.15rem;color:var(--tinta)}.dia-artigos.destaque .dia-topo h2::before{content:'★ ';color:var(--s5)}.dia-artigos:not(.destaque) .card{opacity:.82}.dia-artigos:not(.destaque) .card:hover{opacity:1}.temas-art .sobe{color:#1a7f37;font-size:.75em}.temas-art .desce{color:#b42318;font-size:.75em}@media (max-width:560px){.temas-art li{grid-template-columns:minmax(0,9.5rem) 1fr 2rem}}
 /* calendario */
 .mes{background:var(--sup);border:1px solid var(--borda);border-radius:14px;padding:14px;margin-bottom:18px}
 .mes h2{margin:2px 4px 12px;font-size:1.25rem}
@@ -203,6 +203,18 @@ document.querySelectorAll('.painel').forEach(function(p){p.classList.toggle('ati
 document.querySelectorAll('nav .abas a[data-aba]').forEach(function(b){b.classList.toggle('ativa',b.dataset.aba==id)})}
 window.addEventListener('hashchange',function(){abrir(location.hash.slice(1))});
 abrir((location.hash||'#hoje').slice(1));
+(function(){var p=document.getElementById('p-acompanhando');if(!p)return;
+ var bs=p.querySelectorAll('.subaba'),cs=p.querySelectorAll('.concurso');
+ function ver(i){bs.forEach(function(b){b.classList.toggle('ativa',b.dataset.c==i)});
+  cs.forEach(function(c){c.classList.toggle('ativo',c.dataset.c==i)})}
+ bs.forEach(function(b){b.onclick=function(){ver(b.dataset.c)}});
+ var inv=false;try{inv=localStorage.getItem('acomp-inv')=='1'}catch(e){}
+ function ordem(){cs.forEach(function(c){var ol=c.querySelector('.linha-tempo'),li=[].slice.call(ol.children);
+   li.sort(function(a,b){return a.dataset.i-b.dataset.i});if(inv)li.reverse();li.forEach(function(x){ol.appendChild(x)});
+   c.querySelector('.inverter').textContent=inv?'Mais antigos primeiro ↑':'Mais recentes primeiro ↓'})}
+ cs.forEach(function(c){[].slice.call(c.querySelector('.linha-tempo').children).forEach(function(x,i){x.dataset.i=i});
+  c.querySelector('.inverter').onclick=function(){inv=!inv;try{localStorage.setItem('acomp-inv',inv?'1':'0')}catch(e){}ordem()}});
+ ordem()})();
 document.querySelectorAll('.painel').forEach(function(p){
  var chips=p.querySelectorAll('.chip'),busca=p.querySelector('input'),ordem=p.querySelector('select'),
  lista=p.querySelector('.lista');if(!lista)return;var filtro='';
@@ -492,7 +504,49 @@ def _com_divisores(ordem, novos):
             + "<div class='divisor'>Anteriores</div>" + "".join(_card(e) for e in ordem if not e.get("novo")))
 
 
-def _painel_itens(aba, itens):
+def _painel_acompanhando(itens):
+    """Uma subaba por concurso; dentro, os documentos em ordem cronologica (linha do tempo)."""
+    aba = "acompanhando"
+    intro = f"<p class='intro'>{INTRO[aba]}</p>" if aba in INTRO else ""
+    if not itens:
+        return (f"<section class='painel' id='p-{aba}'>{intro}"
+                "<p class='vazio'>Nenhum concurso acompanhado. Acrescente uma linha em feeds.yml.</p></section>")
+    concursos = []
+    for e in itens:
+        if e["etiqueta"] not in concursos:
+            concursos.append(e["etiqueta"])
+
+    def quando(e):
+        return e.get("publicado") or e.get("visto") or 0
+
+    # abre na subaba do concurso com novidade mais recente
+    com_novo = [e for e in itens if e.get("novo")]
+    inicial = concursos.index(max(com_novo, key=quando)["etiqueta"]) if com_novo else 0
+    botoes, paineis = [], []
+    for i, nome in enumerate(concursos):
+        docs = sorted((e for e in itens if e["etiqueta"] == nome), key=quando)
+        novos = sum(1 for e in docs if e.get("novo"))
+        ultimo = max((quando(e) for e in docs), default=0)
+        botoes.append(f"<button class='subaba{' ativa' if i == inicial else ''}' data-c='{i}' role='tab'>"
+                      f"{esc(nome)} <span class='n'>{len(docs)}</span>"
+                      + (f"<span class='mais'>+{novos}</span>" if novos else "") + "</button>")
+        linhas = []
+        for e in docs:
+            t = quando(e)
+            rotulo = data_br(t) if t else "sem data"
+            dica = "data do documento" if e.get("publicado") else "quando apareceu na página"
+            linhas.append(f"<li><span class='quando' title='{dica}'>{rotulo}</span>{_card(e)}</li>")
+        paineis.append(f"<div class='concurso{' ativo' if i == inicial else ''}' data-c='{i}'>"
+                       f"<div class='concurso-topo'><h2>{esc(nome)}</h2>"
+                       f"<span class='qtd'>{len(docs)} documentos"
+                       + (f" · último em {data_br(ultimo)}" if ultimo else "") + "</span>"
+                       "<button class='inverter acao'>Mais recentes primeiro ↓</button></div>"
+                       "<ol class='linha-tempo'>" + "".join(linhas) + "</ol></div>")
+    return (f"<section class='painel' id='p-{aba}'>{intro}"
+            "<div class='subabas' role='tablist'>" + "".join(botoes) + "</div>" + "".join(paineis) + "</section>")
+
+
+def _painel_itens(aba, itens, quadro=""):
     if not itens:
         return (f"<section class='painel' id='p-{aba}'><p class='intro'>{INTRO.get(aba, '')}</p>"
                 "<p class='vazio'>Nada aberto agora.</p></section>")
@@ -509,7 +563,7 @@ def _painel_itens(aba, itens):
                   f"<span class='n'>{sum(1 for e in itens if e['etiqueta'] == t)}</span></button>" for t in etiquetas]
     ordem = sorted(itens, key=lambda e: (not e.get("novo"), -e["pontos"], e.get("fim") or 9e12))
     intro = f"<p class='intro'>{INTRO[aba]}</p>" if aba in INTRO else ""
-    return (f"<section class='painel' id='p-{aba}'>{intro}<div class='ferramentas'>{''.join(chips)}</div>"
+    return (f"<section class='painel' id='p-{aba}'>{intro}{quadro}<div class='ferramentas'>{''.join(chips)}</div>"
             "<div class='ferramentas'><input type='search' placeholder='Buscar instituição, área, cidade…'>"
             "<select><option value='novos'>Novos do dia, depois estrelas</option>"
             "<option value='pts'>Só por estrelas</option><option value='prazo'>Prazo mais próximo</option></select></div>"
@@ -586,12 +640,57 @@ def _card_artigo(a, novo):
             f"<div class='motivos' style='white-space:normal'>{esc((a.get('descricao') or '')[:280])}</div></div>")
 
 
-def _painel_artigos(artigos):
+def _quadro_temas(dados, legenda, aberto=True):
+    """Quadro "Temas mais recorrentes" (topo das abas Artigos e Oportunidades)."""
+    lista, total, tendencia = dados or ([], 0, False)
+    if not lista:
+        return ""
+    maior = max(c for _, c, _ in lista)
+    linhas = []
+    for nome, c, antes in lista:
+        seta = ""
+        if tendencia and c >= 3 and c > antes * 1.25:
+            seta = f" <span class='sobe' title='{antes} nos 30 dias anteriores'>▲</span>"
+        elif tendencia and antes >= 3 and c < antes * 0.8:
+            seta = f" <span class='desce' title='{antes} nos 30 dias anteriores'>▼</span>"
+        linhas.append(f"<li><span class='nome' title='{esc(nome)}'>{esc(nome)}{seta}</span><span class='barra'>"
+                      f"<span style='width:{100 * c / maior:.0f}%'></span></span><span class='n'>{c}</span></li>")
+    return (f"<details class='secao temas-art'{' open' if aberto else ''}><summary><h2>Temas mais recorrentes</h2>"
+            f"<span class='qtd'>{total}</span></summary>"
+            f"<p class='legenda'>{legenda.format(total=total)} Cada item conta uma vez por tema"
+            + (", ▲▼ comparam com os 30 dias anteriores" if tendencia else
+               "; a comparação com o mês anterior aparece quando houver 45 dias de histórico")
+            + ".</p><ol>" + "".join(linhas) + "</ol></details>")
+
+
+def _painel_artigos(artigos, recorrentes=None):
+    quadro = _quadro_temas((recorrentes or {}).get("artigos"),
+                           "Assuntos de todos os {total} artigos lidos das revistas nos últimos 30 dias "
+                           "(não só os 5 publicados por dia).")
     if not artigos:
-        return "<section class='painel' id='p-artigos'><p class='vazio'>Nenhum artigo publicado ainda.</p></section>"
-    ultimo_dia = dia_de(artigos[0]["data"]) if artigos[0].get("data") else None
-    cards = [_card_artigo(a, bool(a.get("data") and dia_de(a["data"]) == ultimo_dia)) for a in artigos]
-    return ("<section class='painel' id='p-artigos'><div class='lista'>" + "".join(cards) + "</div></section>")
+        return ("<section class='painel' id='p-artigos'>" + quadro
+                + "<p class='vazio'>Nenhum artigo publicado ainda.</p></section>")
+    # um bloco por dia: os 5 do dia mais recente em destaque, os dias anteriores mais discretos
+    dias = []
+    for a in artigos:
+        d = dia_de(a["data"]) if a.get("data") else None
+        if not dias or dias[-1][0] != d:
+            dias.append((d, []))
+        dias[-1][1].append(a)
+    dia_hoje = hoje()
+    blocos = []
+    for i, (d, lote) in enumerate(dias):
+        destaque = i == 0
+        if d is None:
+            nome = "Sem data"
+        elif destaque:
+            nome = ("Os 5 de hoje" if d == dia_hoje else "Os 5 mais recentes") + f" · {d:%d/%m}"
+        else:
+            nome = f"{d:%d/%m}"
+        blocos.append(f"<div class='dia-artigos{' destaque' if destaque else ''}'>"
+                      f"<div class='dia-topo'><h2>{nome}</h2><span class='qtd'>{len(lote)}</span></div>"
+                      "<div class='lista'>" + "".join(_card_artigo(a, destaque) for a in lote) + "</div></div>")
+    return "<section class='painel' id='p-artigos'>" + quadro + "".join(blocos) + "</section>"
 
 
 def _painel_feeds(grupos, sufixo):
@@ -688,7 +787,7 @@ def _ics(eventos, base):
 
 # ---------------------------------------------------------------- tudo
 
-def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base=""):
+def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="", recorrentes=None):
     """Grava index.html, calendario.html/.ics e as fichas; apaga fichas de itens que sairam."""
     por_aba = {aba: [e for e in entradas if e["aba"] == aba] for aba, _ in ABAS}
     contagem = {aba: len(v) for aba, v in por_aba.items() if v}
@@ -723,9 +822,15 @@ def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="")
              f"<div class='stat'><b>{fortes}</b><span>com 4 ou 5 estrelas</span></div></div>")
     hoje_html = _painel_hoje(por_aba, artigos, eventos, contagem)
     hoje_html = hoje_html.replace("</div>", "</div>" + stats, 1)       # numeros logo abaixo da data
-    paineis = hoje_html + "".join(_painel_itens(aba, por_aba[aba]) for aba in SECOES)
+    quadro_op = _quadro_temas((recorrentes or {}).get("oportunidades"),
+                              "Assuntos dos {total} pós-docs, bolsas, editais e vagas que passaram pela aba "
+                              "Oportunidades nos últimos 30 dias (concursos não entram).", aberto=False)
+    paineis = hoje_html + "".join(
+        _painel_acompanhando(por_aba[aba]) if aba == "acompanhando"
+        else _painel_itens(aba, por_aba[aba], quadro_op if aba == "oportunidades" else "")
+        for aba in SECOES)
     corpo = (cabecalho("", "hoje", contagem, atualizado) + "<main>" + paineis
-             + _painel_artigos(artigos) + _painel_feeds(grupos, sufixo)
+             + _painel_artigos(artigos, recorrentes) + _painel_feeds(grupos, sufixo)
              + "<p class='legenda'><span class='chave-s' style='background:var(--s5)'></span>★★★★★ alta (destaque)"
                "<span class='chave-s' style='background:var(--s4)'></span>★★★★☆ boa"
                "<span class='chave-s' style='background:var(--s3)'></span>★★★☆☆ média"

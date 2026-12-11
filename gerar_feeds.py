@@ -25,7 +25,9 @@ import requests
 import yaml
 from bs4 import BeautifulSoup
 
+import limpeza
 import paginas
+import recorrentes
 import resumir
 
 RAIZ = Path(__file__).resolve().parent
@@ -329,11 +331,25 @@ def xml_seguro(texto):
     return _XML_INVALIDO.sub("", texto)
 
 
+# Tudo o que apareceu nesta execucao (fontes, feeds, artigos, site): o resto sai do estado no fim.
+PRESENTES = {"links": set(), "guids": set()}
+
+
+def marcar_presentes(itens):
+    for it in itens or []:
+        link = it.get("link")
+        if link:
+            PRESENTES["links"].update((link, normalizar_link(link)))
+        if it.get("guid"):
+            PRESENTES["guids"].add(it["guid"])
+
+
 def montar_rss(cfg, itens, estado_feed):
     agora = time.time()
     entradas = []
     for ordem, it in enumerate(itens):
         guid = it.get("guid") or id_item(it)
+        PRESENTES["guids"].add(guid)
         # Itens novos na mesma execucao recebem segundos decrescentes, para o
         # leitor manter a ordem da pagina (o primeiro da pagina e o mais novo).
         primeira_vez = estado_feed.setdefault(guid, agora - ordem)
@@ -1010,12 +1026,19 @@ def _achados(texto, termos):
     return [t for t in termos if _tem_tema(texto, [t])]
 
 
+
+
+# todo artigo lido das revistas nesta execucao, antes de qualquer filtro (para "Temas mais recorrentes")
+ARTIGOS_PUXADOS = []
+
+
 def _montar_artigo(titulo, link, autores, abstract, data, cfg):
     """Item de revista com a pontuacao de afinidade com os seus temas.
 
     Pontos: tema central ("temas_fortes") 10, combinacao ("temas_juntos") 8,
     tema geral ("temas") 3; cada termo conta uma vez e vale o dobro se estiver
     no titulo. Revistas de maior alcance ganham um pouco ("revista_bonus")."""
+    ARTIGOS_PUXADOS.append({"link": link, "titulo": titulo, "descricao": (abstract or "")[:1500]})
     t_tit = _norm_tema(titulo)
     texto = _norm_tema(titulo + " " + abstract)
     if _tem_tema(texto, como_lista(cfg.get("nao_temas"))):
@@ -1045,7 +1068,7 @@ def _montar_artigo(titulo, link, autores, abstract, data, cfg):
         partes.append(f"<p><i>{escape(revista)}</i></p>")
     return {"titulo": titulo, "link": link, "descricao": cortar_texto(abstract, 300),
             "descricao_html": "\n".join(partes), "data": data,
-            "_pontos": pontos, "_temas": temas_vistos[:6]}
+            "_pontos": pontos, "_temas": temas_vistos[:6], "_temas_todos": temas_vistos}
 
 
 # ------------------------------------------------- ranking de concursos
@@ -1105,6 +1128,7 @@ def reaproveitar(cfg, slug, estado):
     """Feed pulado: usa os itens do .xml anterior (as estrelas sao refeitas,
     para valer qualquer mudanca nos criterios do ranking)."""
     itens = ler_feed_gerado(slug)
+    marcar_presentes(itens)
     for it in itens:
         it["titulo"] = re.sub(r"^[★☆]{5}\s+", "", it["titulo"])
         it["descricao_html"] = re.sub(r"^<p><b>[^<]+</b> \(-?\d+ pontos\).*?</p>", "",
@@ -1547,6 +1571,7 @@ def main():
         elif not itens:
             print(f"[AVISO] {cfg['nome']}: nenhum item passou pelos filtros; "
                   f"confira o seletor {cfg.get('item')!r} e os filtros")
+        marcar_presentes(itens)
         if cfg.get("diario"):
             itens = artigos_do_dia(cfg, itens, estado)
             estado_feed = estado.setdefault(slug, {})
@@ -1670,6 +1695,7 @@ def main():
     visto = estado.setdefault("_visto_site", {})
     agora_ts = time.time()
     ja_visto = agora_ts - 21 * 3600      # "visto ha pouco, mas nao e novo" (1a rodada e itens antigos)
+    marcar_presentes(SITE["entradas"])
     for e in SITE["entradas"]:
         quando = visto.get(e["guid"])
         if quando is None:
@@ -1701,12 +1727,15 @@ def main():
     escrever_opml([avisos_feed] + principais + artigos_feed, base)
     ARQ_ESTADO.write_text(json.dumps(estado, indent=1, sort_keys=True))
     por_fonte = [g_ for g_ in gerados if g_[1] not in ("avisos", "artigos-do-dia")]
-    estado.pop("_temas", None)                          # resto da pagina "Temas que mais caem" (removida)
     ARQ_ESTADO.write_text(json.dumps(estado, indent=1, sort_keys=True))
     atualizado = agora_br.strftime("%d/%m/%Y às %Hh%M")
     paginas.escrever_site(SAIDA, SITE["entradas"], artigos,
                           {"principais": [avisos_feed] + principais + artigos_feed, "por_fonte": por_fonte},
-                          VERSAO_ENDERECO["sufixo"], atualizado, SITE["base"])
+                          VERSAO_ENDERECO["sufixo"], atualizado, SITE["base"],
+                          recorrentes=recorrentes.atualizar(estado, ARTIGOS_PUXADOS, SITE["entradas"]))
+    marcar_presentes(ARTIGOS_PUXADOS)
+    limpeza.faxina(estado, PRESENTES["links"], PRESENTES["guids"])
+    ARQ_ESTADO.write_text(json.dumps(estado, indent=1, sort_keys=True))
     # Falha o job so se TODAS as paginas falharem (assim o GitHub avisa por e-mail).
     if gerados == [] and erros:
         sys.exit(1)

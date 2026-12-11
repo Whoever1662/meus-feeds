@@ -857,6 +857,46 @@ def _texto_area(a):
 
 
 
+_MESES_EN = {m: i + 1 for i, m in enumerate(
+    ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"])}
+_PRAZO_EN_RE = re.compile(
+    r"(?i)(?:application\s+deadline|deadline(?:\s+for\s+applications?)?|closing\s+date|apply\s+(?:by|before)|"
+    r"applications?\s+(?:will\s+be\s+|are\s+)?(?:accepted|received|considered)\s+(?:until|through|by)|"
+    r"review\s+of\s+applications\s+(?:will\s+)?begins?(?:\s+on)?|expires?\s+on|"
+    r"applications?\s+(?:close|due)(?:\s+on)?)\s*[:\-]?\s*(?:is\s+|on\s+)?(.{0,40})")
+_DATA_EN_RE = [
+    (re.compile(r"(\d{1,2})(?:st|nd|rd|th)?\s+(?:of\s+)?([A-Za-z]{3})[a-z]*\.?,?\s+(\d{4})"), "dma"),
+    (re.compile(r"([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})"), "mda"),
+    (re.compile(r"(\d{4})-(\d{2})-(\d{2})"), "amd"),
+    (re.compile(r"(\d{1,2})[./](\d{1,2})[./](\d{4})"), "dma_num"),
+]
+
+
+def prazo_em_ingles(texto):
+    """ "Deadline: 15 January 2027", "Applications accepted until March 1, 2027"...
+    -> "até 15/01/2027 (deadline)". None se nao achar uma data clara."""
+    for m in _PRAZO_EN_RE.finditer(texto or ""):
+        trecho = m.group(1)
+        for rx, ordem in _DATA_EN_RE:
+            d = rx.search(trecho)
+            if not d:
+                continue
+            try:
+                if ordem == "dma":
+                    dia, mes, ano = int(d.group(1)), _MESES_EN[d.group(2).lower()[:3]], int(d.group(3))
+                elif ordem == "mda":
+                    mes, dia, ano = _MESES_EN[d.group(1).lower()[:3]], int(d.group(2)), int(d.group(3))
+                elif ordem == "amd":
+                    ano, mes, dia = (int(x) for x in d.groups())
+                else:
+                    dia, mes, ano = (int(x) for x in d.groups())
+                datetime.date(ano, mes, dia)
+            except (KeyError, ValueError):
+                continue
+            return f"até {dia:02d}/{mes:02d}/{ano} (deadline)"
+    return None
+
+
 def extrair(fonte, titulo, listagem=""):
     """Campos do resumo, na ordem em que aparecem no leitor."""
     orig, norm = preparar((fonte["pagina"] or "") + "\n" + (fonte["pdf"] or ""))
@@ -888,6 +928,11 @@ def extrair(fonte, titulo, listagem=""):
         ("Temas da prova", temas_prova(orig, norm_f, preferir)),
         ("Banca", banca(norm)),
     ]
+    # vaga em ingles (pos-doc no exterior): "Deadline: 15 January 2027" vira o campo Inscricoes
+    if not dict(campos).get("Inscrições"):
+        prazo_en = prazo_em_ingles(orig)
+        if prazo_en:
+            campos = [(r, prazo_en if r == "Inscrições" else v) for r, v in campos]
     d = dict(campos)
     if d.get("Titulação exigida") and d.get("Titulação exigida") == d.get("Cargo e vagas"):
         m = re.search(r"(?i)requisitos?\s*(?:m[ií]nimos?)?\s*:\s*(.+)", d["Titulação exigida"])

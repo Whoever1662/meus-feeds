@@ -27,6 +27,7 @@ from bs4 import BeautifulSoup
 
 import paginas
 import resumir
+import temas
 
 RAIZ = Path(__file__).resolve().parent
 SAIDA = RAIZ / "docs"
@@ -109,6 +110,23 @@ def texto_contexto(el, modo):
     contem uma data (dd/mm ou dd/mm/aaaa). Serve para listas em que o link fica
     num bloco junto com estado, vagas e datas, como no PCI Concursos.
     """
+    if modo == "bloco":
+        # o bloco do anuncio: o primeiro ancestral com mais texto que o link (tipo de
+        # vaga, local, data), sem chegar a pegar a lista inteira
+        proprio = limpar(el.get_text(" "))
+        meus = {a.get("href") for a in ([el] if el.name == "a" else []) + el.find_all("a", href=True)}
+        atual = el
+        for _ in range(4):
+            if atual.parent is None or atual.parent.name in ("body", "html", "[document]"):
+                break
+            atual = atual.parent
+            # parou de ser o bloco deste anuncio se ja tem link de outro anuncio
+            if len({a.get("href") for a in atual.find_all("a", href=True)} - meus) >= 2:
+                break
+            texto = limpar(atual.get_text(" "))
+            if len(texto) > len(proprio) + 15:
+                return texto if len(texto) < 1500 else proprio
+        return proprio
     if modo != "auto":
         return limpar(el.get_text(" "))
     atual = el
@@ -176,6 +194,12 @@ def selecionar(sopa, cfg):
     return []
 
 
+# texto de botao que nao diz o que e o item
+TITULO_GENERICO_RE = re.compile(r"^\W*(?:download|baixar|clique aqui|saiba mais|leia mais|acesse|ver mais|"
+                                r"veja|edital|arquivo|pdf|link|aqui|mais informacoes)(?:\s+(?:o |do |aqui|edital|"
+                                r"arquivo|pdf|mais))*\W*$", re.I)
+
+
 def extrair_itens(html, cfg):
     """Devolve lista de dicts {titulo, link, descricao} segundo a configuracao."""
     sopa = BeautifulSoup(html, "html.parser")
@@ -206,12 +230,18 @@ def extrair_itens(html, cfg):
             titulo = limpar(el_link.get(cfg["titulo_atributo"], ""))
         if not titulo:
             titulo = limpar((el_link or bloco).get_text(" "))
+        if TITULO_GENERICO_RE.match(sem_acento(titulo)):
+            # botao "Download EDITAL", "Saiba mais"...: usa o titulo escrito antes do botao
+            anterior = (el_link or bloco).find_previous(["h1", "h2", "h3", "h4", "h5", "h6"])
+            achado = limpar(anterior.get_text(" ")) if anterior else ""
+            if len(achado) >= 8 and not TITULO_GENERICO_RE.match(sem_acento(achado)):
+                titulo = achado
 
         contexto = texto_contexto(bloco, cfg.get("contexto"))
         if cfg.get("descricao"):
             el_desc = bloco.select_one(cfg["descricao"])
             descricao = limpar(el_desc.get_text(" ")) if el_desc else ""
-        elif cfg.get("contexto") == "auto" and contexto != titulo:
+        elif cfg.get("contexto") in ("auto", "bloco") and contexto != titulo:
             descricao = resumir.sem_enfeites(contexto)
             if sem_acento(descricao).startswith(sem_acento(titulo)):
                 descricao = descricao[len(titulo):].strip(" -–:|")   # nao repete o titulo
@@ -1656,9 +1686,25 @@ def main():
     escrever_opml([avisos_feed] + principais + artigos_feed, base)
     ARQ_ESTADO.write_text(json.dumps(estado, indent=1, sort_keys=True))
     por_fonte = [g_ for g_ in gerados if g_[1] not in ("avisos", "artigos-do-dia")]
+    try:
+        temas.coletar(SITE["entradas"], estado)        # le o programa de ate 8 editais de Fisica (PDF inteiro)
+        # e de ate 12 concursos das paginas do PCI do feed de Fisica, com as regras do feed
+        fontes_pci = []
+        for cfg_ in config["feeds"]:
+            for ent in como_lista(cfg_.get("urls")):
+                if isinstance(ent, dict) and "pciconcursos.com.br/vagas" in ent.get("url", ""):
+                    sub = dict(cfg_, **{k: v for k, v in ent.items() if k not in ("rotulo", "nome")})
+                    sub["ano_atual_ou_seguinte"] = False      # edital ja encerrado tambem ensina
+                    fontes_pci.append((ent["url"], sub))
+        temas.coletar_pci(estado, fontes_pci, extrair_itens)
+    except Exception as exc:                            # a pagina de temas nunca derruba o resto
+        print(f"[TEMAS] falhou: {exc}")
+    ARQ_ESTADO.write_text(json.dumps(estado, indent=1, sort_keys=True))
+    atualizado = agora_br.strftime("%d/%m/%Y às %Hh%M")
     paginas.escrever_site(SAIDA, SITE["entradas"], artigos,
                           {"principais": [avisos_feed] + principais + artigos_feed, "por_fonte": por_fonte},
-                          VERSAO_ENDERECO["sufixo"], agora_br.strftime("%d/%m/%Y às %Hh%M"), SITE["base"])
+                          VERSAO_ENDERECO["sufixo"], atualizado, SITE["base"],
+                          pagina_temas=lambda contagem: temas.pagina(estado, paginas, contagem, atualizado))
     # Falha o job so se TODAS as paginas falharem (assim o GitHub avisa por e-mail).
     if gerados == [] and erros:
         sys.exit(1)

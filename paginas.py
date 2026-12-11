@@ -21,7 +21,8 @@ SECOES = ("acompanhando", "concursos", "farmacia", "oportunidades")     # abas c
 INTRO = {
     "acompanhando": "Documentos dos concursos que você está acompanhando, do mais importante ao menos. "
                     "Para acompanhar outro, acrescente uma linha em <b>Concursos que acompanho</b> no feeds.yml.",
-    "concursos": "Concursos de Física (federais e do Nordeste) e concursos docentes em geral.",
+    "concursos": "Concursos de Física (federais e do Nordeste) e concursos docentes em geral. "
+                 "<a href='temas.html'><b>Temas que mais caem nos concursos de Física →</b></a>",
     "farmacia": "Concursos e vagas para Farmácia, mais as seleções da FADE na área de saúde.",
     "oportunidades": "Pós-docs, editais e bolsas (CAPES, CNPq, Oportunidades Docentes), FADE e ICTi Itaú, "
                      "e trabalhos extras pagos.",
@@ -310,6 +311,7 @@ RODAPE = ("<footer class='rodape-site'><div><img src='{raiz}favicon.svg' alt='' 
           "<b>Meus feeds</b> · gerado automaticamente a partir de páginas públicas · "
           "confira sempre o edital oficial</div><div>"
           "<a href='{raiz}index.html#hoje'>Hoje</a> · <a href='{raiz}calendario.html'>Calendário</a> · "
+          "<a href='{raiz}temas.html'>Temas que mais caem</a> · "
           "<a href='{raiz}index.html#feeds'>Feeds RSS</a> · <a href='#'>topo ↑</a></div></footer>")
 
 
@@ -680,7 +682,7 @@ def _ics(eventos, base):
 
 # ---------------------------------------------------------------- tudo
 
-def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base=""):
+def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="", pagina_temas=None):
     """Grava index.html, calendario.html/.ics e as fichas; apaga fichas de itens que sairam."""
     por_aba = {aba: [e for e in entradas if e["aba"] == aba] for aba, _ in ABAS}
     contagem = {aba: len(v) for aba, v in por_aba.items() if v}
@@ -699,6 +701,8 @@ def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="")
         if velho.stem not in feitas:
             velho.unlink()
 
+    if pagina_temas:                     # docs/temas.html (temas que mais caem), feita pelo temas.py
+        (saida / "temas.html").write_text(pagina_temas(contagem), encoding="utf-8")
     eventos = eventos_de(entradas)
     (saida / "calendario.html").write_text(_calendario(eventos, contagem, atualizado, base), encoding="utf-8")
     (saida / "calendario.ics").write_text(_ics(eventos, base), encoding="utf-8")

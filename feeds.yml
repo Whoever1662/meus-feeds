@@ -562,6 +562,61 @@ feeds:
       - {motivo: "estágio", pontos: -2, termos: ["estágio", "estagio"]}
     arquivo: "fade-farmacia"
 
+  # ==================== Pós-docs no exterior ====================
+  # Vagas de pós-doc fora do Brasil na sua área. Fontes:
+  #  - magnetism.eu (European Magnetism Association): o "job market" da comunidade de
+  #    magnetismo na Europa; entram só os anúncios do tipo Post-doc.
+  #  - Physics Today Jobs e Nature Careers: buscas por magnetismo, spintrônica e
+  #    matéria condensada (RSS); entram só títulos de pós-doc.
+  # O prazo vem do texto em inglês ("Deadline: 15 January 2027"); sem prazo, o item
+  # fica 3 semanas. As estrelas usam termos em inglês da sua área.
+  - nome: "Pós-docs no exterior"
+    grupo: "Oportunidades"
+    urls:
+      - {url: "https://magnetism.eu/5-job-market.htm", rotulo: "magnetism.eu",
+         item: "a[href*='Offre_emploi/']", contexto: bloco}
+      - {url: "https://jobs.physicstoday.org/jobsrss/?keywords=postdoctoral%20magnetism", rotulo: "Physics Today",
+         rss: true, resumir_links: true}
+      - {url: "https://jobs.physicstoday.org/jobsrss/?keywords=postdoctoral%20spintronics", rotulo: "Physics Today",
+         rss: true, resumir_links: true}
+      - {url: "https://jobs.physicstoday.org/jobsrss/?keywords=postdoctoral%20condensed%20matter%20experimental",
+         rotulo: "Physics Today", rss: true, resumir_links: true}
+      - {url: "https://www.nature.com/naturecareers/jobsrss/?keywords=magnetism%20postdoc", rotulo: "Nature Careers",
+         rss: true, resumir_links: true}
+      - {url: "https://www.nature.com/naturecareers/jobsrss/?keywords=spintronics", rotulo: "Nature Careers",
+         rss: true, resumir_links: true}
+    contem: ["post-doc", "postdoc", "post doc", "postdoctoral", "post-doctoral", "research associate",
+             "research fellow", "marie curie", "msca", "humboldt"]
+    nao_contem: ["phd position", "phd student", "doctoral student", "phd scholarship", "assistant professor",
+                 "associate professor", "full professor", "tenure", "faculty", "lecturer", "internship",
+                 "ai training", "remote part-time"]
+    resumir: true
+    descartar_encerrados: true
+    dias_sem_prazo: 21
+    max_no_feed: 60
+    aba: oportunidades
+    etiqueta: "Pós-doc exterior"
+    ranking:
+      - {motivo: "o seu tema (mágnons, spintrônica, antiferro, FMR…)", pontos: 10,
+         termos: [magnon, magnonic, magnonics, spintronic, spintronics, "spin current", "spin pumping",
+                  "spin seebeck", "spin caloritronics", antiferromagnet, antiferromagnetic, altermagnet,
+                  "ferromagnetic resonance", "magnetic resonance", fmr, "magnetization dynamics",
+                  curvilinear, magnetoimpedance, "cavity magnon", "spin wave", "spin waves"]}
+      - {motivo: "magnetismo / matéria condensada", pontos: 6,
+         termos: [magnetism, magnetic, nanomagnetism, "condensed matter", "quantum materials", "2d materials",
+                  "thin film", "thin films", "spin", "van der waals", superconduct]}
+      - {motivo: "experimental", pontos: 3,
+         termos: [experimental, experiment, measurement, cryogenic, "low temperature", "low-temperature",
+                  spectroscopy, fabrication, microwave]}
+      - {motivo: "teoria / geometria", pontos: 2, termos: [theory, theoretical, geometry, topological, simulation]}
+      - {motivo: "Europa (bolsas e mobilidade mais fáceis)", pontos: 2,
+         termos: [germany, france, spain, portugal, italy, netherlands, austria, switzerland, sweden, denmark,
+                  "united kingdom", belgium, czech, poland]}
+      - {motivo: "área distante", pontos: -5,
+         termos: [astrophysics, cosmology, "particle physics", nuclear, biology, biomedical, "machine learning engineer",
+                  finance]}
+    arquivo: "posdoc-exterior"
+
   # ==================== Pós-doc em Física (Nordeste) ====================
   # Sociedades e INCTs (todo o Brasil): entra só vaga de Física (ou magnetismo,
   # spintrônica, neuromórfica...) que cite instituição ou cidade do Nordeste.
@@ -592,8 +647,24 @@ feeds:
          contem: *posdoc}
       - {url: "https://www.sbfisica.org.br/v1/sbf/anuncios-da-sbf/?format=feed&type=rss", rotulo: "SBF",
          rss: true, resumir_links: true, contem: *posdoc}
+      # INCTs da sua área: de todo o Brasil (as estrelas ordenam por tema e lugar).
+      # SpinNanoMag (spintrônica e nanomagnetismo; UFPE é membro): a página de editais
+      # só tem editais do próprio INCT (bolsas de pós-doc, DTI...), entra tudo.
+      - {url: "https://www.inctspinanomag.org/editais", rotulo: "INCT SpinNanoMag",
+         item: "a[href*='_files/ugd/']", contexto: bloco, checar: false}
       - {url: "https://sites.ifi.unicamp.br/inct-mqa/", rotulo: "INCT Materiais Quânticos",
-         item: "a", contem: *posdoc, exigir: *nordeste}
+         item: "a", contem: *posdoc}
+      # FAPESP Oportunidades: as bolsas de pós-doc abertas em SP (é onde aparecem os
+      # grupos de memristores / computação neuromórfica, spintrônica e materiais).
+      # Só passam áreas próximas da sua; depois o sistema lê a página da vaga e
+      # exige Física ou um dos temas (magnetismo, spin, neuromórfica...).
+      - {url: "https://oportunidades.fapesp.br/", rotulo: "FAPESP",
+         item: ["a[href*='oportunidades.fapesp.br/']", "a[href^='/'][href$='/']"], titulo: "h2, h3, h4, strong, b",
+         link_nao_contem: ["/encerradas", "?", "/en/", "/es/", "fapesp.br/oportunidades", "#"],
+         contexto: bloco,
+         contem: ["física", "materiais", "magnet", "spin", "neuromórf", "neuromorf", "memrist",
+                  "nanotecnolog", "nanoestrutur", "nanociência", "semicondutor", "fotônica", "óptica",
+                  "quântic", "eletrônica", "engenharia elétrica", "dispositivos", "filmes finos"]}
       - {url: "https://inct-fna.if.uff.br/categoria/oportunidades/", rotulo: "INCT Física Nuclear",
          item: "a", contem: *posdoc, exigir: *nordeste}
       # FAPs cuja página o GitHub consegue ler. Ficaram de fora, cobertas pela busca

@@ -1707,8 +1707,18 @@ def main():
                     sub["ano_atual_ou_seguinte"] = False      # edital ja encerrado tambem ensina
                     fontes_pci.append((ent["url"], sub))
         temas.coletar_pci(estado, fontes_pci, extrair_itens)
+        # paginas oficiais de concursos do feed (UFC, UFPB, UFAPE, UFS, IFPB...) e os que voce acompanha
+        fontes_of = []
+        for cfg_ in config["feeds"]:
+            acompanha = cfg_.get("aba") == "acompanhando"
+            for ent in como_lista(cfg_.get("urls")):
+                if isinstance(ent, dict) and (ent.get("rotulo_e_instituicao") or acompanha):
+                    fontes_of.append((ent["url"], ent.get("rotulo") or ent.get("nome") or "", acompanha))
+        temas.coletar_oficiais(estado, fontes_of)
     except Exception as exc:                            # a pagina de temas nunca derruba o resto
         print(f"[TEMAS] falhou: {exc}")
+    for e in SITE["entradas"]:                          # temas extraidos do edital vao para a ficha e o card
+        e["temas_lidos"] = temas.temas_do_link(estado, e["link"])
     ARQ_ESTADO.write_text(json.dumps(estado, indent=1, sort_keys=True))
     atualizado = agora_br.strftime("%d/%m/%Y às %Hh%M")
     paginas.escrever_site(SAIDA, SITE["entradas"], artigos,

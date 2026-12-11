@@ -16,7 +16,7 @@ from urllib.parse import urljoin, urlparse
 
 import resumir
 
-VERSAO = 2              # suba para reler todos os editais com regras novas
+VERSAO = 3              # suba para reler todos os editais com regras novas
 POR_RODADA = 20         # editais do site lidos (PDF inteiro) por atualizacao
 GUARDAR_DIAS = 730      # quanto tempo cada edital lido conta na estatistica
 REPETIR_VAZIO_DIAS = 20  # edital sem programa achado: tenta de novo depois disso
@@ -153,6 +153,17 @@ def assuntos_do_ponto(ponto_norm):
     return achados
 
 
+# frase de regra da prova, nao assunto ("A Prova Didatica tera duracao de 50 minutos...")
+_REGRA = re.compile(r"\b(?:minutos?|duracao|tolerancia|candidat|sorteio|sortead|banca|comissao|examinador|"
+                    r"sera|serao|devera|deverao|horas?|pontuacao|nota|notas|peso|recurso|inscric|"
+                    r"eliminatori|classificatori|apresentacao|realizad|aplicad|criterio|avaliad|"
+                    r"prova (?:escrita|didatica|pratica|oral|de titulos))\b")
+
+
+def ponto_valido(ponto):
+    return not _REGRA.search(resumir.sem_acento(ponto).lower())
+
+
 def _pontos(trecho):
     """Divide um programa em pontos ("1. Leis de Newton 2. Energia...")."""
     partes = ITEM.split("\n" + trecho)
@@ -165,7 +176,7 @@ def _pontos(trecho):
     limpos = []
     for p in pontos:
         p = re.sub(r"\s+", " ", p).strip(" .;:-–")
-        if 4 <= len(p) <= 400 and not p.isdigit():
+        if 4 <= len(p) <= 400 and not p.isdigit() and ponto_valido(p):
             limpos.append(p[:220])
     return limpos[:40]
 
@@ -294,8 +305,8 @@ def _pdfs_e_sites(link):
             pdfs.append((url, rot))
         elif not mesmo_site and _SITE_OFICIAL.search(rot):
             sites.append(url)
-        elif mesmo_site and url.rstrip("/") != link.rstrip("/") and _SUBPAGINA.search(rot) \
-                and not _RUIM_PDF.search(rot):
+        elif mesmo_site and "pciconcursos" not in host and url.rstrip("/") != link.rstrip("/") \
+                and _SUBPAGINA.search(rot) and not _RUIM_PDF.search(rot):
             subs.append((url, rot))
     texto = resumir.texto_da_pagina(resp.text)
     return texto, _ordenar_pdfs(pdfs), list(dict.fromkeys(sites))[:2], _ordenar_pdfs(subs)[:SUBPAGINAS]
@@ -359,6 +370,8 @@ def ler_programa(link, pdfs_extra=()):
     if pontos:
         return pontos, fonte, "ok"
     if not tentados and len(visitadas) == 1:
+        if "pciconcursos" in link:
+            return [], "", "o PCI só mostra os arquivos do edital num navegador; edital lido pelas páginas oficiais"
         return [], "", "sem PDF do edital na página"
     if lidos and sem_texto == lidos:
         return [], "", f"{lidos} PDF(s) escaneado(s), sem texto"
@@ -388,8 +401,11 @@ def _ler_varios(tarefas, guardados, rotulo, log):
         link, titulo, guid, extra, temas_pagina = t
         pontos, fonte, motivo = ler_programa(link, extra)
         if not pontos and temas_pagina:
-            pontos = [p.strip() for p in re.split(r";|\n", temas_pagina) if len(p.strip()) > 3][:40]
-            fonte, motivo = ("resumo da página", "ok (resumo)") if pontos else ("", motivo)
+            # o campo "Temas da prova" do resumo so vale se for mesmo uma lista de assuntos de Fisica
+            lista = [p.strip(" .") for p in re.split(r";|\n", temas_pagina) if len(p.strip()) > 3]
+            lista = [p for p in lista if ponto_valido(p)][:40]
+            if len({a for p in lista for a in assuntos_do_ponto(resumir.sem_acento(p).lower())}) >= 3:
+                pontos, fonte, motivo = lista, "resumo da página", "ok (resumo)"
         n = _guardar(guardados, link, titulo, guid, pontos, fonte, agora, motivo)
         log(f"[TEMAS] {titulo[:60]}: {len(pontos)} pontos, {n} assuntos" + ("" if pontos else f" ({motivo})"))
         return bool(n)
@@ -446,6 +462,60 @@ def concursos_do_pci(fontes, extrair, log=print):
     return list(achados.items())
 
 
+POR_RODADA_OFICIAIS = 25   # concursos das paginas oficiais lidos por atualizacao
+# alem das paginas oficiais do feeds.yml: portal onde a UFC publica os editais (FCPC)
+OFICIAIS_EXTRA = [("https://centraldeconcursos.fcpc.ufc.br/", "UFC")]
+_DOCENTE = re.compile(r"professor|docente|magisterio|ebtt|ensino basico|fisica|edital")
+_NAO_CONCURSO = re.compile(r"resultado|homolog|gabarito|convoca|recurso|isencao|nomeac|posse|"
+                           r"heteroident|aferic|discente|estudant|vestibular|monitoria|tecnico-administ")
+
+
+def concursos_oficiais(fontes, log=print):
+    """[(link, titulo)] das paginas oficiais: os concursos docentes listados em cada
+    pagina (ou a propria pagina, se for a de um concurso que voce acompanha)."""
+    from bs4 import BeautifulSoup
+    achados = {}
+    for url, rotulo, propria in fontes:
+        if propria:                                   # pagina de UM concurso (acompanhando)
+            achados.setdefault(url, rotulo)
+            continue
+        try:
+            resumir._pausa_por_site(url)
+            resp = resumir.baixar(url, headers=resumir.CABECALHOS, timeout=40)
+            resp.raise_for_status()
+        except Exception as exc:
+            log(f"[TEMAS] {rotulo} {url}: {str(exc)[:80]}")
+            continue
+        resp.encoding = resp.apparent_encoding or resp.encoding
+        for a in BeautifulSoup(resp.text, "html.parser").find_all("a", href=True):
+            texto = re.sub(r"\s+", " ", a.get_text(" ")).strip()
+            alvo = resumir.sem_acento(texto + " " + a["href"]).lower()
+            if a["href"].startswith(("#", "mailto:", "javascript")) or len(texto) < 8:
+                continue
+            if _DOCENTE.search(alvo) and not _NAO_CONCURSO.search(alvo):
+                link = urljoin(url, a["href"]).split("#")[0]
+                achados.setdefault(link, f"{rotulo}: {texto[:150]}")
+    return list(achados.items())
+
+
+def coletar_oficiais(estado, fontes, log=print):
+    """Le os editais (PDF inteiro, anexos, subpaginas) dos concursos docentes das paginas oficiais."""
+    guardados = estado.setdefault("_temas", {})
+    agora = time.time()
+    lista = concursos_oficiais(list(fontes) + [(u, r, False) for u, r in OFICIAIS_EXTRA], log)
+    pendentes = [(l, t) for l, t in lista if _pendente(guardados, l, agora)]
+    _ler_varios([(l, t, None, (), "") for l, t in pendentes[:POR_RODADA_OFICIAIS]], guardados, "páginas oficiais", log)
+    if lista:
+        log(f"[TEMAS] páginas oficiais: {len(lista)} links de concursos docentes, "
+            f"{max(0, len(pendentes) - POR_RODADA_OFICIAIS)} ainda na fila")
+
+
+def temas_do_link(estado, link):
+    """Para a ficha e o card: o que foi extraido do edital deste item (ou None)."""
+    v = (estado.get("_temas") or {}).get(link)
+    return v if v and v.get("assuntos") else None
+
+
 def coletar_pci(estado, fontes, extrair, log=print):
     """Le os editais (PDF inteiro) de ate POR_RODADA_PCI concursos do PCI ainda nao lidos."""
     guardados = estado.setdefault("_temas", {})
@@ -463,7 +533,13 @@ def coletar_pci(estado, fontes, extrair, log=print):
 def pagina(estado, paginas_mod, contagem, atualizado):
     """HTML de docs/temas.html."""
     esc = paginas_mod.esc
-    editais = [v for v in estado.get("_temas", {}).values() if v.get("assuntos")]
+    editais, fontes_vistas = [], set()
+    for v in estado.get("_temas", {}).values():
+        # o mesmo PDF achado por dois caminhos (pagina do CCV e portal da FCPC) conta uma vez
+        chave = v.get("fonte") if v.get("fonte", "").startswith("http") else v["link"]
+        if v.get("assuntos") and chave not in fontes_vistas:
+            fontes_vistas.add(chave)
+            editais.append(v)
     grupos = ["Todos", "Universidades", "IFs e redes estaduais"]
     blocos = []
     for g in grupos:
@@ -529,8 +605,8 @@ def pagina(estado, paginas_mod, contagem, atualizado):
              "<h1 class='serif'>Temas que mais caem</h1>"
              f"<p class='intro'>Assuntos dos programas de concursos de Física lidos pelo sistema desde "
              f"{datetime.datetime.fromtimestamp(desde).strftime('%d/%m/%Y')} ({len(lidos)} editais abertos, "
-             f"{len(editais)} com programa encontrado), vindos do site e das páginas de Física do PCI "
-             "que o seu feed usa (sem prefeituras). Só contam programas de seções de Física. Cada assunto conta uma vez por edital. "
+             f"{len(editais)} com programa encontrado), vindos do site, das páginas oficiais de concursos "
+             "que o feed lê e da lista do PCI (sem prefeituras). Só contam programas de seções de Física. Cada assunto conta uma vez por edital. "
              "Clique num assunto para ver em quais editais ele caiu e como estava escrito.</p></div>"
              f"<div class='ferramentas'>{chips}</div>" + "".join(blocos)
              + "<p class='legenda'>Os programas são lidos dos PDFs dos editais e classificados por palavras-chave; "

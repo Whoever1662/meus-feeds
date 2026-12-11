@@ -13,6 +13,7 @@ import re
 from urllib.parse import quote, urlsplit
 
 import resumir
+import temas as temas_mod
 
 FUSO = datetime.timezone(datetime.timedelta(hours=-3))
 ABAS = [("hoje", "Hoje"), ("acompanhando", "Acompanhando"), ("concursos", "Física"), ("farmacia", "Farmácia"),
@@ -97,7 +98,7 @@ transition:border-color .15s,box-shadow .15s;position:relative}
 .prazo.ok{background:var(--verde2);color:var(--verde)}
 .prazo.urgente{background:var(--verm2);color:var(--verm)}
 .prazo.nd{background:var(--cinza2);color:var(--sub);font-weight:400}
-.acao{border:0;background:none;color:var(--acento);font:inherit;font-size:.84rem;cursor:pointer;padding:5px 6px}.hoje-topo h1{font-size:1.7rem;margin:4px 0 2px;letter-spacing:-.01em}.hoje-topo p{color:var(--sub);margin:0 0 16px}.bloco{margin:22px 0 8px}.bloco-topo{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}.bloco-topo h2{font-size:1.05rem;margin:0}.bloco-topo .qtd{color:var(--novo);font-weight:700;font-size:.85rem}.bloco-topo a{margin-left:auto;font-size:.85rem}.linhas{background:var(--sup);border:1px solid var(--borda);border-radius:14px;padding:4px 16px}.linha{display:flex;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--borda);font-size:.92rem}.linha:last-child{border-bottom:0}.linha .quando2{color:var(--sub);font-size:.8rem;min-width:84px}.linha a{color:var(--tinta);flex:1}.linha .prazo,.linha .tag{font-size:.75rem}.nada{color:var(--sub);background:var(--sup);border:1px dashed var(--borda);border-radius:14px;padding:14px 16px;font-size:.9rem}.lista-compacta{background:var(--sup);border:1px solid var(--borda);border-radius:14px;overflow:hidden}.card.compacto{display:flex;align-items:center;gap:12px;border:0;border-bottom:1px solid var(--borda);border-radius:0;margin:0;padding:10px 14px}.card.compacto:last-child{border-bottom:0}.card.compacto:hover{box-shadow:none;background:var(--bg)}.card.compacto.s5{border-left:6px solid var(--s5);background:var(--s5bg);box-shadow:none}.card.compacto.s4{border-left:5px solid var(--s4);background:var(--s4bg)}.card.compacto.s3{border-left:4px solid var(--s3)}.card.compacto.s2{border-left:4px solid var(--s2)}.card.compacto.s1{border-left:4px solid transparent}.card.compacto .estrelas{font-size:.8rem;letter-spacing:0;white-space:nowrap}.card.compacto h3{margin:0;flex:1;font-size:.93rem;font-weight:600;min-width:0}.card.compacto .meta{flex-wrap:nowrap}@media (max-width:760px){.card.compacto{flex-wrap:wrap;gap:4px 10px}.card.compacto h3{flex:1 1 100%!important;order:2}.card.compacto .meta{order:3;flex-wrap:wrap}.card.compacto .ocultar{order:1;margin-left:auto}}.motivos{font-size:.78rem;color:var(--sub);margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acao{border:0;background:none;color:var(--acento);font:inherit;font-size:.84rem;cursor:pointer;padding:5px 6px}.hoje-topo h1{font-size:1.7rem;margin:4px 0 2px;letter-spacing:-.01em}.hoje-topo p{color:var(--sub);margin:0 0 16px}.bloco{margin:22px 0 8px}.bloco-topo{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}.bloco-topo h2{font-size:1.05rem;margin:0}.bloco-topo .qtd{color:var(--novo);font-weight:700;font-size:.85rem}.bloco-topo a{margin-left:auto;font-size:.85rem}.linhas{background:var(--sup);border:1px solid var(--borda);border-radius:14px;padding:4px 16px}.linha{display:flex;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--borda);font-size:.92rem}.linha:last-child{border-bottom:0}.linha .quando2{color:var(--sub);font-size:.8rem;min-width:84px}.linha a{color:var(--tinta);flex:1}.linha .prazo,.linha .tag{font-size:.75rem}.nada{color:var(--sub);background:var(--sup);border:1px dashed var(--borda);border-radius:14px;padding:14px 16px;font-size:.9rem}.lista-compacta{background:var(--sup);border:1px solid var(--borda);border-radius:14px;overflow:hidden}.card.compacto{display:flex;align-items:center;gap:12px;border:0;border-bottom:1px solid var(--borda);border-radius:0;margin:0;padding:10px 14px}.card.compacto:last-child{border-bottom:0}.card.compacto:hover{box-shadow:none;background:var(--bg)}.card.compacto.s5{border-left:6px solid var(--s5);background:var(--s5bg);box-shadow:none}.card.compacto.s4{border-left:5px solid var(--s4);background:var(--s4bg)}.card.compacto.s3{border-left:4px solid var(--s3)}.card.compacto.s2{border-left:4px solid var(--s2)}.card.compacto.s1{border-left:4px solid transparent}.card.compacto .estrelas{font-size:.8rem;letter-spacing:0;white-space:nowrap}.card.compacto h3{margin:0;flex:1;font-size:.93rem;font-weight:600;min-width:0}.card.compacto .meta{flex-wrap:nowrap}@media (max-width:760px){.card.compacto{flex-wrap:wrap;gap:4px 10px}.card.compacto h3{flex:1 1 100%!important;order:2}.card.compacto .meta{order:3;flex-wrap:wrap}.card.compacto .ocultar{order:1;margin-left:auto}}.motivos{font-size:.78rem;color:var(--sub);margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cai{font-size:.8rem;margin-top:6px;color:var(--tinta);line-height:1.4}.cai b{color:var(--acento)}.temas-lidos .meta{margin-bottom:10px}.temas-lidos ol{margin:0;padding-left:22px}.temas-lidos li{margin:4px 0}
 .vazio{color:var(--sub);padding:30px;text-align:center;background:var(--sup);border:1px dashed var(--borda);border-radius:14px}
 .chave-s{display:inline-block;width:14px;height:10px;border-radius:2px;margin:0 3px 0 8px;vertical-align:0}
 .intro{color:var(--sub);font-size:.9rem;margin:0 0 12px}.rodape-site{max-width:1040px;margin:0 auto;padding:22px 18px 40px;border-top:1px solid var(--borda);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;color:var(--sub);font-size:.82rem}.rodape-site img{vertical-align:-5px;margin-right:6px;border-radius:5px}.legenda{color:var(--sub);font-size:.8rem;margin-top:24px;text-align:center}
@@ -436,10 +437,22 @@ def ficha(e, contagem, atualizado):
         if info:
             meio.append("<div class='secao'><h2>Sobre a vaga</h2><dl>" + "".join(info) + "</dl></div>")
         temas = campos.get("Temas da prova") if e["aba"] in ("concursos", "farmacia", "acompanhando") else None
-        if temas:
+        if temas and not e.get("temas_lidos"):
             lista = temas if isinstance(temas, list) else [t.strip(" .") for t in re.split(r";|\n", temas) if t.strip(" .")]
-            meio.append("<div class='secao'><h2>Temas da prova</h2><ul class='temas'>"
-                        + "".join(f"<li>{esc(t)}</li>" for t in lista) + "</ul></div>")
+            lista = [t for t in lista if temas_mod.ponto_valido(t)]     # tira "a prova tera 50 minutos..."
+            if lista:
+                meio.append("<div class='secao'><h2>Temas da prova</h2><ul class='temas'>"
+                            + "".join(f"<li>{esc(t)}</li>" for t in lista) + "</ul></div>")
+    lidos = e.get("temas_lidos")
+    if lidos:
+        # programa de Fisica lido no PDF do edital (o mesmo que alimenta "Temas que mais caem")
+        fonte = lidos.get("fonte") or ""
+        meio.insert(0, "<div class='secao temas-lidos'><h2>Temas da prova de Física</h2>"
+                    "<div class='meta'>" + "".join(f"<span class='tag'>{esc(nome)}</span>" for _, nome in lidos["assuntos"])
+                    + "</div><ol class='temas'>" + "".join(f"<li>{esc(p)}</li>" for p in lidos["pontos"]) + "</ol>"
+                    + (f"<p class='legenda'>Programa tirado de <a href='{esc(fonte)}'>{esc(_nome_pdf(fonte))}</a>. "
+                       if url_segura(fonte) else "<p class='legenda'>")
+                    + "Veja também <a href='../temas.html'>os temas que mais caem</a>.</p></div>")
     meio.append("<p class='legenda'>Extraído automaticamente da página e dos PDFs do edital. "
                 "Confira sempre no edital oficial.</p>")
     corpo = (cabecalho("../", e["aba"], contagem, atualizado) + "<main>" + topo
@@ -474,6 +487,10 @@ def _card(e):
             + selo_item(e) + "</div>"
             + (f"<div class='motivos' title='{esc('; '.join(e['motivos']))}'>{esc(' · '.join(e['motivos']))}</div>"
                if e.get("motivos") else "")
+            + (f"<div class='cai'><b>Cai:</b> {esc(' · '.join(n for _, n in e['temas_lidos']['assuntos'][:5]))}"
+               + (f" <span class='pts'>+{len(e['temas_lidos']['assuntos']) - 5}</span>"
+                  if len(e['temas_lidos']['assuntos']) > 5 else "") + "</div>"
+               if e.get("temas_lidos") else "")
             + "</div>")
 
 

@@ -11,14 +11,18 @@ quais assuntos aparecem em mais editais.
 import datetime
 import re
 import time
+from concurrent.futures import ThreadPoolExecutor
+from urllib.parse import urljoin, urlparse
 
 import resumir
 
-VERSAO = 1              # suba para reler todos os editais com regras novas
-POR_RODADA = 8          # editais lidos (PDF inteiro) por atualizacao
+VERSAO = 2              # suba para reler todos os editais com regras novas
+POR_RODADA = 20         # editais do site lidos (PDF inteiro) por atualizacao
 GUARDAR_DIAS = 730      # quanto tempo cada edital lido conta na estatistica
 REPETIR_VAZIO_DIAS = 20  # edital sem programa achado: tenta de novo depois disso
-POR_RODADA_PCI = 12     # concursos do PCI lidos (PDF inteiro) por atualizacao
+POR_RODADA_PCI = 30     # concursos do PCI lidos (PDF inteiro) por atualizacao
+SIMULTANEOS = 4         # concursos lidos ao mesmo tempo (o intervalo por site continua valendo)
+PDFS_POR_EDITAL = 8     # PDFs lidos de cada concurso (anexos de programa primeiro)
 # As paginas do PCI sao as do seu feed de concursos de Fisica (feeds.yml), com as
 # mesmas regras dele: sem prefeituras, municipios, consorcios e sem os que so
 # tem Educacao Fisica. Entram tambem os ja encerrados (o programa continua valendo
@@ -117,7 +121,8 @@ ANCORA = re.compile(
     r"conteudos? programaticos?|programas? (?:da|das|de|para a|para as) provas?|programa\s*:|"
     r"relacao (?:dos|de) pontos|lista de pontos|pontos? (?:para|da|das|de|do) (?:a |o )?(?:provas?|concurso|sorteio)|"
     r"temas? (?:para|da|das|de) (?:a )?provas?|ementas?\s*:|pontos? da prova (?:escrita|didatica)|"
-    r"conhecimentos especificos")
+    r"conhecimentos especificos|objetos? de avaliacao|relacao de temas|temas\s*:|"
+    r"conteudos? (?:para|da|das|de) (?:a |as )?provas?|(?:^|\n)\s*programa\s*(?:\n|$)")
 PARADA = re.compile(r"\n\s*(?:area|subarea|setor de estudo|setor|campo de conhecimento|disciplina|anexo\s+[ivx]+|"
                     r"bibliografia|referencias|sugestoes? bibliografic|cargo\s*:|perfil\s*:|lingua portuguesa|"
                     r"conhecimentos (?:gerais|pedagogicos|basicos)|legislacao|raciocinio logico|informatica|"
@@ -217,68 +222,156 @@ def _universidade(titulo):
     return "Universidades"
 
 
-def coletar(entradas, estado, log=print):
-    """Le (PDF inteiro) ate POR_RODADA editais de Fisica ainda nao lidos e guarda os temas."""
-    guardados = estado.setdefault("_temas", {})
-    agora = time.time()
-    # esquece editais lidos ha mais de 2 anos
-    for k in [k for k, v in guardados.items() if agora - v.get("quando", 0) > GUARDAR_DIAS * 86400]:
-        del guardados[k]
-    candidatos = []
-    for e in entradas:
-        if e["aba"] not in ("concursos", "acompanhando"):
+_RUIM_PDF = re.compile(r"resultado|gabarito|homolog|recurso|convocac|classifica|inscritos|deferid|"
+                       r"isencao|cronograma|requerimento|formulario|declaracao|procuracao|atestado|laudo")
+_BOM_PDF = re.compile(r"anexo|conteudo|programa|ponto|tema|ementa|edital|abertura|retifica")
+
+
+def _ordenar_pdfs(urls_rotulos):
+    """PDFs que podem ter o programa primeiro; resultado, gabarito, formulario por ultimo."""
+    vistos, saida = set(), []
+    for url, rot in sorted(urls_rotulos, key=lambda x: (bool(_RUIM_PDF.search(x[1])), not _BOM_PDF.search(x[1]))):
+        if url not in vistos:
+            vistos.add(url)
+            saida.append(url)
+    return saida
+
+
+def _pdfs_e_sites(link):
+    """Abre a pagina do concurso. Devolve (texto, [PDFs], [paginas oficiais])."""
+    from bs4 import BeautifulSoup
+    resumir._pausa_por_site(link)
+    resp = resumir.baixar(link, headers=resumir.CABECALHOS, timeout=40)
+    resp.raise_for_status()
+    if link.lower().split("?")[0].endswith(".pdf") or "pdf" in resp.headers.get("Content-Type", "").lower():
+        return "", [link], []
+    resp.encoding = resp.apparent_encoding or resp.encoding
+    sopa = BeautifulSoup(resp.text, "html.parser")
+    pdfs, sites, host = [], [], urlparse(link).netloc
+    for a in sopa.find_all("a", href=True):
+        href = a["href"]
+        if href.startswith(("#", "mailto:", "javascript")):
             continue
-        fisica = e["etiqueta"] == "Física" or any("Física" in m for m in e.get("motivos") or [])
-        if not fisica:
-            continue
-        ja = guardados.get(e["link"])
-        if ja and ja.get("versao") == VERSAO and (ja.get("pontos") or agora - ja["quando"] < REPETIR_VAZIO_DIAS * 86400):
-            continue
-        candidatos.append(e)
-    lidos = 0
-    for e in sorted(candidatos, key=lambda e: -e["pontos"])[:POR_RODADA]:
-        reg = e.get("registro") or {}
-        pdfs = [u for u in (reg.get("pdfs") or re.findall(r'href="([^"]+)">\[PDF', reg.get("html") or ""))]
-        if e["link"].lower().split("?")[0].endswith(".pdf"):
-            pdfs.insert(0, e["link"])
-        pontos, fonte = [], ""
-        for url in pdfs[:4]:
+        url = urljoin(link, href).split("#")[0]
+        rot = resumir.sem_acento(a.get_text(" ") + " " + href).lower()
+        if ".pdf" in url.lower():
+            pdfs.append((url, rot))
+        elif urlparse(url).netloc not in ("", host) and re.search(
+                r"edital|concurso|selec|site oficial|pagina do|anexo|progep|prograd|progepe|cev|comperve|"
+                r"copeve|ccv|covest|fundatec|cebraspe|fgv|vunesp|ibfc|idecan|ufpe|ufrn|ufc|uf[a-z]{1,3}\.edu|"
+                r"\.edu\.br|\.gov\.br", rot) and not re.search(r"facebook|instagram|twitter|whatsapp|"
+                                                                   r"telegram|youtube|linkedin|google|apostila", rot):
+            sites.append(url)
+    texto = resumir.texto_da_pagina(resp.text)
+    return texto, _ordenar_pdfs(pdfs), list(dict.fromkeys(sites))[:2]
+
+
+def ler_programa(link, pdfs_extra=()):
+    """Procura o programa de Fisica do concurso: PDFs da pagina (anexos primeiro),
+    depois o texto da pagina e, se nada, os PDFs do site oficial citado.
+    Devolve (pontos, fonte, motivo)."""
+    try:
+        texto, pdfs, sites = _pdfs_e_sites(link)
+    except Exception as exc:
+        return [], "", f"página não abriu ({str(exc)[:50]})"
+    pdfs = list(dict.fromkeys(list(pdfs_extra) + pdfs))
+    lidos, sem_texto = 0, 0
+
+    def tentar(urls):
+        nonlocal lidos, sem_texto
+        for url in urls[:PDFS_POR_EDITAL]:
             try:
-                pontos = programa_de_fisica(resumir.texto_do_pdf(url))
-            except Exception as exc:
-                log(f"[TEMAS] não consegui ler {url[:90]}: {str(exc)[:80]}")
+                conteudo = resumir.texto_do_pdf(url)
+            except Exception:
                 continue
+            lidos += 1
+            if len(conteudo.strip()) < 200:
+                sem_texto += 1             # PDF escaneado (imagem): nao da para ler
+                continue
+            pontos = programa_de_fisica(conteudo)
             if pontos:
-                fonte = url
-                break
-        if not pontos:                           # sem PDF util: usa o que o resumo achou na pagina
-            temas_pagina = dict(resumir.campos_do_registro(reg)).get("Temas da prova")
-            if isinstance(temas_pagina, str):
-                pontos = [p.strip() for p in re.split(r";|\n", temas_pagina) if len(p.strip()) > 3][:40]
-                fonte = "resumo da página" if pontos else ""
-        assuntos = sorted({a for p in pontos for a in assuntos_do_ponto(resumir.sem_acento(p).lower())})
-        guardados[e["link"]] = {"titulo": e["titulo"], "link": e["link"], "guid": e["guid"], "quando": agora,
-                                "versao": VERSAO, "pontos": pontos, "assuntos": [list(a) for a in assuntos],
-                                "fonte": fonte, "grupo": _universidade(e["titulo"])}
-        lidos += 1
-        log(f"[TEMAS] {e['titulo'][:60]}: {len(pontos)} pontos, {len(assuntos)} assuntos")
-    if lidos:
-        log(f"[TEMAS] {lidos} editais lidos nesta rodada; {sum(1 for v in guardados.values() if v.get('assuntos'))} "
-            "com programa na estatística")
+                return pontos, url
+        return [], ""
+
+    pontos, fonte = tentar(pdfs)
+    if not pontos and texto:
+        pontos = programa_de_fisica(texto)
+        fonte = link if pontos else ""
+    for site in ([] if pontos else sites):         # a pagina oficial do concurso
+        try:
+            _, pdfs_site, _ = _pdfs_e_sites(site)
+        except Exception:
+            continue
+        pontos, fonte = tentar([u for u in pdfs_site if u not in pdfs])
+        if pontos:
+            break
+    if pontos:
+        return pontos, fonte, "ok"
+    if not pdfs and not sites:
+        return [], "", "sem PDF do edital na página"
+    if lidos and sem_texto == lidos:
+        return [], "", f"{lidos} PDF(s) escaneado(s), sem texto"
+    return [], "", f"{lidos} PDF(s) lidos, sem programa de Física (programa em outro anexo ou só prova de títulos)"
 
 
-def _guardar(guardados, link, titulo, guid, pontos, fonte, agora, log):
+def _guardar(guardados, link, titulo, guid, pontos, fonte, agora, motivo=""):
     assuntos = sorted({a for p in pontos for a in assuntos_do_ponto(resumir.sem_acento(p).lower())})
     guardados[link] = {"titulo": titulo, "link": link, "guid": guid, "quando": agora, "versao": VERSAO,
                        "pontos": pontos, "assuntos": [list(a) for a in assuntos], "fonte": fonte,
-                       "grupo": _universidade(titulo)}
-    log(f"[TEMAS] {titulo[:60]}: {len(pontos)} pontos, {len(assuntos)} assuntos")
+                       "grupo": _universidade(titulo), "motivo": motivo}
+    return len(assuntos)
 
 
 def _pendente(guardados, link, agora):
     ja = guardados.get(link)
     return not (ja and ja.get("versao") == VERSAO
                 and (ja.get("pontos") or agora - ja["quando"] < REPETIR_VAZIO_DIAS * 86400))
+
+
+def _ler_varios(tarefas, guardados, rotulo, log):
+    """tarefas = [(link, titulo, guid, pdfs_extra, temas_da_pagina)]; le em paralelo."""
+    agora = time.time()
+
+    def um(t):
+        link, titulo, guid, extra, temas_pagina = t
+        pontos, fonte, motivo = ler_programa(link, extra)
+        if not pontos and temas_pagina:
+            pontos = [p.strip() for p in re.split(r";|\n", temas_pagina) if len(p.strip()) > 3][:40]
+            fonte, motivo = ("resumo da página", "ok (resumo)") if pontos else ("", motivo)
+        n = _guardar(guardados, link, titulo, guid, pontos, fonte, agora, motivo)
+        log(f"[TEMAS] {titulo[:60]}: {len(pontos)} pontos, {n} assuntos" + ("" if pontos else f" ({motivo})"))
+        return bool(n)
+
+    with ThreadPoolExecutor(SIMULTANEOS) as ex:
+        achados = sum(ex.map(um, tarefas))
+    if tarefas:
+        log(f"[TEMAS] {rotulo}: {len(tarefas)} lidos nesta rodada, {achados} com programa de Física")
+
+
+def coletar(entradas, estado, log=print):
+    """Le (PDF inteiro) ate POR_RODADA editais de Fisica do site ainda nao lidos."""
+    guardados = estado.setdefault("_temas", {})
+    agora = time.time()
+    for k in [k for k, v in guardados.items() if agora - v.get("quando", 0) > GUARDAR_DIAS * 86400]:
+        del guardados[k]
+    candidatos = []
+    for e in entradas:
+        if e["aba"] not in ("concursos", "acompanhando"):
+            continue
+        if not (e["etiqueta"] == "Física" or any("Física" in m for m in e.get("motivos") or [])):
+            continue
+        if len(e["titulo"]) < 15:          # titulo de menu ("notícias"), nao de edital
+            continue
+        if _pendente(guardados, e["link"], agora):
+            candidatos.append(e)
+    tarefas = []
+    for e in sorted(candidatos, key=lambda e: -e["pontos"])[:POR_RODADA]:
+        reg = e.get("registro") or {}
+        extra = reg.get("pdfs") or re.findall(r'href="([^"]+)">\[PDF', reg.get("html") or "")
+        temas_pagina = dict(resumir.campos_do_registro(reg)).get("Temas da prova")
+        tarefas.append((e["link"], e["titulo"], e["guid"], extra,
+                        temas_pagina if isinstance(temas_pagina, str) else ""))
+    _ler_varios(tarefas, guardados, "site", log)
 
 
 def concursos_do_pci(fontes, extrair, log=print):
@@ -290,11 +383,7 @@ def concursos_do_pci(fontes, extrair, log=print):
             resumir._pausa_por_site(url)
             resp = resumir.baixar(url, headers=resumir.CABECALHOS, timeout=40)
             resp.raise_for_status()
-        except Exception as exc:
-            log(f"[TEMAS] PCI {url}: {str(exc)[:80]}")
-            continue
-        resp.encoding = resp.apparent_encoding or resp.encoding
-        try:
+            resp.encoding = resp.apparent_encoding or resp.encoding
             itens = extrair(resp.text, cfg)
         except Exception as exc:
             log(f"[TEMAS] PCI {url}: {str(exc)[:80]}")
@@ -311,26 +400,7 @@ def coletar_pci(estado, fontes, extrair, log=print):
     agora = time.time()
     lista = concursos_do_pci(fontes, extrair, log)
     pendentes = [(l, t) for l, t in lista if _pendente(guardados, l, agora)]
-    for link, titulo in pendentes[:POR_RODADA_PCI]:
-        pontos, fonte = [], ""
-        try:
-            pagina = resumir.reunir(link)
-        except Exception as exc:
-            log(f"[TEMAS] não abri {link[:90]}: {str(exc)[:80]}")
-            continue
-        for url in pagina.get("pdfs_citados", [])[:4]:
-            try:
-                pontos = programa_de_fisica(resumir.texto_do_pdf(url))
-            except Exception as exc:
-                log(f"[TEMAS] não consegui ler {url[:90]}: {str(exc)[:80]}")
-                continue
-            if pontos:
-                fonte = url
-                break
-        if not pontos and pagina.get("pagina"):
-            pontos = programa_de_fisica(pagina["pagina"])
-            fonte = link if pontos else ""
-        _guardar(guardados, link, titulo, None, pontos, fonte, agora, log)
+    _ler_varios([(l, t, None, (), "") for l, t in pendentes[:POR_RODADA_PCI]], guardados, "PCI", log)
     if lista:
         log(f"[TEMAS] PCI: {len(lista)} concursos nas páginas de Física, "
             f"{max(0, len(pendentes) - POR_RODADA_PCI)} ainda na fila")

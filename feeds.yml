@@ -576,11 +576,11 @@ feeds:
       - {url: "https://magnetism.eu/5-job-market.htm", rotulo: "magnetism.eu",
          item: "a[href*='Offre_emploi/']", contexto: bloco}
       - {url: "https://jobs.physicstoday.org/jobsrss/?keywords=postdoctoral%20magnetism", rotulo: "Physics Today",
-         rss: true, resumir_links: true}
+         rss: true}   # a página da vaga recusa robôs (403): fica só o resumo do RSS
       - {url: "https://jobs.physicstoday.org/jobsrss/?keywords=postdoctoral%20spintronics", rotulo: "Physics Today",
-         rss: true, resumir_links: true}
+         rss: true}   # a página da vaga recusa robôs (403): fica só o resumo do RSS
       - {url: "https://jobs.physicstoday.org/jobsrss/?keywords=postdoctoral%20condensed%20matter%20experimental",
-         rotulo: "Physics Today", rss: true, resumir_links: true}
+         rotulo: "Physics Today", rss: true}
       - {url: "https://www.nature.com/naturecareers/jobsrss/?keywords=magnetism%20postdoc", rotulo: "Nature Careers",
          rss: true, resumir_links: true}
       - {url: "https://www.nature.com/naturecareers/jobsrss/?keywords=spintronics", rotulo: "Nature Careers",
@@ -662,9 +662,9 @@ feeds:
          item: ["a[href*='oportunidades.fapesp.br/']", "a[href^='/'][href$='/']"], titulo: "h2, h3, h4, strong, b",
          link_nao_contem: ["/encerradas", "?", "/en/", "/es/", "fapesp.br/oportunidades", "#"],
          contexto: bloco,
-         contem: ["física", "materiais", "magnet", "spin", "neuromórf", "neuromorf", "memrist",
-                  "nanotecnolog", "nanoestrutur", "nanociência", "semicondutor", "fotônica", "óptica",
-                  "quântic", "eletrônica", "engenharia elétrica", "dispositivos", "filmes finos"]}
+         # só bolsa de pós-doc, e a área no título tem de ser próxima da sua (a página
+         # da FAPESP cita "Física" no menu lateral, então o texto dela não serve de filtro)
+         titulo_regex: "(bolsa de pd|pos-?doutorado|post-?doctoral|postdoc).*(\\bfisica|\\bphysics\\b|materia condensada|condensed matter|materiais|materials|magnet|spin|neuromorf|memrist|nano|semicondu|fotonica|photonic|optic|otica|quantic|quantum|eletronica|electronic|dispositiv|device|filmes finos|thin film|funcional da densidade|density functional)"}
       - {url: "https://inct-fna.if.uff.br/categoria/oportunidades/", rotulo: "INCT Física Nuclear",
          item: "a", contem: *posdoc, exigir: *nordeste}
       # FAPs cuja página o GitHub consegue ler. Ficaram de fora, cobertas pela busca

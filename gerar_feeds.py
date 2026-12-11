@@ -248,6 +248,9 @@ def extrair_itens(html, cfg):
         else:
             descricao = ""
 
+        # "titulo_regex": o titulo tem de casar (ex.: FAPESP, so bolsa de pos-doc em area proxima)
+        if cfg.get("titulo_regex") and not re.search(cfg["titulo_regex"], sem_acento(titulo).lower()):
+            continue
         if not titulo or len(titulo) < 4:
             # Links sem texto (imagens) so servem se outro link igual trouxer o titulo.
             titulo = ""
@@ -913,7 +916,14 @@ def itens_de_rss(conteudo, cfg):
     """Le um feed RSS 2.0, RSS 1.0 (RDF: Nature, APS, arXiv) ou Atom e aplica os
     filtros. Com "artigos: true", monta titulo, autores e abstract."""
     import xml.etree.ElementTree as ET
-    raiz = ET.fromstring(conteudo)
+    try:
+        raiz = ET.fromstring(conteudo)
+    except ET.ParseError:
+        # feed com "&" solto ou caractere de controle (ex.: SBF): conserta e tenta de novo
+        texto = conteudo.decode("utf-8", "replace") if isinstance(conteudo, bytes) else conteudo
+        texto = re.sub(r"&(?!(?:[a-zA-Z][a-zA-Z0-9]{1,31}|#[0-9]{1,7}|#x[0-9a-fA-F]{1,6});)", "&amp;", texto)
+        texto = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", " ", texto)
+        raiz = ET.fromstring(texto.encode("utf-8"))
     itens = []
     for el in raiz.iter():
         if _local(el.tag) not in ("item", "entry"):

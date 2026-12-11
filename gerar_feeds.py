@@ -27,7 +27,6 @@ from bs4 import BeautifulSoup
 
 import paginas
 import resumir
-import temas
 
 RAIZ = Path(__file__).resolve().parent
 SAIDA = RAIZ / "docs"
@@ -1574,6 +1573,12 @@ def main():
             try:
                 # Itens que este feed ainda nao tinha vem primeiro na fila do resumo.
                 resumir.enriquecer(itens, cfg, estado, novos, primeira_vez)
+                if cfg.get("local_no_titulo"):           # vaga no exterior: cidade e pais no titulo
+                    cache = estado.get("_resumos", {})
+                    for it in itens:
+                        local = dict(resumir.campos_do_registro(cache.get(it["link"]))).get("Local")
+                        if isinstance(local, str) and local and local.lower() not in it["titulo"].lower():
+                            it["titulo"] = f"{it['titulo']} · {local}"
                 if cfg.get("instituicao_nao_contem"):
                     proibidos = [sem_acento(t) for t in cfg["instituicao_nao_contem"]]
                     cache = estado.get("_resumos", {})
@@ -1696,35 +1701,12 @@ def main():
     escrever_opml([avisos_feed] + principais + artigos_feed, base)
     ARQ_ESTADO.write_text(json.dumps(estado, indent=1, sort_keys=True))
     por_fonte = [g_ for g_ in gerados if g_[1] not in ("avisos", "artigos-do-dia")]
-    try:
-        temas.coletar(SITE["entradas"], estado)        # le o programa de ate 8 editais de Fisica (PDF inteiro)
-        # e de ate 12 concursos das paginas do PCI do feed de Fisica, com as regras do feed
-        fontes_pci = []
-        for cfg_ in config["feeds"]:
-            for ent in como_lista(cfg_.get("urls")):
-                if isinstance(ent, dict) and "pciconcursos.com.br/vagas" in ent.get("url", ""):
-                    sub = dict(cfg_, **{k: v for k, v in ent.items() if k not in ("rotulo", "nome")})
-                    sub["ano_atual_ou_seguinte"] = False      # edital ja encerrado tambem ensina
-                    fontes_pci.append((ent["url"], sub))
-        temas.coletar_pci(estado, fontes_pci, extrair_itens)
-        # paginas oficiais de concursos do feed (UFC, UFPB, UFAPE, UFS, IFPB...) e os que voce acompanha
-        fontes_of = []
-        for cfg_ in config["feeds"]:
-            acompanha = cfg_.get("aba") == "acompanhando"
-            for ent in como_lista(cfg_.get("urls")):
-                if isinstance(ent, dict) and (ent.get("rotulo_e_instituicao") or acompanha):
-                    fontes_of.append((ent["url"], ent.get("rotulo") or ent.get("nome") or "", acompanha))
-        temas.coletar_oficiais(estado, fontes_of)
-    except Exception as exc:                            # a pagina de temas nunca derruba o resto
-        print(f"[TEMAS] falhou: {exc}")
-    for e in SITE["entradas"]:                          # temas extraidos do edital vao para a ficha e o card
-        e["temas_lidos"] = temas.temas_do_link(estado, e["link"])
+    estado.pop("_temas", None)                          # resto da pagina "Temas que mais caem" (removida)
     ARQ_ESTADO.write_text(json.dumps(estado, indent=1, sort_keys=True))
     atualizado = agora_br.strftime("%d/%m/%Y às %Hh%M")
     paginas.escrever_site(SAIDA, SITE["entradas"], artigos,
                           {"principais": [avisos_feed] + principais + artigos_feed, "por_fonte": por_fonte},
-                          VERSAO_ENDERECO["sufixo"], atualizado, SITE["base"],
-                          pagina_temas=lambda contagem: temas.pagina(estado, paginas, contagem, atualizado))
+                          VERSAO_ENDERECO["sufixo"], atualizado, SITE["base"])
     # Falha o job so se TODAS as paginas falharem (assim o GitHub avisa por e-mail).
     if gerados == [] and erros:
         sys.exit(1)

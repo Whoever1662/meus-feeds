@@ -615,6 +615,7 @@ feeds:
       - {motivo: "área distante", pontos: -5,
          termos: [astrophysics, cosmology, "particle physics", nuclear, biology, biomedical, "machine learning engineer",
                   finance]}
+    local_no_titulo: true     # "Postdoc in 3D Nanomagnetism · Vienna, Austria"
     arquivo: "posdoc-exterior"
 
   # ==================== Pós-doc em Física (Nordeste) ====================

@@ -897,6 +897,53 @@ def prazo_em_ingles(texto):
     return None
 
 
+# frase de regra da prova, nao assunto ("A Prova Didatica tera duracao de 50 minutos...")
+_REGRA_PROVA = re.compile(r"\b(?:minutos?|duracao|tolerancia|candidat|sorteio|sortead|banca|comissao|examinador|"
+                          r"sera|serao|devera|deverao|horas?|pontuacao|nota|notas|peso|recurso|inscric|"
+                          r"eliminatori|classificatori|apresentacao|realizad|aplicad|criterio|avaliad|"
+                          r"prova (?:escrita|didatica|pratica|oral|de titulos))\b")
+
+
+def frase_de_regra(texto):
+    return bool(_REGRA_PROVA.search(sem_acento(texto).lower()))
+
+
+# Vagas no exterior (EMA/magnetism.eu, Nature Careers...): campos em ingles "Rotulo : valor".
+_ROTULOS_EN = [
+    ("Instituição", r"lab\s*/\s*company|host institution|institution|university|employer|organi[sz]ation"),
+    ("Local", r"location|place of work|work location"),
+    ("Remuneração", r"yearly income|annual salary|salary|remuneration|stipend|income"),
+    ("Início", r"starting date|start date|expected start(?:ing)? date|start of (?:the )?position"),
+    ("Duração", r"duration|contract length|length of (?:the )?contract|contract duration|appointment term"),
+    ("Contato", r"informal enquiries|informal inquiries|contact person|contact|enquiries"),
+    ("Site do grupo", r"group website|group web ?page|lab website|website"),
+]
+_FIM_EN = (r"(?:lab\s*/\s*company|host institution|institution|university|employer|organi[sz]ation|location|"
+           r"place of work|yearly income|annual salary|salary|remuneration|stipend|income|starting date|start date|"
+           r"duration|contract length|informal enquiries|informal inquiries|contact person|contact|enquiries|"
+           r"group website|website|expiration|application deadline|deadline|closing date|description of the offer|"
+           r"job description|description|requirements|qualifications|how to apply)\s*:")
+
+
+def campos_em_ingles(orig):
+    """{rotulo: valor} dos campos em ingles de uma vaga. Vazio se nao parecer vaga em ingles."""
+    achados = {}
+    for rotulo, padrao in _ROTULOS_EN:
+        if rotulo in achados:
+            continue
+        for m in re.finditer(r"(?i)(?<![a-z])(?:" + padrao + r")\s*:\s*", orig):
+            resto = orig[m.end():m.end() + 300]
+            fim = re.search(r"(?i)\n|(?<![a-z])" + _FIM_EN, resto)
+            valor = (resto[:fim.start()] if fim else resto[:200]).strip(" .;,|-–")
+            if 2 <= len(valor) <= 200 and not re.match(r"(?i)\[?yyyy", valor):
+                achados[rotulo] = re.sub(r"\s+", " ", valor)
+                break
+    m = re.search(r"(?i)expiration\s*:\s*(\d{4})-(\d{2})-(\d{2})", orig)
+    if m:
+        achados["_expira"] = f"até {m.group(3)}/{m.group(2)}/{m.group(1)} (expiration)"
+    return achados if len([k for k in achados if not k.startswith("_")]) >= 2 else {}
+
+
 def extrair(fonte, titulo, listagem=""):
     """Campos do resumo, na ordem em que aparecem no leitor."""
     orig, norm = preparar((fonte["pagina"] or "") + "\n" + (fonte["pdf"] or ""))
@@ -933,6 +980,16 @@ def extrair(fonte, titulo, listagem=""):
         prazo_en = prazo_em_ingles(orig)
         if prazo_en:
             campos = [(r, prazo_en if r == "Inscrições" else v) for r, v in campos]
+    # vaga em ingles: laboratorio, cidade, salario, inicio, duracao, contato
+    en = campos_em_ingles(orig)
+    if en:
+        if not dict(campos).get("Inscrições") and en.get("_expira"):
+            campos = [(r, en["_expira"] if r == "Inscrições" else v) for r, v in campos]
+        trocar = {"Instituição", "Remuneração"}
+        campos = [(r, en[r] if r in trocar and en.get(r) else v) for r, v in campos]
+        pos = next((i for i, (r, _) in enumerate(campos) if r == "Instituição"), 0) + 1
+        extras = [(r, en[r]) for r in ("Local", "Início", "Duração", "Contato", "Site do grupo") if en.get(r)]
+        campos = campos[:pos] + extras + campos[pos:]
     d = dict(campos)
     if d.get("Titulação exigida") and d.get("Titulação exigida") == d.get("Cargo e vagas"):
         m = re.search(r"(?i)requisitos?\s*(?:m[ií]nimos?)?\s*:\s*(.+)", d["Titulação exigida"])
@@ -1000,7 +1057,9 @@ def enriquecer(itens, cfg, estado, novos=frozenset(), primeira_vez=False):
             # geracao do feed: refaz aos poucos, ate REFAZER_POR_VEZ por feed por execucao
             velho = ((reg.get("html") or reg.get("sem_resumo")) and reg.get("versao", 0) < VERSAO) or (
                 # falha passageira (site fora, 429): tenta de novo depois de 12 h
-                reg.get("erro") and not reg.get("html") and reg.get("quando", 0) < time.time() - 12 * 3600)
+                reg.get("erro") and not reg.get("html") and reg.get("quando", 0) < time.time() - 12 * 3600) or (
+                # vaga no exterior lida antes de existirem os campos em ingles (cidade, laboratorio...)
+                re.search(r"magnetism\.eu|nature\.com/naturecareers", link) and not reg.get("en_v1"))
             if not (velho and not primeira_vez and refazer < REFAZER_POR_VEZ):
                 continue
             refazer += 1
@@ -1324,7 +1383,7 @@ def resumir_link(item):
     print(f"[RESUMO] {len(campos)} campos ({'com PDF' if fonte['pdfs'] else 'só página'}): "
           f"{cortar(titulo, 70)}")
     agora = time.time()
-    return {"html": para_html(campos, fonte), "quando": agora, "versao": VERSAO,
+    return {"html": para_html(campos, fonte), "quando": agora, "versao": VERSAO, "en_v1": True,
             "campos": [[r, v] for r, v in campos],
             "pdfs": (fonte.get("pdfs_citados") or fonte.get("pdfs") or [])[:8],
             "inscricao": fonte.get("inscricao") or [],

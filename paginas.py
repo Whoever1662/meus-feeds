@@ -13,7 +13,6 @@ import re
 from urllib.parse import quote, urlsplit
 
 import resumir
-import temas as temas_mod
 
 FUSO = datetime.timezone(datetime.timedelta(hours=-3))
 ABAS = [("hoje", "Hoje"), ("acompanhando", "Acompanhando"), ("concursos", "Física"), ("farmacia", "Farmácia"),
@@ -22,8 +21,7 @@ SECOES = ("acompanhando", "concursos", "farmacia", "oportunidades")     # abas c
 INTRO = {
     "acompanhando": "Documentos dos concursos que você está acompanhando, do mais importante ao menos. "
                     "Para acompanhar outro, acrescente uma linha em <b>Concursos que acompanho</b> no feeds.yml.",
-    "concursos": "Concursos de Física (federais e do Nordeste) e concursos docentes em geral. "
-                 "<a href='temas.html'><b>Temas que mais caem nos concursos de Física →</b></a>",
+    "concursos": "Concursos de Física (federais e do Nordeste) e concursos docentes em geral.",
     "farmacia": "Concursos e vagas para Farmácia, mais as seleções da FADE na área de saúde.",
     "oportunidades": "Pós-docs, editais e bolsas (CAPES, CNPq, Oportunidades Docentes), FADE e ICTi Itaú, "
                      "e trabalhos extras pagos.",
@@ -98,7 +96,7 @@ transition:border-color .15s,box-shadow .15s;position:relative}
 .prazo.ok{background:var(--verde2);color:var(--verde)}
 .prazo.urgente{background:var(--verm2);color:var(--verm)}
 .prazo.nd{background:var(--cinza2);color:var(--sub);font-weight:400}
-.acao{border:0;background:none;color:var(--acento);font:inherit;font-size:.84rem;cursor:pointer;padding:5px 6px}.hoje-topo h1{font-size:1.7rem;margin:4px 0 2px;letter-spacing:-.01em}.hoje-topo p{color:var(--sub);margin:0 0 16px}.bloco{margin:22px 0 8px}.bloco-topo{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}.bloco-topo h2{font-size:1.05rem;margin:0}.bloco-topo .qtd{color:var(--novo);font-weight:700;font-size:.85rem}.bloco-topo a{margin-left:auto;font-size:.85rem}.linhas{background:var(--sup);border:1px solid var(--borda);border-radius:14px;padding:4px 16px}.linha{display:flex;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--borda);font-size:.92rem}.linha:last-child{border-bottom:0}.linha .quando2{color:var(--sub);font-size:.8rem;min-width:84px}.linha a{color:var(--tinta);flex:1}.linha .prazo,.linha .tag{font-size:.75rem}.nada{color:var(--sub);background:var(--sup);border:1px dashed var(--borda);border-radius:14px;padding:14px 16px;font-size:.9rem}.lista-compacta{background:var(--sup);border:1px solid var(--borda);border-radius:14px;overflow:hidden}.card.compacto{display:flex;align-items:center;gap:12px;border:0;border-bottom:1px solid var(--borda);border-radius:0;margin:0;padding:10px 14px}.card.compacto:last-child{border-bottom:0}.card.compacto:hover{box-shadow:none;background:var(--bg)}.card.compacto.s5{border-left:6px solid var(--s5);background:var(--s5bg);box-shadow:none}.card.compacto.s4{border-left:5px solid var(--s4);background:var(--s4bg)}.card.compacto.s3{border-left:4px solid var(--s3)}.card.compacto.s2{border-left:4px solid var(--s2)}.card.compacto.s1{border-left:4px solid transparent}.card.compacto .estrelas{font-size:.8rem;letter-spacing:0;white-space:nowrap}.card.compacto h3{margin:0;flex:1;font-size:.93rem;font-weight:600;min-width:0}.card.compacto .meta{flex-wrap:nowrap}@media (max-width:760px){.card.compacto{flex-wrap:wrap;gap:4px 10px}.card.compacto h3{flex:1 1 100%!important;order:2}.card.compacto .meta{order:3;flex-wrap:wrap}.card.compacto .ocultar{order:1;margin-left:auto}}.motivos{font-size:.78rem;color:var(--sub);margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cai{font-size:.8rem;margin-top:6px;color:var(--tinta);line-height:1.4}.cai b{color:var(--acento)}.temas-lidos .meta{margin-bottom:10px}.temas-lidos ol{margin:0;padding-left:22px}.temas-lidos li{margin:4px 0}
+.acao{border:0;background:none;color:var(--acento);font:inherit;font-size:.84rem;cursor:pointer;padding:5px 6px}.hoje-topo h1{font-size:1.7rem;margin:4px 0 2px;letter-spacing:-.01em}.hoje-topo p{color:var(--sub);margin:0 0 16px}.bloco{margin:22px 0 8px}.bloco-topo{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}.bloco-topo h2{font-size:1.05rem;margin:0}.bloco-topo .qtd{color:var(--novo);font-weight:700;font-size:.85rem}.bloco-topo a{margin-left:auto;font-size:.85rem}.linhas{background:var(--sup);border:1px solid var(--borda);border-radius:14px;padding:4px 16px}.linha{display:flex;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--borda);font-size:.92rem}.linha:last-child{border-bottom:0}.linha .quando2{color:var(--sub);font-size:.8rem;min-width:84px}.linha a{color:var(--tinta);flex:1}.linha .prazo,.linha .tag{font-size:.75rem}.nada{color:var(--sub);background:var(--sup);border:1px dashed var(--borda);border-radius:14px;padding:14px 16px;font-size:.9rem}.lista-compacta{background:var(--sup);border:1px solid var(--borda);border-radius:14px;overflow:hidden}.card.compacto{display:flex;align-items:center;gap:12px;border:0;border-bottom:1px solid var(--borda);border-radius:0;margin:0;padding:10px 14px}.card.compacto:last-child{border-bottom:0}.card.compacto:hover{box-shadow:none;background:var(--bg)}.card.compacto.s5{border-left:6px solid var(--s5);background:var(--s5bg);box-shadow:none}.card.compacto.s4{border-left:5px solid var(--s4);background:var(--s4bg)}.card.compacto.s3{border-left:4px solid var(--s3)}.card.compacto.s2{border-left:4px solid var(--s2)}.card.compacto.s1{border-left:4px solid transparent}.card.compacto .estrelas{font-size:.8rem;letter-spacing:0;white-space:nowrap}.card.compacto h3{margin:0;flex:1;font-size:.93rem;font-weight:600;min-width:0}.card.compacto .meta{flex-wrap:nowrap}@media (max-width:760px){.card.compacto{flex-wrap:wrap;gap:4px 10px}.card.compacto h3{flex:1 1 100%!important;order:2}.card.compacto .meta{order:3;flex-wrap:wrap}.card.compacto .ocultar{order:1;margin-left:auto}}.motivos{font-size:.78rem;color:var(--sub);margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vazio{color:var(--sub);padding:30px;text-align:center;background:var(--sup);border:1px dashed var(--borda);border-radius:14px}
 .chave-s{display:inline-block;width:14px;height:10px;border-radius:2px;margin:0 3px 0 8px;vertical-align:0}
 .intro{color:var(--sub);font-size:.9rem;margin:0 0 12px}.rodape-site{max-width:1040px;margin:0 auto;padding:22px 18px 40px;border-top:1px solid var(--borda);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;color:var(--sub);font-size:.82rem}.rodape-site img{vertical-align:-5px;margin-right:6px;border-radius:5px}.legenda{color:var(--sub);font-size:.8rem;margin-top:24px;text-align:center}
@@ -312,7 +310,6 @@ RODAPE = ("<footer class='rodape-site'><div><img src='{raiz}favicon.svg' alt='' 
           "<b>Meus feeds</b> · gerado automaticamente a partir de páginas públicas · "
           "confira sempre o edital oficial</div><div>"
           "<a href='{raiz}index.html#hoje'>Hoje</a> · <a href='{raiz}calendario.html'>Calendário</a> · "
-          "<a href='{raiz}temas.html'>Temas que mais caem</a> · "
           "<a href='{raiz}index.html#feeds'>Feeds RSS</a> · <a href='#'>topo ↑</a></div></footer>")
 
 
@@ -437,22 +434,12 @@ def ficha(e, contagem, atualizado):
         if info:
             meio.append("<div class='secao'><h2>Sobre a vaga</h2><dl>" + "".join(info) + "</dl></div>")
         temas = campos.get("Temas da prova") if e["aba"] in ("concursos", "farmacia", "acompanhando") else None
-        if temas and not e.get("temas_lidos"):
+        if temas:
             lista = temas if isinstance(temas, list) else [t.strip(" .") for t in re.split(r";|\n", temas) if t.strip(" .")]
-            lista = [t for t in lista if temas_mod.ponto_valido(t)]     # tira "a prova tera 50 minutos..."
+            lista = [t for t in lista if not resumir.frase_de_regra(t)]  # tira "a prova tera 50 minutos..."
             if lista:
                 meio.append("<div class='secao'><h2>Temas da prova</h2><ul class='temas'>"
                             + "".join(f"<li>{esc(t)}</li>" for t in lista) + "</ul></div>")
-    lidos = e.get("temas_lidos")
-    if lidos:
-        # programa de Fisica lido no PDF do edital (o mesmo que alimenta "Temas que mais caem")
-        fonte = lidos.get("fonte") or ""
-        meio.insert(0, "<div class='secao temas-lidos'><h2>Temas da prova de Física</h2>"
-                    "<div class='meta'>" + "".join(f"<span class='tag'>{esc(nome)}</span>" for _, nome in lidos["assuntos"])
-                    + "</div><ol class='temas'>" + "".join(f"<li>{esc(p)}</li>" for p in lidos["pontos"]) + "</ol>"
-                    + (f"<p class='legenda'>Programa tirado de <a href='{esc(fonte)}'>{esc(_nome_pdf(fonte))}</a>. "
-                       if url_segura(fonte) else "<p class='legenda'>")
-                    + "Veja também <a href='../temas.html'>os temas que mais caem</a>.</p></div>")
     meio.append("<p class='legenda'>Extraído automaticamente da página e dos PDFs do edital. "
                 "Confira sempre no edital oficial.</p>")
     corpo = (cabecalho("../", e["aba"], contagem, atualizado) + "<main>" + topo
@@ -473,6 +460,12 @@ def _card_compacto(e):
             "</div>")
 
 
+def _selo_local(e):
+    """Cidade e pais da vaga (pos-doc no exterior), se o resumo achou."""
+    local = dict(resumir.campos_do_registro(e.get("registro") or {})).get("Local")
+    return f"<span class='tag local'>📍 {esc(local[:60])}</span>" if isinstance(local, str) and local else ""
+
+
 def _card(e):
     fim = e.get("fim") or 0
     return (f"<div class='card s{e['estrelas']}{' novo' if e.get('novo') else ''}' data-id='{e['guid']}' data-et='{esc(e['etiqueta'])}' "
@@ -484,13 +477,9 @@ def _card(e):
             "<button class='ocultar' title='Tirar este item do site (neste navegador)'>✕</button>"
             f"<h3><a href='e/{e['guid']}.html'>{esc(e['titulo'])}</a></h3>"
             f"<div class='meta'><span class='tag'>{esc(e['etiqueta'])}</span>"
-            + selo_item(e) + "</div>"
+            + selo_item(e) + _selo_local(e) + "</div>"
             + (f"<div class='motivos' title='{esc('; '.join(e['motivos']))}'>{esc(' · '.join(e['motivos']))}</div>"
                if e.get("motivos") else "")
-            + (f"<div class='cai'><b>Cai:</b> {esc(' · '.join(n for _, n in e['temas_lidos']['assuntos'][:5]))}"
-               + (f" <span class='pts'>+{len(e['temas_lidos']['assuntos']) - 5}</span>"
-                  if len(e['temas_lidos']['assuntos']) > 5 else "") + "</div>"
-               if e.get("temas_lidos") else "")
             + "</div>")
 
 
@@ -699,7 +688,7 @@ def _ics(eventos, base):
 
 # ---------------------------------------------------------------- tudo
 
-def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="", pagina_temas=None):
+def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base=""):
     """Grava index.html, calendario.html/.ics e as fichas; apaga fichas de itens que sairam."""
     por_aba = {aba: [e for e in entradas if e["aba"] == aba] for aba, _ in ABAS}
     contagem = {aba: len(v) for aba, v in por_aba.items() if v}
@@ -718,8 +707,8 @@ def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="",
         if velho.stem not in feitas:
             velho.unlink()
 
-    if pagina_temas:                     # docs/temas.html (temas que mais caem), feita pelo temas.py
-        (saida / "temas.html").write_text(pagina_temas(contagem), encoding="utf-8")
+    if (saida / "temas.html").exists():   # pagina "Temas que mais caem" foi removida
+        (saida / "temas.html").unlink()
     eventos = eventos_de(entradas)
     (saida / "calendario.html").write_text(_calendario(eventos, contagem, atualizado, base), encoding="utf-8")
     (saida / "calendario.ics").write_text(_ics(eventos, base), encoding="utf-8")

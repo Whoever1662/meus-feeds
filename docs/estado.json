@@ -4365,68 +4365,157 @@
   "https://magnetism.eu/Offre_emploi/2033/5-job-market.htm": {
    "campos": [
     [
+     "Institui\u00e7\u00e3o",
+     "Institut Jean Lamour, IJL (CNRS / UL)"
+    ],
+    [
+     "Local",
+     "Nancy, France"
+    ],
+    [
+     "Site do grupo",
+     "https://emploi.cnrs.fr/Offres/CDD/UMR7198-MELDOG-055/Default.aspx?Lang=EN"
+    ],
+    [
      "Do que se trata",
      "The SPIN team at Institut Jean Lamour is offering a 1-year renewable postdoctoral position within the M-ERA.NET \"GREEN MEM\" project, which aims to develop sustainable, non-polluting materials for spintronic devices that reduce the energy consumption of AI and big-data computing. The successful candidate will optimize..."
+    ],
+    [
+     "Remunera\u00e7\u00e3o",
+     "https://emploi.cnrs.fr/Offres/CDD/UMR7198-MELDOG-055/Default.aspx?Lang=EN"
+    ],
+    [
+     "Inscri\u00e7\u00f5es",
+     "at\u00e9 20/01/2027 (expiration)"
     ]
    ],
-   "fim_inscricao": null,
-   "html": "<ul><li><b>Do que se trata:</b> The SPIN team at Institut Jean Lamour is offering a 1-year renewable postdoctoral position within the M-ERA.NET &quot;GREEN MEM&quot; project, which aims to develop sustainable, non-polluting materials for spintronic devices that reduce the energy consumption of AI and big-data computing. The successful candidate will optimize...</li></ul><p><i>Extra\u00eddo automaticamente de: p\u00e1gina, PDF do edital. <a href=\"https://magnetism.eu/uploads/Externe/a5/2033_712_open_Post-doc_2026.pdf\">[PDF 1]</a> Confira sempre no edital.</i></p>",
+   "en_v1": true,
+   "fim_inscricao": [
+    1800489540.0,
+    true
+   ],
+   "html": "<ul><li><b>Institui\u00e7\u00e3o:</b> Institut Jean Lamour, IJL (CNRS / UL)</li><li><b>Local:</b> Nancy, France</li><li><b>Site do grupo:</b> https://emploi.cnrs.fr/Offres/CDD/UMR7198-MELDOG-055/Default.aspx?Lang=EN</li><li><b>Do que se trata:</b> The SPIN team at Institut Jean Lamour is offering a 1-year renewable postdoctoral position within the M-ERA.NET &quot;GREEN MEM&quot; project, which aims to develop sustainable, non-polluting materials for spintronic devices that reduce the energy consumption of AI and big-data computing. The successful candidate will optimize...</li><li><b>Remunera\u00e7\u00e3o:</b> https://emploi.cnrs.fr/Offres/CDD/UMR7198-MELDOG-055/Default.aspx?Lang=EN</li><li><b>Inscri\u00e7\u00f5es:</b> at\u00e9 20/01/2027 (expiration)</li></ul><p><i>Extra\u00eddo automaticamente de: p\u00e1gina, PDF do edital. <a href=\"https://magnetism.eu/uploads/Externe/a5/2033_712_open_Post-doc_2026.pdf\">[PDF 1]</a> Confira sempre no edital.</i></p>",
    "inscricao": [],
    "pdfs": [
     "https://magnetism.eu/uploads/Externe/a5/2033_712_open_Post-doc_2026.pdf"
    ],
-   "quando": 1796957106.9724348,
+   "quando": 1796959291.5022726,
    "versao": 6
   },
   "https://magnetism.eu/Offre_emploi/2038/5-job-market.htm": {
    "campos": [
     [
+     "Institui\u00e7\u00e3o",
+     "SPINTEC"
+    ],
+    [
+     "Local",
+     "Grenoble, France"
+    ],
+    [
      "Do que se trata",
      "Spintec proposes an experimental postdoctoral position in neuromorphic spintronics focusing on the manipulation of magnetic solitons, such as skyrmions, and spin waves for unconventional computing. The objective is to develop and investigate nanomagnetic neural-network hardwares capable of performing fast,..."
+    ],
+    [
+     "Remunera\u00e7\u00e3o",
+     "From 36492 \u20ac to 50592 \u20ac"
+    ],
+    [
+     "Inscri\u00e7\u00f5es",
+     "at\u00e9 25/12/2026 (expiration)"
     ]
    ],
-   "fim_inscricao": null,
-   "html": "<ul><li><b>Do que se trata:</b> Spintec proposes an experimental postdoctoral position in neuromorphic spintronics focusing on the manipulation of magnetic solitons, such as skyrmions, and spin waves for unconventional computing. The objective is to develop and investigate nanomagnetic neural-network hardwares capable of performing fast,...</li></ul><p><i>Extra\u00eddo automaticamente de: p\u00e1gina, PDF do edital. <a href=\"https://magnetism.eu/uploads/Externe/7f/2038_992_post-doc_annonce_neurowave.pdf\">[PDF 1]</a> Confira sempre no edital.</i></p>",
+   "en_v1": true,
+   "fim_inscricao": [
+    1798243140.0,
+    true
+   ],
+   "html": "<ul><li><b>Institui\u00e7\u00e3o:</b> SPINTEC</li><li><b>Local:</b> Grenoble, France</li><li><b>Do que se trata:</b> Spintec proposes an experimental postdoctoral position in neuromorphic spintronics focusing on the manipulation of magnetic solitons, such as skyrmions, and spin waves for unconventional computing. The objective is to develop and investigate nanomagnetic neural-network hardwares capable of performing fast,...</li><li><b>Remunera\u00e7\u00e3o:</b> From 36492 \u20ac to 50592 \u20ac</li><li><b>Inscri\u00e7\u00f5es:</b> at\u00e9 25/12/2026 (expiration)</li></ul><p><i>Extra\u00eddo automaticamente de: p\u00e1gina, PDF do edital. <a href=\"https://magnetism.eu/uploads/Externe/7f/2038_992_post-doc_annonce_neurowave.pdf\">[PDF 1]</a> Confira sempre no edital.</i></p>",
    "inscricao": [],
    "pdfs": [
     "https://magnetism.eu/uploads/Externe/7f/2038_992_post-doc_annonce_neurowave.pdf"
    ],
-   "quando": 1796957106.851693,
+   "quando": 1796959290.956295,
    "versao": 6
   },
   "https://magnetism.eu/Offre_emploi/2046/5-job-market.htm": {
    "campos": [
     [
+     "Institui\u00e7\u00e3o",
+     "CIC nanoGUNE"
+    ],
+    [
+     "Local",
+     "Donostia-San Sebasti\u00e1n, Spain"
+    ],
+    [
      "Do que se trata",
      "https://www.nanogune.eu/en/nanogune/join-us/open-position/542-post-doctoral-researcher-kinetic-inductance-intercalated-van-der-waals-superconductors"
+    ],
+    [
+     "Remunera\u00e7\u00e3o",
+     "https://www.nanogune.eu/en/nanogune/join-us/open-position/542-post-doctoral-researcher-kinetic-inductance-intercalated-van-der-waals-superconductors"
+    ],
+    [
+     "Inscri\u00e7\u00f5es",
+     "at\u00e9 15/12/2026 (expiration)"
     ]
    ],
-   "fim_inscricao": null,
-   "html": "<ul><li><b>Do que se trata:</b> https://www.nanogune.eu/en/nanogune/join-us/open-position/542-post-doctoral-researcher-kinetic-inductance-intercalated-van-der-waals-superconductors</li></ul><p><i>Extra\u00eddo automaticamente de: p\u00e1gina. Confira sempre no edital.</i></p>",
+   "en_v1": true,
+   "fim_inscricao": [
+    1797379140.0,
+    true
+   ],
+   "html": "<ul><li><b>Institui\u00e7\u00e3o:</b> CIC nanoGUNE</li><li><b>Local:</b> Donostia-San Sebasti\u00e1n, Spain</li><li><b>Do que se trata:</b> https://www.nanogune.eu/en/nanogune/join-us/open-position/542-post-doctoral-researcher-kinetic-inductance-intercalated-van-der-waals-superconductors</li><li><b>Remunera\u00e7\u00e3o:</b> https://www.nanogune.eu/en/nanogune/join-us/open-position/542-post-doctoral-researcher-kinetic-inductance-intercalated-van-der-waals-superconductors</li><li><b>Inscri\u00e7\u00f5es:</b> at\u00e9 15/12/2026 (expiration)</li></ul><p><i>Extra\u00eddo automaticamente de: p\u00e1gina. Confira sempre no edital.</i></p>",
    "inscricao": [],
    "pdfs": [],
-   "quando": 1796957103.1921852,
+   "quando": 1796959288.363676,
    "versao": 6
   },
   "https://magnetism.eu/Offre_emploi/2051/5-job-market.htm": {
    "campos": [
     [
+     "Institui\u00e7\u00e3o",
+     "TU Wien"
+    ],
+    [
+     "Local",
+     "Vienna, Austria"
+    ],
+    [
+     "In\u00edcio",
+     "Flexible, from March 2027 onwards"
+    ],
+    [
+     "Contato",
+     "3dnano@iap.tuwien.ac.at"
+    ],
+    [
+     "Site do grupo",
+     "https://tuwien.at/phy/iap/3dnano"
+    ],
+    [
      "Do que se trata",
      "The Physics of Three-Dimensional Nanomaterials (3DNANO) group at TU Wien is recruiting a University Assistant (Postdoctoral Researcher) for up to six years. We are looking for a researcher with expertise in experimental nanomagnetism and/or spintronics, interested in exploring novel physical phenomena and..."
+    ],
+    [
+     "Remunera\u00e7\u00e3o",
+     "https://jobs.tuwien.ac.at/Job/268823"
     ],
     [
      "Inscri\u00e7\u00f5es",
      "at\u00e9 28/01/2027 (deadline)"
     ]
    ],
+   "en_v1": true,
    "fim_inscricao": [
     1801180740.0,
     true
    ],
-   "html": "<ul><li><b>Do que se trata:</b> The Physics of Three-Dimensional Nanomaterials (3DNANO) group at TU Wien is recruiting a University Assistant (Postdoctoral Researcher) for up to six years. We are looking for a researcher with expertise in experimental nanomagnetism and/or spintronics, interested in exploring novel physical phenomena and...</li><li><b>Inscri\u00e7\u00f5es:</b> at\u00e9 28/01/2027 (deadline)</li></ul><p><i>Extra\u00eddo automaticamente de: p\u00e1gina. Confira sempre no edital.</i></p>",
+   "html": "<ul><li><b>Institui\u00e7\u00e3o:</b> TU Wien</li><li><b>Local:</b> Vienna, Austria</li><li><b>In\u00edcio:</b> Flexible, from March 2027 onwards</li><li><b>Contato:</b> 3dnano@iap.tuwien.ac.at</li><li><b>Site do grupo:</b> https://tuwien.at/phy/iap/3dnano</li><li><b>Do que se trata:</b> The Physics of Three-Dimensional Nanomaterials (3DNANO) group at TU Wien is recruiting a University Assistant (Postdoctoral Researcher) for up to six years. We are looking for a researcher with expertise in experimental nanomagnetism and/or spintronics, interested in exploring novel physical phenomena and...</li><li><b>Remunera\u00e7\u00e3o:</b> https://jobs.tuwien.ac.at/Job/268823</li><li><b>Inscri\u00e7\u00f5es:</b> at\u00e9 28/01/2027 (deadline)</li></ul><p><i>Extra\u00eddo automaticamente de: p\u00e1gina. Confira sempre no edital.</i></p>",
    "inscricao": [],
    "pdfs": [],
-   "quando": 1796957105.256448,
+   "quando": 1796959287.8166182,
    "versao": 6
   },
   "https://oportunidades.fapesp.br/controle-do-nivel-de-fermi-em-materiais-emergentes-uma-investigacao-teorica-atraves-da-teoria-do-funcional-da-densidade-e-dinamica-molecular/10100/": {
@@ -8130,6 +8219,7 @@
      "at\u00e9 15/12/2026 (deadline)"
     ]
    ],
+   "en_v1": true,
    "fim_inscricao": [
     1797379140.0,
     true
@@ -8140,7 +8230,7 @@
     "https://euraxess.ec.europa.eu/sites/default/files/am509774cee_en_e4.pdf",
     "https://avointiede.fi/sites/default/files/2020-03/responsible-evalution.pdf"
    ],
-   "quando": 1796957106.4138358,
+   "quando": 1796959350.7990913,
    "versao": 6
   },
   "https://www.nature.com/naturecareers/job/12867507/postdoctoral-fellow-johns-hopkins-university/?TrackID=12&utm_source=rss&utm_medium=feed&utm_campaign=general": {
@@ -8154,6 +8244,7 @@
      "at\u00e9 05/03/2027 (deadline)"
     ]
    ],
+   "en_v1": true,
    "fim_inscricao": [
     1804291140.0,
     true
@@ -8161,7 +8252,7 @@
    "html": "<ul><li><b>Do que se trata:</b> A postdoctoral fellowship position is available in the Cellular Imaging Section, Institute for Cell Engineering and the Department of Radiology at the Johns Hopkins University School of Medicine. We are looking for highly qualified and creative scientists with expertise in non-invasive molecular and cellular imaging.</li><li><b>Inscri\u00e7\u00f5es:</b> at\u00e9 05/03/2027 (deadline)</li></ul><p><i>Extra\u00eddo automaticamente de: p\u00e1gina. Confira sempre no edital.</i></p>",
    "inscricao": [],
    "pdfs": [],
-   "quando": 1796957103.1262922,
+   "quando": 1796959287.7654655,
    "versao": 6
   },
   "https://www.nature.com/naturecareers/job/12867616/postdoc-in-induction-heated-magnetic-nanoparticles-for-electrification-of-catalytic-processes-d-/?TrackID=12&utm_source=rss&utm_medium=feed&utm_campaign=general": {
@@ -8175,6 +8266,7 @@
      "at\u00e9 11/01/2027 (deadline)"
     ]
    ],
+   "en_v1": true,
    "fim_inscricao": [
     1799711940.0,
     true
@@ -8187,7 +8279,7 @@
     ]
    ],
    "pdfs": [],
-   "quando": 1796957103.8347833,
+   "quando": 1796959288.1259978,
    "versao": 6
   },
   "https://www.pciconcursos.com.br/noticias/5-regiao-militar-pr-exercito-abre-selecao-para-oficiais-e-sargentos": {
@@ -12282,873 +12374,6 @@
   "posdoc-fisica": 0,
   "serrapilheira": 0
  },
- "_temas": {
-  "http://cmop.ufs.br/conteudo/80671": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": "8b4b23e81165ef3b",
-   "link": "http://cmop.ufs.br/conteudo/80671",
-   "motivo": "p\u00e1gina n\u00e3o abriu (HTTPConnectionPool(host='cmop.ufs.br', port=80): M)",
-   "pontos": [],
-   "quando": 1796958541.7412858,
-   "titulo": "Edital n\u00ba 010/2026",
-   "versao": 3
-  },
-  "https://ccv.ufc.br/criterios-de-avaliacao-concurso-para-professor-do-magisterio-do-ensino-basico-tecnico-e-tecnologico-da-universidade-federal-do-ceara-ufc-edital-no-50-2026-ccv-ufc/": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": null,
-   "link": "https://ccv.ufc.br/criterios-de-avaliacao-concurso-para-professor-do-magisterio-do-ensino-basico-tecnico-e-tecnologico-da-universidade-federal-do-ceara-ufc-edital-no-50-2026-ccv-ufc/",
-   "motivo": "6 PDF(s) e 7 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958625.459143,
-   "titulo": "UFC: Crit\u00e9rios de avalia\u00e7\u00e3o \u2013 Edital n\u00ba 50/2026/CCV/UFC",
-   "versao": 3
-  },
-  "https://ccv.ufc.br/criterios-de-avaliacao-concurso-para-professor-do-magisterio-superior-da-universidade-federal-do-ceara-ufc-edital-no-48-2026-ccv-ufc/": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": null,
-   "link": "https://ccv.ufc.br/criterios-de-avaliacao-concurso-para-professor-do-magisterio-superior-da-universidade-federal-do-ceara-ufc-edital-no-48-2026-ccv-ufc/",
-   "motivo": "16 PDF(s) e 7 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958625.459143,
-   "titulo": "UFC: Crit\u00e9rios de avalia\u00e7\u00e3o \u2013 Edital n\u00ba 48/2026/CCV/UFC",
-   "versao": 3
-  },
-  "https://ccv.ufc.br/criterios-de-avaliacao-concurso-para-professor-do-magisterio-superior-da-universidade-federal-do-ceara-ufc-edital-no-52-2026-ccv-ufc/": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": null,
-   "link": "https://ccv.ufc.br/criterios-de-avaliacao-concurso-para-professor-do-magisterio-superior-da-universidade-federal-do-ceara-ufc-edital-no-52-2026-ccv-ufc/",
-   "motivo": "10 PDF(s) e 7 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958625.459143,
-   "titulo": "UFC: Crit\u00e9rios de avalia\u00e7\u00e3o \u2013 Edital n\u00ba 52/2026/CCV/UFC",
-   "versao": 3
-  },
-  "https://ccv.ufc.br/pt/criterios-de-avaliacao-concurso-para-professor-do-ensino-basico-tecnico-e-tecnologico-da-universidade-federal-do-ceara-ufc-edital-no-10-2025-ccv-ufc/": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": null,
-   "link": "https://ccv.ufc.br/pt/criterios-de-avaliacao-concurso-para-professor-do-ensino-basico-tecnico-e-tecnologico-da-universidade-federal-do-ceara-ufc-edital-no-10-2025-ccv-ufc/",
-   "motivo": "6 PDF(s) e 7 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958625.459143,
-   "titulo": "UFC: Crit\u00e9rios de avalia\u00e7\u00e3o \u2013 Edital n\u00ba 10/2025/CCV/UFC",
-   "versao": 3
-  },
-  "https://ccv.ufc.br/pt/criterios-de-avaliacao-concurso-para-professor-do-magisterio-superior-da-universidade-federal-do-ceara-ufc-edital-no-09-2025-ccv-ufc/": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": null,
-   "link": "https://ccv.ufc.br/pt/criterios-de-avaliacao-concurso-para-professor-do-magisterio-superior-da-universidade-federal-do-ceara-ufc-edital-no-09-2025-ccv-ufc/",
-   "motivo": "13 PDF(s) e 7 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958625.459143,
-   "titulo": "UFC: Crit\u00e9rios de avalia\u00e7\u00e3o \u2013 Edital n\u00ba 09/2025/CCV/UFC",
-   "versao": 3
-  },
-  "https://ccv.ufc.br/pt/criterios-de-avaliacao-concurso-para-professor-do-magisterio-superior-da-universidade-federal-do-ceara-ufc/": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": null,
-   "link": "https://ccv.ufc.br/pt/criterios-de-avaliacao-concurso-para-professor-do-magisterio-superior-da-universidade-federal-do-ceara-ufc/",
-   "motivo": "p\u00e1gina n\u00e3o abriu (HTTPSConnectionPool(host='ccv.ufc.br', port=443): )",
-   "pontos": [],
-   "quando": 1796958625.459143,
-   "titulo": "UFC: Crit\u00e9rios de avalia\u00e7\u00e3o \u2013 Edital n\u00ba 04/2025",
-   "versao": 3
-  },
-  "https://concursos.ufape.edu.br/concurso/1": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": null,
-   "link": "https://concursos.ufape.edu.br/concurso/1",
-   "motivo": "4 PDF(s) e 6 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958625.459143,
-   "titulo": "UFAPE: Edital n\u00ba 02/2021- Sele\u00e7\u00e3o Simplificada para professor substituto da UFAPE",
-   "versao": 3
-  },
-  "https://concursos.ufape.edu.br/concurso/10": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": null,
-   "link": "https://concursos.ufape.edu.br/concurso/10",
-   "motivo": "7 PDF(s) e 8 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958625.459143,
-   "titulo": "UFAPE: Edital n\u00ba 05/2023-Sele\u00e7\u00e3o Simplificada para professor substituto da UFAPE",
-   "versao": 3
-  },
-  "https://concursos.ufape.edu.br/concurso/11": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": null,
-   "link": "https://concursos.ufape.edu.br/concurso/11",
-   "motivo": "7 PDF(s) e 8 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958625.459143,
-   "titulo": "UFAPE: Edital n\u00ba 01/2024- Sele\u00e7\u00e3o Simplificada para Professor Substituto da UFAPE",
-   "versao": 3
-  },
-  "https://concursos.ufape.edu.br/concurso/12": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": null,
-   "link": "https://concursos.ufape.edu.br/concurso/12",
-   "motivo": "8 PDF(s) e 8 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958625.459143,
-   "titulo": "UFAPE: Edital n\u00ba 02/2024- Sele\u00e7\u00e3o Simplificada de Professor Substituto da UFAPE",
-   "versao": 3
-  },
-  "https://concursos.ufape.edu.br/concurso/2": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": null,
-   "link": "https://concursos.ufape.edu.br/concurso/2",
-   "motivo": "4 PDF(s) e 6 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958625.459143,
-   "titulo": "UFAPE: Edital n\u00ba01/2022-Sele\u00e7\u00e3o Simplificada para professor substituto da UFAPE",
-   "versao": 3
-  },
-  "https://concursos.ufape.edu.br/concurso/3": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": null,
-   "link": "https://concursos.ufape.edu.br/concurso/3",
-   "motivo": "8 PDF(s) e 8 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958625.459143,
-   "titulo": "UFAPE: Edital n\u00ba 01/2022 - Concurso para professor do Magist\u00e9rio Superior",
-   "versao": 3
-  },
-  "https://concursos.ufape.edu.br/concurso/4": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": null,
-   "link": "https://concursos.ufape.edu.br/concurso/4",
-   "motivo": "8 PDF(s) e 8 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958625.459143,
-   "titulo": "UFAPE: Edital n\u00ba 02/2022 - Retifica\u00e7\u00e3o e Reabertura do Edital n\u00ba 01/2020",
-   "versao": 3
-  },
-  "https://concursos.ufape.edu.br/concurso/5": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": null,
-   "link": "https://concursos.ufape.edu.br/concurso/5",
-   "motivo": "7 PDF(s) e 8 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958625.459143,
-   "titulo": "UFAPE: Edital n\u00ba 02/2022-Sele\u00e7\u00e3o Simplificada para professor substituto da UFAPE",
-   "versao": 3
-  },
-  "https://concursos.ufape.edu.br/concurso/6": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": null,
-   "link": "https://concursos.ufape.edu.br/concurso/6",
-   "motivo": "8 PDF(s) e 8 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958625.459143,
-   "titulo": "UFAPE: Edital n\u00ba 03/2022 Concurso para Professor do Magist\u00e9rio Superior",
-   "versao": 3
-  },
-  "https://concursos.ufape.edu.br/concurso/7": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": null,
-   "link": "https://concursos.ufape.edu.br/concurso/7",
-   "motivo": "7 PDF(s) e 8 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958625.459143,
-   "titulo": "UFAPE: Edital n\u00ba001/2023- Sele\u00e7\u00e3o Simplificada para Professor Substituto da UFAPE",
-   "versao": 3
-  },
-  "https://concursos.ufape.edu.br/concurso/8": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": null,
-   "link": "https://concursos.ufape.edu.br/concurso/8",
-   "motivo": "7 PDF(s) e 8 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958625.459143,
-   "titulo": "UFAPE: Edital n\u00ba 02/2023- Sele\u00e7\u00e3o Simplificada para Professor Substituto da UFAPE",
-   "versao": 3
-  },
-  "https://concursos.ufape.edu.br/concurso/9": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": null,
-   "link": "https://concursos.ufape.edu.br/concurso/9",
-   "motivo": "7 PDF(s) e 8 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958625.459143,
-   "titulo": "UFAPE: Edital n\u00ba 03/2023- Sele\u00e7\u00e3o Simplificada para Professor Substituto da UFAPE",
-   "versao": 3
-  },
-  "https://vejahistoria1.blogspot.com/2026/12/ifg-concurso-publico-para-professor-do.html": {
-   "assuntos": [
-    [
-     "F\u00edsica Moderna",
-     "F\u00edsica nuclear e de part\u00edculas"
-    ],
-    [
-     "Mec\u00e2nica",
-     "Fluidos"
-    ],
-    [
-     "Mec\u00e2nica",
-     "Oscila\u00e7\u00f5es"
-    ],
-    [
-     "Mec\u00e2nica",
-     "Relatividade"
-    ],
-    [
-     "Ondas e \u00d3tica",
-     "\u00d3tica geom\u00e9trica"
-    ],
-    [
-     "Termodin\u00e2mica e Estat\u00edstica",
-     "Leis da termodin\u00e2mica"
-    ]
-   ],
-   "fonte": "https://arquivos-site.institutoaocp.org.br/publicacoes/e4e80604-94fc-47ba-96cf-62248530644a.pdf",
-   "grupo": "IFs e redes estaduais",
-   "guid": "0838f3cdebac6715",
-   "link": "https://vejahistoria1.blogspot.com/2026/12/ifg-concurso-publico-para-professor-do.html",
-   "motivo": "ok",
-   "pontos": [
-    "Mec\u00e2nica Cl\u00e1ssica",
-    "Oscila\u00e7\u00f5es e Ondas",
-    "Mec\u00e2nica dos Fluidos",
-    "Termodin\u00e2mica",
-    "Eletromagnetismo",
-    "\u00d3ptica geom\u00e9trica",
-    "F\u00edsica Qu\u00e2ntica",
-    "Relatividade restrita",
-    "F\u00edsica Nuclear",
-    "F\u00edsica das Radia\u00e7\u00f5es"
-   ],
-   "quando": 1796958541.7412858,
-   "titulo": "IFG: Concurso P\u00fablico para Professor do Ensino B\u00e1sico, T\u00e9cnico e Tecnol\u00f3gico (EBTT)",
-   "versao": 3
-  },
-  "https://www.cev.uece.br/concursoseduc2026/": {
-   "assuntos": [
-    [
-     "Ensino",
-     "Ensino de F\u00edsica e did\u00e1tica"
-    ],
-    [
-     "Ondas e \u00d3tica",
-     "\u00d3tica f\u00edsica"
-    ]
-   ],
-   "fonte": "https://www.cev.uece.br/wp-content/uploads/2026/08/do20260814p01.pdf",
-   "grupo": "IFs e redes estaduais",
-   "guid": null,
-   "link": "https://www.cev.uece.br/concursoseduc2026/",
-   "motivo": "ok",
-   "pontos": [
-    "\u00d3tica F\u00edsica 6.1. Natureza ondulat\u00f3ria da luz e fen\u00f4menos \u00f3pticos. 6.2. Interfer\u00eancia da luz: superposi\u00e7\u00e3o, coer\u00eancia e aplica\u00e7\u00f5es. 6.3. Difra\u00e7\u00e3o da luz: propaga\u00e7\u00e3o ondulat\u00f3ria, resolu\u00e7\u00e3o \u00f3ptica e aplica- \u00e7\u00f5es. 6.4. Pola",
-    "Tecnologias digitais no ensino de F\u00edsica. 9.1. Tecnologias digitais da informa\u00e7\u00e3o e comunica\u00e7\u00e3o no ensino de F\u00edsica: media\u00e7\u00e3o pedag\u00f3gica, recursos educacionais e pr\u00e1ticas de aprendizagem. 9.2. Recursos digitais e experim",
-    "Avalia\u00e7\u00e3o da aprendizagem no ensino de F\u00edsica. 10.1. Fundamentos e fun\u00e7\u00f5es da avalia\u00e7\u00e3o da aprendizagem no ensino de F\u00edsica. 10.2. Instrumentos e estrat\u00e9gias de avalia\u00e7\u00e3o: atividades escritas, resolu\u00e7\u00e3o de problemas, pr\u00e1"
-   ],
-   "quando": 1796958625.459143,
-   "titulo": "SEDUC-CE 2026",
-   "versao": 3
-  },
-  "https://www.pciconcursos.com.br/noticias/": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": null,
-   "link": "https://www.pciconcursos.com.br/noticias/",
-   "motivo": "0 PDF(s) e 2 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958585.3016834,
-   "titulo": "not\u00edcias",
-   "versao": 3
-  },
-  "https://www.pciconcursos.com.br/noticias/5-regiao-militar-pr-exercito-abre-selecao-para-oficiais-e-sargentos": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": "1e675d589ffade00",
-   "link": "https://www.pciconcursos.com.br/noticias/5-regiao-militar-pr-exercito-abre-selecao-para-oficiais-e-sargentos",
-   "motivo": "0 PDF(s) e 3 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958541.7412858,
-   "titulo": "5\u00aa Regi\u00e3o Militar - PR: ex\u00e9rcito abre sele\u00e7\u00e3o para oficiais e sargentos",
-   "versao": 3
-  },
-  "https://www.pciconcursos.com.br/noticias/colegio-militar-retifica-concurso-publico-com-80-vagas-para-professores": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "IFs e redes estaduais",
-   "guid": null,
-   "link": "https://www.pciconcursos.com.br/noticias/colegio-militar-retifica-concurso-publico-com-80-vagas-para-professores",
-   "motivo": "0 PDF(s) e 3 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958585.3016834,
-   "titulo": "Col\u00e9gio Militar retifica Concurso P\u00fablico com 80 vagas para Professores",
-   "versao": 3
-  },
-  "https://www.pciconcursos.com.br/noticias/cprm-retifica-concurso-publico-com-115-vagas": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": null,
-   "link": "https://www.pciconcursos.com.br/noticias/cprm-retifica-concurso-publico-com-115-vagas",
-   "motivo": "0 PDF(s) e 3 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958585.3016834,
-   "titulo": "CPRM retifica Concurso P\u00fablico com 115 vagas",
-   "versao": 3
-  },
-  "https://www.pciconcursos.com.br/noticias/ebserh-abre-um-novo-concurso-publico-com-152-vagas-para-medicos": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": null,
-   "link": "https://www.pciconcursos.com.br/noticias/ebserh-abre-um-novo-concurso-publico-com-152-vagas-para-medicos",
-   "motivo": "0 PDF(s) e 3 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958585.3016834,
-   "titulo": "EBSERH - Abre um novo Concurso P\u00fablico com 152 vagas para M\u00e9dicos",
-   "versao": 3
-  },
-  "https://www.pciconcursos.com.br/noticias/ebserh-disponibiliza-vagas-para-medicos-e-fisicos-em-brasilia-piaui-e-minas-gerais": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": null,
-   "link": "https://www.pciconcursos.com.br/noticias/ebserh-disponibiliza-vagas-para-medicos-e-fisicos-em-brasilia-piaui-e-minas-gerais",
-   "motivo": "0 PDF(s) e 3 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958585.3016834,
-   "titulo": "EBSERH disponibiliza vagas para m\u00e9dicos e f\u00edsicos em Bras\u00edlia, Piau\u00ed e Minas Gerais",
-   "versao": 3
-  },
-  "https://www.pciconcursos.com.br/noticias/ebserh-retifica-certame-para-contratacao-de-198-medicos": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": null,
-   "link": "https://www.pciconcursos.com.br/noticias/ebserh-retifica-certame-para-contratacao-de-198-medicos",
-   "motivo": "0 PDF(s) e 3 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958585.3016834,
-   "titulo": "EBSERH retifica Certame para contrata\u00e7\u00e3o de 198 m\u00e9dicos",
-   "versao": 3
-  },
-  "https://www.pciconcursos.com.br/noticias/ebserh-retifica-um-dos-concursos-publicos-com-347-vagas-para-diversas-areas": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": null,
-   "link": "https://www.pciconcursos.com.br/noticias/ebserh-retifica-um-dos-concursos-publicos-com-347-vagas-para-diversas-areas",
-   "motivo": "0 PDF(s) e 3 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958585.3016834,
-   "titulo": "EBSERH retifica um dos Concursos P\u00fablicos com 347 vagas para diversas \u00e1reas",
-   "versao": 3
-  },
-  "https://www.pciconcursos.com.br/noticias/esfcex-ba-selecao-para-oficiais-oferece-vagas-em-diversas-especialidades-de-nivel-superior": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": null,
-   "link": "https://www.pciconcursos.com.br/noticias/esfcex-ba-selecao-para-oficiais-oferece-vagas-em-diversas-especialidades-de-nivel-superior",
-   "motivo": "0 PDF(s) e 3 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958585.3016834,
-   "titulo": "ESFCEx - BA: Sele\u00e7\u00e3o para Oficiais oferece vagas em diversas especialidades de n\u00edvel superior",
-   "versao": 3
-  },
-  "https://www.pciconcursos.com.br/noticias/exercito-brasileiro-12-rm-anuncia-abertura-de-um-novo-processo-seletivo": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": null,
-   "link": "https://www.pciconcursos.com.br/noticias/exercito-brasileiro-12-rm-anuncia-abertura-de-um-novo-processo-seletivo",
-   "motivo": "0 PDF(s) e 3 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958585.3016834,
-   "titulo": "Ex\u00e9rcito Brasileiro: 12\u00aa RM anuncia abertura de um novo Processo Seletivo",
-   "versao": 3
-  },
-  "https://www.pciconcursos.com.br/noticias/exercito-brasileiro-abre-64-processos-seletivos-para-oficiais-e-sargentos": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": null,
-   "link": "https://www.pciconcursos.com.br/noticias/exercito-brasileiro-abre-64-processos-seletivos-para-oficiais-e-sargentos",
-   "motivo": "0 PDF(s) e 3 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958585.3016834,
-   "titulo": "Ex\u00e9rcito Brasileiro abre 64 Processos Seletivos para Oficiais e Sargentos",
-   "versao": 3
-  },
-  "https://www.pciconcursos.com.br/noticias/exercito-brasileiro-abre-concurso-de-admissao-para-curso-de-formacao-de-oficiais": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": null,
-   "link": "https://www.pciconcursos.com.br/noticias/exercito-brasileiro-abre-concurso-de-admissao-para-curso-de-formacao-de-oficiais",
-   "motivo": "0 PDF(s) e 3 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958585.3016834,
-   "titulo": "Ex\u00e9rcito Brasileiro abre Concurso de admiss\u00e3o para Curso de Forma\u00e7\u00e3o de Oficiais",
-   "versao": 3
-  },
-  "https://www.pciconcursos.com.br/noticias/exercito-brasileiro-retifica-dois-editais-de-concursos-publicos-com-210-vagas": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": null,
-   "link": "https://www.pciconcursos.com.br/noticias/exercito-brasileiro-retifica-dois-editais-de-concursos-publicos-com-210-vagas",
-   "motivo": "0 PDF(s) e 3 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958585.3016834,
-   "titulo": "Ex\u00e9rcito Brasileiro retifica dois editais de Concursos P\u00fablicos com 210 vagas",
-   "versao": 3
-  },
-  "https://www.pciconcursos.com.br/noticias/fundacao-liberato-salzano-rs-abre-concurso-com-salarios-de-ate-10370": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": "577d7b0b2d1a7774",
-   "link": "https://www.pciconcursos.com.br/noticias/fundacao-liberato-salzano-rs-abre-concurso-com-salarios-de-ate-10370",
-   "motivo": "0 PDF(s) e 3 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958541.7412858,
-   "titulo": "Funda\u00e7\u00e3o Liberato Salzano - RS abre concurso com sal\u00e1rios de at\u00e9 R$ 10.370,94",
-   "versao": 3
-  },
-  "https://www.pciconcursos.com.br/noticias/grupo-hospitalar-conceicao-rs-divulga-retificacoes-de-concursos-publicos": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": null,
-   "link": "https://www.pciconcursos.com.br/noticias/grupo-hospitalar-conceicao-rs-divulga-retificacoes-de-concursos-publicos",
-   "motivo": "0 PDF(s) e 3 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958585.3016834,
-   "titulo": "Grupo Hospitalar Concei\u00e7\u00e3o - RS divulga retifica\u00e7\u00f5es de Concursos P\u00fablicos",
-   "versao": 3
-  },
-  "https://www.pciconcursos.com.br/noticias/if-baiano-ba-abre-selecao-para-professores-substitutos-no-campus-valenca": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "IFs e redes estaduais",
-   "guid": null,
-   "link": "https://www.pciconcursos.com.br/noticias/if-baiano-ba-abre-selecao-para-professores-substitutos-no-campus-valenca",
-   "motivo": "0 PDF(s) e 3 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958585.3016834,
-   "titulo": "IF Baiano - BA abre sele\u00e7\u00e3o para professores substitutos no campus Valen\u00e7a",
-   "versao": 3
-  },
-  "https://www.pciconcursos.com.br/noticias/ifg-go-abre-concurso-publico-com-63-vagas-para-professores-ebtt": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "IFs e redes estaduais",
-   "guid": "7c65b530ad7cfce3",
-   "link": "https://www.pciconcursos.com.br/noticias/ifg-go-abre-concurso-publico-com-63-vagas-para-professores-ebtt",
-   "motivo": "0 PDF(s) e 3 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958541.7412858,
-   "titulo": "IFG - GO abre concurso p\u00fablico com 63 vagas para professores EBTT",
-   "versao": 3
-  },
-  "https://www.pciconcursos.com.br/noticias/ifmg-mg-abre-vagas-para-professor-visitante-em-computacao-e-fisica": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "IFs e redes estaduais",
-   "guid": "6186a9738606d56e",
-   "link": "https://www.pciconcursos.com.br/noticias/ifmg-mg-abre-vagas-para-professor-visitante-em-computacao-e-fisica",
-   "motivo": "0 PDF(s) e 3 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958541.7412858,
-   "titulo": "IFMG - MG abre vagas para professor visitante em Computa\u00e7\u00e3o e F\u00edsica",
-   "versao": 3
-  },
-  "https://www.pciconcursos.com.br/noticias/ifrj-rj-abre-processo-seletivo-com-98-vagas-para-professor-substituto": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "IFs e redes estaduais",
-   "guid": "ed6990af80df688d",
-   "link": "https://www.pciconcursos.com.br/noticias/ifrj-rj-abre-processo-seletivo-com-98-vagas-para-professor-substituto",
-   "motivo": "0 PDF(s) e 3 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958541.7412858,
-   "titulo": "IFRJ - RJ abre processo seletivo com 98 vagas para professor substituto",
-   "versao": 3
-  },
-  "https://www.pciconcursos.com.br/noticias/ifsp-sp-abre-processo-seletivo-para-professor-substituto-com-salarios-de-ate-8340": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "IFs e redes estaduais",
-   "guid": null,
-   "link": "https://www.pciconcursos.com.br/noticias/ifsp-sp-abre-processo-seletivo-para-professor-substituto-com-salarios-de-ate-8340",
-   "motivo": "0 PDF(s) e 3 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958585.3016834,
-   "titulo": "IFSP - SP abre processo seletivo para professor substituto com sal\u00e1rios de at\u00e9 R$ 8.340,33",
-   "versao": 3
-  },
-  "https://www.pciconcursos.com.br/noticias/ita-abre-concursos-para-docentes-pesquisadores-tecnologistas-e-tecnicos": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": null,
-   "link": "https://www.pciconcursos.com.br/noticias/ita-abre-concursos-para-docentes-pesquisadores-tecnologistas-e-tecnicos",
-   "motivo": "0 PDF(s) e 3 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958585.3016834,
-   "titulo": "ITA abre Concursos para Docentes, Pesquisadores, Tecnologistas e T\u00e9cnicos",
-   "versao": 3
-  },
-  "https://www.pciconcursos.com.br/noticias/marinha-abre-selecao-para-oficiais-temporarios-em-diversas-areas-no-3-distrito-naval": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": null,
-   "link": "https://www.pciconcursos.com.br/noticias/marinha-abre-selecao-para-oficiais-temporarios-em-diversas-areas-no-3-distrito-naval",
-   "motivo": "0 PDF(s) e 3 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958585.3016834,
-   "titulo": "Marinha abre sele\u00e7\u00e3o para Oficiais Tempor\u00e1rios em diversas \u00e1reas no 3\u00ba Distrito Naval",
-   "versao": 3
-  },
-  "https://www.pciconcursos.com.br/noticias/marinha-do-brasil-3-distrito-naval-abre-vagas-para-oficiais-temporarios": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": null,
-   "link": "https://www.pciconcursos.com.br/noticias/marinha-do-brasil-3-distrito-naval-abre-vagas-para-oficiais-temporarios",
-   "motivo": "0 PDF(s) e 3 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958585.3016834,
-   "titulo": "Marinha do Brasil - 3\u00ba Distrito Naval abre vagas para Oficiais Tempor\u00e1rios",
-   "versao": 3
-  },
-  "https://www.pciconcursos.com.br/noticias/marinha-do-brasil-abre-concurso-publico-para-ingresso-nos-quadros-complementares-de-oficiais": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": null,
-   "link": "https://www.pciconcursos.com.br/noticias/marinha-do-brasil-abre-concurso-publico-para-ingresso-nos-quadros-complementares-de-oficiais",
-   "motivo": "0 PDF(s) e 3 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958585.3016834,
-   "titulo": "Marinha do Brasil abre Concurso P\u00fablico para Ingresso nos Quadros Complementares de Oficiais",
-   "versao": 3
-  },
-  "https://www.pciconcursos.com.br/noticias/marinha-do-brasil-abre-concurso-publico-para-professores-do-magisterio-superior-e-basico": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": null,
-   "link": "https://www.pciconcursos.com.br/noticias/marinha-do-brasil-abre-concurso-publico-para-professores-do-magisterio-superior-e-basico",
-   "motivo": "0 PDF(s) e 3 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958585.3016834,
-   "titulo": "Marinha do Brasil abre Concurso P\u00fablico para Professores do Magist\u00e9rio Superior e B\u00e1sico",
-   "versao": 3
-  },
-  "https://www.pciconcursos.com.br/noticias/marinha-do-brasil-com1-dn-retifica-dois-processos-seletivos-para-oficiais-temporarios": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": null,
-   "link": "https://www.pciconcursos.com.br/noticias/marinha-do-brasil-com1-dn-retifica-dois-processos-seletivos-para-oficiais-temporarios",
-   "motivo": "0 PDF(s) e 3 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958585.3016834,
-   "titulo": "Marinha do Brasil: Com1\u00baDN retifica dois Processos Seletivos para Oficiais Tempor\u00e1rios",
-   "versao": 3
-  },
-  "https://www.pciconcursos.com.br/noticias/marinha-do-brasil-retifica-um-dos-editais-de-quatro-concursos-publicos-com-60-vagas": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": null,
-   "link": "https://www.pciconcursos.com.br/noticias/marinha-do-brasil-retifica-um-dos-editais-de-quatro-concursos-publicos-com-60-vagas",
-   "motivo": "0 PDF(s) e 3 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958585.3016834,
-   "titulo": "Marinha do Brasil retifica um dos editais de quatro Concursos P\u00fablicos com 60 vagas",
-   "versao": 3
-  },
-  "https://www.pciconcursos.com.br/noticias/policia-federal-prorroga-inscricoes-de-concurso-publico-com-1000-vagas": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": null,
-   "link": "https://www.pciconcursos.com.br/noticias/policia-federal-prorroga-inscricoes-de-concurso-publico-com-1000-vagas",
-   "motivo": "0 PDF(s) e 3 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958585.3016834,
-   "titulo": "Pol\u00edcia Federal prorroga inscri\u00e7\u00f5es de Concurso P\u00fablico com 1.000 vagas",
-   "versao": 3
-  },
-  "https://www.pciconcursos.com.br/noticias/prova-nacional-docente-2026-oferece-oportunidades-em-diversas-areas-da-educacao-basica": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "IFs e redes estaduais",
-   "guid": null,
-   "link": "https://www.pciconcursos.com.br/noticias/prova-nacional-docente-2026-oferece-oportunidades-em-diversas-areas-da-educacao-basica",
-   "motivo": "0 PDF(s) e 3 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958585.3016834,
-   "titulo": "Prova Nacional Docente 2026 oferece oportunidades em diversas \u00e1reas da educa\u00e7\u00e3o b\u00e1sica",
-   "versao": 3
-  },
-  "https://www.pciconcursos.com.br/noticias/sead-ma-abre-concurso-publico-com-446-vagas-e-salarios-de-ate-11662": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": null,
-   "link": "https://www.pciconcursos.com.br/noticias/sead-ma-abre-concurso-publico-com-446-vagas-e-salarios-de-ate-11662",
-   "motivo": "0 PDF(s) e 3 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958585.3016834,
-   "titulo": "SEAD - MA abre concurso p\u00fablico com 446 vagas e sal\u00e1rios de at\u00e9 R$ 11.662,98",
-   "versao": 3
-  },
-  "https://www.pciconcursos.com.br/noticias/sead-ma-abre-concurso-publico-com-salarios-de-ate-14950": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": "db2b1e16ab540f60",
-   "link": "https://www.pciconcursos.com.br/noticias/sead-ma-abre-concurso-publico-com-salarios-de-ate-14950",
-   "motivo": "0 PDF(s) e 3 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958541.7412858,
-   "titulo": "SEAD - MA abre concurso p\u00fablico com sal\u00e1rios de at\u00e9 R$ 14.950,78",
-   "versao": 3
-  },
-  "https://www.pciconcursos.com.br/noticias/secretaria-de-educacao-e-esportes-de-bonito-pe-abre-221-vagas-em-diversas-funcoes": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "IFs e redes estaduais",
-   "guid": null,
-   "link": "https://www.pciconcursos.com.br/noticias/secretaria-de-educacao-e-esportes-de-bonito-pe-abre-221-vagas-em-diversas-funcoes",
-   "motivo": "0 PDF(s) e 3 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958585.3016834,
-   "titulo": "Secretaria de Educa\u00e7\u00e3o e Esportes de Bonito - PE abre 221 vagas em diversas fun\u00e7\u00f5es",
-   "versao": 3
-  },
-  "https://www.pciconcursos.com.br/noticias/uerr-rr-abre-selecao-para-professores-temporarios-em-diversas-areas-e-cidades": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": "f0936aa8d1316bd3",
-   "link": "https://www.pciconcursos.com.br/noticias/uerr-rr-abre-selecao-para-professores-temporarios-em-diversas-areas-e-cidades",
-   "motivo": "0 PDF(s) e 3 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958541.7412858,
-   "titulo": "UERR - RR abre sele\u00e7\u00e3o para professores tempor\u00e1rios em diversas \u00e1reas e cidades",
-   "versao": 3
-  },
-  "https://www.pciconcursos.com.br/noticias/ufabc-sp-abre-concurso-publico-para-professores": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": null,
-   "link": "https://www.pciconcursos.com.br/noticias/ufabc-sp-abre-concurso-publico-para-professores",
-   "motivo": "0 PDF(s) e 3 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958585.3016834,
-   "titulo": "UFABC - SP abre concurso p\u00fablico para professores",
-   "versao": 3
-  },
-  "https://www.pciconcursos.com.br/noticias/ufmt-mt-abre-concurso-publico-com-86-vagas-para-professores-em-5-campi": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": "c3cfb716ba2ecf5a",
-   "link": "https://www.pciconcursos.com.br/noticias/ufmt-mt-abre-concurso-publico-com-86-vagas-para-professores-em-5-campi",
-   "motivo": "0 PDF(s) e 3 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958541.7412858,
-   "titulo": "UFMT - MT abre concurso p\u00fablico com 86 vagas para professores em 5 campi",
-   "versao": 3
-  },
-  "https://www.pciconcursos.com.br/noticias/ufrn-rn-abre-processo-seletivo-para-docente-com-36-vagas-e-reserva": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": "cb1a90939f6ab6a2",
-   "link": "https://www.pciconcursos.com.br/noticias/ufrn-rn-abre-processo-seletivo-para-docente-com-36-vagas-e-reserva",
-   "motivo": "0 PDF(s) e 3 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958541.7412858,
-   "titulo": "UFRN - RN abre processo seletivo para docente com 36 vagas e reserva",
-   "versao": 3
-  },
-  "https://www.pciconcursos.com.br/noticias/unesp-sp-abre-7-concursos-para-professor-substituto-no-instituto-de-geociencias-e-ciencias-exatas": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": null,
-   "link": "https://www.pciconcursos.com.br/noticias/unesp-sp-abre-7-concursos-para-professor-substituto-no-instituto-de-geociencias-e-ciencias-exatas",
-   "motivo": "0 PDF(s) e 3 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958585.3016834,
-   "titulo": "Unesp - SP abre 7 concursos para professor substituto no Instituto de Geoci\u00eancias e Ci\u00eancias Exatas",
-   "versao": 3
-  },
-  "https://www.pciconcursos.com.br/noticias/unesp-sp-abre-concurso-publico-para-professor-substituto-na-faculdade-de-ciencias-de-bauru": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": null,
-   "link": "https://www.pciconcursos.com.br/noticias/unesp-sp-abre-concurso-publico-para-professor-substituto-na-faculdade-de-ciencias-de-bauru",
-   "motivo": "0 PDF(s) e 3 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958585.3016834,
-   "titulo": "Unesp - SP abre concurso p\u00fablico para professor substituto na Faculdade de Ci\u00eancias de Bauru",
-   "versao": 3
-  },
-  "https://www.pciconcursos.com.br/noticias/unesp-sp-abre-concursos-publicos-para-cargos-de-professor-em-presidente-prudente": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": null,
-   "link": "https://www.pciconcursos.com.br/noticias/unesp-sp-abre-concursos-publicos-para-cargos-de-professor-em-presidente-prudente",
-   "motivo": "0 PDF(s) e 3 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958585.3016834,
-   "titulo": "Unesp - SP abre concursos p\u00fablicos para cargos de professor em Presidente Prudente",
-   "versao": 3
-  },
-  "https://www.pciconcursos.com.br/noticias/unifesspa-pa-abre-selecao-com-20-vagas-para-professor-substituto-e-salarios-de-ate-8340": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": "634393f4a755c33b",
-   "link": "https://www.pciconcursos.com.br/noticias/unifesspa-pa-abre-selecao-com-20-vagas-para-professor-substituto-e-salarios-de-ate-8340",
-   "motivo": "0 PDF(s) e 3 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958541.7412858,
-   "titulo": "Unifesspa - PA abre sele\u00e7\u00e3o com 20 vagas para professor substituto e sal\u00e1rios de at\u00e9 R$ 8.340,33",
-   "versao": 3
-  },
-  "https://www.progep.ufpb.br/editais/concurso-docentes-ebtt/": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "IFs e redes estaduais",
-   "guid": null,
-   "link": "https://www.progep.ufpb.br/editais/concurso-docentes-ebtt/",
-   "motivo": "0 PDF(s) e 9 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958625.459143,
-   "titulo": "UFPB: Docentes EBTT \u2013 Efetivo",
-   "versao": 3
-  },
-  "https://www.progep.ufpb.br/editais/concurso-docentes-magisterio-superior/": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": null,
-   "link": "https://www.progep.ufpb.br/editais/concurso-docentes-magisterio-superior/",
-   "motivo": "15 PDF(s) e 9 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958625.459143,
-   "titulo": "UFPB: Docentes Magist\u00e9rio Superior \u2013 Efetivo",
-   "versao": 3
-  },
-  "https://www.progep.ufpb.br/editais/docentes-ebtt-substitituto/": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "IFs e redes estaduais",
-   "guid": null,
-   "link": "https://www.progep.ufpb.br/editais/docentes-ebtt-substitituto/",
-   "motivo": "6 PDF(s) e 9 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958625.459143,
-   "titulo": "UFPB: Docentes EBTT \u2013 Substitituto",
-   "versao": 3
-  },
-  "https://www.progep.ufpb.br/editais/docentes-magisterio-superior-substituto/": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": null,
-   "link": "https://www.progep.ufpb.br/editais/docentes-magisterio-superior-substituto/",
-   "motivo": "15 PDF(s) e 9 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958625.459143,
-   "titulo": "UFPB: Docentes Magist\u00e9rio Superior \u2013 Substituto",
-   "versao": 3
-  },
-  "https://www.progep.ufpb.br/editais/docentes-magisterio-superior-visitante/": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": null,
-   "link": "https://www.progep.ufpb.br/editais/docentes-magisterio-superior-visitante/",
-   "motivo": "11 PDF(s) e 9 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958625.459143,
-   "titulo": "UFPB: Docentes Magist\u00e9rio Superior \u2013 Visitante",
-   "versao": 3
-  },
-  "https://www.progep.ufpb.br/edital/edital-no-110-2025-concurso-publico-de-provas-e-titulos-para-professor-do-magisterio-superior/": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": null,
-   "link": "https://www.progep.ufpb.br/edital/edital-no-110-2025-concurso-publico-de-provas-e-titulos-para-professor-do-magisterio-superior/",
-   "motivo": "16 PDF(s) e 9 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958625.459143,
-   "titulo": "UFPB: Docentes Magist\u00e9rio Superior - Efetivo Edital n\u00ba 110/2025 \u2013 Concurso P\u00fablico de Provas e T\u00edtulos para Professor do Magist\u00e9rio Superior Publicado em 29",
-   "versao": 3
-  },
-  "https://www.progep.ufpb.br/edital/edital-no-32-2024-concurso-publico-de-provas-e-titulos-para-professor-do-magisterio-superior/": {
-   "assuntos": [],
-   "fonte": "",
-   "grupo": "Universidades",
-   "guid": "c0fd7ffa94fbf68f",
-   "link": "https://www.progep.ufpb.br/edital/edital-no-32-2024-concurso-publico-de-provas-e-titulos-para-professor-do-magisterio-superior/",
-   "motivo": "16 PDF(s) e 9 p\u00e1gina(s) lidos, sem programa de F\u00edsica (programa ainda n\u00e3o publicado ou s\u00f3 prova de t\u00edtulos)",
-   "pontos": [],
-   "quando": 1796958541.7412858,
-   "titulo": "Docentes Magist\u00e9rio Superior - Efetivo Edital N\u00ba 32/2024 \u2013 Concurso P\u00fablico de Provas e T\u00edtulos para Professor do Magist\u00e9rio Superior Publicado em 11/11/2026",
-   "versao": 3
-  }
- },
  "_ultima_leitura": {
   "acompanhando": {
    "cfg": "2c343bc3bc",
@@ -13191,8 +12416,8 @@
    "quando": 1796948781.4335353
   },
   "posdoc-exterior": {
-   "cfg": "a251842263",
-   "quando": 1796957889.120958
+   "cfg": "6927fe0fa2",
+   "quando": 1796959350.8167372
   },
   "posdoc-fisica": {
    "cfg": "844316a2f3",

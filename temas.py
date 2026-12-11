@@ -22,7 +22,6 @@ GUARDAR_DIAS = 730      # quanto tempo cada edital lido conta na estatistica
 REPETIR_VAZIO_DIAS = 20  # edital sem programa achado: tenta de novo depois disso
 POR_RODADA_PCI = 30     # concursos do PCI lidos (PDF inteiro) por atualizacao
 SIMULTANEOS = 4         # concursos lidos ao mesmo tempo (o intervalo por site continua valendo)
-PDFS_POR_EDITAL = 8     # PDFs lidos de cada concurso (anexos de programa primeiro)
 # As paginas do PCI sao as do seu feed de concursos de Fisica (feeds.yml), com as
 # mesmas regras dele: sem prefeituras, municipios, consorcios e sem os que so
 # tem Educacao Fisica. Entram tambem os ja encerrados (o programa continua valendo
@@ -223,66 +222,108 @@ def _universidade(titulo):
 
 
 _RUIM_PDF = re.compile(r"resultado|gabarito|homolog|recurso|convocac|classifica|inscritos|deferid|"
-                       r"isencao|cronograma|requerimento|formulario|declaracao|procuracao|atestado|laudo")
-_BOM_PDF = re.compile(r"anexo|conteudo|programa|ponto|tema|ementa|edital|abertura|retifica")
+                       r"isencao|cronograma|requerimento|formulario|declaracao|procuracao|atestado|laudo|"
+                       r"barema|ficha|modelo de|termo de")
+_BOM_PDF = re.compile(r"anexo|conteudo|programa|ponto|tema|ementa|bibliografia|edital|abertura|retifica")
+_OUTRA_AREA = re.compile(r"quimica|biologia|matematica|historia|geografia|letras|portugues|ingles|pedagogia|"
+                         r"direito|enfermagem|medicina|odontologia|farmacia|administracao|contabe|economia|"
+                         r"computacao|informatica|engenharia|agronomia|veterinaria|zootecnia|artes|musica|"
+                         r"filosofia|sociologia|psicologia|nutricao|educacao fisica")
+# link de download que nao termina em .pdf (Drive, SIGRH "download?id=", Liferay...)
+_DOWNLOAD = re.compile(r"download|arquivo|documento|/file/|drive\.google|attachment|/files/|getfile")
+SUBPAGINAS = 3          # paginas de anexos/documentos do site oficial abertas por concurso
+PDFS_MAXIMO = 16        # PDFs lidos por concurso, somando pagina, site oficial e subpaginas
+
+
+def _nota_pdf(rotulo):
+    """Ordem de leitura: o PDF de Fisica primeiro (concurso com um PDF por area),
+    depois anexos de programa, depois o resto; resultado/formulario e outra area por ultimo."""
+    rotulo = re.sub(r"[-_+./]|%20", " ", rotulo)        # "educacao-fisica.pdf" -> "educacao fisica pdf"
+    r = rotulo.replace("educacao fisica", "educacao_fisica")
+    if re.search(r"\bfisica\b", r):
+        return 0
+    if _RUIM_PDF.search(r):
+        return 4
+    if _OUTRA_AREA.search(rotulo):
+        return 3
+    if re.search(r"conteudo|programa|ponto|tema|ementa|bibliografia", r):
+        return 1                  # o anexo do programa vem antes do edital de abertura
+    return 1.5 if _BOM_PDF.search(r) else 2
 
 
 def _ordenar_pdfs(urls_rotulos):
-    """PDFs que podem ter o programa primeiro; resultado, gabarito, formulario por ultimo."""
     vistos, saida = set(), []
-    for url, rot in sorted(urls_rotulos, key=lambda x: (bool(_RUIM_PDF.search(x[1])), not _BOM_PDF.search(x[1]))):
+    for url, rot in sorted(urls_rotulos, key=lambda x: _nota_pdf(x[1])):
         if url not in vistos:
             vistos.add(url)
             saida.append(url)
     return saida
 
 
+_SITE_OFICIAL = re.compile(
+    r"edital|concurso|selec|site oficial|pagina do|anexo|progep|prograd|progepe|cev|comperve|copeve|ccv|covest|"
+    r"fundatec|cebraspe|fgv|vunesp|ibfc|idecan|\.edu\.br|\.gov\.br|\.edu/")
+_REDES = re.compile(r"facebook|instagram|twitter|whatsapp|telegram|youtube|linkedin|google\.com/(?!drive)|"
+                    r"apostila|cursinho|curso preparatorio|questoes de concurso|simulado")
+_SUBPAGINA = re.compile(r"anexo|programa|conteudo|ponto|tema|documento|arquivo|edital|publica|"
+                        r"física|fisica|area|setor")
+
+
 def _pdfs_e_sites(link):
-    """Abre a pagina do concurso. Devolve (texto, [PDFs], [paginas oficiais])."""
+    """Abre a pagina do concurso. Devolve (texto, [PDFs ordenados], [sites oficiais],
+    [subpaginas do mesmo site com cara de anexos/documentos])."""
     from bs4 import BeautifulSoup
     resumir._pausa_por_site(link)
     resp = resumir.baixar(link, headers=resumir.CABECALHOS, timeout=40)
     resp.raise_for_status()
     if link.lower().split("?")[0].endswith(".pdf") or "pdf" in resp.headers.get("Content-Type", "").lower():
-        return "", [link], []
+        return "", [link], [], []
     resp.encoding = resp.apparent_encoding or resp.encoding
     sopa = BeautifulSoup(resp.text, "html.parser")
-    pdfs, sites, host = [], [], urlparse(link).netloc
+    pdfs, sites, subs, host = [], [], [], urlparse(link).netloc
     for a in sopa.find_all("a", href=True):
         href = a["href"]
-        if href.startswith(("#", "mailto:", "javascript")):
+        if href.startswith(("#", "mailto:", "javascript", "tel:")):
             continue
         url = urljoin(link, href).split("#")[0]
-        rot = resumir.sem_acento(a.get_text(" ") + " " + href).lower()
-        if ".pdf" in url.lower():
+        rot = resumir.sem_acento(a.get_text(" ") + " " + (a.get("title") or "") + " " + href).lower()
+        if _REDES.search(rot):
+            continue
+        mesmo_site = urlparse(url).netloc in ("", host)
+        if ".pdf" in url.lower() or (_DOWNLOAD.search(href.lower()) and _BOM_PDF.search(rot)):
             pdfs.append((url, rot))
-        elif urlparse(url).netloc not in ("", host) and re.search(
-                r"edital|concurso|selec|site oficial|pagina do|anexo|progep|prograd|progepe|cev|comperve|"
-                r"copeve|ccv|covest|fundatec|cebraspe|fgv|vunesp|ibfc|idecan|ufpe|ufrn|ufc|uf[a-z]{1,3}\.edu|"
-                r"\.edu\.br|\.gov\.br", rot) and not re.search(r"facebook|instagram|twitter|whatsapp|"
-                                                                   r"telegram|youtube|linkedin|google|apostila", rot):
+        elif not mesmo_site and _SITE_OFICIAL.search(rot):
             sites.append(url)
+        elif mesmo_site and url.rstrip("/") != link.rstrip("/") and _SUBPAGINA.search(rot) \
+                and not _RUIM_PDF.search(rot):
+            subs.append((url, rot))
     texto = resumir.texto_da_pagina(resp.text)
-    return texto, _ordenar_pdfs(pdfs), list(dict.fromkeys(sites))[:2]
+    return texto, _ordenar_pdfs(pdfs), list(dict.fromkeys(sites))[:2], _ordenar_pdfs(subs)[:SUBPAGINAS]
 
 
 def ler_programa(link, pdfs_extra=()):
-    """Procura o programa de Fisica do concurso: PDFs da pagina (anexos primeiro),
-    depois o texto da pagina e, se nada, os PDFs do site oficial citado.
+    """Procura o programa de Fisica do concurso, que muitas vezes esta num PDF
+    separado do edital: (1) PDFs da pagina (o de Fisica e os anexos primeiro);
+    (2) o texto da pagina; (3) o site oficial citado e seus PDFs; (4) as
+    subpaginas de anexos/documentos desse site (e da propria pagina).
     Devolve (pontos, fonte, motivo)."""
     try:
-        texto, pdfs, sites = _pdfs_e_sites(link)
+        texto, pdfs, sites, subs = _pdfs_e_sites(link)
     except Exception as exc:
         return [], "", f"página não abriu ({str(exc)[:50]})"
-    pdfs = list(dict.fromkeys(list(pdfs_extra) + pdfs))
-    lidos, sem_texto = 0, 0
+    tentados, lidos, sem_texto, nao_pdf = set(), 0, 0, []
 
     def tentar(urls):
         nonlocal lidos, sem_texto
-        for url in urls[:PDFS_POR_EDITAL]:
+        for url in urls:
+            if url in tentados or len(tentados) >= PDFS_MAXIMO:
+                continue
+            tentados.add(url)
             try:
                 conteudo = resumir.texto_do_pdf(url)
             except Exception:
+                if ".pdf" not in url.lower():
+                    nao_pdf.append(url)    # era uma pagina, nao um PDF: visita depois
                 continue
             lidos += 1
             if len(conteudo.strip()) < 200:
@@ -293,25 +334,36 @@ def ler_programa(link, pdfs_extra=()):
                 return pontos, url
         return [], ""
 
-    pontos, fonte = tentar(pdfs)
+    pontos, fonte = tentar(list(dict.fromkeys(pdfs + list(pdfs_extra))))
     if not pontos and texto:
         pontos = programa_de_fisica(texto)
         fonte = link if pontos else ""
-    for site in ([] if pontos else sites):         # a pagina oficial do concurso
+    # paginas a visitar: site oficial e subpaginas de anexos (as do site oficial tambem)
+    fila, visitadas = list(sites) + nao_pdf + subs, {link}
+    while not pontos and fila and len(visitadas) <= 1 + 2 + 2 * SUBPAGINAS:
+        pagina = fila.pop(0)
+        if pagina in visitadas:
+            continue
+        visitadas.add(pagina)
         try:
-            _, pdfs_site, _ = _pdfs_e_sites(site)
+            texto_p, pdfs_p, _, subs_p = _pdfs_e_sites(pagina)
         except Exception:
             continue
-        pontos, fonte = tentar([u for u in pdfs_site if u not in pdfs])
-        if pontos:
-            break
+        pontos, fonte = tentar(pdfs_p)
+        fila.extend(u for u in nao_pdf if u not in fila and u not in visitadas)
+        if not pontos and texto_p:
+            pontos = programa_de_fisica(texto_p)
+            fonte = pagina if pontos else ""
+        if pagina in sites:                       # do site oficial, desce um nivel
+            fila.extend(subs_p)
     if pontos:
         return pontos, fonte, "ok"
-    if not pdfs and not sites:
+    if not tentados and len(visitadas) == 1:
         return [], "", "sem PDF do edital na página"
     if lidos and sem_texto == lidos:
         return [], "", f"{lidos} PDF(s) escaneado(s), sem texto"
-    return [], "", f"{lidos} PDF(s) lidos, sem programa de Física (programa em outro anexo ou só prova de títulos)"
+    return [], "", (f"{lidos} PDF(s) e {len(visitadas)} página(s) lidos, sem programa de Física "
+                    "(programa ainda não publicado ou só prova de títulos)")
 
 
 def _guardar(guardados, link, titulo, guid, pontos, fonte, agora, motivo=""):

@@ -142,6 +142,46 @@ def texto_contexto(el, modo):
     return limpar(el.get_text(" "))
 
 
+# ---- abrangencia: so concursos nacionais ou do Nordeste (feeds.yml: abrangencia: nordeste_ou_nacional)
+_UFS_NE = {"al", "ba", "ce", "ma", "pb", "pe", "pi", "rn", "se"}
+_UFS = _UFS_NE | {"ac", "am", "ap", "df", "es", "go", "mg", "ms", "mt", "pa", "pr", "rj", "ro", "rr", "rs",
+                  "sc", "sp", "to"}
+_UF_NO_TITULO = re.compile(r"(?:^|\s)[-–]\s*(" + "|".join(sorted(_UFS)) + r")\b(?!-)")
+_ESCOPO_NACIONAL = re.compile(r"\bnacional\b|todo o (?:brasil|pais|territorio)|todos os estados|diversos estados|"
+                              r"varios estados|todas as regioes|em todo o brasil|abrangencia nacional")
+_ORGAO_NACIONAL = re.compile(r"\bebserh\b|\binss\b|\bibge\b|\banvisa\b|ministerio d|marinha do brasil|"
+                             r"\bmarinha\b|\bexercito\b|aeronautica|forcas armadas|policia federal|receita federal|"
+                             r"\bcorreios\b|petrobras|caixa economica|banco do brasil|fiocruz|\bfunasa\b|\bcnen\b|"
+                             r"agencia nacional|conselho federal|tribunal superior|\bsenado\b|camara dos deputados|"
+                             r"\bconab\b|\bembrapa\b|\bhemobras\b|\binca\b|ministerio da saude")
+_NORDESTE = re.compile(r"nordeste|alagoas|bahia|baian|ceara|cearense|maranh|paraiba|paraiban|pernambuc|piaui|"
+                       r"rio grande do norte|potiguar|sergipe|sergipan|recife|salvador|fortaleza|sao luis|"
+                       r"joao pessoa|teresina|natal\b|aracaju|maceio|campina grande|caruaru|petrolina|juazeiro|"
+                       r"feira de santana|mossoro|vitoria da conquista|imperatriz|garanhuns|sobral|crato|"
+                       r"\bufpe\b|\bufrpe\b|\bufba\b|\bufc\b|\bufpb\b|\bufcg\b|\bufrn\b|\bufal\b|"
+                       r"\bufs\b|\bufpi\b|\bufma\b|\bunivasf\b|\bufape\b")
+
+
+def abrange_nordeste_ou_nacional(t):
+    """t: texto sem acento e minusculo, comecando pelo titulo."""
+    if _ESCOPO_NACIONAL.search(t):
+        return True                          # "em diversos estados", "concurso nacional"
+    # unidade regional das Forcas Armadas: vale o numero (2o/3o Distrito Naval = Salvador/Natal;
+    # 6a/7a/10a Regiao Militar = Salvador/Recife/Fortaleza)
+    dn = re.search(r"(\d{1,2})\s*(?:o|a|º|ª)?\s+distrito naval", t)
+    if dn:
+        return dn.group(1) in ("2", "3")
+    rm = re.search(r"(\d{1,2})\s*(?:o|a|º|ª)?\s+regiao militar", t)
+    if rm:
+        return rm.group(1) in ("6", "7", "10")
+    uf = _UF_NO_TITULO.search(t[:160])       # "SEAD - MA abre concurso...", "5a Regiao Militar - PR:"
+    if uf:
+        return uf.group(1) in _UFS_NE
+    if _ORGAO_NACIONAL.search(t):
+        return True                          # EBSERH, Forcas Armadas, INSS... sem estado no titulo
+    return bool(_NORDESTE.search(t))         # cita estado/cidade do Nordeste; senao, fora
+
+
 def passa_filtros(texto, cfg):
     t = sem_acento(texto)
     contem = [sem_acento(p) for p in como_lista(cfg.get("contem"))]
@@ -172,6 +212,8 @@ def passa_filtros(texto, cfg):
             resto = t.replace(termo, " ")
             if not any(sem_acento(s) in resto for s in como_lista(regra.get("salvo_se_tiver"))):
                 return False
+    if cfg.get("abrangencia") == "nordeste_ou_nacional" and not abrange_nordeste_ou_nacional(t.lower()):
+        return False
     return _passa_ano(t, cfg)
 
 
@@ -1140,7 +1182,7 @@ def reaproveitar(cfg, slug, estado):
                                            encoding="utf-8")
 
 
-DIAS_SEM_PRAZO = 7      # item sem prazo conhecido sai do site depois de 1 semana (feeds.yml: dias_sem_prazo)
+DIAS_SEM_PRAZO = 7      # item sem prazo conhecido sai do site 1 semana depois de aparecer (menos Acompanhando)
 FECHADO_NO_TITULO = re.compile(r"resultado (?:final|homologad)|homologacao do resultado|inscricoes encerradas|"
                                r"\bencerrad[oa]s?\b|\bfinalizad[oa]s?\b|\bcancelad[oa]\b")
 PRAZO_NO_TEXTO = re.compile(r"inscri\w*\s+(?:abertas?\s+)?(?:ate|encerra\w*(?:\s+em)?|vao ate|seguem ate)\s+"
@@ -1169,20 +1211,27 @@ def prazo_no_texto(texto, referencia=None):
 def guardar_para_site(cfg, itens, estado):
     """Separa os itens pontuados para as abas do site (sem os encerrados)."""
     cache = estado.get("_resumos", {})
+    acompanhando = cfg.get("aba") == "acompanhando"
     for it in itens:
         reg = cache.get(it["link"])
-        if resumir.encerrado(reg) or "_pontos" not in it:
+        if "_pontos" not in it:
             continue
-        fim = resumir.prazo(reg) or prazo_no_texto(f"{it.get('titulo', '')} {it.get('descricao', '')}",
-                                                    it.get("data"))
-        acompanhando = cfg.get("aba") == "acompanhando"
+        if not acompanhando and resumir.encerrado(reg):
+            continue                 # Acompanhando: os documentos do concurso nunca saem
+        fim, inicio = resumir.prazo(reg), None
+        if fim and not fim[1]:
+            # data solta ("Inscricoes: 11 de dezembro de 2026"), sem "ate" nem periodo:
+            # quase sempre e o INICIO. Nao vira prazo final (nem tira o item do site).
+            inicio, fim = fim[0], None
+        fim = fim or prazo_no_texto(f"{it.get('titulo', '')} {it.get('descricao', '')}", it.get("data"))
         titulo_n = sem_acento(it.get("_titulo_base") or it["titulo"])
         if not acompanhando and (FECHADO_NO_TITULO.search(titulo_n) or NAO_E_EDITAL.search(titulo_n)):
             continue                 # encerrado, documento de edital antigo ou noticia de cursinho
         if any(sem_acento(t) in titulo_n for t in SITE.get("ocultar", [])):
             continue                 # lista "ocultar" do feeds.yml
         hoje_br = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3))).date()
-        if fim and datetime.datetime.fromtimestamp(fim[0], datetime.timezone(datetime.timedelta(hours=-3))).date() < hoje_br:
+        if not acompanhando and fim and \
+                datetime.datetime.fromtimestamp(fim[0], datetime.timezone(datetime.timedelta(hours=-3))).date() < hoje_br:
             continue                 # no site, prazo vencido sai na hora (o feed da 1 dia de folga)
         aba, etiqueta = _aba_do_item(cfg, it)
         SITE["entradas"].append({
@@ -1190,8 +1239,10 @@ def guardar_para_site(cfg, itens, estado):
             "titulo": re.sub(r"^\[[^\]]{1,60}\]\s*", "", it.get("_titulo_base") or it["titulo"]),
             "link": it["link"], "pontos": it["_pontos"], "estrelas": it["_estrelas"],
             "nivel": it["_nivel"], "motivos": it["_motivos"], "ranking_nome": it["_ranking_nome"],
-            "fim": fim[0] if fim else None, "registro": reg, "descricao_html": it.get("descricao_html"),
-            "publicado": it.get("data"), "dias_sem_prazo": cfg.get("dias_sem_prazo", DIAS_SEM_PRAZO)})
+            "fim": fim[0] if fim else None, "inicio": inicio, "registro": reg,
+            "descricao_html": it.get("descricao_html"), "publicado": it.get("data"),
+            # sem prazo: sai em 1 semana; Acompanhando: nunca sai
+            "dias_sem_prazo": 0 if acompanhando else DIAS_SEM_PRAZO})
 
 
 def pontuar_itens(itens, criterios, nome="Afinidade"):
@@ -1209,6 +1260,9 @@ def pontuar_itens(itens, criterios, nome="Afinidade"):
                 pontos += c.get("pontos", 0)
                 motivos.append(f"{c.get('motivo', '?')} ({c.get('pontos', 0):+d})")
         n, nivel = next((n, nome) for limite, n, nome in FAIXAS_AFINIDADE if pontos >= limite)
+        if n == 5:   # com 5 estrelas, "tema principal" so repete o obvio: sai da lista de motivos
+            motivos = [m for m in motivos if not re.match(r"(?:o seu tema|tema principal)\b",
+                                                          sem_acento(m).lower())]
         estrelas = "★" * n + "☆" * (5 - n)
         it["_pontos"], it["_motivos"], it["_nivel"], it["_estrelas"] = pontos, motivos, nivel, n
         it["_ranking_nome"] = nome
@@ -1704,8 +1758,8 @@ def main():
             quando = ja_visto            # versao anterior guardava 0: o relogio comeca agora
         visto[e["guid"]] = quando
         e["visto"], e["novo"] = quando, agora_ts - quando < 20 * 3600
-    # Sem prazo conhecido, o item nao fica para sempre: sai "dias_sem_prazo" dias depois de
-    # aparecer (ou de publicado, se o site diz a data). 0 = nunca sai (ex.: Acompanhando).
+    # Sem prazo conhecido, o item nao fica para sempre: sai DIAS_SEM_PRAZO dias depois de
+    # aparecer (ou de publicado, se o site diz a data). Acompanhando nunca sai.
     restantes = []
     for e in SITE["entradas"]:
         dias = e.get("dias_sem_prazo") or 0

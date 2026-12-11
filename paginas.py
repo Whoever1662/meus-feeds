@@ -10,6 +10,7 @@ Nao baixa nada: so formata o que o gerar_feeds.py ja juntou.
 import datetime
 import html
 import re
+import time
 from urllib.parse import quote, urlsplit
 
 import resumir
@@ -19,7 +20,8 @@ ABAS = [("hoje", "Hoje"), ("acompanhando", "Acompanhando"), ("concursos", "Físi
         ("oportunidades", "Oportunidades"), ("artigos", "Artigos"), ("feeds", "Feeds")]
 SECOES = ("acompanhando", "concursos", "farmacia", "oportunidades")     # abas com itens (e secoes do Hoje)
 INTRO = {
-    "acompanhando": "Uma aba para cada concurso que você acompanha, com os documentos em ordem cronológica (as estrelas dizem o quanto cada um importa). "
+    "acompanhando": "Uma aba para cada concurso que você acompanha, com as últimas notícias primeiro (as estrelas dizem o quanto "
+                    "cada documento importa). Os documentos daqui não saem do site. "
                     "Para acompanhar outro, acrescente uma linha em <b>Concursos que acompanho</b> no feeds.yml.",
     "concursos": "Concursos de Física (federais e do Nordeste) e concursos docentes em geral.",
     "farmacia": "Concursos e vagas para Farmácia, mais as seleções da FADE na área de saúde.",
@@ -119,7 +121,7 @@ padding:9px 14px;font-weight:600;font-size:.9rem;margin-top:8px}
 .grade{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;align-items:start}.grade>*{min-width:0}main{overflow-wrap:anywhere}@media (max-width:900px){.grade{grid-template-columns:minmax(0,1fr)}.lateral{position:static}}
 .lateral{position:sticky;top:70px}
 .grande{font-size:1.05rem}
-.temas li{margin:4px 0}.temas-art{margin-bottom:14px}.temas-art summary{cursor:pointer;list-style:none}.temas-art summary h2{display:inline}.temas-art ol{list-style:none;margin:8px 0 0;padding:0}.temas-art li{display:grid;grid-template-columns:minmax(0,15rem) 1fr 2.2rem;gap:10px;align-items:center;margin:5px 0;font-size:.88rem}.temas-art .nome{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.temas-art .barra{height:8px;border-radius:4px;background:var(--cinza2);overflow:hidden}.temas-art .barra span{display:block;height:100%;background:linear-gradient(90deg,var(--s4),var(--s5))}.temas-art .n{text-align:right;color:var(--sub);font-variant-numeric:tabular-nums}.temas-art summary{display:flex;align-items:center;gap:10px}.temas-art summary .qtd{color:var(--sub);font-size:.85rem}.subabas{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin:6px 0 8px;scrollbar-width:thin}.subaba{flex:0 0 auto;border:1px solid var(--borda);background:var(--sup);color:var(--tinta);border-radius:999px;padding:8px 14px;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px}.subaba .n{background:var(--cinza2);border-radius:999px;padding:1px 7px;font-size:.75rem;color:var(--sub)}.subaba .mais{background:var(--novo);color:#fff;border-radius:999px;padding:1px 7px;font-size:.72rem}.subaba.ativa{background:var(--tinta);color:var(--sup);border-color:var(--tinta)}.subaba.ativa .n{background:rgba(255,255,255,.2);color:var(--sup)}.concurso{display:none}.concurso.ativo{display:block}.concurso-topo{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px;margin:6px 0 12px}.concurso-topo h2{margin:0;font-size:1.2rem}.concurso-topo .qtd{color:var(--sub);font-size:.85rem}.concurso-topo .inverter{margin-left:auto}.linha-tempo{list-style:none;margin:0;padding:0 0 0 22px;position:relative}.linha-tempo:before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--borda)}.linha-tempo>li{position:relative;margin:0 0 12px}.linha-tempo>li:before{content:'';position:absolute;left:-20px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--sup);border:2px solid var(--acento)}.linha-tempo>li .quando{display:block;font-size:.78rem;font-weight:700;color:var(--sub);margin:0 0 4px;font-variant-numeric:tabular-nums}.linha-tempo>li .card{margin:0}.linha-tempo>li .quando{text-align:left}.linha-tempo .meta>.tag:first-child{display:none}.linha-tempo>li:has(.card.oculto){display:none}.dia-artigos{margin:18px 0}.dia-artigos .dia-topo{display:flex;align-items:baseline;gap:10px;margin:0 0 8px}.dia-artigos .dia-topo h2{margin:0;font-size:1rem;color:var(--tinta);text-transform:none;letter-spacing:0}.dia-artigos .dia-topo .qtd{color:var(--sub);font-size:.85rem}.dia-artigos.destaque{padding:14px;border-radius:16px;background:linear-gradient(135deg,rgba(255,196,0,.14),rgba(26,127,55,.08));border:2px solid var(--s5)}.dia-artigos.destaque .dia-topo h2{font-size:1.15rem;color:var(--tinta)}.dia-artigos.destaque .dia-topo h2::before{content:'★ ';color:var(--s5)}.dia-artigos:not(.destaque) .card{opacity:.82}.dia-artigos:not(.destaque) .card:hover{opacity:1}.temas-art .sobe{color:#1a7f37;font-size:.75em}.temas-art .desce{color:#b42318;font-size:.75em}@media (max-width:560px){.temas-art li{grid-template-columns:minmax(0,9.5rem) 1fr 2rem}}
+.temas li{margin:4px 0}.temas-art{margin-bottom:14px}.temas-art summary{cursor:pointer;list-style:none}.temas-art summary h2{display:inline}.temas-art ol{list-style:none;margin:8px 0 0;padding:0}.temas-art li{display:grid;grid-template-columns:minmax(0,15rem) 1fr 2.2rem;gap:10px;align-items:center;margin:5px 0;font-size:.88rem}.temas-art .nome{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.temas-art .barra{height:8px;border-radius:4px;background:var(--cinza2);overflow:hidden}.temas-art .barra span{display:block;height:100%;background:linear-gradient(90deg,var(--s4),var(--s5))}.temas-art .n{text-align:right;color:var(--sub);font-variant-numeric:tabular-nums}.temas-art summary{display:flex;align-items:center;gap:10px}.temas-art summary .qtd{color:var(--sub);font-size:.85rem}.paginas-abas{display:flex;gap:4px;border-bottom:2px solid var(--borda);margin:4px 0 16px;overflow-x:auto}.paginas-abas .pag{border:0;background:none;font:inherit;font-weight:700;font-size:.95rem;color:var(--sub);padding:10px 16px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap;display:flex;gap:6px;align-items:center}.paginas-abas .pag .n{background:var(--cinza2);border-radius:999px;padding:1px 7px;font-size:.75rem;font-weight:600}.paginas-abas .pag.ativa{color:var(--tinta);border-bottom-color:var(--acento)}.subpagina{display:none}.subpagina.ativa{display:block}.temas-topo{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px}.temas-topo h2{margin:0;font-size:1.1rem;text-transform:none;letter-spacing:0;color:var(--tinta)}.temas-topo .qtd{color:var(--sub);font-size:.85rem}.temas-art .n small{display:block;font-size:.7rem;color:var(--sub)}.temas-art li{grid-template-columns:minmax(0,15rem) 1fr 3rem 3rem!important}.temas-art .ult30{color:var(--tinta);font-weight:600;text-align:right}.temas-art .legenda{text-align:left}.temas-art li.cab{font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;color:var(--sub);margin-bottom:2px}.temas-art li.cab .n{color:var(--sub);font-weight:600}@media (max-width:560px){.temas-art li{grid-template-columns:minmax(0,8.5rem) 1fr 2.6rem 2.6rem!important;gap:6px}}.temas-duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}@media (max-width:420px){.temas-duas{grid-template-columns:1fr}}.subabas{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin:6px 0 8px;scrollbar-width:thin}.subaba{flex:0 0 auto;border:1px solid var(--borda);background:var(--sup);color:var(--tinta);border-radius:999px;padding:8px 14px;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px}.subaba .n{background:var(--cinza2);border-radius:999px;padding:1px 7px;font-size:.75rem;color:var(--sub)}.subaba .mais{background:var(--novo);color:#fff;border-radius:999px;padding:1px 7px;font-size:.72rem}.subaba.ativa{background:var(--tinta);color:var(--sup);border-color:var(--tinta)}.subaba.ativa .n{background:rgba(255,255,255,.2);color:var(--sup)}.concurso{display:none}.concurso.ativo{display:block}.concurso-topo{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px;margin:6px 0 12px}.concurso-topo h2{margin:0;font-size:1.2rem}.concurso-topo .qtd{color:var(--sub);font-size:.85rem}.concurso-topo .inverter{margin-left:auto}.linha-tempo{list-style:none;margin:0;padding:0 0 0 22px;position:relative}.linha-tempo:before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--borda)}.linha-tempo>li{position:relative;margin:0 0 12px}.linha-tempo>li:before{content:'';position:absolute;left:-20px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--sup);border:2px solid var(--acento)}.linha-tempo>li .quando{display:block;font-size:.78rem;font-weight:700;color:var(--sub);margin:0 0 4px;font-variant-numeric:tabular-nums}.linha-tempo>li .card{margin:0}.linha-tempo>li .quando{text-align:left}.linha-tempo .meta>.tag:first-child{display:none}.linha-tempo>li:has(.card.oculto){display:none}.dia-artigos{margin:18px 0}.dia-artigos .dia-topo{display:flex;align-items:baseline;gap:10px;margin:0 0 8px}.dia-artigos .dia-topo h2{margin:0;font-size:1rem;color:var(--tinta);text-transform:none;letter-spacing:0}.dia-artigos .dia-topo .qtd{color:var(--sub);font-size:.85rem}.dia-artigos.destaque{padding:14px;border-radius:16px;background:linear-gradient(135deg,rgba(255,196,0,.14),rgba(26,127,55,.08));border:2px solid var(--s5)}.dia-artigos.destaque .dia-topo h2{font-size:1.15rem;color:var(--tinta)}.dia-artigos.destaque .dia-topo h2::before{content:'★ ';color:var(--s5)}.dia-artigos:not(.destaque) .card{opacity:.82}.dia-artigos:not(.destaque) .card:hover{opacity:1}.temas-art .sobe{color:#1a7f37;font-size:.75em}.temas-art .desce{color:#b42318;font-size:.75em}@media (max-width:560px){.temas-art li{grid-template-columns:minmax(0,9.5rem) 1fr 2rem}}
 /* calendario */
 .mes{background:var(--sup);border:1px solid var(--borda);border-radius:14px;padding:14px;margin-bottom:18px}
 .mes h2{margin:2px 4px 12px;font-size:1.25rem}
@@ -132,7 +134,7 @@ padding:9px 14px;font-weight:600;font-size:.9rem;margin-top:8px}
 .ev{display:block;border-radius:4px;padding:1px 4px;margin-top:3px;line-height:1.25;color:var(--tinta);
 overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ev.s5{font-weight:700;box-shadow:inset 3px 0 0 var(--s5)}.ev.s4{box-shadow:inset 3px 0 0 var(--s4)}.ev:hover{text-decoration:none;filter:brightness(.96)}
-.ev.insc{background:var(--verm2)}.ev.prova{background:var(--azul2)}.ev.res{background:var(--verde2)}.ev.isen{background:var(--cinza2)}
+.ev.insc{background:var(--verm2)}.ev.abre{background:#fff4d6}.ev.prova{background:var(--azul2)}.ev.res{background:var(--verde2)}.ev.isen{background:var(--cinza2)}
 .cal-lista{background:var(--sup);border:1px solid var(--borda);border-radius:14px;overflow:hidden}
 .cal-mes{padding:14px 18px 8px;font-size:1.15rem;font-weight:700;border-bottom:1px solid var(--borda);background:var(--bg)}
 .cal-dia{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;padding:10px 18px;border-bottom:1px solid var(--borda)}
@@ -203,17 +205,21 @@ document.querySelectorAll('.painel').forEach(function(p){p.classList.toggle('ati
 document.querySelectorAll('nav .abas a[data-aba]').forEach(function(b){b.classList.toggle('ativa',b.dataset.aba==id)})}
 window.addEventListener('hashchange',function(){abrir(location.hash.slice(1))});
 abrir((location.hash||'#hoje').slice(1));
+document.querySelectorAll('.paginas-abas').forEach(function(barra){var p=barra.parentNode,
+ bs=barra.querySelectorAll('.pag'),ss=[].filter.call(p.children,function(c){return c.classList.contains('subpagina')});
+ bs.forEach(function(b){b.onclick=function(){bs.forEach(function(x){x.classList.toggle('ativa',x==b)});
+  ss.forEach(function(s){s.classList.toggle('ativa',s.dataset.p==b.dataset.p)})}})});
 (function(){var p=document.getElementById('p-acompanhando');if(!p)return;
  var bs=p.querySelectorAll('.subaba'),cs=p.querySelectorAll('.concurso');
  function ver(i){bs.forEach(function(b){b.classList.toggle('ativa',b.dataset.c==i)});
   cs.forEach(function(c){c.classList.toggle('ativo',c.dataset.c==i)})}
  bs.forEach(function(b){b.onclick=function(){ver(b.dataset.c)}});
- var inv=false;try{inv=localStorage.getItem('acomp-inv')=='1'}catch(e){}
+ var inv=false;try{inv=localStorage.getItem('acomp-antigos')=='1'}catch(e){}
  function ordem(){cs.forEach(function(c){var ol=c.querySelector('.linha-tempo'),li=[].slice.call(ol.children);
    li.sort(function(a,b){return a.dataset.i-b.dataset.i});if(inv)li.reverse();li.forEach(function(x){ol.appendChild(x)});
-   c.querySelector('.inverter').textContent=inv?'Mais antigos primeiro ↑':'Mais recentes primeiro ↓'})}
+   c.querySelector('.inverter').textContent=inv?'Últimas primeiro ↓':'Mais antigos primeiro ↑'})}
  cs.forEach(function(c){[].slice.call(c.querySelector('.linha-tempo').children).forEach(function(x,i){x.dataset.i=i});
-  c.querySelector('.inverter').onclick=function(){inv=!inv;try{localStorage.setItem('acomp-inv',inv?'1':'0')}catch(e){}ordem()}});
+  c.querySelector('.inverter').onclick=function(){inv=!inv;try{localStorage.setItem('acomp-antigos',inv?'1':'0')}catch(e){}ordem()}});
  ordem()})();
 document.querySelectorAll('.painel').forEach(function(p){
  var chips=p.querySelectorAll('.chip'),busca=p.querySelector('input'),ordem=p.querySelector('select'),
@@ -279,6 +285,8 @@ def selo_item(e):
     """Prazo do item; sem prazo, diz em quantos dias ele sai do site."""
     if e.get("fim"):
         return selo_prazo(e["fim"])
+    if e.get("inicio") and e["inicio"] > time.time() - 86400:
+        return f"<span class='prazo nd'>inscrições a partir de {data_br(e['inicio'])}</span>"
     if e.get("expira"):
         dias = max(0, (dia_de(e["expira"]) - hoje()).days)
         return (f'<span class="prazo nd" title="Sem data de inscrição conhecida: o item sai do site sozinho">'
@@ -429,7 +437,11 @@ def ficha(e, contagem, atualizado):
             if campos.get(rotulo):
                 d = resumir.data_do_campo(reg, rotulo)
                 prova = rotulo == "Data da prova"
-                extra = selo_prazo(d[0], "em" if prova else "até", "já passou" if prova else "encerrado") if d else ""
+                if d and rotulo == "Inscrições" and not d[1]:
+                    # data solta: e o inicio (ou nao da para saber), nao o prazo final
+                    extra = (f"<span class='prazo nd'>início em {data_br(d[0])} · fim não identificado</span>")
+                else:
+                    extra = selo_prazo(d[0], "em" if prova else "até", "já passou" if prova else "encerrado") if d else ""
                 linhas.append(f"<tr><td>{esc(rotulo)}</td><td>{esc(campos[rotulo])}<br>{extra}</td></tr>")
         if linhas:
             meio.append("<div class='secao'><h2>Datas importantes</h2><table class='datas'>"
@@ -524,7 +536,7 @@ def _painel_acompanhando(itens):
     inicial = concursos.index(max(com_novo, key=quando)["etiqueta"]) if com_novo else 0
     botoes, paineis = [], []
     for i, nome in enumerate(concursos):
-        docs = sorted((e for e in itens if e["etiqueta"] == nome), key=quando)
+        docs = sorted((e for e in itens if e["etiqueta"] == nome), key=quando, reverse=True)   # ultimas primeiro
         novos = sum(1 for e in docs if e.get("novo"))
         ultimo = max((quando(e) for e in docs), default=0)
         botoes.append(f"<button class='subaba{' ativa' if i == inicial else ''}' data-c='{i}' role='tab'>"
@@ -540,7 +552,7 @@ def _painel_acompanhando(itens):
                        f"<div class='concurso-topo'><h2>{esc(nome)}</h2>"
                        f"<span class='qtd'>{len(docs)} documentos"
                        + (f" · último em {data_br(ultimo)}" if ultimo else "") + "</span>"
-                       "<button class='inverter acao'>Mais recentes primeiro ↓</button></div>"
+                       "<button class='inverter acao'>Mais antigos primeiro ↑</button></div>"
                        "<ol class='linha-tempo'>" + "".join(linhas) + "</ol></div>")
     return (f"<section class='painel' id='p-{aba}'>{intro}"
             "<div class='subabas' role='tablist'>" + "".join(botoes) + "</div>" + "".join(paineis) + "</section>")
@@ -563,11 +575,15 @@ def _painel_itens(aba, itens, quadro=""):
                   f"<span class='n'>{sum(1 for e in itens if e['etiqueta'] == t)}</span></button>" for t in etiquetas]
     ordem = sorted(itens, key=lambda e: (not e.get("novo"), -e["pontos"], e.get("fim") or 9e12))
     intro = f"<p class='intro'>{INTRO[aba]}</p>" if aba in INTRO else ""
-    return (f"<section class='painel' id='p-{aba}'>{intro}{quadro}<div class='ferramentas'>{''.join(chips)}</div>"
+    lista_html = (f"<div class='ferramentas'>{''.join(chips)}</div>"
             "<div class='ferramentas'><input type='search' placeholder='Buscar instituição, área, cidade…'>"
             "<select><option value='novos'>Novos do dia, depois estrelas</option>"
             "<option value='pts'>Só por estrelas</option><option value='prazo'>Prazo mais próximo</option></select></div>"
-            "<div class='lista'>" + _com_divisores(ordem, novos) + "</div></section>")
+            "<div class='lista'>" + _com_divisores(ordem, novos) + "</div>")
+    if not quadro:
+        return f"<section class='painel' id='p-{aba}'>{intro}{lista_html}</section>"
+    return (f"<section class='painel' id='p-{aba}'>{intro}"
+            + _subpaginas([(f"Lista <span class='n'>{len(itens)}</span>", lista_html), quadro]) + "</section>")
 
 
 DIAS_SEMANA = ["segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado", "domingo"]
@@ -640,36 +656,50 @@ def _card_artigo(a, novo):
             f"<div class='motivos' style='white-space:normal'>{esc((a.get('descricao') or '')[:280])}</div></div>")
 
 
-def _quadro_temas(dados, legenda, aberto=True):
-    """Quadro "Temas mais recorrentes" (topo das abas Artigos e Oportunidades)."""
-    lista, total, tendencia = dados or ([], 0, False)
+def _bloco_temas(titulo, dados, legenda):
+    """Todos os assuntos dos ultimos 6 meses, com barra, quantidade, % e os ultimos 30 dias."""
+    lista, total, total_mes, tendencia = dados or ([], 0, 0, False)
+    topo = (f"<div class='temas-topo'><h2>{esc(titulo)}</h2><span class='qtd'>{total} itens em 6 meses "
+            f"({total_mes} nos últimos 30 dias) · {len(lista)} assuntos</span></div>"
+            f"<p class='legenda'>{legenda} Cada item conta uma vez por assunto. A barra e o número são dos "
+            "últimos 6 meses; a coluna da direita, dos últimos 30 dias"
+            + (". ▲▼: o assunto subiu ou caiu no último mês em relação ao resto do período" if tendencia else
+               ". As setas ▲▼ (o que subiu ou caiu no último mês) aparecem com 60 dias de histórico")
+            + ".</p>")
     if not lista:
-        return ""
-    maior = max(c for _, c, _ in lista)
+        return ("<div class='secao temas-art'>" + topo
+                + "<p class='vazio'>Ainda sem dados: a contagem começa na próxima atualização.</p></div>")
+    maior = max(c for _, c, _, _ in lista)
     linhas = []
-    for nome, c, antes in lista:
-        seta = ""
-        if tendencia and c >= 3 and c > antes * 1.25:
-            seta = f" <span class='sobe' title='{antes} nos 30 dias anteriores'>▲</span>"
-        elif tendencia and antes >= 3 and c < antes * 0.8:
-            seta = f" <span class='desce' title='{antes} nos 30 dias anteriores'>▼</span>"
-        linhas.append(f"<li><span class='nome' title='{esc(nome)}'>{esc(nome)}{seta}</span><span class='barra'>"
-                      f"<span style='width:{100 * c / maior:.0f}%'></span></span><span class='n'>{c}</span></li>")
-    return (f"<details class='secao temas-art'{' open' if aberto else ''}><summary><h2>Temas mais recorrentes</h2>"
-            f"<span class='qtd'>{total}</span></summary>"
-            f"<p class='legenda'>{legenda.format(total=total)} Cada item conta uma vez por tema"
-            + (", ▲▼ comparam com os 30 dias anteriores" if tendencia else
-               "; a comparação com o mês anterior aparece quando houver 45 dias de histórico")
-            + ".</p><ol>" + "".join(linhas) + "</ol></details>")
+    for nome, c, c30, seta in lista:
+        marca = (f" <span class='{'sobe' if seta == '▲' else 'desce'}'>{seta}</span>" if seta else "")
+        linhas.append(f"<li><span class='nome' title='{esc(nome)}'>{esc(nome)}{marca}</span><span class='barra'>"
+                      f"<span style='width:{100 * c / maior:.0f}%'></span></span>"
+                      f"<span class='n'>{c}<small>{100 * c / max(total, 1):.0f}%</small></span>"
+                      f"<span class='n ult30' title='últimos 30 dias'>{c30}</span></li>")
+    cab = ("<li class='cab'><span></span><span></span><span class='n'>6 meses</span>"
+           "<span class='n ult30'>30 dias</span></li>")
+    return "<div class='secao temas-art'>" + topo + "<ol>" + cab + "".join(linhas) + "</ol></div>"
+
+
+def _subpaginas(paginas_):
+    """Subpaginas dentro de uma aba: [(rotulo html, conteudo html)]. A primeira abre."""
+    botoes = "".join(f"<button class='pag{' ativa' if i == 0 else ''}' data-p='{i}'>{rot}</button>"
+                     for i, (rot, _) in enumerate(paginas_))
+    corpo = "".join(f"<div class='subpagina{' ativa' if i == 0 else ''}' data-p='{i}'>{html_}</div>"
+                    for i, (_, html_) in enumerate(paginas_))
+    return f"<div class='paginas-abas'>{botoes}</div>{corpo}"
 
 
 def _painel_artigos(artigos, recorrentes=None):
-    quadro = _quadro_temas((recorrentes or {}).get("artigos"),
-                           "Assuntos de todos os {total} artigos lidos das revistas nos últimos 30 dias "
-                           "(não só os 5 publicados por dia).")
+    dados = (recorrentes or {}).get("artigos")
+    temas = _bloco_temas("Temas dos artigos", dados,
+                         "Assuntos de todos os artigos lidos das revistas (não só os 5 publicados por dia).")
+    rot_temas = f"Temas <span class='n'>{len((dados or [[]])[0])}</span>"
     if not artigos:
-        return ("<section class='painel' id='p-artigos'>" + quadro
-                + "<p class='vazio'>Nenhum artigo publicado ainda.</p></section>")
+        return ("<section class='painel' id='p-artigos'>"
+                + _subpaginas([("Artigos do dia", "<p class='vazio'>Nenhum artigo publicado ainda.</p>"),
+                               (rot_temas, temas)]) + "</section>")
     # um bloco por dia: os 5 do dia mais recente em destaque, os dias anteriores mais discretos
     dias = []
     for a in artigos:
@@ -690,7 +720,9 @@ def _painel_artigos(artigos, recorrentes=None):
         blocos.append(f"<div class='dia-artigos{' destaque' if destaque else ''}'>"
                       f"<div class='dia-topo'><h2>{nome}</h2><span class='qtd'>{len(lote)}</span></div>"
                       "<div class='lista'>" + "".join(_card_artigo(a, destaque) for a in lote) + "</div></div>")
-    return "<section class='painel' id='p-artigos'>" + quadro + "".join(blocos) + "</section>"
+    return ("<section class='painel' id='p-artigos'>"
+            + _subpaginas([(f"Artigos do dia <span class='n'>{len(artigos)}</span>", "".join(blocos)),
+                           (rot_temas, temas)]) + "</section>")
 
 
 def _painel_feeds(grupos, sufixo):
@@ -719,8 +751,15 @@ def eventos_de(entradas):
     eventos, vistos = [], set()
     for e in entradas:
         reg = e.get("registro") or {}
+        if e.get("inicio") and not e.get("fim") and ((e["guid"], "inicio") not in vistos):
+            vistos.add((e["guid"], "inicio"))
+            eventos.append((dia_de(e["inicio"]), "Início das inscrições", "abre", e))
         for rotulo, (nome, classe) in EVENTOS.items():
-            d = (e["fim"], True) if rotulo == "Inscrições" and e.get("fim") else resumir.data_do_campo(reg, rotulo)
+            if rotulo == "Inscrições":
+                # so o FIM conhecido vira evento; data solta (inicio) entra acima como "inicio"
+                d = (e["fim"], True) if e.get("fim") else None
+            else:
+                d = resumir.data_do_campo(reg, rotulo)
             if not d:
                 continue
             chave = (e["guid"], rotulo)
@@ -731,12 +770,13 @@ def eventos_de(entradas):
     return sorted(eventos, key=lambda x: (x[0], -x[3]["estrelas"]))
 
 
-CURTO = {"insc": "fim insc.", "isen": "isenção", "prova": "prova", "res": "resultado"}
+CURTO = {"insc": "fim insc.", "abre": "início insc.", "isen": "isenção", "prova": "prova", "res": "resultado"}
 SEMANAS_NO_CALENDARIO = 9
 
 
 DIAS_NO_CALENDARIO = 60
-TIPO_CAL = {"insc": "fim inscrições", "isen": "fim isenção", "prova": "prova", "res": "resultado"}
+TIPO_CAL = {"insc": "fim inscrições", "abre": "início inscrições", "isen": "fim isenção", "prova": "prova",
+            "res": "resultado"}
 SEM_CURTO = ("seg", "ter", "qua", "qui", "sex", "sáb", "dom")
 
 
@@ -772,7 +812,7 @@ def _ics(eventos, base):
         return re.sub(r"([,;\\])", r"\\\1", str(s)).replace("\n", " ")
     agora = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     linhas = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//meus-feeds//calendario//PT",
-              "CALSCALE:GREGORIAN", "X-WR-CALNAME:Meus feeds: prazos e provas", "X-WR-TIMEZONE:America/Recife"]
+              "CALSCALE:GREGORIAN", "X-WR-CALNAME:Meus feeds: prazos e provas", "X-WR-TIMEZONE:America/Sao_Paulo"]
     for d, nome, classe, e in eventos:
         if d < hoje() - datetime.timedelta(days=30):
             continue
@@ -822,9 +862,16 @@ def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="",
              f"<div class='stat'><b>{fortes}</b><span>com 4 ou 5 estrelas</span></div></div>")
     hoje_html = _painel_hoje(por_aba, artigos, eventos, contagem)
     hoje_html = hoje_html.replace("</div>", "</div>" + stats, 1)       # numeros logo abaixo da data
-    quadro_op = _quadro_temas((recorrentes or {}).get("oportunidades"),
-                              "Assuntos dos {total} pós-docs, bolsas, editais e vagas que passaram pela aba "
-                              "Oportunidades nos últimos 30 dias (concursos não entram).", aberto=False)
+    rec = recorrentes or {}
+    n_temas = len({x[0] for chave in ("posdoc", "oportunidades") for x in (rec.get(chave) or [[]])[0]})
+    quadro_op = (f"Temas <span class='n'>{n_temas}</span>",
+                 "<div class='temas-duas'>"
+                 + _bloco_temas("Pós-docs", rec.get("posdoc"),
+                                "Assuntos das vagas de pós-doutorado (Brasil e exterior) que passaram pela aba.")
+                 + _bloco_temas("Outras oportunidades", rec.get("oportunidades"),
+                                "Assuntos das bolsas, editais, chamadas, FADE/ICTi e trabalhos extras "
+                                "(concursos não entram).")
+                 + "</div>")
     paineis = hoje_html + "".join(
         _painel_acompanhando(por_aba[aba]) if aba == "acompanhando"
         else _painel_itens(aba, por_aba[aba], quadro_op if aba == "oportunidades" else "")

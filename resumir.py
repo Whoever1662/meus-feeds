@@ -503,7 +503,7 @@ def _primeiro_apos(orig, norm, chaves, padrao, janela=220, preferir=None):
                 contexto = norm[max(0, m.start() - 600): m.end() + 300]
                 bonus = -1 if any(w in contexto for w in preferir) else 0
             achados.append((bonus, chaves.index(chave), m.start(), orig[ini:fim].strip(" ,;:"),
-                            (m.start(), fim)))
+                            (m.start(), fim, ini)))
         if achados and not preferir:
             break
     if not achados:
@@ -513,14 +513,37 @@ def _primeiro_apos(orig, norm, chaves, padrao, janela=220, preferir=None):
     return limpar(valor), pos
 
 
-def evento(orig, norm, chaves, preferir=None):
+# Data solta no campo Inscricoes: o texto logo antes diz se e o ultimo dia ou o primeiro
+# (vale a pista mais perto da data).
+_PISTA_FIM = re.compile(r"encerr\w*|termin\w*|ultimo dia|prazo final|finaliz\w*|vai ate|vao ate|seguem ate|"
+                        r"segue ate|prorrogad[ao]s?|ate o dia|\bate\b")
+_PISTA_INICIO = re.compile(r"a partir|inicio|inicia\w*|comec\w*|abertura|\babrem\b|\babre\b|"
+                           r"(?:serao|estarao|ficarao) abertas|abertas em|abertas no dia")
+
+
+def _ultima(rx, texto):
+    pos = [m.end() for m in rx.finditer(texto)]
+    return pos[-1] if pos else -1
+
+
+def evento(orig, norm, chaves, preferir=None, inicio_ou_fim=False):
     valor, pos = _primeiro_apos(orig, norm, chaves, PERIODO_RE, preferir=preferir)
     if valor:
         valor = re.sub(r"^(?:de|entre|De|Entre)\s+", "", valor)
         # data final por extenso logo depois ("... a 6 de janeiro de 2027")
-        m = re.match(rf"\s*(?:a|ate|e)\s+({_DATA})", norm[pos[1]: pos[1] + 45])
+        m = re.match(rf"\s*(?:a|ate|e(?:\s+(?:seguem|segue|vao|vai|terminam|encerram|ficam abertas|"
+                     rf"permanecem abertas))?(?:\s+ate)?)\s+(?:o dia\s+|dia\s+)?({_DATA})",
+                     norm[pos[1]: pos[1] + 70])
         if m and not re.search(r"\s(?:a|ate|e)\s", sem_acento(valor)):
             valor += " a " + limpar(orig[pos[1] + m.start(1): pos[1] + m.end(1)])
+        v = sem_acento(valor).lower()
+        if inicio_ou_fim and not re.search(r"\s(?:a|ate|e|-|–)\s|^ate\b", v):
+            antes = norm[max(0, pos[2] - 60): pos[2]]
+            fim_, ini_ = _ultima(_PISTA_FIM, antes), _ultima(_PISTA_INICIO, antes)
+            if fim_ > ini_:
+                valor = "até " + valor
+            elif ini_ > fim_:
+                valor = "a partir de " + valor
     return valor
 
 
@@ -958,10 +981,10 @@ def extrair(fonte, titulo, listagem=""):
         ("Titulação exigida", titulacao(orig, norm_f, preferir)),
         ("Remuneração", remuneracao(orig, norm, preferir)),
         ("Regime", regime(norm)),
-        ("Inscrições", evento(orig, norm, [r"periodo de inscric", r"inscricoes? (?:abertas|"
+        ("Inscrições", evento(orig, norm, inicio_ou_fim=True, chaves=[r"periodo de inscric", r"inscricoes? (?:abertas|"
                                            r"(?:poderao ser|serao) (?:feitas|realizadas))",
                                            r"(?:se )?inscrever(?:-se)?|inscreva-se|inscritos? ate",
-                                           r"inscricoes?"])),
+                                           r"inscricoes?", r"inscricao"])),
         ("Isenção da taxa", evento(orig, norm, [r"pedidos? de isencao", r"solicitacao de isencao",
                                                 r"isencao"])),
         ("Taxa", taxa(orig, norm)),

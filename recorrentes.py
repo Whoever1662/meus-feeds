@@ -1,21 +1,23 @@
 """Temas mais recorrentes nas listas que o site publica.
 
 - Artigos: TODOS os artigos lidos das revistas (nao so os 5 publicados por dia).
-- Oportunidades: pos-docs, editais, bolsas e vagas da aba Oportunidades (concursos nao entram).
+- Pos-docs e Outras oportunidades: itens da aba Oportunidades, separados (concursos nao entram).
 
 Cada item e classificado num vocabulario fixo de assuntos (portugues e ingles) pelo
 titulo e pela descricao, no dia em que aparece. O item em si nao fica guardado: so a
-contagem de cada tema por dia (60 dias) e, enquanto o item ainda aparece na fonte,
-uma marca curta para nao conta-lo de novo. O quadro mostra os ultimos 30 dias e,
-com 45 dias de historico, setas comparando com os 30 dias anteriores.
+contagem de cada tema por dia, por 6 meses, e, enquanto o item ainda aparece na fonte,
+uma marca curta para nao conta-lo de novo. A pagina de temas mostra os 6 meses e os
+ultimos 30 dias; com 60 dias de historico, setas dizem o que subiu ou caiu no ultimo
+mes em relacao a media do periodo.
 """
 import hashlib
 import re
 import time
 import unicodedata
 
-JANELA_DIAS = 30
-MAXIMO = 15
+JANELA_DIAS = 183      # 6 meses
+RECENTE_DIAS = 30
+MAXIMO = 120     # mostra todos os assuntos que apareceram
 
 # (assunto, termos). Texto comparado sem acento e em minusculas.
 ASSUNTOS = [
@@ -77,6 +79,76 @@ ASSUNTOS = [
                                                 r"sistemas complexos|non-equilibrium|fora do equilibrio"),
     ("Altas energias, astro e cosmologia", r"astrophys|astrofis|cosmolog|high energy|altas energias|"
                                            r"particle physics|yang-mills|gravitation|gravitac"),
+    # --- mais assuntos de magnetismo e materiais
+    ("Anisotropia e exchange bias", r"anisotrop|exchange bias|exchange coupling|acoplamento de troca"),
+    ("Dzyaloshinskii-Moriya e magnetismo quiral", r"dzyaloshinskii|\bdmi\b|chiral magnet|magnetismo quiral|helimagnet"),
+    ("Frustração, spin ice e líquidos de spin", r"frustrat|frustrac|spin ice|spin liquid|liquidos? de spin|kagome|"
+                                                r"pyrochlore|pirocloro|triangular lattice"),
+    ("Torque spin-órbita e chaveamento", r"spin[- ]orbit torque|\bsot\b|spin[- ]transfer torque|\bstt\b|"
+                                         r"magnetization switching|chaveamento|switching"),
+    ("Orbitrônica", r"orbitronic|orbital hall|orbital torque|orbital angular momentum|orbitronica"),
+    ("Magnetorresistência e spin valves", r"magnetoresist|magnetorresist|spin valve|\bgmr\b|\btmr\b|\bamr\b"),
+    ("Efeitos Hall (anômalo, topológico, quântico)", r"hall effect|efeito hall|anomalous hall|hall anomalo|"
+                                                     r"quantum hall|topological hall"),
+    ("Magnetocalórico", r"magnetocaloric|magnetocalor"),
+    ("Magnetoelástico e ondas acústicas", r"magnetostrict|magnetostric|magnetoelastic|magnetoelast|"
+                                          r"magnetoacoustic|surface acoustic|acoustic wave|onda acustica"),
+    ("Ímãs permanentes e ferritas", r"permanent magnet|imas? permanentes?|hard magnet|ferrite|ferrita|coercivit|"
+                                    r"coercivid|nd2fe14b|smco"),
+    ("Ligas de Heusler e ligas magnéticas", r"heusler|soft magnetic|amorphous|amorf|permalloy|\bnife\b|"
+                                            r"\bcofeb\b|magnetic alloy|ligas? magnetic"),
+    ("Manganitas e magnetorresistência colossal", r"manganit|colossal magnetores|double perovskite"),
+    ("Terras raras", r"rare[- ]earth|terras? raras?|lanthan|lantan|gadolin|\bdy\b"),
+    ("Magnetismo molecular e MOFs", r"single[- ]molecule magnet|molecular magnet|spin[- ]crossover|"
+                                    r"metal[- ]organic|\bmofs?\b|magnetismo molecular|coordination polymer"),
+    ("Ferrofluidos e nanopartículas magnéticas", r"ferrofluid|magnetic nanopartic|nanoparticulas? magnetic|"
+                                                 r"magnetic fluid|fluido magnetico"),
+    ("Micro-ondas, RF e cavidades", r"microwave|micro-?ondas|radio[- ]?frequenc|radiofrequenc|\brf\b|resonator|"
+                                    r"ressonador|cavity|cavidade|coplanar|waveguide|guia de onda"),
+    ("Transporte elétrico", r"electronic transport|electrical transport|transporte eletr|resistivit|resistividad|"
+                            r"conductance|condutancia|mobility|mobilidade"),
+    ("Fônons e transporte térmico", r"phonon|fonon|thermal conductiv|condutividade termica|thermal transport|"
+                                    r"transporte termico|heat transport"),
+    ("Termoeletricidade", r"thermoelectr|termoeletr|peltier"),
+    ("Interfaces e heteroestruturas", r"interfac|heterostructur|heteroestrutur|superlattice|superrede"),
+    ("Rashba e acoplamento spin-órbita", r"rashba|edelstein|spin[- ]orbit coupling|acoplamento spin[- ]orbita|"
+                                        r"spin[- ]momentum locking"),
+    # --- outras areas da fisica
+    ("Fortemente correlacionados e muitos corpos", r"strongly correlated|fortemente correlac|many[- ]body|"
+                                                   r"muitos corpos|hubbard|kondo|\bmott\b|heavy fermion"),
+    ("Transições de fase e criticalidade", r"phase transition|transic(?:ao|oes) de fase|critical behavio|"
+                                           r"criticalidade|critical exponent|expoente critico"),
+    ("Fase de Berry e geometria", r"berry phase|berry curvature|fase de berry|geometric phase|fase geometrica|"
+                                  r"differential geometry|geometria diferencial|gauge field"),
+    ("Microscopia (STM, AFM, MFM, TEM)", r"microscop|\bstm\b|\bafm\b|\bmfm\b|\btem\b|\bsem\b(?= image)|"
+                                         r"lorentz micro|electron holograph"),
+    ("Espectroscopia (Raman, IR, Brillouin)", r"raman|infrared|infravermelh|spectroscop|espectroscop|brillouin|"
+                                              r"\bbls\b|photoemission|fotoemiss"),
+    ("Pontos quânticos e nanocristais", r"quantum dots?|pontos? quanticos?|nanocrystal|nanocrist"),
+    ("Optoeletrônica e éxcitons", r"exciton|excit[oô]n|optoelectron|optoeletron|photodetector|fotodetector|"
+                                  r"light[- ]emitting|\bleds?\b|electroluminesc"),
+    ("Ótica quântica e emaranhamento", r"quantum optic|otica quantica|single[- ]photon|foton unico|entangle|"
+                                       r"emaranhament|squeez|cavity qed|circuit qed"),
+    ("Átomos frios e íons aprisionados", r"cold atom|atomos frios|ultracold|bose[- ]einstein|optical lattice|"
+                                         r"trapped ion|ion trap|rydberg"),
+    ("Matéria mole, polímeros e coloides", r"soft matter|materia mole|polymer|polimer|colloid|coloid|"
+                                           r"liquid crystal|cristal liquido|hydrogel|hidrogel|\bgels?\b"),
+    ("Biofísica", r"biophys|biofisic|protein|proteina|\bdna\b|membran|molecular motor"),
+    ("Fluidos e turbulência", r"turbulen|hydrodynamic|hidrodinamic|navier|fluid dynamic|dinamica de fluidos"),
+    ("Dinâmica não linear, caos e sólitons", r"chaos|chaotic|\bcaos\b|caotic|nonlinear dynamic|"
+                                            r"dinamica nao linear|soliton|soliton|bifurcat|bifurcac"),
+    ("Física de plasmas", r"\bplasma(?!on|s? membran)|plasmas\b|tokamak|fusion plasma"),
+    ("Física médica e radiação", r"medical physics|fisica medica|radiotherap|radioterap|dosimetr|radiolog|"
+                                 r"radiation therapy|protecao radiologica"),
+    ("Geofísica e paleomagnetismo", r"geophys|geofisic|paleomagnet|rock magnet|seismic|sismic"),
+    ("Clima, ambiente e sustentabilidade", r"climat|clima\b|environment|ambient|sustainab|sustentab|"
+                                           r"carbon capture|captura de carbono"),
+    # --- vagas em geral
+    ("Engenharia", r"engenharia|engineering|engineer"),
+    ("Química", r"chemistry|quimica|chemical|quimic"),
+    ("Inovação e transferência de tecnologia", r"inovac|innovation|startup|empreend|transferencia de tecnologia|"
+                                               r"technology transfer|patente|patent"),
+    ("Gestão e administração", r"gestao|administrac|management|project manager|gerente|coordenac"),
     ("Física nuclear e de partículas", r"nuclear|particle physics|fisica de particulas|hadron|neutrino"),
     ("Software, dados e computação", r"software|desenvolvimento de sistemas|python|\bdados\b|data science|"
                                      r"ciencia de dados|analytics|\bbi\b|cloud|nuvem|computacao|computing|"
@@ -86,8 +158,14 @@ ASSUNTOS = [
 ]
 _ASSUNTOS_RE = [(nome, re.compile(p)) for nome, p in ASSUNTOS]
 _INDICE = {nome: i for i, (nome, _) in enumerate(ASSUNTOS)}
-VERSAO = 4        # suba ao mudar a lista ASSUNTOS (a contagem guarda o numero de cada assunto)
-_ESPECIFICOS_DE_MAGNETISMO = {nome for nome, _ in ASSUNTOS[:12]}
+VERSAO = 5        # suba ao mudar a lista ASSUNTOS (a contagem guarda o numero de cada assunto)
+_ESPECIFICOS_DE_MAGNETISMO = {nome for nome, _ in ASSUNTOS[:ASSUNTOS.index(
+    next(x for x in ASSUNTOS if x[0] == "Magnetismo (geral)"))]} | {
+    "Anisotropia e exchange bias", "Dzyaloshinskii-Moriya e magnetismo quiral",
+    "Frustração, spin ice e líquidos de spin", "Torque spin-órbita e chaveamento", "Magnetorresistência e spin valves",
+    "Magnetocalórico", "Magnetoelástico e ondas acústicas", "Ímãs permanentes e ferritas",
+    "Ligas de Heusler e ligas magnéticas", "Manganitas e magnetorresistência colossal", "Magnetismo molecular e MOFs",
+    "Ferrofluidos e nanopartículas magnéticas", "Magneto-ótica", "Geofísica e paleomagnetismo"}
 
 
 def _norm(texto):
@@ -134,23 +212,39 @@ def _registrar(grupo, itens, agora):
 
 
 def _contar(grupo, agora):
+    """(lista, total em 6 meses, total em 30 dias, ha tendencia?).
+    lista = [(assunto, itens em 6 meses, itens em 30 dias, seta)], seta "▲", "▼" ou ""."""
     dias = grupo.setdefault("dias", {})
-    corte = time.strftime("%Y-%m-%d", time.gmtime(agora - 3 * 3600 - 2 * JANELA_DIAS * 86400))
+
+    def dia(atras):
+        return time.strftime("%Y-%m-%d", time.gmtime(agora - 3 * 3600 - atras * 86400))
+    corte, recente = dia(JANELA_DIAS), dia(RECENTE_DIAS)
     for d in [d for d in dias if d < corte]:
         del dias[d]
-    meio = time.strftime("%Y-%m-%d", time.gmtime(agora - 3 * 3600 - JANELA_DIAS * 86400))
-    atual, antes, total = {}, {}, 0
+    semestre, mes, total, total_mes = {}, {}, 0, 0
     for d, v in dias.items():
-        alvo = atual if d > meio else antes
-        if alvo is atual:
-            total += v["n"]
+        total += v["n"]
+        if d > recente:
+            total_mes += v["n"]
         for i, c in v["t"].items():
             nome = ASSUNTOS[int(i)][0]
-            alvo[nome] = alvo.get(nome, 0) + c
-    tendencia = bool(dias) and min(dias) <= time.strftime(
-        "%Y-%m-%d", time.gmtime(agora - 3 * 3600 - 45 * 86400))
-    lista = sorted(((n, c, antes.get(n, 0)) for n, c in atual.items()), key=lambda x: (-x[1], x[0]))
-    return lista[:MAXIMO], total, tendencia
+            semestre[nome] = semestre.get(nome, 0) + c
+            if d > recente:
+                mes[nome] = mes.get(nome, 0) + c
+    # seta: a fatia do assunto no ultimo mes comparada com a fatia no semestre
+    tendencia = bool(dias) and min(dias) <= dia(60) and total_mes > 0
+    lista = []
+    for nome, c in semestre.items():
+        c30, seta = mes.get(nome, 0), ""
+        if tendencia and total > total_mes:
+            fatia_mes, fatia_resto = c30 / total_mes, (c - c30) / (total - total_mes)
+            if c30 >= 3 and fatia_mes > fatia_resto * 1.3:
+                seta = "▲"
+            elif c - c30 >= 3 and fatia_mes < fatia_resto * 0.7:
+                seta = "▼"
+        lista.append((nome, c, c30, seta))
+    lista.sort(key=lambda x: (-x[1], x[0]))
+    return lista[:MAXIMO], total, total_mes, tendencia
 
 
 def atualizar(estado, artigos, entradas):
@@ -160,10 +254,10 @@ def atualizar(estado, artigos, entradas):
     dados = estado.setdefault("_recorrentes", {})
     if dados.get("versao") != VERSAO:            # formato ou lista de assuntos mudou: recomeca
         dados.clear()
-        dados.update({"versao": VERSAO, "artigos": {}, "oportunidades": {}})
+        dados.update({"versao": VERSAO, "artigos": {}, "posdoc": {}, "oportunidades": {}})
     _registrar(dados["artigos"], [(a.get("link"), f"{a.get('titulo', '')} {a.get('descricao', '')}")
                                   for a in artigos], agora)
-    oport = []
+    posdoc, oport = [], []
     for e in entradas:
         if e.get("aba") != "oportunidades":
             continue
@@ -171,7 +265,18 @@ def atualizar(estado, artigos, entradas):
         for rotulo, valor in (e.get("registro") or {}).get("campos") or []:
             if rotulo == "Do que se trata" and isinstance(valor, str):
                 sobre = valor
-        oport.append((e.get("link"), f"{e.get('titulo', '')} {e.get('descricao', '')} {sobre}"))
+        texto = f"{e.get('titulo', '')} {e.get('descricao', '')} {sobre}"
+        (posdoc if e_posdoc(e) else oport).append((e.get("link"), texto))
+    _registrar(dados["posdoc"], posdoc, agora)
     _registrar(dados["oportunidades"], oport, agora)
     return {"artigos": _contar(dados["artigos"], agora),
+            "posdoc": _contar(dados["posdoc"], agora),
             "oportunidades": _contar(dados["oportunidades"], agora)}
+
+
+_POSDOC = re.compile(r"post-?doc|pos-?doc|pos-?doutor|postdoctoral|bolsa de pd\b|\bpdj\b|\bpds\b")
+
+
+def e_posdoc(e):
+    """Vaga de pos-doc (pela etiqueta da aba ou pelo titulo)."""
+    return "pós-doc" in (e.get("etiqueta") or "").lower() or bool(_POSDOC.search(_norm(e.get("titulo"))))

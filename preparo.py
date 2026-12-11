@@ -1,10 +1,12 @@
 """Preparacao para cada concurso acompanhado (aba Acompanhando).
 
-Em feeds.yml, cada linha de "Concursos que acompanho" pode ter (todos opcionais):
+No secret MEUS_SEGREDOS_2 (bloco "acompanhando"), cada linha de "Concursos que acompanho" pode ter (todos opcionais):
     prova: "2027-03-14"            data da prova (senao, a que o sistema achar nos documentos)
     programa: "https://.../programa.pdf"   link do conteudo programatico
     topicos: ["Mecanica classica", ...]    lista para marcar; senao, tirada do PDF do programa
     provas_pci: "professor fisica"         busca de provas anteriores no PCI (senao, nao busca)
+    etapas:                                calendario do concurso (do cronograma oficial)
+      - {nome: "Resultado da prova objetiva", data: "2026-12-22"}
 
 O site mostra: contagem regressiva ate a prova, link do programa, a lista de topicos
 para ir marcando (fica salva no navegador) e provas anteriores com gabarito do PCI.
@@ -89,6 +91,17 @@ def _data_da_prova(entradas, nome):
     return max(achadas)[1] if achadas else None
 
 
+def _etapas(ent, prova):
+    """[(timestamp, nome)] em ordem: as "etapas" da linha, mais a prova (se tiver data)."""
+    saida = []
+    for x in ent.get("etapas") or []:
+        if isinstance(x, dict) and _data(x.get("data")):
+            saida.append((_data(x["data"]), str(x.get("nome") or "Etapa")))
+    if prova and not any(abs(t - prova) < 86400 for t, _ in saida):
+        saida.append((prova, "Prova"))
+    return sorted(saida)
+
+
 def montar(config, estado, entradas, cliente_pci=None, log=print):
     """{nome do concurso: {...}} para o site."""
     guardado = estado.setdefault("_preparo", {})
@@ -118,7 +131,7 @@ def montar(config, estado, entradas, cliente_pci=None, log=print):
                 if novas or cliente_pci.ok:
                     provas = [list(p) for p in novas]
                     g.update({"provas": provas, "provas_termo": ent["provas_pci"], "provas_q": round(time.time())})
-            saida[nome] = {"prova": prova, "fonte_prova": fonte_prova, "programa": ent.get("programa") or "",
+            saida[nome] = {"etapas": _etapas(ent, prova), "prova": prova, "fonte_prova": fonte_prova, "programa": ent.get("programa") or "",
                            "topicos": topicos, "topicos_auto": auto, "provas": provas,
                            "busca_provas": ent.get("provas_pci") or ""}
     # concurso que saiu do feeds.yml: apaga o que estava guardado dele

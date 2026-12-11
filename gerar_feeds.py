@@ -276,6 +276,8 @@ def extrair_itens(html, cfg):
             titulo = limpar(el_tit.get_text(" ")) if el_tit else ""
         if not titulo and el_link is not None and cfg.get("titulo_atributo"):
             titulo = limpar(el_link.get(cfg["titulo_atributo"], ""))
+            # "Baixar arquivo EDITAL DE ABERTURA" (SIGRH e afins): fica só o nome do documento
+            titulo = re.sub(r"^(?:baixar(?: o)? arquivo|download(?: do arquivo)?)\s*[:\-–]?\s*", "", titulo, flags=re.I)
         if not titulo:
             titulo = limpar((el_link or bloco).get_text(" "))
         if TITULO_GENERICO_RE.match(sem_acento(titulo)):

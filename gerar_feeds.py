@@ -31,6 +31,7 @@ import limpeza
 import pci_mcp
 import paginas
 import preparo
+import previstos
 import segredos
 import recorrentes
 import resumir
@@ -1976,7 +1977,8 @@ def main():
                           VERSAO_ENDERECO["sufixo"], atualizado, SITE["base"],
                           recorrentes=recorrentes.atualizar(estado, ARTIGOS_PUXADOS, SITE["entradas"]),
                           preparo=preparo.montar(config, estado, SITE["entradas"], PCI["cliente"]),
-                          saude=dict(SAUDE_DET), arquivo=arquivo.atualizar(estado, SITE["entradas"]))
+                          saude=dict(SAUDE_DET), arquivo=arquivo.atualizar(estado, SITE["entradas"]),
+                          previstos=previstos.montar(config, estado, PCI["cliente"], baixar_uma_vez))
     marcar_presentes(ARTIGOS_PUXADOS)
     limpeza.faxina(estado, PRESENTES["links"], PRESENTES["guids"])
     ARQ_ESTADO.write_text(json.dumps(estado, indent=1, sort_keys=True))

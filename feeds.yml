@@ -76,6 +76,62 @@ pci_oficial:
   buscas:
     - {tipo: cargo, valor: "professor"}
 
+# Concursos previstos de professor de Física (aba Física > Previstos). Ordem na página:
+# edital publicado, autorizado, cargos liberados, anunciado. Confira e atualize de vez em quando;
+# as notícias de cada linha e a checagem no PCI são automáticas. Campos: ver previstos.py.
+previstos:
+  - {nome: "SEE-SP (rede estadual de São Paulo)", tipo: escola, situacao: edital,
+     resumo: "5 mil vagas de professor, 452 delas de Física. Banca FGV.",
+     exigencia: "Licenciatura Plena na área", quando: "inscrições de 26/11/2026 a 15/02/2027; prova em 25/04/2027",
+     link: "https://conhecimento.fgv.br/concursos/concursoseducsp27", noticias: "concurso SEE SP professor", atualizado: "2026-12-11"}
+  - {nome: "Concurso Unificado do Maranhão (Seduc-MA)", tipo: escola, situacao: edital,
+     resumo: "2.317 vagas, 123 de professor de Física. Banca FCC. Primeiro de quatro editais previstos.",
+     quando: "inscrições de 14/12/2026 a 29/01/2027; prova prevista para 04/04/2027",
+     noticias: "Concurso Unificado Maranhão professor", atualizado: "2026-12-11"}
+  - {nome: "SED-MS (rede estadual de Mato Grosso do Sul)", tipo: escola, situacao: autorizado,
+     resumo: "2 mil vagas de professor autorizadas (Decreto 16.787/2026), com Física entre as áreas.",
+     exigencia: "no último edital: Licenciatura Plena em Física ou Ciências com habilitação em Física",
+     quando: "edital previsto para 16/11/2026 atrasou; nova data a confirmar",
+     noticias: "concurso SED MS professores edital", pci: "SED MS", atualizado: "2026-12-11"}
+  - {nome: "Universidades estaduais da Bahia (UEFS, UESC, UNEB, UESB)", tipo: universidade, situacao: autorizado,
+     resumo: "Autorizações de 2026: UEFS 99, UESC 130, UNEB 20 e UESB 20 vagas (quantas são de professor, a confirmar).",
+     noticias: "concurso UEFS OR UESC OR UESB OR UNEB professor", atualizado: "2026-12-11"}
+  - {nome: "Universidades federais (Portarias MEC 844 e 845)", tipo: universidade, situacao: recursos,
+     resumo: "3.346 cargos novos de professor do magistério superior para 71 instituições (ex.: UFPE 99, UFBA 23). Cada universidade abre seus editais.",
+     exigencia: "em geral doutorado; áreas de Ensino de Física costumam valorizar a licenciatura",
+     quando: "editais ao longo de 2027, conforme orçamento de cada instituição",
+     noticias: "concurso professor magistério superior física universidade federal", atualizado: "2026-12-11"}
+  - {nome: "Institutos federais (professor EBTT)", tipo: instituto, situacao: recursos,
+     resumo: "937 cargos EBTT para 28 IFs (Portaria MEC 657/2026), mais 4.909 cargos distribuídos em novembro.",
+     exigencia: "muitos editais de Física pedem só a licenciatura",
+     quando: "cada IF decide a data, conforme orçamento",
+     noticias: "concurso instituto federal professor física edital", atualizado: "2026-12-11"}
+  - {nome: "SEC-BA (rede estadual da Bahia)", tipo: escola, situacao: anunciado,
+     resumo: "Governador confirmou novo concurso; vagas e banca não divulgadas. A SEC deve usar a Prova Nacional Docente.",
+     noticias: "concurso SEC BA professores", pci: "SEC BA", atualizado: "2026-12-11"}
+  - {nome: "SEEC-RN (rede estadual do Rio Grande do Norte)", tipo: escola, situacao: anunciado,
+     resumo: "Concurso citado na Lei Orçamentária de 2026; sem edital nem número de vagas.",
+     noticias: "concurso SEEC RN professores", pci: "SEEC RN", atualizado: "2026-12-11"}
+  - {nome: "UEMA (Universidade Estadual do Maranhão)", tipo: universidade, situacao: anunciado,
+     resumo: "130 provimentos na LOA 2026 e comissão formada; houve edital de Professor Adjunto em 2026 e pode haver novos lotes.",
+     noticias: "concurso UEMA professor", atualizado: "2026-12-11"}
+  - {nome: "UESPI (Universidade Estadual do Piauí)", tipo: universidade, situacao: anunciado,
+     resumo: "Reitor anunciou concurso de professores efetivos para 2027; vagas a definir.",
+     exigencia: "a carreira tem classe de Professor Graduado",
+     noticias: "concurso UESPI professores", pci: "UESPI", atualizado: "2026-12-11"}
+  - {nome: "UERN (Universidade do Estado do RN)", tipo: universidade, situacao: anunciado,
+     resumo: "O Plano Plurianual 2024-2027 prevê concurso para docentes e técnicos; sem vagas nem data.",
+     noticias: "concurso UERN professor", pci: "UERN", atualizado: "2026-12-11"}
+  - {nome: "EsFCEx (Exército): Magistério de Física", tipo: militar, situacao: anunciado,
+     resumo: "Edital anual; no último ciclo houve 2 vagas de Física e salário inicial de R$ 9.004,00.",
+     exigencia: "Licenciatura Plena em Física; até 32 anos no ano da matrícula",
+     quando: "o último edital saiu em 12/03/2026; o próximo deve sair por volta de março de 2027",
+     noticias: "EsFCEx edital magistério", atualizado: "2026-12-11"}
+  - {nome: "Prova Nacional Docente (PND)", tipo: nacional, situacao: anunciado,
+     resumo: "Prova anual do MEC/Inep para licenciados, usada por 23 estados e mais de 2 mil municípios nas seleções.",
+     quando: "em 2026: inscrições de 22/06 a 03/07 e prova em 20/09; a de 2027 deve seguir calendário parecido",
+     noticias: "Prova Nacional Docente 2027", atualizado: "2026-12-11"}
+
 feeds:
 
   # ==================== CAPES ====================

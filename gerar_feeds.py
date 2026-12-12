@@ -1082,6 +1082,9 @@ def artigo_de_rss(el, titulo, link, bruto, cfg):
         if not autores:
             autores = [limpar(BeautifulSoup(m.group(1), "html.parser").get_text(" "))]
         bruto = (bruto[:m.start()] + " " + bruto[m.end():])
+    palavras = [limpar("".join(f.itertext())) for nome in ("category", "subject", "keyword")
+                for f in _filhos(el, nome)]
+    PALAVRAS_DO_FEED[link] = [p for p in palavras if 2 < len(p) < 80][:15]
     abstract = limpar(BeautifulSoup(bruto or "", "html.parser").get_text(" "))
     for padrao in _LIXO_ABSTRACT:
         abstract = re.sub(padrao, "", abstract, flags=re.S).strip()
@@ -1098,6 +1101,7 @@ def _achados(texto, termos):
 
 # todo artigo lido das revistas nesta execucao, antes de qualquer filtro (para "Temas mais recorrentes")
 ARTIGOS_PUXADOS = []
+PALAVRAS_DO_FEED = {}   # palavras-chave que a revista manda no proprio RSS (category, dc:subject)
 # autores cujos artigos sempre entram, com destaque (lista no secret MEUS_SEGREDOS)
 SEGUIDOS = {"obj": segredos.Seguidos([])}
 PONTOS_GRUPO_SEGUIDO = 12
@@ -1109,7 +1113,8 @@ def _montar_artigo(titulo, link, autores, abstract, data, cfg):
     Pontos: tema central ("temas_fortes") 10, combinacao ("temas_juntos") 8,
     tema geral ("temas") 3; cada termo conta uma vez e vale o dobro se estiver
     no titulo. Revistas de maior alcance ganham um pouco ("revista_bonus")."""
-    ARTIGOS_PUXADOS.append({"link": link, "titulo": titulo, "descricao": (abstract or "")[:1500]})
+    ARTIGOS_PUXADOS.append({"link": link, "titulo": titulo, "descricao": (abstract or "")[:1500],
+                            "palavras": PALAVRAS_DO_FEED.pop(link, [])})
     t_tit = _norm_tema(titulo)
     texto = _norm_tema(titulo + " " + abstract)
     seguidos = SEGUIDOS["obj"].quem(autores) if SEGUIDOS["obj"] else []
@@ -1237,6 +1242,7 @@ PRAZO_NO_TEXTO = re.compile(r"inscri\w*\s+(?:abertas?\s+)?(?:ate|encerra\w*(?:\s
 
 # Nao e edital novo: documento de acompanhamento de um edital ja aberto, ou noticia de
 # site de cursinho repetindo um edital. Fica so na aba Acompanhando (la e o que importa).
+RESIDENCIA = re.compile(r"\bresidencia|\bresidentes?\b|multiprofissional|uniprofissional")
 NAO_E_EDITAL = re.compile(
     r"criterios? de avaliacao|barema|\bgabarito|resultado|homologa|convocacao|convoca\b|lista de inscri|"
     r"cronograma|retifica|errata|interposicao de recurso|resultado (?:do|dos) recursos?|local de prova|locais de prova|ensalamento|sorteio d[oe] ponto|"
@@ -1395,6 +1401,8 @@ def guardar_para_site(cfg, itens, estado):
                 datetime.datetime.fromtimestamp(fim[0], datetime.timezone(datetime.timedelta(hours=-3))).date() < hoje_br:
             continue                 # no site, prazo vencido sai na hora (o feed da 1 dia de folga)
         aba, etiqueta = _aba_do_item(cfg, it)
+        if aba == "concursos" and RESIDENCIA.search(titulo_n):
+            continue                 # selecao de residentes nao e concurso de professor de Fisica
         SITE["entradas"].append({
             "aba": aba, "etiqueta": etiqueta, "feed": cfg["nome"], "guid": it["guid"],
             "titulo": (re.sub(r"^[★☆]{5}\s+", "", it["titulo"]) if novo_prev

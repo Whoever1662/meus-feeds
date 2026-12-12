@@ -80,6 +80,163 @@ pci_oficial:
 # criados a partir dos blogs Estratégia e Gran (bloco previstos_auto abaixo). Não há lista manual.
 previstos: []
 
+# Sementes: entram UMA vez como cartões automáticos (com a fonte conferida) e depois vivem como os outros:
+# posts dos blogs sobem a situação, o PCI é consultado e o cartão some em 90 dias sem novidade.
+# Para semear de novo (ex.: depois de acrescentar linhas), mude "versao". Linha sem "link:" não entra.
+previstos_semente:
+  versao: '2026-12-12'
+  linhas:
+  - nome: SEE-SP (rede estadual de São Paulo)
+    tipo: escola
+    situacao: edital
+    resumo: 5 mil vagas de professor, 452 delas de Física. Banca FGV.
+    exigencia: Licenciatura Plena na área
+    quando: inscrições de 26/11/2026 a 15/02/2027; prova em 25/04/2027
+    link: https://conhecimento.fgv.br/concursos/concursoseducsp27
+    atualizado: '2026-12-11'
+  - nome: Concurso Unificado do Maranhão (Seduc-MA)
+    tipo: escola
+    situacao: edital
+    chaves:
+    - Seduc MA
+    resumo: 'Edital 01/2026: 2.317 vagas, 123 de professor de Física (Seduc). Banca FCC. Primeiro de quatro editais previstos.'
+    quando: inscrições de 14/12/2026 a 29/01/2027; provas em abril de 2027
+    link: https://www.acheconcursos.com.br/concursos-maranhao/concurso-unificado-maranhao-cnu-ma-2026-edital-inscricao-94732
+    atualizado: '2026-12-12'
+  - nome: SED-MS (rede estadual de Mato Grosso do Sul)
+    tipo: escola
+    situacao: autorizado
+    resumo: 2 mil vagas de professor autorizadas pelo Decreto 16.787/2026 (DOE de 06/07/2026).
+    quando: cronograma aprovado com a Fetems previa o edital em novembro de 2026; ainda não saiu
+    link: https://correiodoestado.com.br/noticia/detalhe/concurso-com-2-mil-vagas-para-professores-tera-edital-publicado-em/474259/
+    pci: SED MS
+    atualizado: '2026-12-12'
+  - nome: Universidades estaduais da Bahia (UEFS, UESC, UESB)
+    tipo: universidade
+    situacao: autorizado
+    chaves:
+    - UEFS
+    resumo: 'Autorizações publicadas no DOE: UEFS 99, UESC 130 e UESB 20 vagas (quantas são de professor, a confirmar).'
+    link: https://folha.qconcursos.com/n/concursos-ba-editais-autorizados-2026
+    atualizado: '2026-12-12'
+  - nome: Universidades federais (Portarias MEC 844 e 845)
+    tipo: universidade
+    situacao: recursos
+    resumo: 3.346 cargos de professor do magistério superior para 71 instituições federais (DOU de 09/12/2026). Cada universidade abre seus editais.
+    quando: o provimento depende de orçamento de cada instituição
+    link: https://fiibrasil.com/noticia/mec-vagas-universidades-institutos-federais-2026/
+    atualizado: '2026-12-12'
+  - nome: Institutos federais (professor EBTT)
+    tipo: instituto
+    situacao: recursos
+    resumo: 937 cargos de professor EBTT para 28 institutos federais e 63 novos campi (Portaria MEC 657/2026).
+    quando: cada IF decide a data, conforme orçamento
+    link: https://jornaldebrasilia.com.br/noticias/concursos-e-carreiras/mec-distribui-937-cargos-para-institutos-federais/
+    atualizado: '2026-12-12'
+  - nome: SEC-BA (rede estadual da Bahia)
+    tipo: escola
+    situacao: anunciado
+    resumo: O governador Jerônimo Rodrigues confirmou novo concurso; vagas, banca e data não divulgadas.
+    link: https://blog.grancursosonline.com.br/concurso-sec-ba-2026-anunciado/
+    pci: SEC BA
+    atualizado: '2026-12-12'
+  - nome: SEEC-RN (rede estadual do Rio Grande do Norte)
+    tipo: escola
+    situacao: anunciado
+    resumo: Concurso citado na Lei Orçamentária de 2026; sem edital nem número de vagas.
+    link: https://blog.grancursosonline.com.br/concurso-seec-rn-loa-2026/
+    pci: SEEC RN
+    atualizado: '2026-12-12'
+  - nome: UEMA (Universidade Estadual do Maranhão)
+    tipo: universidade
+    situacao: anunciado
+    resumo: 130 provimentos na LOA 2026 e comissão formada em novembro de 2025.
+    link: https://blog.grancursosonline.com.br/concurso-uema-loa-2026/
+    atualizado: '2026-12-12'
+  - nome: UESPI (Universidade Estadual do Piauí)
+    tipo: universidade
+    situacao: anunciado
+    resumo: Em 22/01/2026 o reitor anunciou concurso de professores efetivos para 2027; vagas a definir.
+    link: https://www.estrategiaconcursos.com.br/blog/concurso-uespi/
+    pci: UESPI
+    atualizado: '2026-12-12'
+  - nome: 'EsFCEx (Exército): Magistério de Física'
+    tipo: militar
+    situacao: anunciado
+    resumo: Edital anual; no edital de 2026 houve 2 vagas de Magistério Física e salário inicial de R$ 9.004,00.
+    exigencia: Licenciatura Plena em Física; idade máxima de 32 anos
+    quando: o último edital saiu em 12/03/2026; o próximo deve sair no início de 2027
+    link: https://www.acheconcursos.com.br/concurso-exercito/concurso-exercito-2026-editais-oficiais-esfcex-capelaes-88632
+    atualizado: '2026-12-12'
+  - nome: Prova Nacional Docente (PND)
+    tipo: nacional
+    situacao: anunciado
+    resumo: Prova anual do MEC/Inep para licenciados. Na 1ª edição, 22 estados e 1.508 municípios aderiram; em 2026 a adesão cresceu mais de 30%.
+    quando: 'em 2026: inscrições de 22/06 a 03/07, prova em 20/09 e resultado em 15/12'
+    link: https://agenciabrasil.ebc.com.br/educacao/noticia/2026-06/pnd-2026-professores-podem-se-inscrever-ate-sexta-feira-3
+    atualizado: '2026-12-12'
+  - nome: SES-MA no Concurso Unificado do Maranhão
+    aba: farmacia
+    tipo: saude
+    situacao: autorizado
+    chaves:
+    - SES MA
+    resumo: 945 vagas para a Secretaria de Saúde (189 imediatas e 756 em cadastro), com Farmacêutico entre os cargos de Especialista em Saúde. Banca FCC.
+    link: https://folha.qconcursos.com/n/concurso-ses-ma-banca-definida
+    pci: SES MA
+    atualizado: '2026-12-12'
+  - nome: SES-PE (Secretaria de Saúde de Pernambuco)
+    aba: farmacia
+    tipo: saude
+    situacao: autorizado
+    resumo: 1.263 vagas autorizadas em julho de 2026, 283 delas de Analista em Saúde. Comissão formada em agosto de 2026.
+    link: https://jcconcursos.com.br/noticia/concursos/concurso-ses-pe-2026-144995
+    pci: SES PE
+    atualizado: '2026-12-12'
+  - nome: EBSERH / HU Brasil (concurso nacional 2027)
+    aba: farmacia
+    tipo: federal
+    situacao: anunciado
+    chaves:
+    - EBSERH
+    resumo: Concurso nacional nas áreas Médica, Assistencial e Administrativa dos hospitais universitários federais. Comissão formada em agosto; banca FGV.
+    quando: edital sem data; previsto para 2027
+    link: https://folha.qconcursos.com/n/concurso-ebserh-2027-banca
+    pci: EBSERH
+    atualizado: '2026-12-12'
+  - nome: Ministério da Saúde
+    aba: farmacia
+    tipo: federal
+    situacao: anunciado
+    resumo: Concurso com 7.027 vagas pedido pelo ministério, com oportunidades para farmacêuticos (número ainda não definido).
+    quando: edital pode sair até abril de 2027
+    link: https://site.cff.org.br/noticia/Noticias-gerais/08/09/2026/concurso-da-saude-preve-7-027-vagas-e-inclui-oportunidades-para-farmaceuticos
+    atualizado: '2026-12-11'
+  - nome: Anvisa
+    aba: farmacia
+    tipo: federal
+    situacao: anunciado
+    resumo: A Diretoria Colegiada analisou o pedido de autorização de concurso para provimento em 2027; a Lei 15.367/2026 criou 200 cargos de Especialista em Regulação e Vigilância Sanitária.
+    link: https://www.gov.br/anvisa/pt-br/composicao/diretoria-colegiada/reunioes-da-diretoria/votos-dos-circuitos-deliberativos-1/2026-1/cd-0466-2026-voto.pdf
+    atualizado: '2026-12-12'
+  - nome: Universidades federais (técnico-administrativo farmacêutico)
+    aba: farmacia
+    tipo: universidade
+    situacao: recursos
+    resumo: 9.991 cargos de técnico-administrativo distribuídos a 71 instituições federais (Portarias MEC 844 e 845, DOU de 09/12/2026); farmacêutico é um dos cargos da carreira.
+    quando: editais de cada universidade, conforme orçamento
+    link: https://fiibrasil.com/noticia/mec-vagas-universidades-institutos-federais-2026/
+    atualizado: '2026-12-12'
+  - nome: Polícia Científica de Pernambuco
+    aba: farmacia
+    tipo: pericia
+    situacao: anunciado
+    chaves:
+    - Politec PE
+    resumo: Novo concurso com provimentos previstos no Plano Plurianual 2024-2027; áreas de Perito Criminal a confirmar.
+    link: https://www.novaconcursos.com.br/portal/concursos/concurso-politec-pe/
+    atualizado: '2026-12-12'
+
 # Descoberta automática de novos previstos (cartões criados sozinhos a partir dos feeds RSS dos blogs
 # Estratégia e Gran; os dois permitem leitura automática do feed). Estratégia: feed por categoria
 # (educacional = redes estaduais, IFs e universidades; saude = secretarias de saúde e EBSERH). Gran: só há o
@@ -92,16 +249,16 @@ previstos_auto:
   concursos:
     regiao: nordeste_ou_nacional
     fontes:
-      - {nome: "Estratégia", url: "https://concursos.estrategia.com/portal/educacional/feed/"}
-      - {nome: "Gran", url: "https://blog.grancursosonline.com.br/feed/", paginas: 3,
+      - {nome: "Estratégia", url: "https://concursos.estrategia.com/portal/educacional/feed/", paginas: 10}
+      - {nome: "Gran", url: "https://blog.grancursosonline.com.br/feed/", paginas: 10,
          categoria: "educacao|professor|universidade|instituto federal"}
     exigir: "professor|docente|magisterio|educacao|seduc|\\bsee\\b|\\bsec\\b|\\bsed\\b|seec|universidade|instituto federal|\\bif[a-z]{1,6}\\b|\\bue[a-z]{1,4}\\b"
     ignorar: []
   farmacia:
     regiao: nordeste_ou_nacional
     fontes:
-      - {nome: "Estratégia", url: "https://concursos.estrategia.com/portal/saude/feed/"}
-      - {nome: "Gran", url: "https://blog.grancursosonline.com.br/feed/", paginas: 3,
+      - {nome: "Estratégia", url: "https://concursos.estrategia.com/portal/saude/feed/", paginas: 10}
+      - {nome: "Gran", url: "https://blog.grancursosonline.com.br/feed/", paginas: 10,
          categoria: "saude|ebserh|farmac|hospital"}
     exigir: "saude|farmac|hospital|ebserh|hu brasil|anvisa|lacen|hemo|\\bses\\b|sesa|sesau|sesab|sesap|vigilancia sanitaria|pericia|politec|pefoce"
     ignorar: []

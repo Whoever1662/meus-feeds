@@ -415,6 +415,28 @@ def _pausa_por_site(url, intervalo=0.7):
         time.sleep(vez - agora)
 
 
+def palavras_da_pagina(html_pagina):
+    """Palavras-chave que a propria pagina declara (meta keywords, citation_keywords, dc.subject,
+    article:tag, tags rel=tag de blog). Servem so para contar temas; nada e republicado."""
+    try:
+        sopa = BeautifulSoup(html_pagina or "", "html.parser")
+    except Exception:                            # noqa: BLE001
+        return []
+    saida = []
+    for m in sopa.find_all("meta"):
+        nome = (m.get("name") or m.get("property") or "").lower()
+        if nome in ("keywords", "news_keywords", "citation_keywords", "dc.subject", "article:tag"):
+            saida += [p.strip() for p in re.split(r"[;,|]", m.get("content") or "")]
+    saida += [a.get_text(" ").strip() for a in sopa.select("a[rel~=tag]")]
+    vistos, limpo = set(), []
+    for p in saida:
+        k = p.lower()
+        if 2 < len(p) < 60 and k not in vistos:
+            vistos.add(k)
+            limpo.append(p)
+    return limpo[:20]
+
+
 def reunir(link, max_pdfs=None):
     """Abre a pagina do item. Devolve o texto dela e a lista de PDFs citados,
     ainda sem ler os PDFs (eles so sao lidos se a pagina nao bastar).
@@ -443,7 +465,8 @@ def reunir(link, max_pdfs=None):
         pagina = texto_da_pagina(resp.text)
         fonte = {"pagina": pagina, "pdf": "", "pdfs": [],
                  "pdfs_citados": links_de_pdf(resp.text, link, pagina)[:max_pdfs or MAX_PDFS],
-                 "inscricao": links_de_inscricao(resp.text, link)}
+                 "inscricao": links_de_inscricao(resp.text, link),
+                 "kw": palavras_da_pagina(resp.text)}
     _FONTES[link] = fonte
     return fonte
 
@@ -1445,4 +1468,5 @@ def resumir_link(item):
             "campos": [[r, v] for r, v in campos],
             "pdfs": (fonte.get("pdfs_citados") or fonte.get("pdfs") or [])[:8],
             "inscricao": fonte.get("inscricao") or [],
+            "kw": fonte.get("kw") or [],
             "fim_inscricao": fim_das_inscricoes(dict(campos).get("Inscrições"), agora)}

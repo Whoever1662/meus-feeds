@@ -194,10 +194,50 @@ def _regiao_da_chave(chave, titulo, regiao_ok):
     return regiao_ok(_sem_acento(titulo)) if regiao_ok else True
 
 
+def _semear(config, auto, agora):
+    """Uma vez so (por "versao" do bloco previstos_semente): cada linha vira um cartao automatico com a
+    fonte conferida. Depois ele vive como qualquer automatico: posts dos blogs sobem a situacao,
+    o PCI e consultado, e some em 90 dias sem novidade (30 dias depois de "edital")."""
+    bloco = config.get("previstos_semente") or {}
+    versao, linhas = str(bloco.get("versao") or ""), bloco.get("linhas") or []
+    if not versao or auto.get("semeado") == versao:
+        return
+    from urllib.parse import urlsplit
+    cards = auto["cards"]
+    for x in linhas:
+        if not isinstance(x, dict) or not x.get("nome") or not str(x.get("link") or "").startswith("http"):
+            continue                                   # sem fonte nao entra
+        aba = str(x.get("aba") or "concursos")
+        chaves = sorted(_chaves_manuais(x))
+        chave = chaves[0] if chaves else "SEMENTE-" + re.sub(r"[^A-Z0-9]+", "-", _sem_acento(x["nome"]).upper()).strip("-")
+        k = f"{aba}:{chave}"
+        host = urlsplit(str(x["link"])).netloc.removeprefix("www.").removeprefix("site.")
+        post = {"t": str(x.get("resumo") or x["nome"]), "l": str(x["link"]), "d": agora, "f": host, "semente": True}
+        sit = str(x.get("situacao") or "anunciado")
+        c = cards.setdefault(k, {"aba": aba, "chave": chave, "rotulo": str(x["nome"]), "n": [], "s": sit,
+                                 "nasceu": agora, "edital_desde": None, "visivel": True})
+        c.update({"rotulo": str(x["nome"]), "visivel": True, "r": post, "tipo": x.get("tipo"),
+                  "pci_termo": x.get("pci"), "anunciar": False,
+                  "info": {k2: x[k2] for k2 in ("quando", "exigencia") if x.get(k2)},
+                  "m": _ts_iso(x.get("atualizado")) or agora})
+        if _RANK.get(sit, 0) >= _RANK.get(c.get("s"), 0):
+            c["s"] = sit
+        if c["s"] == "edital" and not c.get("edital_desde"):
+            c["edital_desde"] = agora
+        if post["l"] not in {n["l"] for n in c["n"]}:
+            c["n"].insert(0, post)
+    auto["semeado"] = versao
+    print(f"[PREVISTOS] semeados {len(linhas)} cartões (versão {versao})")
+
+
+_RANK = {"anunciado": 0, "recursos": 1, "autorizado": 2, "edital": 3}
+
+
 def _descobrir(config, estado, baixar, regiao_ok, manuais, cliente_pci, avisar, agora):
     cfg_auto = config.get("previstos_auto") or {}
     auto = estado.setdefault("_prev_auto", {"q": 0, "cards": {}, "iniciado": False})
     cards = auto["cards"]
+    _semear(config, auto, agora)
     # noticias do Google Noticias (versoes ate a v114) saem; cartao que ficar vazio some
     for k in list(cards):
         c = cards[k]
@@ -250,9 +290,10 @@ def _descobrir(config, estado, baixar, regiao_ok, manuais, cliente_pci, avisar, 
                 c["n"] = sorted(c["n"], key=lambda x: -x["d"])[:12]
                 if not c["n"]:
                     continue
-                rank = {"anunciado": 0, "autorizado": 1, "edital": 2}
-                sit = max((_situacao_titulo(x["t"]) for x in c["n"]), key=lambda s_: rank[s_])
-                fontes = {x.get("f") or x["l"] for x in c["n"]}
+                rank = _RANK
+                sit = max((_situacao_titulo(x["t"]) for x in c["n"] if not x.get("semente")),
+                          key=lambda s_: rank[s_], default="anunciado")      # o resumo da semente nao conta
+                fontes = {x.get("f") or x["l"] for x in c["n"] if not x.get("semente")}
                 pode = sit != "anunciado" or len(fontes) >= 2
                 antes_vis, antes_sit = c["visivel"], c["s"]
                 if rank[sit] > rank.get(c["s"], 0):
@@ -294,7 +335,7 @@ def _descobrir(config, estado, baixar, regiao_ok, manuais, cliente_pci, avisar, 
             continue
         pci_c = auto.setdefault("pci", {}).get(k) or {}
         if agora - pci_c.get("q", 0) > CACHE_H * 3600:
-            achado = _no_pci(cliente_pci, c["rotulo"])
+            achado = _no_pci(cliente_pci, c.get("pci_termo") or c["rotulo"])
             tinha = bool(pci_c.get("p"))
             pci_c = {"q": agora, "p": pci_c.get("p") if achado is None else achado}
             auto["pci"][k] = pci_c
@@ -309,7 +350,8 @@ def _descobrir(config, estado, baixar, regiao_ok, manuais, cliente_pci, avisar, 
         if pci_c.get("p") and _SELECAO.search(_sem_acento(pci_c["p"].get("titulo") or "")):
             pci_c["p"] = None                  # achado antigo era selecao temporaria
         ult = c.get("r") or c["n"][0]
-        saida.append({"nome": c["rotulo"], "aba": c["aba"], "tipo": _tipo_da_chave(c["chave"]),
+        saida.append({**(c.get("info") or {}),
+                      "nome": c["rotulo"], "aba": c["aba"], "tipo": c.get("tipo") or _tipo_da_chave(c["chave"]),
                       "situacao": "edital" if pci_c.get("p") else c["s"], "auto": True,
                       "resumo": ult["t"], "link": ult["l"], "fonte": ult.get("f") or "",
                       "pci_achado": pci_c.get("p") or None,
@@ -317,6 +359,9 @@ def _descobrir(config, estado, baixar, regiao_ok, manuais, cliente_pci, avisar, 
     for k in [k for k in (auto.get("pci") or {}) if k not in cards]:
         del auto["pci"][k]
     return saida
+
+
+DIAG = []          # o que cada feed de blog devolveu nesta rodada (vai para o log e para a subpagina)
 
 
 def _blog_lista(fonte, baixar, dias=30):
@@ -334,6 +379,8 @@ def _blog_lista(fonte, baixar, dias=30):
             raiz = ET.fromstring(baixar(url).content)
         except Exception as exc:                   # noqa: BLE001 - noticia e acessorio
             print(f"[PREVISTOS] feed {nome} ({url}) indisponível: {str(exc)[:80]}")
+            if pag == 1:
+                DIAG.append({"nome": nome, "url": url, "n": None, "erro": str(exc)[:100]})
             break
         novos = 0
         for it in raiz.iter("item"):
@@ -352,8 +399,11 @@ def _blog_lista(fonte, baixar, dias=30):
             if quando and quando < limite:
                 continue
             saida.append({"t": titulo, "l": link, "d": quando, "f": nome})
+        if pag == 1:
+            DIAG.append({"nome": nome, "url": url, "n": novos, "erro": None})
         if not novos:
             break
+    print(f"[PREVISTOS] feed {nome} ({fonte['url']}): {len(saida)} posts aproveitáveis")
     saida.sort(key=lambda x: -x["d"])
     return saida
 

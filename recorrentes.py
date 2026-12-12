@@ -9,6 +9,13 @@ contagem de cada tema por dia, por 6 meses, e, enquanto o item ainda aparece na 
 uma marca curta para nao conta-lo de novo. A pagina de temas mostra os 6 meses e os
 ultimos 30 dias; com 60 dias de historico, setas dizem o que subiu ou caiu no ultimo
 mes em relacao a media do periodo.
+
+Temas descobertos (lista que cresce sozinha): alem do vocabulario fixo, cada item da as suas
+palavras-chave (as que a revista manda no RSS, as da pagina da vaga) e as expressoes de 2 a 3
+palavras do titulo e do resumo. Uma expressao que nao cabe em nenhum assunto especifico e aparece
+em itens suficientes nos ultimos 30 dias (artigos: 8; vagas: 4), sem ser generica demais, vira
+"tema descoberto" (marcado com ✦ na pagina), com o historico dos dias em que ja aparecia.
+Tema descoberto que passa 60 dias sem aparecer sai da lista.
 """
 import hashlib
 import json
@@ -16,8 +23,9 @@ import re
 import time
 import unicodedata
 
-JANELA_DIAS = 183      # 6 meses
+JANELA_DIAS = 183      # 6 meses: contagem por dia (colunas e setas)
 RECENTE_DIAS = 30
+HISTORICO_MESES = 24   # grafico de tendencia: 2 anos; o que passa de 6 meses fica somado por mes
 MAXIMO = 120     # mostra todos os assuntos que apareceram
 
 # Vocabulario generico, usado quando o secret MEUS_SEGREDOS nao traz "assuntos".
@@ -78,6 +86,14 @@ ASSUNTOS_PADRAO = [
 _HASH_DA_VERSAO_5 = "81317cf979"
 
 
+def _id(nome):
+    """Codigo curto e fixo do assunto (pelo nome): mudar a ordem da lista nao baralha a contagem."""
+    return "a" + hashlib.sha1(nome.encode()).hexdigest()[:6]
+
+
+_ID2NOME = {}
+
+
 def configurar(lista=None, gerais=None):
     """Define o vocabulario (do secret, se houver) e recalcula as expressoes."""
     global ASSUNTOS, _ASSUNTOS_RE, _INDICE, _GERAIS, VERSAO
@@ -85,6 +101,8 @@ def configurar(lista=None, gerais=None):
     _ASSUNTOS_RE = [(nome, re.compile(p)) for nome, p in ASSUNTOS]
     _INDICE = {nome: i for i, (nome, _) in enumerate(ASSUNTOS)}
     _GERAIS = {str(g): set(map(str, esp or [])) for g, esp in (gerais or {}).items()}
+    global _ID2NOME
+    _ID2NOME = {_id(nome): nome for nome, _ in ASSUNTOS}
     h = hashlib.sha1(json.dumps([list(x) for x in ASSUNTOS], ensure_ascii=False).encode()).hexdigest()[:10]
     VERSAO = 5 if h == _HASH_DA_VERSAO_5 else f"6-{h}"   # lista mudou: a contagem recomeca
 
@@ -108,6 +126,157 @@ def assuntos(texto):
     return achados
 
 
+# ---------------------------------------------------------------- temas descobertos
+_STOP = set("""a an the of in on at to for from by with and or as is are be been being was were this that these those
+it its into via over under between among than then thus also not no we our us their there here which who whom whose
+what when where how can may might will would should could do does did has have had using use used based new novel
+both each other such some any all more most less very via toward towards upon within without about after before
+during per non de da do das dos e em no na nos nas para por com sem um uma uns umas o os as ao aos à às que se sua seu
+suas seus sobre entre ate até ou como mais menos pela pelo pelas pelos este esta estes estas esse essa isso
+""".split())
+_GENERICAS = set("""study studies result results method methods approach approaches analysis model models system systems
+effect effects property properties performance data case cases role state states temperature field fields energy
+high low large small strong weak first second two three one single multiple different various several new novel
+recent general simple efficient effective enhanced improved robust significant possible potential direct
+experimental experiment experiments theoretical theory numerical simulation simulations measurement measurements
+observation evidence quality range scale structure structures process processes material materials sample samples
+time rate order phase phases response function functions control mechanism mechanisms application applications
+work paper report letter review perspective article research researcher researchers science scientific physics physical
+edital editais inscricao inscricoes vaga vagas bolsa bolsas processo seletivo selecao candidato candidatos programa
+projeto projetos pesquisa pesquisador pesquisadores universidade federal estadual instituto nacional chamada publica
+data prazo resultado nivel superior area areas curso cursos campus servidor servidores concurso concursos
+position positions postdoc postdoctoral fellow fellowship job jobs university institute department group lab laboratory
+applications apply candidate candidates contract salary deadline large giant huge small tiny ultra highly fast slow
+broad narrow observation observed demonstration demonstrated realization realized unusual emergent emerging tunable
+controlled induced driven mediated dependent""".split())
+_FRASES_GENERICAS = {"room temperature", "ground state", "phase diagram", "electric field", "first time", "et al",
+                     "long range", "short range", "time resolved", "high resolution", "wide range", "real space",
+                     "large scale", "low cost", "high quality", "two dimensional", "three dimensional",
+                     "one dimensional", "processo seletivo", "nivel superior", "full time", "part time"}
+MIN_ITENS = {"artigos": 8, "posdoc": 4, "oportunidades": 4}   # itens em 30 dias para virar tema
+FATIA_MAX = 0.15          # presente em mais de 15% dos itens = generico demais
+NOVOS_POR_RODADA = 3
+MAX_DESCOBERTOS = 40
+MAX_FRASES = 4000
+
+
+def _candidatas(texto, palavras):
+    """Expressoes candidatas de um item: palavras-chave (1 a 4 palavras) e n-gramas de 2 e 3 palavras."""
+    saida = set()
+    for p in palavras or []:
+        p = re.sub(r"[^a-z0-9\- ]+", " ", _norm(p)).strip()
+        ws = p.split()
+        if 1 <= len(ws) <= 4 and 4 <= len(p) <= 50 and not all(w in _STOP or w in _GENERICAS for w in ws):
+            saida.add(" ".join(ws))
+    for trecho in re.split(r"[.,;:()\[\]!?\"/]+", _norm(texto)):
+        ws = [w for w in re.findall(r"[a-z0-9][a-z0-9\-]*", trecho)]
+        for n in (2, 3):
+            for i in range(len(ws) - n + 1):
+                g = ws[i:i + n]
+                if g[0] in _STOP or g[-1] in _STOP or any(w.isdigit() or len(w) < 3 for w in g):
+                    continue
+                if g[0] in _GENERICAS or g[-1] in _GENERICAS:    # "large kagome", "magnetic field"
+                    continue
+                saida.add(" ".join(g))
+    return {f for f in saida if f not in _FRASES_GENERICAS}
+
+
+def _coberta(frase):
+    """A expressao ja cabe num assunto especifico do vocabulario (os gerais nao contam)?"""
+    return any(rx.search(frase) for nome, rx in _ASSUNTOS_RE if nome not in _GERAIS)
+
+
+def _bate(frase, texto_norm, palavras_norm):
+    return frase in palavras_norm or re.search(r"\b" + re.escape(frase) + r"\b", texto_norm) is not None
+
+
+def _descobrir(grupo, nome_grupo, agora):
+    """Promove expressoes frequentes a temas descobertos e tira os que sumiram."""
+    frases, desc, dias = grupo.setdefault("frases", {}), grupo.setdefault("descobertos", {}), grupo["dias"]
+
+    def dia(atras):
+        return time.strftime("%Y-%m-%d", time.gmtime(agora - 3 * 3600 - atras * 86400))
+    d30, d60 = dia(30), dia(60)
+    total30 = sum(v["n"] for d, v in dias.items() if d > d30) or 1
+    # saem: 60 dias sem aparecer
+    for f in [f for f in desc if not any(d > d60 for d in (frases.get(f) or {}))]:
+        del desc[f]
+    # entram: frequentes, especificas e ainda nao cobertas
+    cands = []
+    for f, por_dia in frases.items():
+        n30 = sum(c for d, c in por_dia.items() if d > d30)
+        generica = total30 >= 40 and n30 / total30 > FATIA_MAX     # so vale com itens suficientes
+        if f in desc or n30 < MIN_ITENS.get(nome_grupo, 8) or generica or _coberta(f):
+            continue
+        if any(f in g or g in f for g in desc):
+            continue
+        cands.append((n30, f))
+    for n30, f in sorted(cands, reverse=True):
+        if len(desc) >= MAX_DESCOBERTOS or sum(1 for v in desc.values() if v.get("desde") == dia(0)) >= NOVOS_POR_RODADA:
+            break
+        if any(f in g or g in f for g in desc):
+            continue
+        desc[f] = {"desde": dia(0)}
+        for d, c in (frases.get(f) or {}).items():      # traz o historico de quando ja aparecia
+            if d in dias:
+                dias[d]["t"]["d:" + f] = c
+        print(f"[TEMAS] novo tema descoberto em {nome_grupo}: {f!r} ({n30} itens em 30 dias)")
+    # poda: expressoes vistas uma vez so e antigas saem; teto de tamanho
+    corte = dia(JANELA_DIAS)
+    for f in list(frases):
+        frases[f] = {d: c for d, c in frases[f].items() if d >= min(corte, d60) or f in desc}
+        tot = sum(frases[f].values())
+        if not frases[f] or (tot < 2 and max(frases[f]) < dia(3) and f not in desc):
+            del frases[f]
+    if len(frases) > MAX_FRASES:
+        ordem = sorted(frases, key=lambda f: (f in desc, sum(frases[f].values())), reverse=True)
+        for f in ordem[MAX_FRASES:]:
+            del frases[f]
+
+
+def _nome_descoberto(f):
+    return "✦ " + f[:1].upper() + f[1:]
+
+
+def _nome_da_chave(grupo, k):
+    """Nome exibido de uma chave da contagem: assunto do vocabulario atual ou tema descoberto ainda ativo."""
+    if k.startswith("d:"):
+        return _nome_descoberto(k[2:]) if k[2:] in (grupo.get("descobertos") or {}) else None
+    return _ID2NOME.get(k)
+
+
+def _series(grupo, agora):
+    """Por assunto: lista de (AAAA-MM, fatia dos itens do mes que tinham o assunto) nos ultimos 24 meses."""
+    por_mes = {}
+    for m, v in (grupo.get("meses") or {}).items():
+        por_mes[m] = {"n": v["n"], "t": dict(v["t"])}
+    for d, v in (grupo.get("dias") or {}).items():
+        m = por_mes.setdefault(d[:7], {"n": 0, "t": {}})
+        m["n"] += v["n"]
+        for k, c in v["t"].items():
+            m["t"][k] = m["t"].get(k, 0) + c
+    ordem = sorted(por_mes)[-HISTORICO_MESES:]
+    series = {}
+    for m in ordem:
+        n = por_mes[m]["n"]
+        for k, c in por_mes[m]["t"].items():
+            nome = _nome_da_chave(grupo, k)
+            if nome and n:
+                series.setdefault(nome, {})[m] = c / n
+    return {nome: [(m, v.get(m, 0.0)) for m in ordem if por_mes[m]["n"]] for nome, v in series.items()}
+
+
+def _migrar(dados):
+    """Formato 2: chaves pelo nome do assunto (antes, pela posicao na lista). Feito uma vez."""
+    if dados.get("formato") == 2:
+        return
+    for g in ("artigos", "posdoc", "oportunidades"):
+        for v in (dados.get(g) or {}).get("dias", {}).values():
+            v["t"] = {(_id(ASSUNTOS[int(k)][0]) if k.isdigit() else k): c
+                      for k, c in v["t"].items() if not (k.isdigit() and int(k) >= len(ASSUNTOS))}
+    dados["formato"] = 2
+
+
 def _chave(link):
     return hashlib.sha1((link or "").encode()).hexdigest()[:12]
 
@@ -120,17 +289,27 @@ def _registrar(grupo, itens, agora):
     dias[AAAA-MM-DD] = {"n": itens, "t": {numero do assunto: itens}} e uma marca
     curta por item ainda presente (para nao contar duas vezes)."""
     dias, contados = grupo.setdefault("dias", {}), grupo.setdefault("contados", {})
+    frases, desc = grupo.setdefault("frases", {}), grupo.setdefault("descobertos", {})
     hoje = time.strftime("%Y-%m-%d", time.gmtime(agora - 3 * 3600))
-    for link, texto in itens:
+    for item in itens:
+        link, texto = item[0], item[1]
+        palavras = item[2] if len(item) > 2 else []
         if not link:
             continue
         chave = _chave(link)
         if chave not in contados:
             dia = dias.setdefault(hoje, {"n": 0, "t": {}})
             dia["n"] += 1
-            for nome in assuntos(texto):
-                i = str(_INDICE[nome])
-                dia["t"][i] = dia["t"].get(i, 0) + 1
+            for nome in assuntos(texto + " " + " ".join(palavras or [])):
+                k = _id(nome)
+                dia["t"][k] = dia["t"].get(k, 0) + 1
+            t_norm, p_norm = _norm(texto), {_norm(p) for p in palavras or []}
+            for f in _candidatas(texto, palavras):
+                por_dia = frases.setdefault(f, {})
+                por_dia[hoje] = por_dia.get(hoje, 0) + 1
+            for f in desc:
+                if _bate(f, t_norm, p_norm):
+                    dia["t"]["d:" + f] = dia["t"].get("d:" + f, 0) + 1
         contados[chave] = round(agora)
     for k in [k for k, v in contados.items() if agora - v > FOLGA_DIAS * 86400]:
         del contados[k]
@@ -144,20 +323,31 @@ def _contar(grupo, agora):
     def dia(atras):
         return time.strftime("%Y-%m-%d", time.gmtime(agora - 3 * 3600 - atras * 86400))
     corte, recente = dia(JANELA_DIAS), dia(RECENTE_DIAS)
-    for d in [d for d in dias if d < corte]:
+    meses = grupo.setdefault("meses", {})
+    for d in [d for d in dias if d < corte]:          # passou de 6 meses: soma no mes e apaga o dia
+        m = meses.setdefault(d[:7], {"n": 0, "t": {}})
+        m["n"] += dias[d]["n"]
+        for k, c in dias[d]["t"].items():
+            m["t"][k] = m["t"].get(k, 0) + c
         del dias[d]
+    limite_mes = time.strftime("%Y-%m", time.gmtime(agora - 3 * 3600 - HISTORICO_MESES * 30.5 * 86400))
+    for m in [m for m in meses if m < limite_mes]:
+        del meses[m]
     semestre, mes, total, total_mes = {}, {}, 0, 0
     for d, v in dias.items():
         total += v["n"]
         if d > recente:
             total_mes += v["n"]
         for i, c in v["t"].items():
-            nome = ASSUNTOS[int(i)][0]
+            nome = _nome_da_chave(grupo, i)
+            if nome is None:
+                continue
             semestre[nome] = semestre.get(nome, 0) + c
             if d > recente:
                 mes[nome] = mes.get(nome, 0) + c
     # seta: a fatia do assunto no ultimo mes comparada com a fatia no semestre
     tendencia = bool(dias) and min(dias) <= dia(60) and total_mes > 0
+    series = _series(grupo, agora)
     lista = []
     for nome, c in semestre.items():
         c30, seta = mes.get(nome, 0), ""
@@ -167,7 +357,7 @@ def _contar(grupo, agora):
                 seta = "▲"
             elif c - c30 >= 3 and fatia_mes < fatia_resto * 0.7:
                 seta = "▼"
-        lista.append((nome, c, c30, seta))
+        lista.append((nome, c, c30, seta, series.get(nome)))
     lista.sort(key=lambda x: (-x[1], x[0]))
     return lista[:MAXIMO], total, total_mes, tendencia
 
@@ -177,11 +367,13 @@ def atualizar(estado, artigos, entradas):
     {"artigos": (lista, total, tendencia), "oportunidades": (...)}."""
     agora = time.time()
     dados = estado.setdefault("_recorrentes", {})
-    if dados.get("versao") != VERSAO:            # formato ou lista de assuntos mudou: recomeca
-        dados.clear()
+    if dados.get("formato") != 2 and dados.get("versao") != VERSAO:
+        dados.clear()                            # formato antigo com outra lista: nao da para converter
         dados.update({"versao": VERSAO, "artigos": {}, "posdoc": {}, "oportunidades": {}})
-    _registrar(dados["artigos"], [(a.get("link"), f"{a.get('titulo', '')} {a.get('descricao', '')}")
-                                  for a in artigos], agora)
+    _migrar(dados)                               # depois disso, mudar a lista de assuntos nao apaga nada
+    dados["versao"] = VERSAO
+    _registrar(dados["artigos"], [(a.get("link"), f"{a.get('titulo', '')} {a.get('descricao', '')}",
+                                   a.get("palavras") or []) for a in artigos], agora)
     posdoc, oport = [], []
     for e in entradas:
         if e.get("aba") != "oportunidades":
@@ -191,9 +383,15 @@ def atualizar(estado, artigos, entradas):
             if rotulo == "Do que se trata" and isinstance(valor, str):
                 sobre = valor
         texto = f"{e.get('titulo', '')} {e.get('descricao', '')} {sobre}"
-        (posdoc if e_posdoc(e) else oport).append((e.get("link"), texto))
+        kw = (e.get("registro") or {}).get("kw") or []
+        (posdoc if e_posdoc(e) else oport).append((e.get("link"), texto, kw))
     _registrar(dados["posdoc"], posdoc, agora)
     _registrar(dados["oportunidades"], oport, agora)
+    for nome in ("artigos", "posdoc", "oportunidades"):
+        try:
+            _descobrir(dados[nome], nome, agora)
+        except Exception as exc:                 # noqa: BLE001 - temas nunca derrubam a rodada
+            print(f"[TEMAS] descoberta falhou em {nome}: {exc}")
     return {"artigos": _contar(dados["artigos"], agora),
             "posdoc": _contar(dados["posdoc"], agora),
             "oportunidades": _contar(dados["oportunidades"], agora)}

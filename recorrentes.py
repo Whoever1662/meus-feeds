@@ -355,15 +355,18 @@ def _registrar(grupo, itens, agora):
     for item in itens:
         link, texto = item[0], item[1]
         palavras = item[2] if len(item) > 2 else []
+        forte = len(item) > 3 and (item[3] or 0) >= 4          # item de 4 ou 5 estrelas
         if not link:
             continue
         chave = _chave(link)
         if chave not in contados:
             dia = dias.setdefault(hoje, {"n": 0, "t": {}})
             dia["n"] += 1
+            chaves_item = []
             for nome in assuntos(texto + " " + " ".join(palavras or [])):
                 k = _id(nome)
                 dia["t"][k] = dia["t"].get(k, 0) + 1
+                chaves_item.append(k)
             t_norm, p_norm = _norm(texto), {_norm(p) for p in palavras or []}
             for f in _candidatas(texto, palavras):
                 por_dia = frases.setdefault(f, {})
@@ -371,6 +374,11 @@ def _registrar(grupo, itens, agora):
             for f in desc:
                 if _bate(f, t_norm, p_norm):
                     dia["t"]["d:" + f] = dia["t"].get("d:" + f, 0) + 1
+                    chaves_item.append("d:" + f)
+            if forte:                                  # quantos itens de 4-5 estrelas o tema teve no dia
+                e = dia.setdefault("e", {})
+                for k in chaves_item:
+                    e[k] = e.get(k, 0) + 1
         contados[chave] = round(agora)
     for k in [k for k, v in contados.items() if agora - v > FOLGA_DIAS * 86400]:
         del contados[k]
@@ -403,7 +411,12 @@ def _contar(grupo, agora):
             nome = _nome_da_chave(grupo, i)
             if nome:
                 semestre[nome] = semestre.get(nome, 0) + c
+    sete, fortes = {}, {}
     for d, v in dias.items():
+        for i, c in (v.get("e") or {}).items():         # dias = ultimos 6 meses
+            nome = _nome_da_chave(grupo, i)
+            if nome:
+                fortes[nome] = fortes.get(nome, 0) + c
         total += v["n"]
         if d > recente:
             total_mes += v["n"]
@@ -414,6 +427,8 @@ def _contar(grupo, agora):
             semestre[nome] = semestre.get(nome, 0) + c
             if d > recente:
                 mes[nome] = mes.get(nome, 0) + c
+            if d > dia(7):
+                sete[nome] = sete.get(nome, 0) + c       # total real da semana (a lista guarda so os 10 melhores)
     # seta: a fatia do assunto no ultimo mes comparada com a fatia no resto dos 2 anos
     tendencia = bool(dias) and (min(dias) <= dia(60) or bool(semanas)) and total_mes > 0
     series = _series(grupo, agora)
@@ -427,7 +442,8 @@ def _contar(grupo, agora):
                 seta = "▲"
             elif c - c30 >= 3 and fatia_mes < fatia_resto * 0.7:
                 seta = "▼"
-        lista.append((nome, c, c30, seta, series.get(nome), semana.get(nome) or []))
+        lista.append((nome, c, c30, seta, series.get(nome), semana.get(nome) or [], sete.get(nome, 0),
+                      fortes.get(nome, 0)))
     lista.sort(key=lambda x: (-x[1], x[0]))
     return lista[:MAXIMO], total, total_mes, tendencia
 
@@ -443,7 +459,7 @@ def atualizar(estado, artigos, entradas):
     _migrar(dados)                               # depois disso, mudar a lista de assuntos nao apaga nada
     dados["versao"] = VERSAO
     _registrar(dados["artigos"], [(a.get("link"), f"{a.get('titulo', '')} {a.get('descricao', '')}",
-                                   a.get("palavras") or []) for a in artigos], agora)
+                                   a.get("palavras") or [], a.get("estrelas") or 1) for a in artigos], agora)
     posdoc, oport, vagas_pd, vagas_op = [], [], [], []
     for e in entradas:
         if e.get("aba") != "oportunidades":
@@ -454,7 +470,7 @@ def atualizar(estado, artigos, entradas):
                 sobre = valor
         texto = f"{e.get('titulo', '')} {e.get('descricao', '')} {sobre}"
         kw = (e.get("registro") or {}).get("kw") or []
-        (posdoc if e_posdoc(e) else oport).append((e.get("link"), texto, kw))
+        (posdoc if e_posdoc(e) else oport).append((e.get("link"), texto, kw, e.get("estrelas") or 1))
         (vagas_pd if e_posdoc(e) else vagas_op).append({
             "link": e.get("link"), "titulo": e.get("titulo"), "descricao": texto, "palavras": kw,
             "revista": e.get("etiqueta") or e.get("feed") or "", "estrelas": e.get("estrelas") or 1,

@@ -1309,10 +1309,15 @@ def verificar_conteudo(itens, cfg, estado):
                     cache[it["link"]] = res
                     if not res["ok"]:
                         _FONTES.pop(it["link"], None)   # libera memoria
-        if falhas == len(faltam) and falhas >= 3:
-            # nenhum edital abriu: site fora do ar ou bloqueando. Melhor manter
-            # o feed anterior do que publicar um feed vazio ou incompleto.
+        sites = {_host(it["link"]) for it in faltam}
+        if falhas == len(faltam) and falhas >= 3 and len(sites) >= 2:
+            # nenhum edital abriu, de sites diferentes: rede fora do ar. Melhor manter
+            # o feed anterior do que publicar um feed vazio ou incompleto. Se as falhas
+            # sao todas de UM site (pagina com links de login, site bloqueando), so os
+            # itens dele ficam de fora (e voltam a ser tentados na proxima rodada).
             raise RuntimeError(f"nenhum dos {falhas} itens abriu")
+        if falhas:
+            print(f"[CONTEUDO] {cfg.get('nome', '')}: {falhas} itens não abriram e ficam de fora nesta rodada")
     mantidos = []
     for it in itens:
         if it.get("_sem_checagem"):

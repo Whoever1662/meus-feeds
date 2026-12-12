@@ -67,7 +67,7 @@ def _no_pci(cliente, termo):
 
 
 # ---------------------------------------------------------------- descoberta automatica
-# Posts dos feeds RSS por categoria dos blogs Estrategia e Gran (feeds.yml, bloco "previstos_auto",
+# Posts do feed RSS do Gran e noticias do Google Noticias (com peso por site) (feeds.yml, bloco "previstos_auto",
 # campo "fontes") viram cartoes sozinhos. Os dois blogs permitem leitura automatica do feed (robots.txt
 # conferido em 12/12/2026); cada feed e lido no maximo a cada FONTES_H horas e so o titulo e usado.
 # Para nao duplicar nem encher o feed:

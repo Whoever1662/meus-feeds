@@ -254,21 +254,18 @@ previstos_auto:
   concursos:
     regiao: nordeste_ou_nacional
     fontes:
-      - {nome: "Gran", url: "https://blog.grancursosonline.com.br/feed/", paginas: 10,
+      - {nome: "Gran", url: "https://blog.grancursosonline.com.br/feed/", paginas: 4,
          categoria: "educacao|professor|universidade|instituto federal"}
-      - {tipo: google_noticias, buscas: ["concurso professores autorizado", "concurso professores comissão formada",
-                                         "concurso professores banca definida", "concurso universidade professor efetivo",
-                                         "concurso instituto federal professor"]}
+      - {tipo: google_noticias, buscas: ['concurso (professor OR professores OR docente) (autorizado OR "comissão formada" OR "banca definida" OR "edital publicado")',
+                                         'concurso ("instituto federal" OR universidade) professor efetivo']}
     exigir: "professor|docente|magisterio|educacao|seduc|\\bsee\\b|\\bsec\\b|\\bsed\\b|seec|universidade|instituto federal|\\bif[a-z]{1,6}\\b|\\bue[a-z]{1,4}\\b"
     ignorar: []
   farmacia:
     regiao: nordeste_ou_nacional
     fontes:
-      - {nome: "Gran", url: "https://blog.grancursosonline.com.br/feed/", paginas: 10,
+      - {nome: "Gran", url: "https://blog.grancursosonline.com.br/feed/", paginas: 4,
          categoria: "saude|ebserh|farmac|hospital"}
-      - {tipo: google_noticias, buscas: ["concurso saúde autorizado", "concurso secretaria de saúde comissão formada",
-                                         "concurso saúde banca definida", "concurso farmacêutico",
-                                         "concurso hospital universitário"]}
+      - {tipo: google_noticias, buscas: ['concurso (saúde OR farmacêutico OR "hospital universitário" OR Ebserh) (autorizado OR "comissão formada" OR "banca definida" OR "edital publicado")']}
     exigir: "saude|farmac|hospital|ebserh|hu brasil|anvisa|lacen|hemo|\\bses\\b|sesa|sesau|sesab|sesap|vigilancia sanitaria|pericia|politec|pefoce"
     ignorar: []
 

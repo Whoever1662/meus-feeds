@@ -1114,7 +1114,8 @@ def _montar_artigo(titulo, link, autores, abstract, data, cfg):
     tema geral ("temas") 3; cada termo conta uma vez e vale o dobro se estiver
     no titulo. Revistas de maior alcance ganham um pouco ("revista_bonus")."""
     ARTIGOS_PUXADOS.append({"link": link, "titulo": titulo, "descricao": (abstract or "")[:1500],
-                            "palavras": PALAVRAS_DO_FEED.pop(link, [])})
+                            "palavras": PALAVRAS_DO_FEED.pop(link, []),
+                            "revista": cfg.get("rotulo") or cfg.get("revista") or "", "estrelas": 1, "pontos": 0})
     t_tit = _norm_tema(titulo)
     texto = _norm_tema(titulo + " " + abstract)
     seguidos = SEGUIDOS["obj"].quem(autores) if SEGUIDOS["obj"] else []
@@ -1135,6 +1136,8 @@ def _montar_artigo(titulo, link, autores, abstract, data, cfg):
     if not temas_vistos:
         return None                       # nao toca em nenhum tema seu
     pontos += cfg.get("revista_bonus", 0)
+    ARTIGOS_PUXADOS[-1].update(pontos=pontos,     # estrelas tambem para as listas "da semana" de cada tema
+                               estrelas=next(n for limite, n, _ in FAIXAS_ARTIGOS if pontos >= limite))
     lista_aut = ", ".join(autores[:12]) + (f" e mais {len(autores) - 12}" if len(autores) > 12 else "")
     partes = []
     if lista_aut:
@@ -1219,7 +1222,7 @@ def reaproveitar(cfg, slug, estado):
     itens = ler_feed_gerado(slug)
     if cfg.get("avisos_previstos"):              # avisos de previstos: os atuais, nao os do .xml
         aba_av = cfg["avisos_previstos"] if isinstance(cfg["avisos_previstos"], str) else "concursos"
-        itens = previstos.itens_de_aviso(estado, aba_av) + \
+        itens = previstos.itens_de_aviso(estado, aba_av, SITE["base"]) + \
             [it for it in itens if not PREVISTO_NO_TITULO.search(it["titulo"])]
     marcar_presentes(itens)
     for it in itens:
@@ -1376,9 +1379,8 @@ def guardar_para_site(cfg, itens, estado):
         reg = cache.get(it["link"])
         if "_pontos" not in it:
             continue
-        novo_prev = bool(it.get("_previsto_novo") or PREVISTO_NOVO.search(it.get("titulo") or ""))
-        if (it.get("_previsto") or PREVISTO_NO_TITULO.search(it.get("titulo") or "")) and not novo_prev:
-            continue                 # avisos de mudanca de previsto: so no feed RSS
+        # avisos de previstos (ja sem flood: ver previstos.itens_de_aviso) entram tambem na lista e no Hoje
+        novo_prev = bool(it.get("_previsto") or PREVISTO_NO_TITULO.search(it.get("titulo") or ""))
         if not acompanhando and resumir.encerrado(reg):
             continue                 # Acompanhando: os documentos do concurso nunca saem
         fim, inicio = resumir.prazo(reg), None
@@ -1827,7 +1829,7 @@ def main():
                 itens, brutos = ler_paginas(cfg)
                 if cfg.get("avisos_previstos"):       # mudancas nos concursos previstos (subpagina Previstos)
                     aba_av = cfg["avisos_previstos"] if isinstance(cfg["avisos_previstos"], str) else "concursos"
-                    itens = previstos.itens_de_aviso(estado, aba_av) + itens
+                    itens = previstos.itens_de_aviso(estado, aba_av, SITE["base"]) + itens
                 # Quantos elementos o seletor achou ANTES dos filtros. Zero aqui
                 # indica que o site mudou ou bloqueou; zero depois dos filtros e normal.
                 problema = None if brutos else "a página não tem mais os itens esperados (o site pode ter mudado de layout)"

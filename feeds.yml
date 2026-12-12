@@ -243,13 +243,14 @@ previstos_semente:
 # feed geral, então "categoria" filtra pelas categorias do post. Só o título do post é usado.
 # Cada post vira a chave do órgão (Seduc PI = SEE PI = EDU-PI; SES/SESAB = SAUDE-<UF>), então vários posts do
 # mesmo concurso viram um cartão só. O link do cartão é o post mais recente sobre ele.
-# "anunciado" só vira cartão quando os dois blogs falam dele. Cartão novo não vira aviso no feed.
+# "anunciado" só vira cartão com 2 posts diferentes sobre ele. Cartão novo e mudança de situação viram
+# aviso no feed da aba e na lista principal (sem flood: ver previstos.itens_de_aviso).
 # Para barrar um órgão ou assunto: acrescente uma expressão em "ignorar" da aba.
+# Estratégia saiu: o site responde 403 (bloqueio anti-robô) ao GitHub; não contornamos. Fica só o Gran.
 previstos_auto:
   concursos:
     regiao: nordeste_ou_nacional
     fontes:
-      - {nome: "Estratégia", url: "https://concursos.estrategia.com/portal/educacional/feed/", paginas: 10}
       - {nome: "Gran", url: "https://blog.grancursosonline.com.br/feed/", paginas: 10,
          categoria: "educacao|professor|universidade|instituto federal"}
     exigir: "professor|docente|magisterio|educacao|seduc|\\bsee\\b|\\bsec\\b|\\bsed\\b|seec|universidade|instituto federal|\\bif[a-z]{1,6}\\b|\\bue[a-z]{1,4}\\b"
@@ -257,7 +258,6 @@ previstos_auto:
   farmacia:
     regiao: nordeste_ou_nacional
     fontes:
-      - {nome: "Estratégia", url: "https://concursos.estrategia.com/portal/saude/feed/", paginas: 10}
       - {nome: "Gran", url: "https://blog.grancursosonline.com.br/feed/", paginas: 10,
          categoria: "saude|ebserh|farmac|hospital"}
     exigir: "saude|farmac|hospital|ebserh|hu brasil|anvisa|lacen|hemo|\\bses\\b|sesa|sesau|sesab|sesap|vigilancia sanitaria|pericia|politec|pefoce"

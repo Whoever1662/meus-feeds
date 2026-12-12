@@ -16,9 +16,10 @@ A lista fica em feeds.yml, no bloco "previstos". Cada linha:
 Avisos no feed da aba (feed com "avisos_previstos: <aba>"; true = concursos), por 7 dias, SO em dois casos:
   - o servico oficial do PCI achou o edital (aberto ou prestes a abrir);
   - a situacao subiu ou mudou (anunciado -> autorizado -> edital), na linha do feeds.yml ou no cartao automatico.
-  - cartao novo: "[PREVISTO] Orgao (novo): titulo do post", uma vez so (este tambem entra na lista
-    principal e no Hoje, como item sem prazo, que sai em 7 dias).
-Noticia nova sobre cartao que ja existe NAO vira aviso. Os avisos de mudanca vao so para os feeds RSS.
+  - cartao novo: "[PREVISTO] Orgao (novo): titulo do post".
+Todos os avisos vao para o feed da aba e para a lista principal e o Hoje (item sem prazo, sai em 7 dias).
+Contra flood: de cada cartao so o aviso mais recente; dia com mais de 3 avisos vira um item de resumo.
+Noticia nova sobre cartao que ja existe, sem mudanca de situacao, NAO vira aviso.
 Cada cartao mostra a fonte e a data da ultima mudanca de situacao.
 """
 import re
@@ -293,8 +294,8 @@ def _descobrir(config, estado, baixar, regiao_ok, manuais, cliente_pci, avisar, 
                 rank = _RANK
                 sit = max((_situacao_titulo(x["t"]) for x in c["n"] if not x.get("semente")),
                           key=lambda s_: rank[s_], default="anunciado")      # o resumo da semente nao conta
-                fontes = {x.get("f") or x["l"] for x in c["n"] if not x.get("semente")}
-                pode = sit != "anunciado" or len(fontes) >= 2
+                posts = {x["l"] for x in c["n"] if not x.get("semente")}
+                pode = sit != "anunciado" or len(posts) >= 2      # boato de um post so nao vira cartao
                 antes_vis, antes_sit = c["visivel"], c["s"]
                 if rank[sit] > rank.get(c["s"], 0):
                     c["s"] = sit
@@ -509,14 +510,46 @@ def _br(iso):
         return "?"
 
 
-def itens_de_aviso(estado, aba="concursos"):
-    """Avisos dos ultimos dias da aba, no formato de item de feed."""
+POR_DIA_SEM_RESUMO = 3      # mais avisos que isso no mesmo dia viram um item so ("resumo do dia")
+
+
+def _cartao_do_aviso(a):
+    k = str(a.get("k") or "")
+    partes = k.split(":")
+    return ":".join(partes[1:3]) if partes[0] in ("auto", "novo") and len(partes) > 2 else k
+
+
+def itens_de_aviso(estado, aba="concursos", base=""):
+    """Avisos dos ultimos 7 dias da aba, no formato de item de feed. Contra flood:
+    - de cada cartao fica so o aviso mais recente (novo -> autorizado -> edital nao vira 3 itens);
+    - num dia com mais de 3 avisos, eles viram um item so, com a lista na descricao."""
+    avisos = sorted((a for a in estado.get("_previstos_avisos") or [] if (a.get("a") or "concursos") == aba),
+                    key=lambda a: -a["d"])
+    vistos, unicos = set(), []
+    for a in avisos:
+        c = _cartao_do_aviso(a)
+        if c not in vistos:
+            vistos.add(c)
+            unicos.append(a)
+    por_dia = {}
+    for a in unicos:
+        por_dia.setdefault(time.strftime("%Y-%m-%d", time.gmtime(a["d"] - 3 * 3600)), []).append(a)
     saida = []
-    for a in estado.get("_previstos_avisos") or []:
-        if (a.get("a") or "concursos") != aba:
+    for dia, lst in por_dia.items():
+        if len(lst) <= POR_DIA_SEM_RESUMO:
+            continue
+        lista = "".join(f"<li><a href='{a['l']}'>{a['t'].replace('[PREVISTO] ', '')}</a></li>" for a in lst)
+        saida.append({"titulo": f"[PREVISTO] {len(lst)} atualizações nos previstos ({dia[8:10]}/{dia[5:7]})",
+                      "link": f"{base}index.html#{aba}-previstos-{dia}", "descricao": " · ".join(
+                          a["t"].replace("[PREVISTO] ", "") for a in lst),
+                      "descricao_html": f"<ul>{lista}</ul>", "data": max(a["d"] for a in lst),
+                      "_origem": "Previsto", "_inst": "", "_exigir": None, "_sem_checagem": True,
+                      "_sem_resumo": True, "_previsto": True, "_previsto_novo": True})
+    resumidos = {dia for dia, lst in por_dia.items() if len(lst) > POR_DIA_SEM_RESUMO}
+    for a in unicos:
+        if time.strftime("%Y-%m-%d", time.gmtime(a["d"] - 3 * 3600)) in resumidos:
             continue
         saida.append({"titulo": a["t"], "link": a["l"], "descricao": a["x"], "data": a["d"],
                       "_origem": "Previsto", "_inst": "", "_exigir": None, "_sem_checagem": True,
-                      "_sem_resumo": True, "_previsto": True,
-                      "_previsto_novo": str(a.get("k", "")).startswith("novo:")})
+                      "_sem_resumo": True, "_previsto": True, "_previsto_novo": True})
     return sorted(saida, key=lambda i: -i["data"])

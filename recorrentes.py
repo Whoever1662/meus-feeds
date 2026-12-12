@@ -277,6 +277,56 @@ def _migrar(dados):
     dados["formato"] = 2
 
 
+SEMANA_DIAS = 7
+SEMANA_POR_TEMA = 10      # artigos guardados por tema (os de mais estrelas)
+
+
+def _semana(grupo, artigos, agora):
+    """Artigos dos ultimos 7 dias por tema (so titulo, link, revista e estrelas; nada do texto).
+    Cada artigo some da lista 7 dias depois de lido."""
+    sem = grupo.setdefault("semana", {})          # chave curta -> [titulo, link, revista, estrelas, pontos, quando, temas]
+    desc = grupo.get("descobertos") or {}
+    for a in artigos:
+        link = a.get("link")
+        if not link:
+            continue
+        k = _chave(link)
+        if k in sem:
+            continue
+        texto = f"{a.get('titulo', '')} {a.get('descricao', '')}"
+        palavras = a.get("palavras") or []
+        temas = [_id(n) for n in assuntos(texto + " " + " ".join(palavras))]
+        t_norm, p_norm = _norm(texto), {_norm(p) for p in palavras}
+        temas += ["d:" + f for f in desc if _bate(f, t_norm, p_norm)]
+        if temas:
+            sem[k] = [str(a.get("titulo") or "")[:200], link, a.get("revista") or "", int(a.get("estrelas") or 1),
+                      float(a.get("pontos") or 0), round(agora), temas]
+    for k in [k for k, v in sem.items() if agora - v[5] > SEMANA_DIAS * 86400]:
+        del sem[k]
+    # por tema, so os de mais estrelas: o resto sai (o estado nao cresce)
+    manter = set()
+    por_tema = {}
+    for k, v in sem.items():
+        for t in v[6]:
+            por_tema.setdefault(t, []).append((v[4], v[5], k))
+    for t, lst in por_tema.items():
+        manter.update(k for _, _, k in sorted(lst, reverse=True)[:SEMANA_POR_TEMA])
+    for k in [k for k in sem if k not in manter]:
+        del sem[k]
+
+
+def _semana_por_nome(grupo):
+    """{nome exibido do tema: [(titulo, link, revista, estrelas)]}, mais estrelas primeiro."""
+    saida = {}
+    for v in (grupo.get("semana") or {}).values():
+        for t in v[6]:
+            nome = _nome_da_chave(grupo, t)
+            if nome:
+                saida.setdefault(nome, []).append(v)
+    return {n: [(v[0], v[1], v[2], v[3]) for v in sorted(lst, key=lambda v: (-v[4], -v[5]))[:SEMANA_POR_TEMA]]
+            for n, lst in saida.items()}
+
+
 def _chave(link):
     return hashlib.sha1((link or "").encode()).hexdigest()[:12]
 
@@ -348,6 +398,7 @@ def _contar(grupo, agora):
     # seta: a fatia do assunto no ultimo mes comparada com a fatia no semestre
     tendencia = bool(dias) and min(dias) <= dia(60) and total_mes > 0
     series = _series(grupo, agora)
+    semana = _semana_por_nome(grupo)
     lista = []
     for nome, c in semestre.items():
         c30, seta = mes.get(nome, 0), ""
@@ -357,7 +408,7 @@ def _contar(grupo, agora):
                 seta = "▲"
             elif c - c30 >= 3 and fatia_mes < fatia_resto * 0.7:
                 seta = "▼"
-        lista.append((nome, c, c30, seta, series.get(nome)))
+        lista.append((nome, c, c30, seta, series.get(nome), semana.get(nome) or []))
     lista.sort(key=lambda x: (-x[1], x[0]))
     return lista[:MAXIMO], total, total_mes, tendencia
 
@@ -387,6 +438,10 @@ def atualizar(estado, artigos, entradas):
         (posdoc if e_posdoc(e) else oport).append((e.get("link"), texto, kw))
     _registrar(dados["posdoc"], posdoc, agora)
     _registrar(dados["oportunidades"], oport, agora)
+    try:
+        _semana(dados["artigos"], artigos, agora)
+    except Exception as exc:                     # noqa: BLE001
+        print(f"[TEMAS] lista da semana falhou: {exc}")
     for nome in ("artigos", "posdoc", "oportunidades"):
         try:
             _descobrir(dados[nome], nome, agora)

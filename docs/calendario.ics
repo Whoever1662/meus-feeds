@@ -6,7 +6,7 @@ X-WR-CALNAME:Meus feeds: prazos e provas
 X-WR-TIMEZONE:America/Sao_Paulo
 BEGIN:VEVENT
 UID:52b23123566713af-abre@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20261118
 DTEND;VALUE=DATE:20261119
 SUMMARY:Início das inscrições · ★ Edital de Seleção para Residentes – Programa de Residência Multiprofissional – BIÊNIO 2026/2028 – Editais N°18 e 20
@@ -15,7 +15,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/52b23123566713af.html
 END:VEVENT
 BEGIN:VEVENT
 UID:577d7b0b2d1a7774-isen@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20261125
 DTEND;VALUE=DATE:20261126
 SUMMARY:Fim do pedido de isenção · ★ Fundação Liberato Salzano - RS abre concurso com salários de até R$ 10.370\,94
@@ -24,7 +24,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/577d7b0b2d1a7774.html
 END:VEVENT
 BEGIN:VEVENT
 UID:a9f668a795c853e2-abre@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20261126
 DTEND;VALUE=DATE:20261127
 SUMMARY:Início das inscrições · ★ SEDUC-SP: Concurso Público para Professores de Ensino Fundamental e Médio
@@ -33,7 +33,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/a9f668a795c853e2.html
 END:VEVENT
 BEGIN:VEVENT
 UID:fb333bf807690c76-abre@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20261202
 DTEND;VALUE=DATE:20261203
 SUMMARY:Início das inscrições · ★★ UFRGS: Concurso Público para Professores do Magistério Superior
@@ -42,7 +42,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/fb333bf807690c76.html
 END:VEVENT
 BEGIN:VEVENT
 UID:a1b69b32a4232cca-isen@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20261202
 DTEND;VALUE=DATE:20261203
 SUMMARY:Fim do pedido de isenção · ★ IFG - GO abre processo seletivo para professores substitutos com salários de até R$ 8.340\,33
@@ -51,7 +51,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/a1b69b32a4232cca.html
 END:VEVENT
 BEGIN:VEVENT
 UID:c3cfb716ba2ecf5a-isen@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20261203
 DTEND;VALUE=DATE:20261204
 SUMMARY:Fim do pedido de isenção · ★★★★★ UFMT - MT abre concurso público com 86 vagas para professores em 5 campi
@@ -60,7 +60,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/c3cfb716ba2ecf5a.html
 END:VEVENT
 BEGIN:VEVENT
 UID:379bbdb97f39ef36-abre@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
 SUMMARY:Início das inscrições · ★★★ UFDPar: Concurso Público para Professor do Magistério Superior
@@ -69,7 +69,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/379bbdb97f39ef36.html
 END:VEVENT
 BEGIN:VEVENT
 UID:08f474f301b80850-isen@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
 SUMMARY:Fim do pedido de isenção · ★★ UFRA: Concurso Público para Professor do Magistério Superior
@@ -78,7 +78,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/08f474f301b80850.html
 END:VEVENT
 BEGIN:VEVENT
 UID:c3cfb716ba2ecf5a-prova@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20261209
 DTEND;VALUE=DATE:20261210
 SUMMARY:Prova · ★★★★★ UFMT - MT abre concurso público com 86 vagas para professores em 5 campi
@@ -87,7 +87,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/c3cfb716ba2ecf5a.html
 END:VEVENT
 BEGIN:VEVENT
 UID:6c466c17f5f58b81-isen@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261211
 SUMMARY:Fim do pedido de isenção · ★★ UFLA: Concurso Público para Professores do Magistério Superior
@@ -96,7 +96,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/6c466c17f5f58b81.html
 END:VEVENT
 BEGIN:VEVENT
 UID:379bbdb97f39ef36-isen@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:Fim do pedido de isenção · ★★★ UFDPar: Concurso Público para Professor do Magistério Superior
@@ -105,7 +105,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/379bbdb97f39ef36.html
 END:VEVENT
 BEGIN:VEVENT
 UID:9095f0771af8ad27-prova@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:Prova · ★ UNIFAP - AP abre processo seletivo para 7 vagas de professor substituto em diversas áreas do conhecimento
@@ -114,7 +114,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/9095f0771af8ad27.html
 END:VEVENT
 BEGIN:VEVENT
 UID:6186a9738606d56e-isen@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:Fim do pedido de isenção · ★ IFMG - MG abre vagas para professor visitante em Computação e Física
@@ -123,7 +123,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/6186a9738606d56e.html
 END:VEVENT
 BEGIN:VEVENT
 UID:8b4b23e81165ef3b-isen@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20261212
 DTEND;VALUE=DATE:20261213
 SUMMARY:Fim do pedido de isenção · ★ Edital nº 010/2026
@@ -132,7 +132,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/8b4b23e81165ef3b.html
 END:VEVENT
 BEGIN:VEVENT
 UID:18db8b67188da654-insc@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20261214
 DTEND;VALUE=DATE:20261215
 SUMMARY:Fim das inscrições · ★ Inep: Seleção de colaboradores para elaborar e revisar questões do Enade 2027
@@ -141,7 +141,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/18db8b67188da654.html
 END:VEVENT
 BEGIN:VEVENT
 UID:a1b69b32a4232cca-insc@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20261214
 DTEND;VALUE=DATE:20261215
 SUMMARY:Fim das inscrições · ★ IFG - GO abre processo seletivo para professores substitutos com salários de até R$ 8.340\,33
@@ -150,7 +150,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/a1b69b32a4232cca.html
 END:VEVENT
 BEGIN:VEVENT
 UID:77936c9cbe98275f-isen@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20261215
 DTEND;VALUE=DATE:20261216
 SUMMARY:Fim do pedido de isenção · ★★★★ UFMA - MA abre concurso público com 40 vagas para professores do magistério superior na classe A
@@ -159,7 +159,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/77936c9cbe98275f.html
 END:VEVENT
 BEGIN:VEVENT
 UID:4c1c1dba7f9f5b09-insc@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20261215
 DTEND;VALUE=DATE:20261216
 SUMMARY:Fim das inscrições · ★★★ Postdoc: Kinetic Inductance in Intercalated van der Waals Superconductors · Donostia-San Sebastián\, Spain
@@ -168,7 +168,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/4c1c1dba7f9f5b09.html
 END:VEVENT
 BEGIN:VEVENT
 UID:cc964df33ea91361-insc@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20261215
 DTEND;VALUE=DATE:20261216
 SUMMARY:Fim das inscrições · ★★★ Univeristy of Jyväskylä: Postdoctoral Researcher in Nanoscience and Quantum materials (STM)
@@ -177,7 +177,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/cc964df33ea91361.html
 END:VEVENT
 BEGIN:VEVENT
 UID:634393f4a755c33b-isen@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20261215
 DTEND;VALUE=DATE:20261216
 SUMMARY:Fim do pedido de isenção · ★ Unifesspa - PA abre seleção com 20 vagas para professor substituto e salários de até R$ 8.340\,33
@@ -186,7 +186,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/634393f4a755c33b.html
 END:VEVENT
 BEGIN:VEVENT
 UID:0838f3cdebac6715-abre@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
 SUMMARY:Início das inscrições · ★★★ IFG: Concurso Público para Professor do Ensino Básico\, Técnico e Tecnológico (EBTT)
@@ -195,7 +195,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/0838f3cdebac6715.html
 END:VEVENT
 BEGIN:VEVENT
 UID:0838f3cdebac6715-isen@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
 SUMMARY:Fim do pedido de isenção · ★★★ IFG: Concurso Público para Professor do Ensino Básico\, Técnico e Tecnológico (EBTT)
@@ -204,7 +204,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/0838f3cdebac6715.html
 END:VEVENT
 BEGIN:VEVENT
 UID:7c65b530ad7cfce3-isen@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
 SUMMARY:Fim do pedido de isenção · ★ IFG - GO abre concurso público com 63 vagas para professores EBTT
@@ -213,7 +213,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/7c65b530ad7cfce3.html
 END:VEVENT
 BEGIN:VEVENT
 UID:08f474f301b80850-insc@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:Fim das inscrições · ★★ UFRA: Concurso Público para Professor do Magistério Superior
@@ -222,7 +222,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/08f474f301b80850.html
 END:VEVENT
 BEGIN:VEVENT
 UID:bdb64d1691533caa-insc@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:Fim das inscrições · ★ Pé-de-meia Licenciaturas
@@ -231,7 +231,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/bdb64d1691533caa.html
 END:VEVENT
 BEGIN:VEVENT
 UID:ee6c3b4711e80fff-res@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:Resultado final · ★ Programa de Desenvolvimento da Pós-Graduação (PDPG) – Formação Profissional de Nutricionistas
@@ -240,7 +240,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/ee6c3b4711e80fff.html
 END:VEVENT
 BEGIN:VEVENT
 UID:577d7b0b2d1a7774-insc@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:Fim das inscrições · ★ Fundação Liberato Salzano - RS abre concurso com salários de até R$ 10.370\,94
@@ -249,7 +249,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/577d7b0b2d1a7774.html
 END:VEVENT
 BEGIN:VEVENT
 UID:8b4b23e81165ef3b-insc@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20261220
 DTEND;VALUE=DATE:20261221
 SUMMARY:Fim das inscrições · ★ Edital nº 010/2026
@@ -258,7 +258,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/8b4b23e81165ef3b.html
 END:VEVENT
 BEGIN:VEVENT
 UID:3f1ec3580200ed95-res@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20261222
 SUMMARY:Resultado final · ★ Plano Nacional de Formação de Professores da Educação Básica (Parfor)
@@ -267,7 +267,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/3f1ec3580200ed95.html
 END:VEVENT
 BEGIN:VEVENT
 UID:c3cfb716ba2ecf5a-insc@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20261222
 DTEND;VALUE=DATE:20261223
 SUMMARY:Fim das inscrições · ★★★★★ UFMT - MT abre concurso público com 86 vagas para professores em 5 campi
@@ -276,7 +276,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/c3cfb716ba2ecf5a.html
 END:VEVENT
 BEGIN:VEVENT
 UID:cb1a90939f6ab6a2-isen@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20261222
 DTEND;VALUE=DATE:20261223
 SUMMARY:Fim do pedido de isenção · ★★★ UFRN - RN abre processo seletivo para docente com 36 vagas e reserva
@@ -285,7 +285,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/cb1a90939f6ab6a2.html
 END:VEVENT
 BEGIN:VEVENT
 UID:aaecda782b2c5014-abre@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20261222
 DTEND;VALUE=DATE:20261223
 SUMMARY:Início das inscrições · ★ Programa de Doutorado-sanduíche no Exterior (PDSE)
@@ -294,7 +294,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/aaecda782b2c5014.html
 END:VEVENT
 BEGIN:VEVENT
 UID:504619b4cb4d8739-res@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20261222
 DTEND;VALUE=DATE:20261223
 SUMMARY:Resultado final · ★ Programa de Apoio a Eventos no País para a Educação Básica (PAEP-EB)
@@ -303,7 +303,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/504619b4cb4d8739.html
 END:VEVENT
 BEGIN:VEVENT
 UID:cb1a90939f6ab6a2-insc@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 SUMMARY:Fim das inscrições · ★★★ UFRN - RN abre processo seletivo para docente com 36 vagas e reserva
@@ -312,7 +312,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/cb1a90939f6ab6a2.html
 END:VEVENT
 BEGIN:VEVENT
 UID:cae93d577576fe16-insc@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 SUMMARY:Fim das inscrições · ★ UFRN: Processo Seletivo para Professores Substitutos
@@ -321,7 +321,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/cae93d577576fe16.html
 END:VEVENT
 BEGIN:VEVENT
 UID:9095f0771af8ad27-isen@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 SUMMARY:Fim do pedido de isenção · ★ UNIFAP - AP abre processo seletivo para 7 vagas de professor substituto em diversas áreas do conhecimento
@@ -330,7 +330,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/9095f0771af8ad27.html
 END:VEVENT
 BEGIN:VEVENT
 UID:ed6990af80df688d-isen@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 SUMMARY:Fim do pedido de isenção · ★ IFRJ - RJ abre processo seletivo com 98 vagas para professor substituto
@@ -339,7 +339,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/ed6990af80df688d.html
 END:VEVENT
 BEGIN:VEVENT
 UID:0abe3db8f2061628-insc@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:Fim das inscrições · ★★★★ Postdoctoral position in spintronics for neuromorphic computing · Grenoble\, France
@@ -348,7 +348,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/0abe3db8f2061628.html
 END:VEVENT
 BEGIN:VEVENT
 UID:0e77d7bbac1c0023-insc@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:Fim das inscrições · ★ Programa Cátedra Jorge Amado
@@ -357,7 +357,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/0e77d7bbac1c0023.html
 END:VEVENT
 BEGIN:VEVENT
 UID:aa4a5a61ba151b9f-isen@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 SUMMARY:Fim do pedido de isenção · ★★ UFABC: Concurso Público para Professor Assistente
@@ -366,7 +366,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/aa4a5a61ba151b9f.html
 END:VEVENT
 BEGIN:VEVENT
 UID:e5bec6b1f22867f4-isen@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 SUMMARY:Fim do pedido de isenção · ★★ UFABC - SP abre concurso público para professores
@@ -375,7 +375,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/e5bec6b1f22867f4.html
 END:VEVENT
 BEGIN:VEVENT
 UID:84a422972dec8172-isen@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 SUMMARY:Fim do pedido de isenção · ★ UFABC: Concurso Público para Professor Assistente
@@ -384,7 +384,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/84a422972dec8172.html
 END:VEVENT
 BEGIN:VEVENT
 UID:89156a131e7252e2-abre@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20261230
 DTEND;VALUE=DATE:20261231
 SUMMARY:Início das inscrições · ★★ Post-Doctoral Fellowship in Density Functional Theory
@@ -393,7 +393,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/89156a131e7252e2.html
 END:VEVENT
 BEGIN:VEVENT
 UID:9b79dbf1a9855547-isen@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 SUMMARY:Fim do pedido de isenção · ★★ UNIFAP: Concurso Público para Professores do Magistério Superior
@@ -402,7 +402,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/9b79dbf1a9855547.html
 END:VEVENT
 BEGIN:VEVENT
 UID:6c466c17f5f58b81-insc@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 SUMMARY:Fim das inscrições · ★★ UFLA: Concurso Público para Professores do Magistério Superior
@@ -411,7 +411,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/6c466c17f5f58b81.html
 END:VEVENT
 BEGIN:VEVENT
 UID:6c466c17f5f58b81-prova@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 SUMMARY:Prova · ★★ UFLA: Concurso Público para Professores do Magistério Superior
@@ -420,7 +420,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/6c466c17f5f58b81.html
 END:VEVENT
 BEGIN:VEVENT
 UID:0c7cdf610d55d2f1-abre@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 SUMMARY:Início das inscrições · ★ UDESC: Concurso Público para Professores do Ensino Superior
@@ -429,7 +429,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/0c7cdf610d55d2f1.html
 END:VEVENT
 BEGIN:VEVENT
 UID:9095f0771af8ad27-insc@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 SUMMARY:Fim das inscrições · ★ UNIFAP - AP abre processo seletivo para 7 vagas de professor substituto em diversas áreas do conhecimento
@@ -438,7 +438,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/9095f0771af8ad27.html
 END:VEVENT
 BEGIN:VEVENT
 UID:77936c9cbe98275f-insc@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 SUMMARY:Fim das inscrições · ★★★★ UFMA - MA abre concurso público com 40 vagas para professores do magistério superior na classe A
@@ -447,7 +447,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/77936c9cbe98275f.html
 END:VEVENT
 BEGIN:VEVENT
 UID:136b754e778770d5-insc@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20270107
 DTEND;VALUE=DATE:20270108
 SUMMARY:Fim das inscrições · ★ Chamada CNPq nº 33/2026 - Bolsas de Produtividade do CNPq
@@ -456,7 +456,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/136b754e778770d5.html
 END:VEVENT
 BEGIN:VEVENT
 UID:8b51e3a2e81dfeac-insc@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
 SUMMARY:Fim das inscrições · ★★ UFOPA: Concurso Público para Professores do Magistério Superior
@@ -465,7 +465,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/8b51e3a2e81dfeac.html
 END:VEVENT
 BEGIN:VEVENT
 UID:634393f4a755c33b-insc@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
 SUMMARY:Fim das inscrições · ★ Unifesspa - PA abre seleção com 20 vagas para professor substituto e salários de até R$ 8.340\,33
@@ -474,7 +474,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/634393f4a755c33b.html
 END:VEVENT
 BEGIN:VEVENT
 UID:4387af4cb1cb41c6-insc@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20270111
 DTEND;VALUE=DATE:20270112
 SUMMARY:Fim das inscrições · ★★★ Technical University of Denmark (DTU): Postdoc in Induction-Heated Magnetic Nanoparticles for Electrification of Catalytic Processes - D...
@@ -483,7 +483,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/4387af4cb1cb41c6.html
 END:VEVENT
 BEGIN:VEVENT
 UID:d9aa05162490ba51-insc@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20270111
 DTEND;VALUE=DATE:20270112
 SUMMARY:Fim das inscrições · ★ Processo seletivo UNIFESSPA 2026 - edital 50/2026 1.330 vagas · nível superior e ensino médio · inscrições até 11/01/2027 Inscrições abertas
@@ -492,7 +492,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/d9aa05162490ba51.html
 END:VEVENT
 BEGIN:VEVENT
 UID:7c65b530ad7cfce3-insc@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20270114
 DTEND;VALUE=DATE:20270115
 SUMMARY:Fim das inscrições · ★ IFG - GO abre concurso público com 63 vagas para professores EBTT
@@ -501,7 +501,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/7c65b530ad7cfce3.html
 END:VEVENT
 BEGIN:VEVENT
 UID:6ea1449280e6c74f-insc@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Fim das inscrições · ★★ Chamada Pública CNPq/Petrobras nº 31/2026 - Projeto InspirAÇÃO
@@ -510,7 +510,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/6ea1449280e6c74f.html
 END:VEVENT
 BEGIN:VEVENT
 UID:0c7cdf610d55d2f1-isen@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Fim do pedido de isenção · ★ UDESC: Concurso Público para Professores do Ensino Superior
@@ -519,7 +519,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/0c7cdf610d55d2f1.html
 END:VEVENT
 BEGIN:VEVENT
 UID:ed6990af80df688d-insc@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Fim das inscrições · ★ IFRJ - RJ abre processo seletivo com 98 vagas para professor substituto
@@ -528,7 +528,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/ed6990af80df688d.html
 END:VEVENT
 BEGIN:VEVENT
 UID:5e00b389cccfa131-insc@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270117
 SUMMARY:Fim das inscrições · ★ Processo seletivo UNIFESSPA 2026 - edital 51/2026 2 vagas · nível superior e ensino médio · inscrições até 16/01/2027 Inscrições ainda não começaram
@@ -537,7 +537,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/5e00b389cccfa131.html
 END:VEVENT
 BEGIN:VEVENT
 UID:00158b723222ef51-insc@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20270120
 DTEND;VALUE=DATE:20270121
 SUMMARY:Fim das inscrições · ★★★★ Nanofabrication of Magnetic Tunnel Junctions for Sustainable Spintronics · Nancy\, France
@@ -546,7 +546,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/00158b723222ef51.html
 END:VEVENT
 BEGIN:VEVENT
 UID:9b79dbf1a9855547-abre@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20270122
 DTEND;VALUE=DATE:20270123
 SUMMARY:Início das inscrições · ★★ UNIFAP: Concurso Público para Professores do Magistério Superior
@@ -555,7 +555,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/9b79dbf1a9855547.html
 END:VEVENT
 BEGIN:VEVENT
 UID:c0fd7ffa94fbf68f-insc@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20270122
 DTEND;VALUE=DATE:20270123
 SUMMARY:Fim das inscrições · ★★ Docentes Magistério Superior - Efetivo Edital Nº 32/2024 – Concurso Público de Provas e Títulos para Professor do Magistério Superior Publicado em 11/11/2026
@@ -564,7 +564,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/c0fd7ffa94fbf68f.html
 END:VEVENT
 BEGIN:VEVENT
 UID:6186a9738606d56e-insc@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20270122
 DTEND;VALUE=DATE:20270123
 SUMMARY:Fim das inscrições · ★ IFMG - MG abre vagas para professor visitante em Computação e Física
@@ -573,7 +573,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/6186a9738606d56e.html
 END:VEVENT
 BEGIN:VEVENT
 UID:77936c9cbe98275f-prova@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20270125
 DTEND;VALUE=DATE:20270126
 SUMMARY:Prova · ★★★★ UFMA - MA abre concurso público com 40 vagas para professores do magistério superior na classe A
@@ -582,7 +582,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/77936c9cbe98275f.html
 END:VEVENT
 BEGIN:VEVENT
 UID:9043595f4d7d2bb0-insc@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20270128
 DTEND;VALUE=DATE:20270129
 SUMMARY:Fim das inscrições · ★★★★ 6-year postdoctoral position in 3D Nanomagnetism · Vienna\, Austria
@@ -591,7 +591,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/9043595f4d7d2bb0.html
 END:VEVENT
 BEGIN:VEVENT
 UID:aa4a5a61ba151b9f-insc@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20270128
 DTEND;VALUE=DATE:20270129
 SUMMARY:Fim das inscrições · ★★ UFABC: Concurso Público para Professor Assistente
@@ -600,7 +600,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/aa4a5a61ba151b9f.html
 END:VEVENT
 BEGIN:VEVENT
 UID:aa4a5a61ba151b9f-prova@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20270128
 DTEND;VALUE=DATE:20270129
 SUMMARY:Prova · ★★ UFABC: Concurso Público para Professor Assistente
@@ -609,7 +609,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/aa4a5a61ba151b9f.html
 END:VEVENT
 BEGIN:VEVENT
 UID:e5bec6b1f22867f4-insc@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20270128
 DTEND;VALUE=DATE:20270129
 SUMMARY:Fim das inscrições · ★★ UFABC - SP abre concurso público para professores
@@ -618,7 +618,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/e5bec6b1f22867f4.html
 END:VEVENT
 BEGIN:VEVENT
 UID:84a422972dec8172-insc@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20270128
 DTEND;VALUE=DATE:20270129
 SUMMARY:Fim das inscrições · ★ UFABC: Concurso Público para Professor Assistente
@@ -627,7 +627,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/84a422972dec8172.html
 END:VEVENT
 BEGIN:VEVENT
 UID:379bbdb97f39ef36-prova@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 SUMMARY:Prova · ★★★ UFDPar: Concurso Público para Professor do Magistério Superior
@@ -636,7 +636,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/379bbdb97f39ef36.html
 END:VEVENT
 BEGIN:VEVENT
 UID:ac99eae7289586b8-insc@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270202
 SUMMARY:Fim das inscrições · ★★★ Chamada CNPq/MCTI/FNDCT - CT-HIDRO Nº 27/2026 – Vulnerabilidades em Eventos Climáticos Extremos
@@ -645,7 +645,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/ac99eae7289586b8.html
 END:VEVENT
 BEGIN:VEVENT
 UID:b79a389b0d18347f-insc@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20270212
 DTEND;VALUE=DATE:20270213
 SUMMARY:Fim das inscrições · ★ Chamada Pública CNPq/Embrapii nº 39/2026 - Programa de Mestrado e Doutorado para Inovação (MAI/DAI) CNPq/Embrapii
@@ -654,7 +654,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/b79a389b0d18347f.html
 END:VEVENT
 BEGIN:VEVENT
 UID:b712a899557596a9-insc@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20270212
 DTEND;VALUE=DATE:20270213
 SUMMARY:Fim das inscrições · ★ Chamada Pública CNPq/MCTI N° 36/2026 - Apoio a cursos de curta duração em biodiversidade\, no âmbito do Centro Franco-Brasileiro de Biodiversidade Amazônica (CFBBA)
@@ -663,7 +663,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/b712a899557596a9.html
 END:VEVENT
 BEGIN:VEVENT
 UID:a45e6c512d7a4cc0-insc@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20270215
 DTEND;VALUE=DATE:20270216
 SUMMARY:Fim das inscrições · ★★★ Serrapilheira lança edital com R$ 3 milhões em apoio a cinco jovens cientistas
@@ -672,7 +672,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/a45e6c512d7a4cc0.html
 END:VEVENT
 BEGIN:VEVENT
 UID:cb1a90939f6ab6a2-prova@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20270228
 DTEND;VALUE=DATE:20270301
 SUMMARY:Prova · ★★★ UFRN - RN abre processo seletivo para docente com 36 vagas e reserva
@@ -681,7 +681,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/cb1a90939f6ab6a2.html
 END:VEVENT
 BEGIN:VEVENT
 UID:25a8d2051c5aa0fb-insc@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20270301
 DTEND;VALUE=DATE:20270302
 SUMMARY:Fim das inscrições · ★ Chamada CNPq/MIR Nº 23/2026 - Programa Lélia Gonzalez de fomento a pesquisas sobre desigualdades étnico-raciais na ciência\, na educação e na sociedade brasileiras
@@ -690,7 +690,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/25a8d2051c5aa0fb.html
 END:VEVENT
 BEGIN:VEVENT
 UID:e94b89fef93fdfe2-insc@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20270302
 DTEND;VALUE=DATE:20270303
 SUMMARY:Fim das inscrições · ★★ CHAMADA CNPq N° 38/2026 - CIÊNCIA\, TECNOLOGIA E INOVAÇÃO PARA ENFRENTAMENTO AO FEMINICÍDIO E ÀS VIOLÊNCIAS DE GÊNERO CONTRA AS MULHERES NO BRASIL
@@ -699,7 +699,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/e94b89fef93fdfe2.html
 END:VEVENT
 BEGIN:VEVENT
 UID:7d0ab9d1136d0296-insc@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20270305
 DTEND;VALUE=DATE:20270306
 SUMMARY:Fim das inscrições · ★★ JHU: Postdoctoral Fellow Johns Hopkins University
@@ -708,7 +708,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/7d0ab9d1136d0296.html
 END:VEVENT
 BEGIN:VEVENT
 UID:0838f3cdebac6715-prova@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20270307
 DTEND;VALUE=DATE:20270308
 SUMMARY:Prova · ★★★ IFG: Concurso Público para Professor do Ensino Básico\, Técnico e Tecnológico (EBTT)
@@ -717,7 +717,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/0838f3cdebac6715.html
 END:VEVENT
 BEGIN:VEVENT
 UID:115df763206f16e8-insc@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20270312
 DTEND;VALUE=DATE:20270313
 SUMMARY:Fim das inscrições · ★★★ Chamada Pública MCTI/CNPq/CISB/SAAB AB Nº 37/2026 - Cooperação Brasil-Suécia
@@ -726,7 +726,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/115df763206f16e8.html
 END:VEVENT
 BEGIN:VEVENT
 UID:fa9a3b1b64b1aba7-insc@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20270331
 DTEND;VALUE=DATE:20270401
 SUMMARY:Fim das inscrições · ★★ Chamada Pública MCTI/CNPq/ANR N° 32/2026
@@ -735,7 +735,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/fa9a3b1b64b1aba7.html
 END:VEVENT
 BEGIN:VEVENT
 UID:0c7cdf610d55d2f1-prova@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20270405
 DTEND;VALUE=DATE:20270406
 SUMMARY:Prova · ★ UDESC: Concurso Público para Professores do Ensino Superior
@@ -744,7 +744,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/0c7cdf610d55d2f1.html
 END:VEVENT
 BEGIN:VEVENT
 UID:3f1ec3580200ed95-insc@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20270430
 DTEND;VALUE=DATE:20270501
 SUMMARY:Fim das inscrições · ★ Plano Nacional de Formação de Professores da Educação Básica (Parfor)
@@ -753,7 +753,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/3f1ec3580200ed95.html
 END:VEVENT
 BEGIN:VEVENT
 UID:7c65b530ad7cfce3-prova@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20270509
 DTEND;VALUE=DATE:20270510
 SUMMARY:Prova · ★ IFG - GO abre concurso público com 63 vagas para professores EBTT
@@ -762,7 +762,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/7c65b530ad7cfce3.html
 END:VEVENT
 BEGIN:VEVENT
 UID:0838f3cdebac6715-res@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20270601
 DTEND;VALUE=DATE:20270602
 SUMMARY:Resultado final · ★★★ IFG: Concurso Público para Professor do Ensino Básico\, Técnico e Tecnológico (EBTT)
@@ -771,7 +771,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/0838f3cdebac6715.html
 END:VEVENT
 BEGIN:VEVENT
 UID:a45e6c512d7a4cc0-res@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20270625
 DTEND;VALUE=DATE:20270626
 SUMMARY:Resultado final · ★★★ Serrapilheira lança edital com R$ 3 milhões em apoio a cinco jovens cientistas
@@ -780,7 +780,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/a45e6c512d7a4cc0.html
 END:VEVENT
 BEGIN:VEVENT
 UID:0e77d7bbac1c0023-res@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20270630
 DTEND;VALUE=DATE:20270701
 SUMMARY:Resultado final · ★ Programa Cátedra Jorge Amado
@@ -789,7 +789,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/0e77d7bbac1c0023.html
 END:VEVENT
 BEGIN:VEVENT
 UID:bdedecdc0c0129de-insc@meus-feeds
-DTSTAMP:20261212T140518Z
+DTSTAMP:20261212T141430Z
 DTSTART;VALUE=DATE:20270917
 DTEND;VALUE=DATE:20270918
 SUMMARY:Fim das inscrições · ★★★ Serrapilheira abre inscrições para programa que une ecologia\, matemática e computação para formar jovens cientistas

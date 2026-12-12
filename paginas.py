@@ -866,7 +866,9 @@ def _quadro_previstos(previstos, aba="concursos"):
         # rodape: so a fonte e a data da ultima mudanca de situacao (sem lista de noticias)
         rodape = []
         if x.get("link"):
-            nome_fonte = (x.get("fonte") or "Fonte") if x.get("auto") else "Fonte"
+            host = urlsplit(x["link"]).netloc.removeprefix("www.").removeprefix("site.")
+            nome_fonte = (x.get("fonte") or host or "Fonte") if x.get("auto") else (host or "Fonte")
+            nome_fonte = "Fonte: " + nome_fonte
             rodape.append(f"<a href='{esc(x['link'])}' target='_blank' rel='noopener'>{esc(nome_fonte)}</a>")
         post = x.get("post") or {}
         if post.get("l"):                       # linha manual: post mais recente do Estrategia/Gran sobre ela
@@ -890,8 +892,9 @@ def _quadro_previstos(previstos, aba="concursos"):
                     sorted(contas.items(), key=lambda kv: list(_SITUACAO).index(kv[0]) if kv[0] in _SITUACAO else 9))
     html_ = (f"<p class='legenda prev-legenda'>{_LEGENDA_PREV.get(aba, 'Concursos previstos')}, "
              "do mais adiantado ao mais incerto. Quando o serviço oficial do PCI encontra o edital, o cartão muda "
-             "para \"Inscrições abertas\". Cartões marcados <b>auto</b> foram criados sozinhos a partir dos blogs "
-             "Estratégia e Gran e somem após 90 dias sem novidade. Os previstos não entram na lista principal.</p>"
+             "para \"Inscrições abertas\". Todos os cartões são criados sozinhos a partir dos posts dos blogs "
+             "Estratégia e Gran (o link leva ao post mais recente) e somem após 90 dias sem novidade. "
+             "Os previstos não entram na lista principal.</p>"
              f"<div class='prev-contas'>{chips}</div><div class='prev-grade'>{''.join(cards)}</div>")
     return (f"Previstos <span class='n'>{len(previstos)}</span>", html_)
 

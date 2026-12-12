@@ -16,9 +16,9 @@ A lista fica em feeds.yml, no bloco "previstos". Cada linha:
 Avisos no feed da aba (feed com "avisos_previstos: <aba>"; true = concursos), por 7 dias, SO em dois casos:
   - o servico oficial do PCI achou o edital (aberto ou prestes a abrir);
   - a situacao subiu ou mudou (anunciado -> autorizado -> edital), na linha do feeds.yml ou no cartao automatico.
-Noticia nova NAO vira aviso. Na primeira vez que uma linha e vista, nada vira aviso.
-Os previstos ficam so na subpagina Previstos: nao entram na lista principal nem no Hoje
-(gerar_feeds.guardar_para_site os descarta); os avisos acima vao so para os feeds RSS.
+  - cartao novo: "[PREVISTO] Orgao (novo): titulo do post", uma vez so (este tambem entra na lista
+    principal e no Hoje, como item sem prazo, que sai em 7 dias).
+Noticia nova sobre cartao que ja existe NAO vira aviso. Os avisos de mudanca vao so para os feeds RSS.
 Cada cartao mostra a fonte e a data da ultima mudanca de situacao.
 """
 import re
@@ -262,12 +262,24 @@ def _descobrir(config, estado, baixar, regiao_ok, manuais, cliente_pci, avisar, 
                 if pode and not antes_vis:
                     c["visivel"] = True
                     c["nasceu"] = agora
-                    c["m"], c["r"] = agora, c["n"][0]         # nascer nao vira aviso; so marca a data
+                    c["m"], c["r"] = agora, c["n"][0]
+                    c["anunciar"] = bool(auto.get("iniciado"))    # cartao novo: um aviso so (nada na 1a rodada)
                 elif antes_vis and c["s"] != antes_sit:
                     c["m"], c["r"] = agora, c["n"][0]
                     if auto.get("iniciado"):
-                        avisar(f"[Previsto] {c['rotulo']}: agora {_ROTULO.get(c['s'], c['s'])}", c["n"][0]["l"],
+                        avisar(f"[PREVISTO] {c['rotulo']}: agora {_ROTULO.get(c['s'], c['s'])}", c["n"][0]["l"],
                                c["n"][0]["t"], f"auto:{k}:{c['s']}", aba)
+        # cartoes novos: aviso "[PREVISTO] Orgao (novo): titulo do post", no maximo 5 por aba a cada rodada
+        por_aba = {}
+        for k, c in sorted(cards.items(), key=lambda kv: -max((x["d"] for x in kv[1]["n"]), default=0)):
+            if c.get("visivel") and c.get("anunciar") and por_aba.get(c["aba"], 0) < 5:
+                por_aba[c["aba"]] = por_aba.get(c["aba"], 0) + 1
+                c["anunciar"] = False
+                post = c.get("r") or c["n"][0]
+                avisar(f"[PREVISTO] {c['rotulo']} (novo): {post['t']}", post["l"],
+                       f"Concurso previsto encontrado em {post.get('f') or 'blog'} "
+                       f"(situação: {_ROTULO.get(c['s'], c['s'])}). Cartão na subpágina Previstos.",
+                       f"novo:{k}", c["aba"])
         auto["iniciado"] = True
         # limpeza: sem noticia ha 90 dias, ou em edital ha 30 dias
         for k in list(cards):
@@ -289,7 +301,7 @@ def _descobrir(config, estado, baixar, regiao_ok, manuais, cliente_pci, avisar, 
             p = pci_c.get("p") or {}
             if p and not tinha:                   # o PCI achou o edital: e mudanca, vira aviso
                 c["m"] = agora
-                avisar(f"[Previsto] {c['rotulo']}: " + ("edital encontrado, abre em breve" if p.get("em_breve")
+                avisar(f"[PREVISTO] {c['rotulo']}: " + ("edital encontrado, abre em breve" if p.get("em_breve")
                                                        else "edital encontrado, inscrições abertas"),
                        p.get("link") or c["n"][0]["l"],
                        f"{p.get('titulo') or ''}. Inscrições de {_br(p.get('inicio'))} a {_br(p.get('fim'))}.",
@@ -349,6 +361,10 @@ def _blog_lista(fonte, baixar, dias=30):
 def montar(config, estado, cliente_pci, baixar, regiao_ok=None):
     """Lista pronta para a pagina, na ordem: edital, autorizado, recursos, anunciado."""
     linhas = [x for x in config.get("previstos") or [] if isinstance(x, dict) and x.get("nome")]
+    sem_fonte = [str(x["nome"]) for x in linhas if not str(x.get("link") or "").startswith("http")]
+    if sem_fonte:                       # toda linha precisa de fonte: sem "link:" nao aparece no site
+        print(f"[PREVISTOS] {len(sem_fonte)} linhas sem fonte ficaram de fora: {', '.join(sem_fonte)}")
+    linhas = [x for x in linhas if str(x["nome"]) not in sem_fonte]
     cache = estado.setdefault("_previstos", {})
     avisos = estado.setdefault("_previstos_avisos", [])
     agora = time.time()
@@ -383,12 +399,12 @@ def montar(config, estado, cliente_pci, baixar, regiao_ok=None):
         if subiu:
             pci = item["pci_achado"] or {}
             if pci:
-                titulo = f"[Previsto] {nome}: " + ("edital encontrado, abre em breve" if pci.get("em_breve")
+                titulo = f"[PREVISTO] {nome}: " + ("edital encontrado, abre em breve" if pci.get("em_breve")
                                                     else "edital encontrado, inscrições abertas")
                 texto = (f"{pci.get('titulo') or ''}. Inscrições de {_br(pci.get('inicio'))} a {_br(pci.get('fim'))}."
                          + (f" {pci['vagas']}." if pci.get("vagas") else ""))
             else:
-                titulo = f"[Previsto] {nome}: agora {_ROTULO.get(item['situacao'], item['situacao'])}"
+                titulo = f"[PREVISTO] {nome}: agora {_ROTULO.get(item['situacao'], item['situacao'])}"
                 texto = f"Situação mudou de {_ROTULO.get(antes, antes)} para " \
                         f"{_ROTULO.get(item['situacao'], item['situacao'])}. {x.get('resumo') or ''}"
             link = pci.get("link") or x.get("link") or ""
@@ -451,5 +467,6 @@ def itens_de_aviso(estado, aba="concursos"):
             continue
         saida.append({"titulo": a["t"], "link": a["l"], "descricao": a["x"], "data": a["d"],
                       "_origem": "Previsto", "_inst": "", "_exigir": None, "_sem_checagem": True,
-                      "_sem_resumo": True, "_previsto": True})
+                      "_sem_resumo": True, "_previsto": True,
+                      "_previsto_novo": str(a.get("k", "")).startswith("novo:")})
     return sorted(saida, key=lambda i: -i["data"])

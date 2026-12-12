@@ -1202,6 +1202,8 @@ def pode_pular(cfg, slug, estado):
 
 # Avisos dos concursos previstos: vao so para o feed RSS, nunca para a lista do site nem para o Hoje.
 PREVISTO_NO_TITULO = re.compile(r"^(?:[★☆]{5}\s+)?\[(?:Novo )?previsto\]", re.I)
+# previsto NOVO (primeira aparicao): este entra tambem na lista principal do site e no Hoje
+PREVISTO_NOVO = re.compile(r"^(?:[★☆]{5}\s+)?\[previsto\][^:]{0,80}\(novo\):", re.I)
 # avisos de "nova noticia" das versoes antigas: saem de vez, inclusive dos .xml ja publicados
 PREVISTO_VELHO = re.compile(r"\[Novo previsto\]|\[Previsto\].*:\s*nova not[ií]cia\s*$", re.I)
 
@@ -1368,8 +1370,9 @@ def guardar_para_site(cfg, itens, estado):
         reg = cache.get(it["link"])
         if "_pontos" not in it:
             continue
-        if it.get("_previsto") or PREVISTO_NO_TITULO.search(it.get("titulo") or ""):
-            continue                 # previstos: so na subpagina Previstos e no feed RSS
+        novo_prev = bool(it.get("_previsto_novo") or PREVISTO_NOVO.search(it.get("titulo") or ""))
+        if (it.get("_previsto") or PREVISTO_NO_TITULO.search(it.get("titulo") or "")) and not novo_prev:
+            continue                 # avisos de mudanca de previsto: so no feed RSS
         if not acompanhando and resumir.encerrado(reg):
             continue                 # Acompanhando: os documentos do concurso nunca saem
         fim, inicio = resumir.prazo(reg), None
@@ -1383,7 +1386,7 @@ def guardar_para_site(cfg, itens, estado):
             inicio, fim = fim[0], None
         fim = fim or prazo_no_texto(f"{it.get('titulo', '')} {it.get('descricao', '')}", it.get("data"))
         titulo_n = sem_acento(it.get("_titulo_base") or it["titulo"])
-        if not acompanhando and (FECHADO_NO_TITULO.search(titulo_n) or NAO_E_EDITAL.search(titulo_n)):
+        if not acompanhando and not novo_prev and (FECHADO_NO_TITULO.search(titulo_n) or NAO_E_EDITAL.search(titulo_n)):
             continue                 # encerrado, documento de edital antigo ou noticia de cursinho
         if any(sem_acento(t) in titulo_n for t in SITE.get("ocultar", [])):
             continue                 # lista "ocultar" do feeds.yml
@@ -1394,7 +1397,8 @@ def guardar_para_site(cfg, itens, estado):
         aba, etiqueta = _aba_do_item(cfg, it)
         SITE["entradas"].append({
             "aba": aba, "etiqueta": etiqueta, "feed": cfg["nome"], "guid": it["guid"],
-            "titulo": re.sub(r"^\[[^\]]{1,60}\]\s*", "", it.get("_titulo_base") or it["titulo"]),
+            "titulo": (re.sub(r"^[★☆]{5}\s+", "", it["titulo"]) if novo_prev
+                       else re.sub(r"^\[[^\]]{1,60}\]\s*", "", it.get("_titulo_base") or it["titulo"])),
             "link": it["link"], "pontos": it["_pontos"], "estrelas": it["_estrelas"],
             "nivel": it["_nivel"], "motivos": it["_motivos"], "ranking_nome": it["_ranking_nome"],
             "fim": fim[0] if fim else None, "inicio": inicio, "registro": reg,

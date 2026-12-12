@@ -76,99 +76,16 @@ pci_oficial:
   buscas:
     - {tipo: cargo, valor: "professor"}
 
-# Concursos previstos de professor de Física (aba Física > Previstos). Ordem na página:
-# edital publicado, autorizado, cargos liberados, anunciado. Confira e atualize de vez em quando;
-# a checagem no PCI é automática. Previstos ficam só na subpágina, fora da lista principal. Campos: ver previstos.py.
-previstos:
-  - {nome: "SEE-SP (rede estadual de São Paulo)", tipo: escola, situacao: edital,
-     resumo: "5 mil vagas de professor, 452 delas de Física. Banca FGV.",
-     exigencia: "Licenciatura Plena na área", quando: "inscrições de 26/11/2026 a 15/02/2027; prova em 25/04/2027",
-     link: "https://conhecimento.fgv.br/concursos/concursoseducsp27", atualizado: "2026-12-11"}
-  - {nome: "Concurso Unificado do Maranhão (Seduc-MA)", tipo: escola, situacao: edital,
-     resumo: "2.317 vagas, 123 de professor de Física. Banca FCC. Primeiro de quatro editais previstos.",
-     chaves: ["Unificado MA", "Seduc MA"],
-     quando: "inscrições de 14/12/2026 a 29/01/2027; prova prevista para 04/04/2027",
-     atualizado: "2026-12-11"}
-  - {nome: "SED-MS (rede estadual de Mato Grosso do Sul)", tipo: escola, situacao: autorizado,
-     resumo: "2 mil vagas de professor autorizadas (Decreto 16.787/2026), com Física entre as áreas.",
-     exigencia: "no último edital: Licenciatura Plena em Física ou Ciências com habilitação em Física",
-     quando: "edital previsto para 16/11/2026 atrasou; nova data a confirmar",
-     pci: "SED MS", atualizado: "2026-12-11"}
-  - {nome: "Universidades estaduais da Bahia (UEFS, UESC, UNEB, UESB)", tipo: universidade, situacao: autorizado,
-     chaves: ["UEFS", "UESC", "UNEB", "UESB"],
-     resumo: "Autorizações de 2026: UEFS 99, UESC 130, UNEB 20 e UESB 20 vagas (quantas são de professor, a confirmar).",
-     atualizado: "2026-12-11"}
-  - {nome: "Universidades federais (Portarias MEC 844 e 845)", tipo: universidade, situacao: recursos,
-     resumo: "3.346 cargos novos de professor do magistério superior para 71 instituições (ex.: UFPE 99, UFBA 23). Cada universidade abre seus editais.",
-     exigencia: "em geral doutorado; áreas de Ensino de Física costumam valorizar a licenciatura",
-     quando: "editais ao longo de 2027, conforme orçamento de cada instituição",
-     atualizado: "2026-12-11"}
-  - {nome: "Institutos federais (professor EBTT)", tipo: instituto, situacao: recursos,
-     resumo: "937 cargos EBTT para 28 IFs (Portaria MEC 657/2026), mais 4.909 cargos distribuídos em novembro.",
-     exigencia: "muitos editais de Física pedem só a licenciatura",
-     quando: "cada IF decide a data, conforme orçamento",
-     atualizado: "2026-12-11"}
-  - {nome: "SEC-BA (rede estadual da Bahia)", tipo: escola, situacao: anunciado,
-     resumo: "Governador confirmou novo concurso; vagas e banca não divulgadas. A SEC deve usar a Prova Nacional Docente.",
-     pci: "SEC BA", atualizado: "2026-12-11"}
-  - {nome: "SEEC-RN (rede estadual do Rio Grande do Norte)", tipo: escola, situacao: anunciado,
-     resumo: "Concurso citado na Lei Orçamentária de 2026; sem edital nem número de vagas.",
-     pci: "SEEC RN", atualizado: "2026-12-11"}
-  - {nome: "UEMA (Universidade Estadual do Maranhão)", tipo: universidade, situacao: anunciado,
-     resumo: "130 provimentos na LOA 2026 e comissão formada; houve edital de Professor Adjunto em 2026 e pode haver novos lotes.",
-     atualizado: "2026-12-11"}
-  - {nome: "UESPI (Universidade Estadual do Piauí)", tipo: universidade, situacao: anunciado,
-     resumo: "Reitor anunciou concurso de professores efetivos para 2027; vagas a definir.",
-     exigencia: "a carreira tem classe de Professor Graduado",
-     pci: "UESPI", atualizado: "2026-12-11"}
-  - {nome: "UERN (Universidade do Estado do RN)", tipo: universidade, situacao: anunciado,
-     resumo: "O Plano Plurianual 2024-2027 prevê concurso para docentes e técnicos; sem vagas nem data.",
-     pci: "UERN", atualizado: "2026-12-11"}
-  - {nome: "EsFCEx (Exército): Magistério de Física", tipo: militar, situacao: anunciado,
-     resumo: "Edital anual; no último ciclo houve 2 vagas de Física e salário inicial de R$ 9.004,00.",
-     exigencia: "Licenciatura Plena em Física; até 32 anos no ano da matrícula",
-     quando: "o último edital saiu em 12/03/2026; o próximo deve sair por volta de março de 2027",
-     atualizado: "2026-12-11"}
-  - {nome: "Prova Nacional Docente (PND)", tipo: nacional, situacao: anunciado,
-     resumo: "Prova anual do MEC/Inep para licenciados, usada por 23 estados e mais de 2 mil municípios nas seleções.",
-     quando: "em 2026: inscrições de 22/06 a 03/07 e prova em 20/09; a de 2027 deve seguir calendário parecido",
-     atualizado: "2026-12-11"}
+# Concursos previstos (subpáginas Física > Previstos e Farmácia > Previstos): só cartões automáticos,
+# criados a partir dos blogs Estratégia e Gran (bloco previstos_auto abaixo). Não há lista manual.
+previstos: []
 
-  # ---------- Farmácia (aba Farmácia > Previstos): só Nordeste ou nacionais ----------
-  - {nome: "SES-MA no Concurso Unificado do Maranhão", aba: farmacia, tipo: saude, situacao: autorizado,
-     chaves: ["SES MA", "Unificado MA"],
-     resumo: "945 vagas para a Secretaria de Saúde (189 imediatas e 756 em cadastro), com Farmacêutico entre os cargos de Especialista em Saúde. Banca FCC.",
-     quando: "próximo edital do Unificado previsto para a segunda quinzena de dezembro de 2026",
-     pci: "SES MA", atualizado: "2026-12-11"}
-  - {nome: "SES-PE (Secretaria de Saúde de Pernambuco)", aba: farmacia, tipo: saude, situacao: autorizado,
-     resumo: "1.263 vagas autorizadas em julho de 2026, 283 delas de Analista em Saúde (carreira que inclui farmacêutico). Comissão formada em 25/08/2026.",
-     pci: "SES PE", atualizado: "2026-12-11"}
-  - {nome: "EBSERH / HU Brasil (concurso nacional 2027)", aba: farmacia, tipo: federal, situacao: anunciado,
-     resumo: "Concurso nacional nas áreas Médica, Assistencial e Administrativa, para os hospitais universitários federais. Comissão formada em agosto; banca FGV.",
-     quando: "edital sem data; previsto para 2027",
-     pci: "EBSERH", atualizado: "2026-12-11"}
-  - {nome: "Ministério da Saúde", aba: farmacia, tipo: federal, situacao: anunciado,
-     resumo: "Concurso com 7.027 vagas pedido pelo ministério, com oportunidades para farmacêuticos (número ainda não definido).",
-     quando: "edital pode sair até abril de 2027",
-     link: "https://site.cff.org.br/noticia/Noticias-gerais/08/09/2026/concurso-da-saude-preve-7-027-vagas-e-inclui-oportunidades-para-farmaceuticos",
-     atualizado: "2026-12-11"}
-  - {nome: "Anvisa", aba: farmacia, tipo: federal, situacao: anunciado,
-     resumo: "A diretoria aprovou pedir autorização para novo concurso, com posse prevista para 2027 (Especialista em Regulação e Vigilância Sanitária).",
-     atualizado: "2026-12-11"}
-  - {nome: "Universidades federais (técnico-administrativo farmacêutico)", aba: farmacia, tipo: universidade, situacao: recursos,
-     resumo: "9.991 cargos de técnico-administrativo distribuídos às federais em 8/12/2026 (Portarias MEC 844 e 845); farmacêutico é um desses cargos.",
-     quando: "editais de cada universidade ao longo de 2027",
-     atualizado: "2026-12-11"}
-  - {nome: "Polícia Científica de Pernambuco", aba: farmacia, tipo: pericia, situacao: anunciado,
-     chaves: ["Politec PE"],
-     resumo: "Novo concurso previsto no Plano Plurianual 2024-2027; áreas de Perito Criminal ainda a confirmar.",
-     atualizado: "2026-12-11"}
 # Descoberta automática de novos previstos (cartões criados sozinhos a partir dos feeds RSS dos blogs
 # Estratégia e Gran; os dois permitem leitura automática do feed). Estratégia: feed por categoria
 # (educacional = redes estaduais, IFs e universidades; saude = secretarias de saúde e EBSERH). Gran: só há o
 # feed geral, então "categoria" filtra pelas categorias do post. Só o título do post é usado.
 # Cada post vira a chave do órgão (Seduc PI = SEE PI = EDU-PI; SES/SESAB = SAUDE-<UF>), então vários posts do
-# mesmo concurso viram um cartão só, e o que já está na lista acima é ignorado.
+# mesmo concurso viram um cartão só. O link do cartão é o post mais recente sobre ele.
 # "anunciado" só vira cartão quando os dois blogs falam dele. Cartão novo não vira aviso no feed.
 # Para barrar um órgão ou assunto: acrescente uma expressão em "ignorar" da aba.
 previstos_auto:

@@ -39,6 +39,10 @@ def _sem_acento(txt):
     return unicodedata.normalize("NFKD", str(txt)).encode("ascii", "ignore").decode().lower()
 
 
+# no PCI, selecao temporaria (REDA, substituto, paga por hora) nao e o concurso previsto
+_SELECAO = re.compile(r"\bselec[ao]o\b|processo seletivo|\breda\b|temporari|substitut|por hora|contratac[ao]o")
+
+
 def _no_pci(cliente, termo):
     if cliente is None or cliente.ok is False:
         return None
@@ -51,6 +55,8 @@ def _no_pci(cliente, termo):
         texto = _sem_acento(f"{c.get('titulo') or ''} {(c.get('noticia') or {}).get('titulo') or ''}")
         if not all(re.search(rf"\b{re.escape(w)}\b", texto) for w in palavras):
             continue                       # busca livre do PCI e larga: exige todas as palavras no titulo
+        if _SELECAO.search(texto):
+            continue
         if d.get("aberto") or d.get("em_breve"):
             n = c.get("noticia") or {}
             return {"titulo": n.get("titulo") or c.get("titulo") or termo, "link": n.get("link") or "",
@@ -219,7 +225,13 @@ def _descobrir(config, estado, baixar, regiao_ok, manuais, cliente_pci, avisar, 
                         (excluir and excluir.search(t)) or any(p.search(t) for p in ignorar):
                     continue
                 ch = chave_de(n["t"])
-                if not ch or ch[0] in manuais.get(aba, set()):
+                if not ch:
+                    continue
+                if ch[0] in manuais.get(aba, set()):      # linha manual: o post vira o link de fonte do cartao
+                    mp = auto.setdefault("manual_posts", {})
+                    k_m = f"{aba}:{ch[0]}"
+                    if n["d"] >= (mp.get(k_m) or {}).get("d", 0):
+                        mp[k_m] = n
                     continue
                 if regra.get("regiao") == "nordeste_ou_nacional" and not _regiao_da_chave(ch[0], n["t"], regiao_ok):
                     continue
@@ -282,6 +294,8 @@ def _descobrir(config, estado, baixar, regiao_ok, manuais, cliente_pci, avisar, 
                        p.get("link") or c["n"][0]["l"],
                        f"{p.get('titulo') or ''}. Inscrições de {_br(p.get('inicio'))} a {_br(p.get('fim'))}.",
                        f"auto:{k}:pci", c["aba"])
+        if pci_c.get("p") and _SELECAO.search(_sem_acento(pci_c["p"].get("titulo") or "")):
+            pci_c["p"] = None                  # achado antigo era selecao temporaria
         ult = c.get("r") or c["n"][0]
         saida.append({"nome": c["rotulo"], "aba": c["aba"], "tipo": _tipo_da_chave(c["chave"]),
                       "situacao": "edital" if pci_c.get("p") else c["s"], "auto": True,
@@ -360,8 +374,13 @@ def montar(config, estado, cliente_pci, baixar, regiao_ok=None):
         item["pci_achado"] = c.get("p") or None
         if item["pci_achado"]:
             item["situacao"] = "edital"
+        if c.get("p") and _SELECAO.search(_sem_acento(c["p"].get("titulo") or "")):
+            c["p"] = None                      # achado antigo era selecao temporaria
+            item["pci_achado"] = None
+            item["situacao"] = str(x.get("situacao") or "anunciado")
         antes = c.get("s")
-        if antes and antes != item["situacao"]:
+        subiu = antes and ORDEM.get(item["situacao"], 5) < ORDEM.get(antes, 5)
+        if subiu:
             pci = item["pci_achado"] or {}
             if pci:
                 titulo = f"[Previsto] {nome}: " + ("edital encontrado, abre em breve" if pci.get("em_breve")
@@ -375,8 +394,13 @@ def montar(config, estado, cliente_pci, baixar, regiao_ok=None):
             link = pci.get("link") or x.get("link") or ""
             avisar(titulo, (link + "#" if link else "") and f"{link}#previsto-{item['situacao']}",
                    texto.strip(), f"s:{nome}:{item['situacao']}", aba)
-        if antes != item["situacao"] or not c.get("m"):
-            c["m"] = agora if antes else (_ts_iso(x.get("atualizado")) or agora)
+        if subiu:
+            c["m"] = agora
+        elif not c.get("m") or c.get("m_v") != 2:     # sem data propria (ou da v115 inicial): a da conferencia
+            c["m"] = _ts_iso(x.get("atualizado")) or c.get("m") or agora
+        if antes and antes != item["situacao"] and not subiu:
+            c["m"] = _ts_iso(x.get("atualizado")) or agora   # voltou ou mudou na mao
+        c["m_v"] = 2
         c["s"] = item["situacao"]
         item["mudou"] = c["m"]
         cache[nome] = c
@@ -390,6 +414,14 @@ def montar(config, estado, cliente_pci, baixar, regiao_ok=None):
         saida += _descobrir(config, estado, baixar, regiao_ok, manuais, cliente_pci, avisar, agora)
     except Exception as exc:                       # noqa: BLE001 - descoberta nunca derruba a rodada
         print(f"[PREVISTOS] descoberta automática falhou: {exc}")
+    posts = (estado.get("_prev_auto") or {}).get("manual_posts") or {}
+    for item in saida:
+        if item.get("auto"):
+            continue
+        cands = [posts.get(f"{item['aba']}:{ch}") for ch in _chaves_manuais(item)]
+        cands = [p_ for p_ in cands if p_ and agora - (p_.get("d") or 0) < 90 * 86400]
+        if cands:
+            item["post"] = max(cands, key=lambda p_: p_.get("d") or 0)
     avisos[:] = [a for a in avisos if agora - a["d"] < DIAS_AVISO * 86400
                  and not str(a.get("k", "")).startswith("n:")            # "nova noticia" (versoes antigas)
                  and not str(a.get("t", "")).startswith("[Novo previsto]")]
@@ -399,7 +431,7 @@ def montar(config, estado, cliente_pci, baixar, regiao_ok=None):
 
 def _ts_iso(iso):
     try:
-        return time.mktime(time.strptime(str(iso), "%Y-%m-%d"))
+        return time.mktime(time.strptime(str(iso), "%Y-%m-%d")) + 12 * 3600   # meio-dia: nao vira o dia anterior no fuso
     except (TypeError, ValueError):
         return None
 

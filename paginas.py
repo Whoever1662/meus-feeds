@@ -868,6 +868,11 @@ def _quadro_previstos(previstos, aba="concursos"):
         if x.get("link"):
             nome_fonte = (x.get("fonte") or "Fonte") if x.get("auto") else "Fonte"
             rodape.append(f"<a href='{esc(x['link'])}' target='_blank' rel='noopener'>{esc(nome_fonte)}</a>")
+        post = x.get("post") or {}
+        if post.get("l"):                       # linha manual: post mais recente do Estrategia/Gran sobre ela
+            rodape.append(f"<a href='{esc(post['l'])}' target='_blank' rel='noopener' title='{esc(post.get('t') or '')}'>"
+                          f"{esc(post.get('f') or 'notícia')}"
+                          f"{', ' + data_br(post['d']) if post.get('d') else ''}</a>")
         if x.get("mudou"):
             rodape.append(f"última mudança em {data_br(x['mudou'])}")
         cards.append(

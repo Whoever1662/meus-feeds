@@ -3,7 +3,52 @@
 <title>Artigos do dia</title>
 <link>http://feeds.aps.org/rss/recent/prl.xml</link>
 <description>Feed gerado de http://feeds.aps.org/rss/recent/prl.xml</description>
-<lastBuildDate>Sat, 12 Dec 2026 00:19:28 GMT</lastBuildDate>
+<lastBuildDate>Sat, 12 Dec 2026 04:51:52 GMT</lastBuildDate>
+<item>
+<title>★★★★★ 1. [npj Spintronics] Theoretical anatomy of altermagnetic α-MnTe from magnetism to triple-resistance states</title>
+<link>https://www.nature.com/articles/s44306-026-00166-8</link>
+<guid isPermaLink="false">4e60abebd7d52ae9</guid>
+<pubDate>Sat, 12 Dec 2026 04:51:51 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;1º de 5 do dia&lt;/b&gt; · afinidade alta (34 pontos) · grupo seguido, altermagnet&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Boyang Deng, Yuzheng Guo, John Robertson, Weisheng Zhao, Stefan Blügel, Haichang Lu&lt;/p&gt;
+&lt;p&gt;Theoretical anatomy of altermagnetic α-MnTe from magnetism to triple-resistance states&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;npj Spintronics&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>★★★★★ 2. [APL] Physical reservoir computing via a unified spin–orbit torque device</title>
+<link>https://doi.org/10.1063/5.0352746</link>
+<guid isPermaLink="false">f0dd91442f23d005</guid>
+<pubDate>Sat, 12 Dec 2026 04:51:50 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;2º de 5 do dia&lt;/b&gt; · afinidade alta (30 pontos) · spin orbit torque, reservoir computing + magnet, reservoir computing + spin&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Jianjun Lu, Shunqi Xu, Min Song, Zhe Guo, Liu Yang, Jinsen Chen, Chenxi Zhou, Qianbing Zhu, Maokang Shen, Kaifeng Dong, Long You&lt;/p&gt;
+&lt;p&gt;Physical reservoir computing (RC) is a high-efficiency computing paradigm for processing the temporal information. However, the RC system requires volatile fading memory for the reservoir layer and nonvolatile weight storage for the readout layer, making it challenging to implement with a unified device structure. Here, we demonstrate an RC system fully realized by spin–orbit torque (SOT) devices. For the reservoir layer, a vertical magnetic field applied to a field-free SOT switching device induces magnetization relaxation based on a domain nucleation reversal mechanism, yielding exponential fading memory with excellent repeatability. For the readout layer, the nonvolatile gradual switching of the same SOT device mimics synaptic long-term plasticity, while its sigmoid-like current-dependent response serves as a neuron. A handwritten digit recognition task is performed using the all-SOT RC system, yielding a high recognition accuracy of 87.2%.&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;Applied Physics Letters&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>★★★★☆ 3. [arXiv mes-hall] Inverse-designed amplitude-encoded magnonic majority gate</title>
+<link>https://arxiv.org/abs/2612.15856</link>
+<guid isPermaLink="false">ae0fc730c837e416</guid>
+<pubDate>Sat, 12 Dec 2026 04:51:49 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;3º de 5 do dia&lt;/b&gt; · afinidade boa (29 pontos) · grupo seguido, magnon, magnonic, spin wave, yttrium iron garnet&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Fabian Majcen, Boris Valenta, Rostyslav O. Serha, Noura Zenbaa, Ihor I. Syvorotka, Claas Abert, Dieter Suess, Franz Vilsmeier, Florian Bruckner, Andrii V. Chumak&lt;/p&gt;
+&lt;p&gt;Majority gates are an efficient building block for unconventional computing, since a single gate can replace about ten transistors in electronics. Several spin-wave majority gates have been demonstrated, but most of them encode the logic states in the phase, which gives unequal output amplitudes for the same logic state and prevents direct cascading. Alternatively, in amplitude encoding, the inputs are switched on or off, and the output represents logic 0 when it is low (below 10% of the maximum transmission) and logic 1 when it is high (above 90%). A majority gate must give a low output when none or one of its inputs is active and the same high output when two or three are active. In a linear medium, however, two outputs that are low individually cannot superpose to a high output. An amplitude-encoded majority gate therefore requires a nonlinear medium, whose response is too complex for direct design. Here, we demonstrate that inverse design overcomes this complexity and realizes a three-input majority gate in the nonlinear regime with equal output levels for the same logic state. The gate is trained directly in the experiment, where a reconfigurable magnetic field landscape, written by a 7 x 7 array of current coils onto a 30-micrometer-thick yttrium iron garnet film, is optimized by an evolutionary algorithm. All input states meet the 90/10 condition over a bandwidth of 0.71 MHz, and both a control optimization in the linear regime and a power study confirm that the nonlinearity is required. Inverse design in the nonlinear regime thus opens a route to the cascading of magnonic logic elements.&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;arXiv cond-mat.mes-hall (preprint, sem revisão por pares)&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>★★★★☆ 4. [PRB] Spin-resolved nodal line, spin-orbit-coupling-induced Weyl points, and associated intrinsic spin-Hall response in altermagnetic ${\mathrm{Mn}}_{2}({\mathrm{PO}}_{4})\mathrm{O}$</title>
+<link>http://link.aps.org/doi/10.1103/592n-zmb6</link>
+<guid isPermaLink="false">47dcef6d71919cb7</guid>
+<pubDate>Sat, 12 Dec 2026 04:51:48 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;4º de 5 do dia&lt;/b&gt; · afinidade boa (29 pontos) · altermagnet, spintronic, spin Hall&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Xiang-Feng Yang, Jun-Tao Ma, Kai-Yuan Zhang, Hua-Hua Fu&lt;/p&gt;
+&lt;p&gt;Altermagnets exhibit compensated collinear magnetic order with momentum-dependent spin splitting, attracting interest for spintronic applications. Here, using first-principles calculations and symmetry analysis, we identify ${\mathrm{Mn}}_{2}$(${\mathrm{PO}}_{4}$)O with spin group ${F}^{−1}{d}^{1}{d…&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;Physical Review B&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>★★★★☆ 5. [PR Research] Topological magnonic black-white hole crystal</title>
+<link>http://link.aps.org/doi/10.1103/61pk-p3vr</link>
+<guid isPermaLink="false">f0c695e9af1664ed</guid>
+<pubDate>Sat, 12 Dec 2026 04:51:47 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;5º de 5 do dia&lt;/b&gt; · afinidade boa (29 pontos) · magnon, magnonic, spin wave, antiferromagnet, spin current, antiferromagnet + magnon&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; David Galvez-Poblete, Rubén M. Otxoa, Alvaro S. Nunez, Sebastian Allende&lt;/p&gt;
+&lt;p&gt;The low-energy dynamics of antiferromagnetic spin waves map onto a massive Klein-Gordon scalar field, providing a solid-state platform for analog-horizon physics. We show that an inhomogeneous spin current generates an effective magnon flow capable of forming black- and white-hole horizons. Horizon-…&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;Physical Review Research&lt;/i&gt;&lt;/p&gt;</description>
+</item>
 <item>
 <title>★★★★★ 1. [PR Applied] Asymmetric mode hybridization in Floquet cavity magnonics</title>
 <link>http://link.aps.org/doi/10.1103/d5tj-p9ms</link>

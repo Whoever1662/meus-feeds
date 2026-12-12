@@ -10,36 +10,29 @@ A lista fica em feeds.yml, no bloco "previstos". Cada linha:
       exigencia: "Licenciatura em Física"          (opcional)
       quando: "edital adiado; nova data a confirmar" (opcional)
       link: "https://..."                           (opcional, fonte oficial ou notícia)
-      noticias: "concurso SED MS professores"       (busca no Google Notícias; opcional)
       pci: "SED MS"                                 (procura edital aberto no PCI; opcional)
       atualizado: "2026-12-11"                      (quando você conferiu a linha)
 
-Mudancas viram avisos no feed da aba (feed com "avisos_previstos: <aba>"; true = concursos), por 7 dias:
-  - a situacao mudou (na linha do feeds.yml ou porque o PCI achou o edital);
-  - saiu noticia nova sobre o concurso (no maximo 1 por concurso a cada 12 h).
-Na primeira vez que uma linha e vista, nada vira aviso (so registra o que ja existe).
-
-A cada rodada o sistema:
-  - busca as 3 notícias mais recentes de cada linha (cache de 12 h);
-  - pergunta ao serviço oficial do PCI se já há edital aberto ou prestes a abrir
-    (cache de 12 h). Se houver, a linha sobe para "edital no PCI" com o link e as datas.
+Avisos no feed da aba (feed com "avisos_previstos: <aba>"; true = concursos), por 7 dias, SO em dois casos:
+  - o servico oficial do PCI achou o edital (aberto ou prestes a abrir);
+  - a situacao subiu ou mudou (anunciado -> autorizado -> edital), na linha do feeds.yml ou no cartao automatico.
+Noticia nova NAO vira aviso. Na primeira vez que uma linha e vista, nada vira aviso.
+Os previstos ficam so na subpagina Previstos: nao entram na lista principal nem no Hoje
+(gerar_feeds.guardar_para_site os descarta); os avisos acima vao so para os feeds RSS.
+Cada cartao mostra a fonte e a data da ultima mudanca de situacao.
 """
 import re
 import time
 import unicodedata
-import urllib.parse
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 
 ORDEM = {"edital": 0, "autorizado": 1, "recursos": 2, "anunciado": 3, "encerrado": 9}
 CACHE_H = 12
+FONTES_H = 3                # blogs publicam muito: le a cada rodada (o workflow roda de 3 em 3 h ou mais)
 DIAS_AVISO = 7
 _ROTULO = {"edital": "edital publicado", "autorizado": "autorizado", "recursos": "cargos liberados",
            "anunciado": "anunciado", "encerrado": "encerrado"}
-
-
-def _noticias(busca, baixar):
-    return _noticias_lista(busca, baixar, dias=90, maximo=3)
 
 
 def _sem_acento(txt):
@@ -67,14 +60,17 @@ def _no_pci(cliente, termo):
 
 
 # ---------------------------------------------------------------- descoberta automatica
-# Buscas no Google Noticias (feeds.yml, bloco "previstos_auto") viram cartoes sozinhas.
+# Posts dos feeds RSS por categoria dos blogs Estrategia e Gran (feeds.yml, bloco "previstos_auto",
+# campo "fontes") viram cartoes sozinhos. Os dois blogs permitem leitura automatica do feed (robots.txt
+# conferido em 12/12/2026); cada feed e lido no maximo a cada FONTES_H horas e so o titulo e usado.
 # Para nao duplicar nem encher o feed:
 #  - cada noticia e reduzida a uma CHAVE do orgao: "Concurso Seduc PI tem..." e "SEDUC-PI anuncia..."
 #    viram EDU-PI; SES/SESA/SESAU/SESAB do mesmo estado viram SAUDE-<UF>; UFRN, EBSERH... ficam como estao;
 #  - noticias da mesma chave se juntam num cartao so; chave que ja tem linha manual e ignorada;
 #  - "anunciado" so vira cartao com 2 fontes diferentes (boato de uma fonte so nao entra);
-#  - o feed so recebe aviso quando nasce um cartao ou quando a situacao sobe (anunciado ->
-#    autorizado -> edital), no maximo 3 cartoes novos por aba a cada rodada; nada na 1a rodada;
+#  - "fontes diferentes" = blogs diferentes (Estrategia e Gran);
+#  - o feed so recebe aviso quando a situacao sobe (anunciado -> autorizado -> edital) ou o PCI acha o
+#    edital; cartao novo nao vira aviso;
 #  - cartao sem noticia nova ha 90 dias, ou em "edital" ha 30 dias, sai sozinho.
 UFS = {"AC", "AL", "AM", "AP", "BA", "CE", "DF", "ES", "GO", "MA", "MG", "MS", "MT", "PA", "PB", "PE", "PI",
        "PR", "RJ", "RN", "RO", "RR", "RS", "SC", "SE", "SP", "TO"}
@@ -196,9 +192,17 @@ def _descobrir(config, estado, baixar, regiao_ok, manuais, cliente_pci, avisar, 
     cfg_auto = config.get("previstos_auto") or {}
     auto = estado.setdefault("_prev_auto", {"q": 0, "cards": {}, "iniciado": False})
     cards = auto["cards"]
-    if agora - auto.get("q", 0) > CACHE_H * 3600:
+    # noticias do Google Noticias (versoes ate a v114) saem; cartao que ficar vazio some
+    for k in list(cards):
+        c = cards[k]
+        c["n"] = [x for x in c["n"] if "news.google." not in x["l"]]
+        if c.get("r") and "news.google." in c["r"].get("l", ""):
+            c["r"] = c["n"][0] if c["n"] else None
+        if not c["n"]:
+            del cards[k]
+            (auto.get("pci") or {}).pop(k, None)
+    if agora - auto.get("q", 0) > FONTES_H * 3600:
         auto["q"] = agora
-        novos_por_aba = {}
         for aba, regra in cfg_auto.items():
             if not isinstance(regra, dict):
                 continue
@@ -206,9 +210,9 @@ def _descobrir(config, estado, baixar, regiao_ok, manuais, cliente_pci, avisar, 
             excluir = re.compile(_sem_acento(regra["excluir"])) if regra.get("excluir") else None
             ignorar = [re.compile(_sem_acento(p)) for p in regra.get("ignorar") or []]
             achados = []
-            for busca in regra.get("buscas") or []:
-                ns = _noticias_lista(str(busca), baixar, dias=30, maximo=30)
-                achados += ns or []
+            for fonte in regra.get("fontes") or []:
+                if isinstance(fonte, dict) and fonte.get("url"):
+                    achados += _blog_lista(fonte, baixar, dias=30) or []
             for n in achados:
                 t = _sem_acento(n["t"])
                 if not (exigir.search(t) and _PREVISAO.search(t)) or _FORA.search(t) or \
@@ -246,19 +250,12 @@ def _descobrir(config, estado, baixar, regiao_ok, manuais, cliente_pci, avisar, 
                 if pode and not antes_vis:
                     c["visivel"] = True
                     c["nasceu"] = agora
-                    c["avisar"] = bool(auto.get("iniciado"))     # na 1a rodada so registra
-                elif antes_vis and c["s"] != antes_sit and auto.get("iniciado") and not c.get("avisar"):
-                    avisar(f"[Previsto] {c['rotulo']}: agora {_ROTULO.get(c['s'], c['s'])}", c["n"][0]["l"],
-                           c["n"][0]["t"], f"auto:{k}:{c['s']}", aba)
-        # avisos de cartoes novos: no maximo 3 por aba por rodada; o resto fica para as proximas
-        for k, c in sorted(cards.items(), key=lambda kv: -max((x["d"] for x in kv[1]["n"]), default=0)):
-            aba = c["aba"]
-            if c.get("visivel") and c.get("avisar") and novos_por_aba.get(aba, 0) < 3:
-                novos_por_aba[aba] = novos_por_aba.get(aba, 0) + 1
-                c["avisar"] = False
-                avisar(f"[Novo previsto] {c['rotulo']}: {c['n'][0]['t']}", c["n"][0]["l"],
-                       "Concurso previsto encontrado nas notícias (cartão criado automaticamente "
-                       f"na subpágina Previstos). Situação: {_ROTULO.get(c['s'], c['s'])}.", f"auto:{k}", aba)
+                    c["m"], c["r"] = agora, c["n"][0]         # nascer nao vira aviso; so marca a data
+                elif antes_vis and c["s"] != antes_sit:
+                    c["m"], c["r"] = agora, c["n"][0]
+                    if auto.get("iniciado"):
+                        avisar(f"[Previsto] {c['rotulo']}: agora {_ROTULO.get(c['s'], c['s'])}", c["n"][0]["l"],
+                               c["n"][0]["t"], f"auto:{k}:{c['s']}", aba)
         auto["iniciado"] = True
         # limpeza: sem noticia ha 90 dias, ou em edital ha 30 dias
         for k in list(cards):
@@ -274,42 +271,65 @@ def _descobrir(config, estado, baixar, regiao_ok, manuais, cliente_pci, avisar, 
         pci_c = auto.setdefault("pci", {}).get(k) or {}
         if agora - pci_c.get("q", 0) > CACHE_H * 3600:
             achado = _no_pci(cliente_pci, c["rotulo"])
+            tinha = bool(pci_c.get("p"))
             pci_c = {"q": agora, "p": pci_c.get("p") if achado is None else achado}
             auto["pci"][k] = pci_c
-        ult = c["n"][0]
+            p = pci_c.get("p") or {}
+            if p and not tinha:                   # o PCI achou o edital: e mudanca, vira aviso
+                c["m"] = agora
+                avisar(f"[Previsto] {c['rotulo']}: " + ("edital encontrado, abre em breve" if p.get("em_breve")
+                                                       else "edital encontrado, inscrições abertas"),
+                       p.get("link") or c["n"][0]["l"],
+                       f"{p.get('titulo') or ''}. Inscrições de {_br(p.get('inicio'))} a {_br(p.get('fim'))}.",
+                       f"auto:{k}:pci", c["aba"])
+        ult = c.get("r") or c["n"][0]
         saida.append({"nome": c["rotulo"], "aba": c["aba"], "tipo": _tipo_da_chave(c["chave"]),
                       "situacao": "edital" if pci_c.get("p") else c["s"], "auto": True,
-                      "resumo": ult["t"], "link": ult["l"], "noticias_achadas": c["n"][:3],
+                      "resumo": ult["t"], "link": ult["l"], "fonte": ult.get("f") or "",
                       "pci_achado": pci_c.get("p") or None,
-                      "atualizado": time.strftime("%Y-%m-%d", time.localtime(ult["d"] or agora))})
+                      "mudou": c.get("m") or c.get("nasceu") or ult.get("d") or agora})
     for k in [k for k in (auto.get("pci") or {}) if k not in cards]:
         del auto["pci"][k]
     return saida
 
 
-def _noticias_lista(busca, baixar, dias=90, maximo=3):
-    url = ("https://news.google.com/rss/search?hl=pt-BR&gl=BR&ceid=BR:pt-419&q="
-           + urllib.parse.quote(f"{busca} when:{dias}d"))
-    try:
-        raiz = ET.fromstring(baixar(url).content)
-    except Exception as exc:                       # noqa: BLE001 - noticia e acessorio
-        print(f"[PREVISTOS] notícias de '{busca}' indisponíveis: {str(exc)[:80]}")
-        return None
-    saida = []
-    for it in raiz.iter("item"):
-        titulo = (it.findtext("title") or "").strip()
-        link = (it.findtext("link") or "").strip()
+def _blog_lista(fonte, baixar, dias=30):
+    """Posts recentes de um feed RSS de blog: [{t, l, d, f}].
+
+    fonte: {nome, url, categoria (regex opcional sobre as <category> do post), paginas (opcional)}.
+    O Gran so tem o feed geral (os de categoria devolvem HTML): ali "categoria" filtra os posts."""
+    nome = str(fonte.get("nome") or "")
+    filtro = re.compile(_sem_acento(fonte["categoria"])) if fonte.get("categoria") else None
+    limite = time.time() - dias * 86400
+    saida, vistos = [], set()
+    for pag in range(1, int(fonte.get("paginas") or 1) + 1):
+        url = str(fonte["url"]) + ("" if pag == 1 else ("&" if "?" in str(fonte["url"]) else "?") + f"paged={pag}")
         try:
-            quando = parsedate_to_datetime(it.findtext("pubDate") or "").timestamp()
-        except (TypeError, ValueError):
-            quando = 0
-        fonte = (it.findtext("source") or "").strip()
-        if titulo and link:
-            if fonte and titulo.endswith(" - " + fonte):
-                titulo = titulo[: -len(fonte) - 3]
-            saida.append({"t": titulo, "l": link, "d": quando, "f": fonte})
+            raiz = ET.fromstring(baixar(url).content)
+        except Exception as exc:                   # noqa: BLE001 - noticia e acessorio
+            print(f"[PREVISTOS] feed {nome} ({url}) indisponível: {str(exc)[:80]}")
+            break
+        novos = 0
+        for it in raiz.iter("item"):
+            titulo = re.sub(r"\s+", " ", it.findtext("title") or "").strip()
+            link = (it.findtext("link") or "").strip()
+            if not titulo or not link or link in vistos:
+                continue
+            vistos.add(link)
+            novos += 1
+            if filtro and not any(filtro.search(_sem_acento(c.text or "")) for c in it.iter("category")):
+                continue
+            try:
+                quando = parsedate_to_datetime(it.findtext("pubDate") or "").timestamp()
+            except (TypeError, ValueError):
+                quando = 0
+            if quando and quando < limite:
+                continue
+            saida.append({"t": titulo, "l": link, "d": quando, "f": nome})
+        if not novos:
+            break
     saida.sort(key=lambda x: -x["d"])
-    return saida[:maximo]
+    return saida
 
 
 def montar(config, estado, cliente_pci, baixar, regiao_ok=None):
@@ -328,17 +348,7 @@ def montar(config, estado, cliente_pci, baixar, regiao_ok=None):
         aba = str(x.get("aba") or "concursos")
         c = cache.get(nome) or {}
         if agora - c.get("q", 0) > CACHE_H * 3600:
-            novo = {"q": agora, "s": c.get("s"), "v": c.get("v")}
-            if x.get("noticias"):
-                novo["n"] = _noticias(str(x["noticias"]), baixar)
-                if novo["n"] is None:              # falhou: mantem as de antes
-                    novo["n"] = c.get("n") or []
-                vistos = set(novo["v"] or [])
-                if novo["v"] is not None:          # ja conhecia esta linha: o que nao viu e novidade
-                    for n in [n for n in novo["n"] if n["l"] not in vistos][:1]:
-                        avisar(f"[Previsto] {nome}: nova notícia", n["l"],
-                               f"{n['t']}" + (f" ({n['f']})" if n.get("f") else ""), "n:" + n["l"], aba)
-                novo["v"] = sorted(vistos | {n["l"] for n in novo["n"]})[-60:]
+            novo = {"q": agora, "s": c.get("s"), "m": c.get("m")}
             if x.get("pci"):
                 achado = _no_pci(cliente_pci, str(x["pci"]))
                 novo["p"] = c.get("p") if achado is None else achado
@@ -347,7 +357,6 @@ def montar(config, estado, cliente_pci, baixar, regiao_ok=None):
         item = dict(x)
         item["situacao"] = str(x.get("situacao") or "anunciado")
         item["aba"] = aba
-        item["noticias_achadas"] = c.get("n") or []
         item["pci_achado"] = c.get("p") or None
         if item["pci_achado"]:
             item["situacao"] = "edital"
@@ -366,9 +375,10 @@ def montar(config, estado, cliente_pci, baixar, regiao_ok=None):
             link = pci.get("link") or x.get("link") or ""
             avisar(titulo, (link + "#" if link else "") and f"{link}#previsto-{item['situacao']}",
                    texto.strip(), f"s:{nome}:{item['situacao']}", aba)
+        if antes != item["situacao"] or not c.get("m"):
+            c["m"] = agora if antes else (_ts_iso(x.get("atualizado")) or agora)
         c["s"] = item["situacao"]
-        if c.get("v") is None and "n" in c:
-            c["v"] = [n["l"] for n in c.get("n") or []]
+        item["mudou"] = c["m"]
         cache[nome] = c
         saida.append(item)
     for velho in [k for k in cache if k not in {str(x["nome"]) for x in linhas}]:
@@ -380,9 +390,18 @@ def montar(config, estado, cliente_pci, baixar, regiao_ok=None):
         saida += _descobrir(config, estado, baixar, regiao_ok, manuais, cliente_pci, avisar, agora)
     except Exception as exc:                       # noqa: BLE001 - descoberta nunca derruba a rodada
         print(f"[PREVISTOS] descoberta automática falhou: {exc}")
-    avisos[:] = [a for a in avisos if agora - a["d"] < DIAS_AVISO * 86400]
+    avisos[:] = [a for a in avisos if agora - a["d"] < DIAS_AVISO * 86400
+                 and not str(a.get("k", "")).startswith("n:")            # "nova noticia" (versoes antigas)
+                 and not str(a.get("t", "")).startswith("[Novo previsto]")]
     saida.sort(key=lambda i: (ORDEM.get(i["situacao"], 5), i.get("tipo") or "", i["nome"]))
     return saida
+
+
+def _ts_iso(iso):
+    try:
+        return time.mktime(time.strptime(str(iso), "%Y-%m-%d"))
+    except (TypeError, ValueError):
+        return None
 
 
 def _br(iso):

@@ -1200,10 +1200,20 @@ def pode_pular(cfg, slug, estado):
     return None
 
 
+# Avisos dos concursos previstos: vao so para o feed RSS, nunca para a lista do site nem para o Hoje.
+PREVISTO_NO_TITULO = re.compile(r"^(?:[★☆]{5}\s+)?\[(?:Novo )?previsto\]", re.I)
+# avisos de "nova noticia" das versoes antigas: saem de vez, inclusive dos .xml ja publicados
+PREVISTO_VELHO = re.compile(r"\[Novo previsto\]|\[Previsto\].*:\s*nova not[ií]cia\s*$", re.I)
+
+
 def reaproveitar(cfg, slug, estado):
     """Feed pulado: usa os itens do .xml anterior (as estrelas sao refeitas,
     para valer qualquer mudanca nos criterios do ranking)."""
     itens = ler_feed_gerado(slug)
+    if cfg.get("avisos_previstos"):              # avisos de previstos: os atuais, nao os do .xml
+        aba_av = cfg["avisos_previstos"] if isinstance(cfg["avisos_previstos"], str) else "concursos"
+        itens = previstos.itens_de_aviso(estado, aba_av) + \
+            [it for it in itens if not PREVISTO_NO_TITULO.search(it["titulo"])]
     marcar_presentes(itens)
     for it in itens:
         it["titulo"] = re.sub(r"^[★☆]{5}\s+", "", it["titulo"])
@@ -1358,6 +1368,8 @@ def guardar_para_site(cfg, itens, estado):
         reg = cache.get(it["link"])
         if "_pontos" not in it:
             continue
+        if it.get("_previsto") or PREVISTO_NO_TITULO.search(it.get("titulo") or ""):
+            continue                 # previstos: so na subpagina Previstos e no feed RSS
         if not acompanhando and resumir.encerrado(reg):
             continue                 # Acompanhando: os documentos do concurso nunca saem
         fim, inicio = resumir.prazo(reg), None
@@ -1438,6 +1450,8 @@ def ler_feed_gerado(slug):
         return []
     itens = []
     for el in ET.parse(arq).getroot().iter("item"):
+        if PREVISTO_VELHO.search(el.findtext("title") or ""):
+            continue
         quando = el.findtext("pubDate")
         try:
             data = email.utils.parsedate_to_datetime(quando).timestamp() if quando else None

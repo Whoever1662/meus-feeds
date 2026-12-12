@@ -863,20 +863,13 @@ def _quadro_previstos(previstos, aba="concursos"):
         if info:
             linhas.append("<dl class='prev-info'>" + "".join(
                 f"<dt>{k}</dt><dd>{v if k == 'No PCI' else esc(v)}</dd>" for k, v in info) + "</dl>")
-        nots = x.get("noticias_achadas") or []
-        if nots:
-            linhas.append("<details class='prev-not'><summary>Últimas notícias</summary><ul>" + "".join(
-                f"<li><a href='{esc(n['l'])}' target='_blank' rel='noopener'>{esc(n['t'])}</a>"
-                f"<span class='q'>{esc(n.get('f') or '')}{' · ' if n.get('f') and n.get('d') else ''}"
-                f"{data_br(n['d']) if n.get('d') else ''}</span></li>" for n in nots) + "</ul></details>")
+        # rodape: so a fonte e a data da ultima mudanca de situacao (sem lista de noticias)
         rodape = []
         if x.get("link"):
-            rodape.append(f"<a href='{esc(x['link'])}' target='_blank' rel='noopener'>Fonte</a>")
-        if x.get("auto"):
-            rodape.append("cartão automático" + (f" · última notícia em {esc(_data_iso_br(x['atualizado']))}"
-                                                 if x.get("atualizado") else ""))
-        elif x.get("atualizado"):
-            rodape.append(f"conferido em {esc(_data_iso_br(x['atualizado']))}")
+            nome_fonte = (x.get("fonte") or "Fonte") if x.get("auto") else "Fonte"
+            rodape.append(f"<a href='{esc(x['link'])}' target='_blank' rel='noopener'>{esc(nome_fonte)}</a>")
+        if x.get("mudou"):
+            rodape.append(f"última mudança em {data_br(x['mudou'])}")
         cards.append(
             f"<article class='prev prev-{cls}' data-s='{esc(x['situacao'])}'>"
             f"<div class='prev-topo'><span class='prev-sit'>{rot}</span>"
@@ -891,9 +884,9 @@ def _quadro_previstos(previstos, aba="concursos"):
                     f"{_SITUACAO.get(s, (s, ''))[0]}: {n}</span>" for s, n in
                     sorted(contas.items(), key=lambda kv: list(_SITUACAO).index(kv[0]) if kv[0] in _SITUACAO else 9))
     html_ = (f"<p class='legenda prev-legenda'>{_LEGENDA_PREV.get(aba, 'Concursos previstos')}, "
-             "do mais adiantado ao mais incerto. As notícias se atualizam sozinhas; quando o serviço oficial do PCI "
-             "encontra o edital, o cartão muda para \"Inscrições abertas\". Cartões marcados <b>auto</b> foram criados "
-             "sozinhos a partir das notícias e somem após 90 dias sem novidade.</p>"
+             "do mais adiantado ao mais incerto. Quando o serviço oficial do PCI encontra o edital, o cartão muda "
+             "para \"Inscrições abertas\". Cartões marcados <b>auto</b> foram criados sozinhos a partir dos blogs "
+             "Estratégia e Gran e somem após 90 dias sem novidade. Os previstos não entram na lista principal.</p>"
              f"<div class='prev-contas'>{chips}</div><div class='prev-grade'>{''.join(cards)}</div>")
     return (f"Previstos <span class='n'>{len(previstos)}</span>", html_)
 

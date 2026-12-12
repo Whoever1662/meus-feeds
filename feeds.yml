@@ -247,12 +247,18 @@ previstos_semente:
 # aviso no feed da aba e na lista principal (sem flood: ver previstos.itens_de_aviso).
 # Para barrar um órgão ou assunto: acrescente uma expressão em "ignorar" da aba.
 # Estratégia saiu: o site responde 403 (bloqueio anti-robô) ao GitHub; não contornamos. Fica só o Gran.
+# Google Notícias voltou com filtro contra fofoca: cada notícia pesa pelo site de origem (oficial 3,
+# portal de concurso 2, jornal conhecido 1, outros sites 0 = ignorados); manchete especulativa ("?",
+# "pode sair", "expectativa"...) não sobe a situação; ver previstos._apurar.
 previstos_auto:
   concursos:
     regiao: nordeste_ou_nacional
     fontes:
       - {nome: "Gran", url: "https://blog.grancursosonline.com.br/feed/", paginas: 10,
          categoria: "educacao|professor|universidade|instituto federal"}
+      - {tipo: google_noticias, buscas: ["concurso professores autorizado", "concurso professores comissão formada",
+                                         "concurso professores banca definida", "concurso universidade professor efetivo",
+                                         "concurso instituto federal professor"]}
     exigir: "professor|docente|magisterio|educacao|seduc|\\bsee\\b|\\bsec\\b|\\bsed\\b|seec|universidade|instituto federal|\\bif[a-z]{1,6}\\b|\\bue[a-z]{1,4}\\b"
     ignorar: []
   farmacia:
@@ -260,6 +266,9 @@ previstos_auto:
     fontes:
       - {nome: "Gran", url: "https://blog.grancursosonline.com.br/feed/", paginas: 10,
          categoria: "saude|ebserh|farmac|hospital"}
+      - {tipo: google_noticias, buscas: ["concurso saúde autorizado", "concurso secretaria de saúde comissão formada",
+                                         "concurso saúde banca definida", "concurso farmacêutico",
+                                         "concurso hospital universitário"]}
     exigir: "saude|farmac|hospital|ebserh|hu brasil|anvisa|lacen|hemo|\\bses\\b|sesa|sesau|sesab|sesap|vigilancia sanitaria|pericia|politec|pefoce"
     ignorar: []
 

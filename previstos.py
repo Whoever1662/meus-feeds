@@ -242,8 +242,8 @@ def _descobrir(config, estado, baixar, regiao_ok, manuais, cliente_pci, avisar, 
     # noticias do Google Noticias (versoes ate a v114) saem; cartao que ficar vazio some
     for k in list(cards):
         c = cards[k]
-        c["n"] = [x for x in c["n"] if "news.google." not in x["l"]]
-        if c.get("r") and "news.google." in c["r"].get("l", ""):
+        c["n"] = [x for x in c["n"] if "news.google." not in x["l"] or x.get("dom")]   # so as das versoes antigas
+        if c.get("r") and "news.google." in c["r"].get("l", "") and not c["r"].get("dom"):
             c["r"] = c["n"][0] if c["n"] else None
         if not c["n"]:
             del cards[k]
@@ -258,7 +258,9 @@ def _descobrir(config, estado, baixar, regiao_ok, manuais, cliente_pci, avisar, 
             ignorar = [re.compile(_sem_acento(p)) for p in regra.get("ignorar") or []]
             achados = []
             for fonte in regra.get("fontes") or []:
-                if isinstance(fonte, dict) and fonte.get("url"):
+                if isinstance(fonte, dict) and fonte.get("tipo") == "google_noticias":
+                    achados += _gnews_lista(fonte, baixar, dias=30) or []
+                elif isinstance(fonte, dict) and fonte.get("url"):
                     achados += _blog_lista(fonte, baixar, dias=30) or []
             for n in achados:
                 t = _sem_acento(n["t"])
@@ -292,10 +294,7 @@ def _descobrir(config, estado, baixar, regiao_ok, manuais, cliente_pci, avisar, 
                 if not c["n"]:
                     continue
                 rank = _RANK
-                sit = max((_situacao_titulo(x["t"]) for x in c["n"] if not x.get("semente")),
-                          key=lambda s_: rank[s_], default="anunciado")      # o resumo da semente nao conta
-                posts = {x["l"] for x in c["n"] if not x.get("semente")}
-                pode = sit != "anunciado" or len(posts) >= 2      # boato de um post so nao vira cartao
+                sit, pode = _apurar(c["n"])       # peso das fontes: boato de fonte fraca nao cria nem sobe cartao
                 antes_vis, antes_sit = c["visivel"], c["s"]
                 if rank[sit] > rank.get(c["s"], 0):
                     c["s"] = sit
@@ -362,6 +361,114 @@ def _descobrir(config, estado, baixar, regiao_ok, manuais, cliente_pci, avisar, 
     return saida
 
 
+# ---------------------------------------------------------------- Google Noticias, sem fofoca
+# Cada noticia vale pelo site que a publicou (o Google Noticias informa o site de origem):
+#   3 = oficial (gov.br, leg.br, jus.br, mp.br, edu.br, diario oficial, Agencia Brasil);
+#   2 = portais especializados em concurso (Gran, Folha Dirigida, JC Concursos, Direcao, PCI...);
+#   1 = jornais conhecidos (G1, Folha, Estadao, jornais do Nordeste...);
+#   0 = qualquer outro site: ignorado (e de onde vem a maior parte da fofoca).
+# Regras (_apurar): a mesma manchete copiada por varios sites conta uma vez; titulo especulativo
+# ("?", "pode sair", "expectativa", "rumor"...) nunca sobe a situacao; para valer "autorizado" ou
+# "edital" e preciso soma >= 2 (uma fonte oficial ou especializada, ou dois jornais); para o cartao
+# existir sendo so "anunciado", soma >= 3 em posts diferentes (ex.: dois do Gran, ou Gran + jornal).
+_OFICIAL = (".gov.br", ".leg.br", ".jus.br", ".mp.br", ".edu.br", ".def.br", "agenciabrasil.ebc.com.br")
+_ESPECIALIZADO = {"grancursosonline.com.br", "estrategia.com", "estrategiaconcursos.com.br", "qconcursos.com",
+                  "jcconcursos.com.br", "direcaoconcursos.com.br", "novaconcursos.com.br", "pciconcursos.com.br",
+                  "acheconcursos.com.br", "concursosnobrasil.com", "focusconcursos.com.br"}
+_JORNAIS = {"globo.com", "uol.com.br", "estadao.com.br", "correiobraziliense.com.br", "metropoles.com",
+            "cnnbrasil.com.br", "poder360.com.br", "exame.com", "folhape.com.br", "diariodepernambuco.com.br",
+            "ne10.uol.com.br", "opovo.com.br", "verdesmares.com.br", "atarde.com.br", "correio24horas.com.br",
+            "tribunadonorte.com.br", "imirante.com", "oestadoma.com", "cidadeverde.com", "meionorte.com",
+            "gp1.com.br", "tnh1.com.br", "gazetaweb.com", "infonet.com.br", "jornaldaparaiba.com.br",
+            "clickpb.com.br", "portalcorreio.com.br", "campograndenews.com.br", "correiodoestado.com.br",
+            "bahianoticias.com.br", "jornaldocommercio.com.br", "agorarn.com.br", "portaln10.com.br"}
+_ESPECULA = re.compile(r"\?|boato|rumor|especula|sera que|pode (?:sair|abrir|ter|ser)|deve(?:ra)? (?:sair|abrir|ter)|"
+                       r"vem ai|expectativa|aguardad|promet|possivel|possibilidade|cotad|sonho|quando sai")
+
+
+def _peso(dom):
+    dom = (dom or "").lower().removeprefix("www.")
+    if not dom:
+        return 0
+    if dom.endswith(_OFICIAL) or dom in _OFICIAL:
+        return 3
+    if any(dom == d or dom.endswith("." + d) for d in _ESPECIALIZADO):
+        return 2
+    if any(dom == d or dom.endswith("." + d) for d in _JORNAIS):
+        return 1
+    return 0
+
+
+def _peso_post(x):
+    if x.get("semente"):
+        return 0
+    dom = x.get("dom") or urllib_host(x.get("l") or "")
+    return _peso(dom)
+
+
+def urllib_host(url):
+    from urllib.parse import urlsplit
+    return urlsplit(url).netloc.lower().removeprefix("www.")
+
+
+def _apurar(posts):
+    """(situacao, pode_existir) a partir dos posts do cartao, com o peso de cada fonte."""
+    manchetes = {}                            # mesma manchete em varios sites: conta uma vez (a de maior peso)
+    for x in posts:
+        if x.get("semente"):
+            continue
+        k = re.sub(r"\W+", " ", _sem_acento(x["t"])).strip()[:90]
+        if _peso_post(x) > manchetes.get(k, (0, None))[0]:
+            manchetes[k] = (_peso_post(x), x)
+    soma = {"anunciado": 0, "autorizado": 0, "edital": 0}
+    for peso, x in manchetes.values():
+        nivel = "anunciado" if _ESPECULA.search(_sem_acento(x["t"])) else _situacao_titulo(x["t"])
+        for n in ("anunciado", "autorizado", "edital"):     # quem diz "edital" tambem confirma os niveis abaixo
+            if _RANK[n] <= _RANK[nivel]:
+                soma[n] += peso
+    sit = "edital" if soma["edital"] >= 2 else "autorizado" if soma["autorizado"] >= 2 else "anunciado"
+    pode = sit != "anunciado" or soma["anunciado"] >= 3
+    return sit, pode
+
+
+def _gnews_lista(fonte, baixar, dias=30):
+    """Noticias do Google Noticias (RSS de busca) com o site de origem; sites sem peso ficam de fora."""
+    import urllib.parse
+    saida, vistos = [], set()
+    for busca in fonte.get("buscas") or []:
+        url = ("https://news.google.com/rss/search?hl=pt-BR&gl=BR&ceid=BR:pt-419&q="
+               + urllib.parse.quote(f"{busca} when:{dias}d"))
+        try:
+            raiz = ET.fromstring(baixar(url).content)
+        except Exception as exc:                   # noqa: BLE001 - noticia e acessorio
+            print(f"[PREVISTOS] Google Notícias '{busca}' indisponível: {str(exc)[:80]}")
+            DIAG.append({"nome": "Google Notícias", "url": busca, "n": None, "erro": str(exc)[:100]})
+            continue
+        n_ok = n_fora = 0
+        for it in raiz.iter("item"):
+            titulo = (it.findtext("title") or "").strip()
+            link = (it.findtext("link") or "").strip()
+            src = it.find("source")
+            nome = (src.text or "").strip() if src is not None else ""
+            dom = urllib_host(src.get("url") or "") if src is not None else ""
+            if not titulo or not link or link in vistos:
+                continue
+            vistos.add(link)
+            if nome and titulo.endswith(" - " + nome):
+                titulo = titulo[: -len(nome) - 3]
+            if _peso(dom) == 0:
+                n_fora += 1
+                continue                               # site desconhecido: fora
+            try:
+                quando = parsedate_to_datetime(it.findtext("pubDate") or "").timestamp()
+            except (TypeError, ValueError):
+                quando = 0
+            saida.append({"t": titulo, "l": link, "d": quando, "f": nome or dom, "dom": dom})
+            n_ok += 1
+        print(f"[PREVISTOS] Google Notícias '{busca}': {n_ok} de sites conhecidos, {n_fora} de outros sites ignorados")
+    return saida
+
+
 DIAG = []          # o que cada feed de blog devolveu nesta rodada (vai para o log e para a subpagina)
 
 
@@ -399,7 +506,7 @@ def _blog_lista(fonte, baixar, dias=30):
                 quando = 0
             if quando and quando < limite:
                 continue
-            saida.append({"t": titulo, "l": link, "d": quando, "f": nome})
+            saida.append({"t": titulo, "l": link, "d": quando, "f": nome, "dom": urllib_host(link)})
         if pag == 1:
             DIAG.append({"nome": nome, "url": url, "n": novos, "erro": None})
         if not novos:

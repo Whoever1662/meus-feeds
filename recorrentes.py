@@ -6,8 +6,8 @@
 Cada item e classificado num vocabulario fixo de assuntos (portugues e ingles) pelo
 titulo e pela descricao, no dia em que aparece. O item em si nao fica guardado: so a
 contagem de cada tema por dia, por 6 meses, e, enquanto o item ainda aparece na fonte,
-uma marca curta para nao conta-lo de novo. A pagina de temas mostra os 6 meses e os
-ultimos 30 dias; com 60 dias de historico, setas dizem o que subiu ou caiu no ultimo
+uma marca curta para nao conta-lo de novo. A pagina de temas mostra os 2 anos (6 meses por dia,
+o resto somado por semana) e os ultimos 30 dias; com 60 dias de historico, setas dizem o que subiu ou caiu no ultimo
 mes em relacao a media do periodo.
 
 Temas descobertos (lista que cresce sozinha): alem do vocabulario fixo, cada item da as suas
@@ -25,7 +25,7 @@ import unicodedata
 
 JANELA_DIAS = 183      # 6 meses: contagem por dia (colunas e setas)
 RECENTE_DIAS = 30
-HISTORICO_MESES = 24   # grafico de tendencia: 2 anos; o que passa de 6 meses fica somado por mes
+HISTORICO_SEMANAS = 104   # 2 anos: contagem e grafico; o que passa de 6 meses fica somado por semana
 MAXIMO = 120     # mostra todos os assuntos que apareceram
 
 # Vocabulario generico, usado quando o secret MEUS_SEGREDOS nao traz "assuntos".
@@ -245,25 +245,36 @@ def _nome_da_chave(grupo, k):
     return _ID2NOME.get(k)
 
 
-def _series(grupo, agora):
-    """Por assunto: lista de (AAAA-MM, fatia dos itens do mes que tinham o assunto) nos ultimos 24 meses."""
-    por_mes = {}
-    for m, v in (grupo.get("meses") or {}).items():
-        por_mes[m] = {"n": v["n"], "t": dict(v["t"])}
+def _segunda(d):
+    """Segunda-feira da semana do dia "AAAA-MM-DD" (chave das semanas)."""
+    import datetime
+    x = datetime.date.fromisoformat(d)
+    return (x - datetime.timedelta(days=x.weekday())).isoformat()
+
+
+def _por_semana(grupo):
+    """{segunda-feira: {"n", "t"}} juntando as semanas guardadas e os dias recentes."""
+    sem = {k: {"n": v["n"], "t": dict(v["t"])} for k, v in (grupo.get("semanas") or {}).items()}
     for d, v in (grupo.get("dias") or {}).items():
-        m = por_mes.setdefault(d[:7], {"n": 0, "t": {}})
-        m["n"] += v["n"]
+        w = sem.setdefault(_segunda(d), {"n": 0, "t": {}})
+        w["n"] += v["n"]
         for k, c in v["t"].items():
-            m["t"][k] = m["t"].get(k, 0) + c
-    ordem = sorted(por_mes)[-HISTORICO_MESES:]
+            w["t"][k] = w["t"].get(k, 0) + c
+    return sem
+
+
+def _series(grupo, agora):
+    """Por assunto: [(segunda-feira, fatia dos itens da semana com o assunto, itens do assunto)], 2 anos."""
+    sem = _por_semana(grupo)
+    ordem = [w for w in sorted(sem)[-HISTORICO_SEMANAS:] if sem[w]["n"]]
     series = {}
-    for m in ordem:
-        n = por_mes[m]["n"]
-        for k, c in por_mes[m]["t"].items():
+    for w in ordem:
+        n = sem[w]["n"]
+        for k, c in sem[w]["t"].items():
             nome = _nome_da_chave(grupo, k)
-            if nome and n:
-                series.setdefault(nome, {})[m] = c / n
-    return {nome: [(m, v.get(m, 0.0)) for m in ordem if por_mes[m]["n"]] for nome, v in series.items()}
+            if nome:
+                series.setdefault(nome, {})[w] = (c / n, c)
+    return {nome: [(w, *v.get(w, (0.0, 0))) for w in ordem] for nome, v in series.items()}
 
 
 def _migrar(dados):
@@ -366,24 +377,32 @@ def _registrar(grupo, itens, agora):
 
 
 def _contar(grupo, agora):
-    """(lista, total em 6 meses, total em 30 dias, ha tendencia?).
-    lista = [(assunto, itens em 6 meses, itens em 30 dias, seta)], seta "▲", "▼" ou ""."""
+    """(lista, total em 2 anos, total em 30 dias, ha tendencia?).
+    lista = [(assunto, itens em 2 anos, itens em 30 dias, seta, serie semanal, artigos da semana)]."""
     dias = grupo.setdefault("dias", {})
 
     def dia(atras):
         return time.strftime("%Y-%m-%d", time.gmtime(agora - 3 * 3600 - atras * 86400))
     corte, recente = dia(JANELA_DIAS), dia(RECENTE_DIAS)
-    meses = grupo.setdefault("meses", {})
-    for d in [d for d in dias if d < corte]:          # passou de 6 meses: soma no mes e apaga o dia
-        m = meses.setdefault(d[:7], {"n": 0, "t": {}})
-        m["n"] += dias[d]["n"]
+    semanas = grupo.setdefault("semanas", {})
+    for m, v in (grupo.pop("meses", None) or {}).items():   # v123 guardava por mes: vira a 1a semana do mes
+        semanas.setdefault(_segunda(m + "-01"), v)
+    for d in [d for d in dias if d < corte]:          # passou de 6 meses: soma na semana e apaga o dia
+        w = semanas.setdefault(_segunda(d), {"n": 0, "t": {}})
+        w["n"] += dias[d]["n"]
         for k, c in dias[d]["t"].items():
-            m["t"][k] = m["t"].get(k, 0) + c
+            w["t"][k] = w["t"].get(k, 0) + c
         del dias[d]
-    limite_mes = time.strftime("%Y-%m", time.gmtime(agora - 3 * 3600 - HISTORICO_MESES * 30.5 * 86400))
-    for m in [m for m in meses if m < limite_mes]:
-        del meses[m]
+    limite = _segunda(dia(HISTORICO_SEMANAS * 7))
+    for w in [w for w in semanas if w < limite]:
+        del semanas[w]
     semestre, mes, total, total_mes = {}, {}, 0, 0
+    for v in semanas.values():                        # 2 anos = semanas antigas + dias recentes
+        total += v["n"]
+        for i, c in v["t"].items():
+            nome = _nome_da_chave(grupo, i)
+            if nome:
+                semestre[nome] = semestre.get(nome, 0) + c
     for d, v in dias.items():
         total += v["n"]
         if d > recente:
@@ -395,8 +414,8 @@ def _contar(grupo, agora):
             semestre[nome] = semestre.get(nome, 0) + c
             if d > recente:
                 mes[nome] = mes.get(nome, 0) + c
-    # seta: a fatia do assunto no ultimo mes comparada com a fatia no semestre
-    tendencia = bool(dias) and min(dias) <= dia(60) and total_mes > 0
+    # seta: a fatia do assunto no ultimo mes comparada com a fatia no resto dos 2 anos
+    tendencia = bool(dias) and (min(dias) <= dia(60) or bool(semanas)) and total_mes > 0
     series = _series(grupo, agora)
     semana = _semana_por_nome(grupo)
     lista = []
@@ -425,7 +444,7 @@ def atualizar(estado, artigos, entradas):
     dados["versao"] = VERSAO
     _registrar(dados["artigos"], [(a.get("link"), f"{a.get('titulo', '')} {a.get('descricao', '')}",
                                    a.get("palavras") or []) for a in artigos], agora)
-    posdoc, oport = [], []
+    posdoc, oport, vagas_pd, vagas_op = [], [], [], []
     for e in entradas:
         if e.get("aba") != "oportunidades":
             continue
@@ -436,12 +455,17 @@ def atualizar(estado, artigos, entradas):
         texto = f"{e.get('titulo', '')} {e.get('descricao', '')} {sobre}"
         kw = (e.get("registro") or {}).get("kw") or []
         (posdoc if e_posdoc(e) else oport).append((e.get("link"), texto, kw))
+        (vagas_pd if e_posdoc(e) else vagas_op).append({
+            "link": e.get("link"), "titulo": e.get("titulo"), "descricao": texto, "palavras": kw,
+            "revista": e.get("etiqueta") or e.get("feed") or "", "estrelas": e.get("estrelas") or 1,
+            "pontos": e.get("pontos") or 0})
     _registrar(dados["posdoc"], posdoc, agora)
     _registrar(dados["oportunidades"], oport, agora)
-    try:
-        _semana(dados["artigos"], artigos, agora)
-    except Exception as exc:                     # noqa: BLE001
-        print(f"[TEMAS] lista da semana falhou: {exc}")
+    for nome, itens in (("artigos", artigos), ("posdoc", vagas_pd), ("oportunidades", vagas_op)):
+        try:
+            _semana(dados[nome], itens, agora)        # itens da ultima semana por tema (somem em 7 dias)
+        except Exception as exc:                 # noqa: BLE001
+            print(f"[TEMAS] lista da semana falhou em {nome}: {exc}")
     for nome in ("artigos", "posdoc", "oportunidades"):
         try:
             _descobrir(dados[nome], nome, agora)

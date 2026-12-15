@@ -28,3 +28,66 @@ var m=t.getUTCFullYear()*12+mo;if(m!==ult&&(n<=26?(L>=420||mo%2===0):mo%(L<500?6
 el.innerHTML="<svg viewBox='0 0 "+(L+6)+" "+A+"' role='img' aria-label='Tendência semanal do tema'>"+s+"</svg>"}
 document.addEventListener('toggle',function(e){var t=e.target;if(t.open&&t.querySelectorAll)
 t.querySelectorAll('.graf-tema[data-v]').forEach(desenha)},true)})();
+/* v143: um motor de busca so (busca do topo, busca de cada secao e arquivo).
+   Mesma regra do paginas.norm(): sem acento, minusculas, hifen e pontuacao viram espaco.
+   Cada palavra precisa aparecer no inicio de alguma palavra do item, em qualquer ordem.
+   Opcional: "frase exata", -palavra (exclui), uf:pe, prazo:15 (fecha em ate 15 dias), af:4 (afinidade minima). */
+window.MF=(function(){
+ function norm(s){return (s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
+ var SIN={'pos':'pos','posdoc':'posdoc','pos-doc':'posdoc','postdoc':'posdoc','subst':'subst','temporario':'substitut'};
+ function parse(q){var P={w:[],fr:[],neg:[],uf:[],prazo:null,af:null,txt:q||''};
+  (q||'').replace(/"([^"]+)"/g,function(_,f){var n=norm(f);if(n)P.fr.push(n);return ' '}).split(/\s+/).forEach(function(t){
+   if(!t)return;var m=t.match(/^(uf|prazo|af):(.+)$/i);
+   if(m){var k=m[1].toLowerCase(),v=norm(m[2]);if(k=='uf')P.uf.push(v.toUpperCase());else if(+v>=0)P[k]=+v;return}
+   if(t[0]=='-'&&t.length>1){var x=norm(t.slice(1));if(x)P.neg.push(x);return}
+   norm(t).split(' ').forEach(function(w){if(w)P.w.push(SIN[w]||w)})});
+  P.vazio=!P.w.length&&!P.fr.length&&!P.neg.length&&!P.uf.length&&P.prazo===null&&P.af===null;return P}
+ function tem(txt,w){return (' '+txt).indexOf(' '+w)>=0}
+ function dias(ts){var a=new Date(ts*1000),h=new Date();a.setHours(0,0,0,0);h.setHours(0,0,0,0);return Math.round((a-h)/864e5)}
+ /* pontos: acerto no titulo 3, no orgao 2, no resto 1, so nos motivos 0,5; 0 = nao casa */
+ function casa(el,P){if(P.vazio)return 1;var d=el.dataset,qt=d.qt||'',qo=d.qo||'',q=d.q||'',qm=d.qm||'',
+   tudo=qt+' '+qo+' '+q+' '+qm,pt=0;
+  for(var i=0;i<P.w.length;i++){var w=P.w[i],v=tem(qt,w)?3:tem(qo,w)?2:tem(q,w)?1:tem(qm,w)?.5:0;if(!v)return 0;pt+=v}
+  for(i=0;i<P.fr.length;i++){if((' '+tudo+' ').indexOf(' '+P.fr[i]+' ')<0)return 0;pt+=2}
+  for(i=0;i<P.neg.length;i++)if(tem(tudo,P.neg[i]))return 0;
+  if(P.uf.length&&!P.uf.some(function(u){return (' '+(d.uf||'')+' ').indexOf(' '+u+' ')>=0||(d.reg||'')==u}))return 0;
+  if(P.prazo!==null){var o=+d.ord;if(!o)return 0;var k=dias(o);if(k<0||k>P.prazo)return 0}
+  if(P.af!==null&&(+d.s||0)<P.af)return 0;
+  return pt||1}
+ /* uma letra trocada, sobrando ou faltando: so quando a busca nao acha nada */
+ function perto(a,b){if(Math.abs(a.length-b.length)>1||a==b)return false;var i=0,j=0,e=0;
+  while(i<a.length&&j<b.length){if(a[i]==b[j]){i++;j++;continue}if(++e>1)return false;
+   if(a.length>b.length)i++;else if(a.length<b.length)j++;else{i++;j++}}return e+(a.length-i)+(b.length-j)<=1}
+ function corrigir(P,els){if(!P.w.length)return null;var voc={};
+  els.forEach(function(el){var d=el.dataset;((d.qt||'')+' '+(d.qo||'')+' '+(d.q||'')).split(' ').forEach(function(w){if(w.length>2)voc[w]=(voc[w]||0)+1})});
+  var mudou=false,ws=P.w.map(function(w){if(w.length<4||Object.keys(voc).some(function(v){return v.indexOf(w)==0}))return w;
+   var best=null;for(var v in voc)if(perto(w,v)&&(!best||voc[v]>voc[best]))best=v;if(best){mudou=true;return best}return w});
+  return mudou?ws.join(' '):null}
+ /* destaca as palavras achadas no titulo e nos motivos (sem mexer no resto do cartao) */
+ function realce(el,P){var ws=P.w.concat(P.fr);if(!ws.length)return;
+  el.querySelectorAll('h3 a, h3, .motivos, .card-org').forEach(function(box){
+   if(box.querySelector('mark'))return;var tw=document.createTreeWalker(box,NodeFilter.SHOW_TEXT),ns=[],n;while((n=tw.nextNode()))ns.push(n);
+   ns.forEach(function(no){var s=no.nodeValue,mapa=[],t='';
+    for(var i=0;i<s.length;i++){var c=norm(s[i])||' ';for(var j=0;j<c.length;j++){t+=c[j];mapa.push(i)}}
+    var faixas=[];ws.forEach(function(w){var re=new RegExp('(^| )'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'g'),m;
+     while((m=re.exec(t))){var ini=m.index+m[1].length;faixas.push([mapa[ini],mapa[ini+w.length-1]+1]);if(re.lastIndex==m.index)re.lastIndex++}});
+    if(!faixas.length)return;faixas.sort(function(a,b){return a[0]-b[0]});
+    var fr=document.createDocumentFragment(),pos=0;faixas.forEach(function(f){if(f[0]<pos)return;
+     fr.appendChild(document.createTextNode(s.slice(pos,f[0])));var mk=document.createElement('mark');mk.textContent=s.slice(f[0],f[1]);
+     fr.appendChild(mk);pos=f[1]});fr.appendChild(document.createTextNode(s.slice(pos)));no.parentNode.replaceChild(fr,no)})})}
+ /* L10: partes adiadas (Temas, dias anteriores de Artigos) */
+ function parte(el,cb){if(el.dataset.ok){cb&&cb();return}el.dataset.ok='1';
+  fetch(el.dataset.parte,{cache:'no-cache'}).then(function(r){return r.ok?r.text():''}).then(function(h){
+   el.innerHTML=h||"<p class='vazio'>Não deu para carregar agora. Tente de novo mais tarde.</p>";
+   if(window.aplicarOcultos)aplicarOcultos();cb&&cb()}).catch(function(){el.dataset.ok='';cb&&cb()})}
+ function partes(cb,raiz){var ps=[].slice.call((raiz||document).querySelectorAll('.parte[data-parte]')),n=ps.length;
+  if(!n)return cb&&cb();ps.forEach(function(p){parte(p,function(){if(--n==0&&cb)cb()})})}
+ return {norm:norm,parse:parse,casa:casa,corrigir:corrigir,realce:realce,parte:parte,partes:partes,dias:dias}})();
+/* v143 (L5): no celular a busca do topo abre por um botao */
+(function(){var b=document.querySelector('.abrir-busca'),f=document.querySelector('form.busca');if(!b||!f)return;
+ b.addEventListener('click',function(){var on=!document.body.classList.contains('busca-aberta');
+  document.body.classList.toggle('busca-aberta',on);b.setAttribute('aria-expanded',on);if(on){var i=f.querySelector('input');i&&i.focus()}})})();
+/* v143 (B9): tecla / leva para a busca */
+document.addEventListener('keydown',function(e){if(e.key!='/'||e.ctrlKey||e.metaKey||e.altKey)return;
+ var a=document.activeElement;if(a&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable))return;
+ var i=document.getElementById('busca');if(!i)return;e.preventDefault();document.body.classList.add('busca-aberta');i.focus();i.select()});

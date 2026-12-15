@@ -1,0 +1,30 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//meus-feeds//calendario//PT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Programa de Mobilidade Brasillinois
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:2ae8fdf7e7239814-20270324-insc@meus-feeds
+DTSTAMP:20261215T213104Z
+DTSTART;VALUE=DATE:20270324
+DTEND;VALUE=DATE:20270325
+SUMMARY:Fim das inscrições · Programa de Mobilidade Brasillinois
+DESCRIPTION:Editais e bolsas · https://whoever1662.github.io/meus-feeds/e/
+ 2ae8fdf7e7239814.html
+URL:https://whoever1662.github.io/meus-feeds/e/2ae8fdf7e7239814.html
+END:VEVENT
+BEGIN:VEVENT
+UID:2ae8fdf7e7239814-20271130-res@meus-feeds
+DTSTAMP:20261215T213104Z
+DTSTART;VALUE=DATE:20271130
+DTEND;VALUE=DATE:20271201
+SUMMARY:Resultado final · Programa de Mobilidade Brasillinois
+DESCRIPTION:Editais e bolsas · https://whoever1662.github.io/meus-feeds/e/
+ 2ae8fdf7e7239814.html
+URL:https://whoever1662.github.io/meus-feeds/e/2ae8fdf7e7239814.html
+END:VEVENT
+END:VCALENDAR

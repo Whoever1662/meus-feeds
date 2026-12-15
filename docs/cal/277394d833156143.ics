@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//meus-feeds//calendario//PT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Programa CAPES/Cátedra Chico Mendes (Universidade de Birmingh
+ am)
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:277394d833156143-20270217-insc@meus-feeds
+DTSTAMP:20261215T213104Z
+DTSTART;VALUE=DATE:20270217
+DTEND;VALUE=DATE:20270218
+SUMMARY:Fim das inscrições · Programa CAPES/Cátedra Chico Mendes (Unive
+ rsidade de Birmingham)
+DESCRIPTION:Editais e bolsas · https://whoever1662.github.io/meus-feeds/e/
+ 277394d833156143.html
+URL:https://whoever1662.github.io/meus-feeds/e/277394d833156143.html
+END:VEVENT
+END:VCALENDAR

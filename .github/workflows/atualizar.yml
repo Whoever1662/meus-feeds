@@ -1,0 +1,62 @@
+name: Atualizar feeds
+
+on:
+  schedule:
+    # 6 rodadas por dia, no horario de Brasilia: 0h17, 7h17, 11h17, 14h17, 17h17
+    # e 20h17 (em UTC, horario do GitHub: 3h, 10h, 14h, 17h, 20h e 23h). O minuto
+    # 17 foge da hora cheia, quando o GitHub atrasa as execucoes. 7h17 pega o DOU
+    # do dia; 11h-17h cobrem o expediente. Os artigos do dia saem na rodada da 0h17.
+    - cron: "17 3,10,14,17,20,23 * * *"
+  workflow_dispatch:          # botao "Run workflow" para rodar na hora
+    inputs:
+      forcar:
+        description: "Reler todas as páginas (mesmo as lidas nas últimas 6 horas)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: feeds
+  cancel-in-progress: false
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45   # se algo travar, a execucao para sozinha
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      # v137: OCR para editais escaneados (PDF que e so imagem).
+      - name: Instalar OCR
+        continue-on-error: true
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends \
+            tesseract-ocr tesseract-ocr-por poppler-utils
+
+      - name: Gerar feeds
+        run: python -u gerar_feeds.py
+        env:
+          FORCAR: ${{ inputs.forcar }}
+
+      - name: Publicar alteracoes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/
+          if git diff --cached --quiet; then
+            echo "Nada mudou."
+          else
+            git commit -m "Atualiza feeds"
+            git push
+          fi

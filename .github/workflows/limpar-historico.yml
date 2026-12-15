@@ -1,0 +1,44 @@
+name: Limpar histórico
+
+# v146: cada rodada do "Atualizar feeds" grava um commit com o estado.json inteiro (~2 MB), e o histórico do
+# repositório cresce sem parar. Uma vez por mês este workflow troca todo o histórico por um commit só, com os
+# arquivos exatamente como estão (o site e os feeds não mudam). Ele usa o mesmo grupo "feeds", então nunca roda
+# junto com uma atualização. Atenção: depois dele, uma cópia local antiga do repositório fica desatualizada;
+# suba mudanças pela web do GitHub ou faça "git pull" (ou clone de novo) antes de enviar algo.
+
+on:
+  schedule:
+    - cron: "41 6 1 * *"     # dia 1 de cada mês, 3h41 em Brasília (longe das rodadas de 0h17 e 7h17)
+  workflow_dispatch:          # botão "Run workflow" para limpar na hora
+
+permissions:
+  contents: write
+
+concurrency:
+  group: feeds
+  cancel-in-progress: false
+
+jobs:
+  limpar:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+
+      - name: Recomeçar o histórico com os arquivos de agora
+        run: |
+          set -euo pipefail
+          ramo="${GITHUB_REF_NAME}"
+          antes="$(git rev-parse HEAD)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan historico-limpo
+          git commit -q -m "Histórico limpo em $(date -u +%Y-%m-%d)"
+          # confere que os arquivos são os mesmos, byte a byte
+          test "$(git rev-parse 'HEAD^{tree}')" = "$(git rev-parse "${antes}^{tree}")"
+          # só substitui se ninguém mexeu no ramo desde o começo (senão falha sem mudar nada)
+          git push --force-with-lease="refs/heads/${ramo}:${antes}" origin "HEAD:refs/heads/${ramo}"
+          echo "Histórico de ${ramo} trocado por um commit só."

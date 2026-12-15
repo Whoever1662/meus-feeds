@@ -91,8 +91,15 @@ window.MF=(function(){
  return {norm:norm,parse:parse,casa:casa,corrigir:corrigir,realce:realce,parte:parte,partes:partes,dias:dias}})();
 /* v143 (L5): no celular a busca do topo abre por um botao */
 (function(){var b=document.querySelector('.abrir-busca'),f=document.querySelector('form.busca');if(!b||!f)return;
- b.addEventListener('click',function(){var on=!document.body.classList.contains('busca-aberta');
-  document.body.classList.toggle('busca-aberta',on);b.setAttribute('aria-expanded',on);if(on){var i=f.querySelector('input');i&&i.focus()}})})();
+ var i=f.querySelector('input');
+ /* a dica da tecla / so aparece onde ha teclado e mouse */
+ if(i&&window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches)i.placeholder='Buscar em tudo (tecla /)';
+ function poe(on,foco){document.body.classList.toggle('busca-aberta',on);b.setAttribute('aria-expanded',on);
+  b.setAttribute('aria-label',on?'Fechar a busca':'Abrir a busca');if(on&&foco&&i)i.focus()}
+ b.addEventListener('click',function(){poe(!document.body.classList.contains('busca-aberta'),true)});
+ if(i){i.addEventListener('keydown',function(e){if(e.key=='Escape'){i.value='';poe(false);b.focus()}});
+  /* na pagina de busca, ou com algo digitado, o campo ja vem aberto */
+  if(/\/busca\/$/.test(location.pathname)||i.value)poe(true,false)}})();
 /* v143 (B9): tecla / leva para a busca */
 document.addEventListener('keydown',function(e){if(e.key!='/'||e.ctrlKey||e.metaKey||e.altKey)return;
  var a=document.activeElement;if(a&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable))return;

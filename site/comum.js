@@ -97,3 +97,40 @@ window.MF=(function(){
 document.addEventListener('keydown',function(e){if(e.key!='/'||e.ctrlKey||e.metaKey||e.altKey)return;
  var a=document.activeElement;if(a&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable))return;
  var i=document.getElementById('busca');if(!i)return;e.preventDefault();document.body.classList.add('busca-aberta');i.focus();i.select()});
+/* v146: cada secao e uma pagina com endereco limpo (fisica/, fisica/previstos/, seguindo/...). Enderecos antigos com #
+   (#concursos, #fisica/artigos, #acompanhando...) levam ao novo. Links de rolagem (topo, pular para o conteudo,
+   novidades do Hoje) rolam a pagina sem por # no endereco. */
+(function(){var P={'':'','hoje':'',seguindo:'seguindo/',acompanhando:'seguindo/',fisica:'fisica/','fisica/editais':'fisica/',
+  concursos:'fisica/','fisica/concursos':'fisica/','fisica/previstos':'fisica/previstos/',previstos:'fisica/previstos/',
+  'fisica/posdocs':'fisica/posdocs/',posdocs:'fisica/posdocs/','pos-docs':'fisica/posdocs/','fisica/posdocs/temas':'fisica/posdocs/temas/',
+  'fisica/oportunidades':'fisica/oportunidades/',oportunidades:'fisica/oportunidades/','fisica/oportunidades/temas':'fisica/oportunidades/temas/',
+  'fisica/artigos':'fisica/artigos/',artigos:'fisica/artigos/','fisica/artigos/temas':'fisica/artigos/temas/',
+  farmacia:'farmacia/','farmacia/editais':'farmacia/','farmacia/previstos':'farmacia/previstos/',calendario:'calendario/',feeds:'feeds/',
+  'hoje/novidades':'?ir=hoje-novidades','hoje-novidades':'?ir=hoje-novidades','hoje/semana':'?ir=hoje-semana','hoje-semana':'?ir=hoje-semana'},
+ ROTA={'hoje:0':'./','acompanhando:0':'seguindo/','concursos:0':'fisica/','concursos:1':'fisica/previstos/','posdocs:0':'fisica/posdocs/',
+  'posdocs:1':'fisica/posdocs/temas/','oportunidades:0':'fisica/oportunidades/','oportunidades:1':'fisica/oportunidades/temas/',
+  'artigos:0':'fisica/artigos/','artigos:1':'fisica/artigos/temas/','farmacia:0':'farmacia/','farmacia:1':'farmacia/previstos/',
+  'calendario:0':'calendario/','feeds:0':'feeds/'};
+ var man=document.querySelector('link[rel=manifest]'),raiz=man?new URL('.',man.href).href:new URL('.',location.href).href;
+ MF.raiz=raiz;
+ MF.rota=function(aba,pag){return ROTA[aba+':'+(pag||0)]||ROTA[aba+':0']||'./'};
+ /* endereco antigo -> novo (null se o # nao e uma secao) */
+ MF.rotaDe=function(h){h=(h||'').replace(/^#/,'').replace(/\/+$/,'');try{h=decodeURIComponent(h)}catch(e){}h=h.toLowerCase();
+  return Object.prototype.hasOwnProperty.call(P,h)?P[h]:null};
+ function rolar(id){if(!id){window.scrollTo({top:0,behavior:'smooth'});return}var el=document.getElementById(id);if(!el)return;
+  el.scrollIntoView();if(el.tabIndex<0)el.setAttribute('tabindex','-1');el.focus({preventScroll:true})}
+ var h=location.hash.slice(1);
+ if(h&&!/^seguir=/.test(h)){var nova=MF.rotaDe(h);
+  if(nova!==null&&!document.getElementById(h)){var u=new URL(nova.charAt(0)=='?'?'':nova,raiz);
+   if(nova.charAt(0)=='?')u.search=nova;else u.search=location.search;location.replace(u.href);return}
+  if(document.getElementById(h)){setTimeout(function(){rolar(h)},0)}
+  if(history.replaceState)history.replaceState(history.state,'',location.pathname+location.search)}
+ var ir=new URLSearchParams(location.search).get('ir');
+ if(ir&&/^[a-z-]+$/.test(ir)){setTimeout(function(){rolar(ir)},0);
+  var u2=new URL(location.href);u2.searchParams.delete('ir');if(history.replaceState)history.replaceState(history.state,'',u2.pathname+u2.search)}
+ document.addEventListener('click',function(e){var a=e.target.closest('a[href*="#"]');if(!a||e.defaultPrevented||a.target)return;
+  var u=new URL(a.href,location.href);if(u.origin!=location.origin||u.pathname!=location.pathname||u.search!=location.search)return;
+  e.preventDefault();rolar(decodeURIComponent(u.hash.slice(1)))});
+ /* web app: guarda a ultima versao para abrir sem internet (nada de notificacoes) */
+ if('serviceWorker' in navigator&&location.protocol!='file:')window.addEventListener('load',function(){
+  navigator.serviceWorker.register(raiz+'sw.js',{scope:raiz}).catch(function(){})})})();

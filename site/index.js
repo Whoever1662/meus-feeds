@@ -83,7 +83,7 @@ function avisoFeed(id,tipo){var v=document.getElementById('aviso-feed');if(v)v.r
  function botoes(){var l=lerS();document.querySelectorAll('button.seguir').forEach(function(b){
    var on=l.indexOf(b.dataset.f)>=0,fx=fixos.indexOf(b.dataset.f)>=0;b.setAttribute('aria-pressed',on);
    b.textContent=on?(fx?'★ Seguindo (fixo)':'★ Seguindo'):'☆ Seguir';
-   b.setAttribute('aria-label',on?'Deixar de seguir este item':'Seguir este item')});cal()}
+   b.setAttribute('aria-label',on?'Deixar de seguir este item':'Seguir este item')});cal();semana()}
  window.botoesSeguir=botoes;
  function verC(id){if(!pa)return;pa.querySelectorAll('.subaba').forEach(function(b){b.classList.toggle('ativa',b.dataset.c==id)});
   pa.querySelectorAll('.concurso').forEach(function(c){c.classList.toggle('ativo',c.dataset.c==id)})}
@@ -135,7 +135,12 @@ function avisoFeed(id,tipo){var v=document.getElementById('aviso-feed');if(v)v.r
   var at=pa.querySelector('.subaba.ativa:not([hidden])');if(conc&&!at&&bs[0])bs[0].click()}
  window.verTipoSeguido=function(k){if(pa)verTipo(k)};
  // v140: o Calendario mostra so o que voce segue
- function cal(){var a=document.querySelector('#p-calendario .agenda');if(!a)return;var l=lerS(),tot=0,sem=0;
+ function cal(){var a=document.querySelector('#p-calendario .agenda'),l=lerS(),tot=0,sem=0;
+  /* v144: a agenda fica em partes/calendario.html e so baixa quando ha algo seguido (ou a aba abre) */
+  if(!a){var pt=document.querySelector('#p-calendario .parte[data-parte]');
+   var ns0=document.querySelector('#p-hoje .n-seg');if(ns0)ns0.textContent=0;
+   var vz0=document.querySelector('#p-calendario .cal-vazio');if(vz0)vz0.hidden=!!l.length;
+   if(pt&&l.length&&window.MF)MF.parte(pt);return}
   a.querySelectorAll('.ag-dia').forEach(function(d){var n=0;d.querySelectorAll('.ag-ev').forEach(function(ev){
     var on=!!ev.dataset.f&&l.indexOf(ev.dataset.f)>=0;ev.hidden=!on;if(on)n++});
    var hj=d.classList.contains('hoje');d.hidden=!n&&!hj;var nd=d.querySelector('.ag-nada');if(nd)nd.hidden=n>0;
@@ -147,6 +152,12 @@ function avisoFeed(id,tipo){var v=document.getElementById('aviso-feed');if(v)v.r
   var rs=document.querySelector('#p-calendario .cal-resumo');if(rs)rs.innerHTML=tot?'<b>'+tot+'</b> evento'+(tot>1?'s':'')+
    ' do que você segue nos próximos dias, <b>'+sem+'</b> nos próximos 7 dias.':'Prazos, provas e resultados do que você segue.'}
  window.marcarCal=cal;
+ // v144: no Hoje, "Fecham nos proximos 7 dias" mostra so o que voce segue
+ function semana(){var b=document.querySelector('#p-hoje .hoje-semana');if(!b)return;var l=lerS(),n=0;
+  b.querySelectorAll('.linha[data-f]').forEach(function(x){var on=l.indexOf(x.dataset.f)>=0;x.hidden=!on;if(on)n++});
+  var ls=b.querySelector('.linhas');if(ls)ls.hidden=!n;var vz=b.querySelector('.semana-vazia');if(vz)vz.hidden=!!n;
+  var c=b.querySelector('.funil-passo');if(c)c.textContent=n;var st=document.querySelector('.n-semana');if(st)st.textContent=n}
+ document.addEventListener('parte-carregada',function(e){if(e.detail&&e.detail.closest&&e.detail.closest('#p-calendario'))cal()});
  function montar(){if(!pa||!t)return;var l=lerS(),barra=pa.querySelector('.subabas');
   pa.querySelectorAll('.subaba.dyn,.concurso.ficha').forEach(function(x){x.remove()});var n=0,primeiro=null;
   l.forEach(function(id){var f=ficha(id);if(!f)return;n++;var c=f.cloneNode(true),b=document.createElement('button');

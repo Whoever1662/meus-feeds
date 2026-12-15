@@ -174,6 +174,48 @@ def _hora_atualizado(atualizado):
     return f"às {m.group(3)}" if m.group(1) == f"{hoje():%d/%m}" else f"em {m.group(1)} às {m.group(3)}"
 
 
+# v146: cada secao e uma pagina de verdade, com endereco limpo e sem # (fisica/, fisica/previstos/, seguindo/...).
+# Os ids internos dos paineis nao mudam. Enderecos antigos com # (#concursos, #fisica/artigos, #acompanhando...)
+# sao levados ao novo pelo comum.js.
+ROTAS = {("hoje", 0): "", ("acompanhando", 0): "seguindo/",
+         ("concursos", 0): "fisica/", ("concursos", 1): "fisica/previstos/",
+         ("posdocs", 0): "fisica/posdocs/", ("posdocs", 1): "fisica/posdocs/temas/",
+         ("oportunidades", 0): "fisica/oportunidades/", ("oportunidades", 1): "fisica/oportunidades/temas/",
+         ("artigos", 0): "fisica/artigos/", ("artigos", 1): "fisica/artigos/temas/",
+         ("farmacia", 0): "farmacia/", ("farmacia", 1): "farmacia/previstos/",
+         ("calendario", 0): "calendario/", ("feeds", 0): "feeds/", ("busca", 0): "busca/"}
+_GRUPO_ABA = {"oportunidades": "concursos", "posdocs": "concursos", "artigos": "concursos"}
+# pagina sendo gravada agora (escrever_site muda): a subpagina aberta e a secao marcada saem prontas no HTML
+_GER = {"aba": None, "pag": None}
+
+
+def rota(aba, pag=0):
+    """Endereco (relativo a raiz do site) de um painel e subpagina. O Hoje e a propria raiz ("./")."""
+    r = ROTAS.get((aba, pag))
+    if r is None:
+        r = ROTAS.get((aba, 0), aba + "/")
+    return r or "./"
+
+
+def rota_area(aba):
+    """Endereco do comeco da area de uma aba (fisica/, farmacia/, seguindo/...)."""
+    return rota(aba)
+
+
+# v146: um icone por aba (no celular a barra fica no pe da tela, com o icone e o nome pequeno embaixo)
+_IC = {"hoje": "<circle cx='12' cy='12' r='4'/><path d='M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'/>",
+       "acompanhando": "<path d='M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z'/>",
+       "concursos": "<circle cx='12' cy='12' r='1.6'/><ellipse cx='12' cy='12' rx='9.5' ry='3.8'/><ellipse cx='12' cy='12' rx='9.5' ry='3.8' transform='rotate(60 12 12)'/><ellipse cx='12' cy='12' rx='9.5' ry='3.8' transform='rotate(120 12 12)'/>",
+       "farmacia": "<rect x='3' y='8.5' width='18' height='7' rx='3.5' transform='rotate(-45 12 12)'/><path d='M9.5 9.5l5 5'/>",
+       "calendario": "<rect x='3.5' y='5' width='17' height='15.5' rx='2.5'/><path d='M3.5 10h17M8 3v4M16 3v4'/>",
+       "feeds": "<path d='M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14'/><circle cx='6' cy='18' r='1.6'/>"}
+
+
+def _icone(aba):
+    return (f"<svg class='ic' viewBox='0 0 24 24' aria-hidden='true' fill='none' stroke='currentColor' stroke-width='1.8' "
+            f"stroke-linecap='round' stroke-linejoin='round'>{_IC.get(aba, '')}</svg>")
+
+
 def cabecalho(raiz, ativa, contagem, atualizado):
     inicio = raiz or "./"        # v144: a pagina inicial e a pasta (sem /index.html no endereco)
     links = []
@@ -183,19 +225,19 @@ def cabecalho(raiz, ativa, contagem, atualizado):
         n = contagem.get(aba)
         if aba == "concursos":
             n = (n or 0) + (contagem.get("oportunidades") or 0) or None
-        links.append(f"<a href='{inicio}#{aba}' data-aba='{aba}'"
-                     f"{' class=ativa' if aba == ativa else ''}>{nome}"
+        links.append(f"<a href='{raiz}{rota_area(aba)}' data-aba='{aba}'"
+                     f"{' class=ativa aria-current=page' if aba == ativa else ''}>{_icone(aba)}<span class='rot'>{nome}</span>"
                      f"<span class='n'>{n or ''}</span>"
                      + (f"<span class='n nv'>+{_novos_menu(contagem, aba)}</span>" if _novos_menu(contagem, aba) else "")
                      + "</a>")
-    links.insert(len(links) - 1, f"<a href='{inicio}#calendario' data-aba='calendario'"
-                    f"{' class=ativa' if ativa == 'calendario' else ''}>Calendário</a>")
+    links.insert(len(links) - 1, f"<a href='{raiz}calendario/' data-aba='calendario'"
+                    f"{' class=ativa aria-current=page' if ativa == 'calendario' else ''}>{_icone('calendario')}<span class='rot'>Calendário</span></a>")
     return (f"<a class='pular' href='#conteudo'>Pular para o conteúdo</a><header class='topo'><div class='topo-in'>"
             f"<a class='marca' href='{inicio}'><img class='logo' src='{raiz}favicon.svg' alt='' width='34' height='34'>"
             "<span><b class='serif'>Meus feeds</b><small>Concursos, editais, pós-docs e artigos, "
             "em ordem de afinidade</small></span></a>"
             "<button type='button' class='abrir-busca' aria-label='Abrir a busca' aria-expanded='false'>⌕</button>"
-            f"<form class='busca' action='{inicio}' role='search'>"
+            f"<form class='busca' action='{raiz}busca/' role='search'>"
             "<input type='search' name='q' id='busca' placeholder='Buscar em tudo (tecla /)' "
             "autocomplete='off' enterkeyhint='search' aria-label='Buscar em todas as abas'></form>"
             f"<div class='quando' title='Atualizado em {esc(atualizado)}'><span class='pulso'></span>"
@@ -206,13 +248,13 @@ def cabecalho(raiz, ativa, contagem, atualizado):
 RODAPE = ("<footer class='rodape-site'><div><img src='{raiz}favicon.svg' alt='' width='22' height='22'>"
           "<b>Meus feeds</b> · gerado automaticamente a partir de páginas públicas · "
           "confira sempre o edital oficial</div><div>"
-          "<a href='{inicio}#hoje'>Hoje</a> · <a href='{inicio}#calendario'>Calendário</a> · "
+          "<a href='{inicio}'>Hoje</a> · <a href='{raiz}calendario/'>Calendário</a> · "
           "<a href='{raiz}arquivo.html'>Arquivo</a> · <a href='{raiz}saude.html'>Saúde das fontes</a> · "
-          "<a href='{inicio}#feeds'>Feeds RSS</a> · <a href='#'>topo ↑</a></div></footer>")
+          "<a href='{raiz}feeds/'>Feeds RSS</a> · <a href='#' class='ao-topo'>topo ↑</a></div></footer>")
 
 
 # arquivos de site/ copiados para docs/ (o ?v= muda quando o conteudo muda)
-ARQUIVOS_SITE = ("estilo.css", "comum.js", "index.js", "busca.js", "arquivo.js", "limpar.js")
+ARQUIVOS_SITE = ("estilo.css", "comum.js", "index.js", "busca.js", "arquivo.js", "limpar.js", "sw.js", "icone-512.png")
 
 
 def _versao(nome):
@@ -228,20 +270,26 @@ def escrever_arquivos_site(saida):
             destino.write_bytes(dados)
 
 
-def pagina(titulo, corpo, scripts=(), raiz=""):
+def pagina(titulo, corpo, scripts=(), raiz="", aqui=""):
     """scripts: nomes de arquivos de site/ (alem de comum.js e limpar.js, que vao em todas as paginas)."""
     scripts = list(scripts)
     if "id='busca'" in corpo and "busca.js" not in scripts and "p-busca" not in corpo:
         scripts.append("busca.js")          # outras paginas: a busca do topo leva ao indice com ?q=
     tags = "".join(f"<script src='{raiz}{n}?v={_versao(n)}'></script>"
                    for n in ["comum.js"] + scripts + ["limpar.js"])
-    return ("<!DOCTYPE html><html lang='pt-BR'><head><meta charset='utf-8'>"
+    # v146: pagina numa pasta (fisica/previstos/...): <base> faz todo link relativo partir da raiz do site;
+    # os links de rolagem (#conteudo, topo) continuam na propria pagina.
+    base = f"<base href='{'../' * aqui.count('/')}'>" if aqui else ""
+    html_ = ("<!DOCTYPE html><html lang='pt-BR'><head><meta charset='utf-8'>" + base +
             # pintado antes de tudo: no Firefox o instante entre uma pagina e outra fica com as cores do site
-            "<style>html{background:#f7f7f8 linear-gradient(#141417,#141417) no-repeat 0 0/100% 118px}"
-            "@media (prefers-color-scheme:dark){html{background-color:#0c0c0f}}</style>"
-            "<meta name='viewport' content='width=device-width,initial-scale=1'>"
-            "<meta name='color-scheme' content='light dark'><meta name='robots' content='noindex,nofollow,noarchive'><meta name='theme-color' content='#141417'>"
-            "<meta name='referrer' content='strict-origin-when-cross-origin'><meta http-equiv='Content-Security-Policy' content=\"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'\">"
+            "<style>html{background:#f4f5f8}@media (prefers-color-scheme:dark){html{background:#14161c}}</style>"
+            # v146: sem JavaScript, some o que depende dele (Seguir, Ocultar, filtros, busca, copiar), em vez de botao morto
+            "<noscript><style>.seguir,.ocultar,.ferramentas,form.busca,.abrir-busca,button.copiar,button.levar,.area-seguindo,"
+            ".area-buscas,.stats .urg,.stats .seg,.seguidos-barra,.salvar-busca,.limpar-busca,.mostrar-ocultos,.so-js,.chips-rapidos,.filtros,.limpar-filtros"
+            "{display:none}</style></noscript>"
+            "<meta name='viewport' content='width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content'>"
+            "<meta name='color-scheme' content='light dark'><meta name='robots' content='noindex,nofollow,noarchive'><meta name='theme-color' content='#eceef6' media='(prefers-color-scheme: light)'><meta name='theme-color' content='#1d2029' media='(prefers-color-scheme: dark)'>"
+            "<meta name='referrer' content='strict-origin-when-cross-origin'><meta http-equiv='Content-Security-Policy' content=\"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'\">"
             "<meta name='apple-mobile-web-app-title' content='Meus feeds'><meta name='application-name' content='Meus feeds'>"
             "<meta name='description' content='Concursos, editais, pós-docs e artigos em ordem de afinidade.'>"
             f"<link rel='icon' href='{raiz}favicon.svg' type='image/svg+xml'>"
@@ -249,8 +297,9 @@ def pagina(titulo, corpo, scripts=(), raiz=""):
             f"<link rel='apple-touch-icon' href='{raiz}icone-180.png'>"
             f"<link rel='manifest' href='{raiz}manifest.webmanifest'>"
             f"<title>{esc(titulo)}</title><link rel='stylesheet' href='{raiz}{ARQ_CSS}?v={_versao(ARQ_CSS)}'>"
-            + "".join(f"<link rel='prefetch' href='{raiz}{p_}'>" for p_ in ('./',)) +
+            +
             f"</head><body>{corpo}{RODAPE.format(raiz=raiz, inicio=raiz or './')}{tags}</body></html>\n")
+    return html_.replace("href='#", f"href='{aqui}#") if aqui else html_
 
 
 # ---------------------------------------------------------------- icones
@@ -275,8 +324,10 @@ def escrever_icones(saida):
         (saida / f"icone-{n}.png").write_bytes(base64.b64decode(dados))
     (saida / "manifest.webmanifest").write_text(
         '{"name":"Meus feeds","short_name":"Meus feeds","start_url":"./","display":"standalone",'
-        '"background_color":"#f7f7f8","theme_color":"#141417","description":"Concursos, editais, pós-docs e artigos em ordem de afinidade",'
-        '"icons":[{"src":"icone-192.png","sizes":"192x192","type":"image/png"},'
+        '"id":"./","scope":"./","lang":"pt-BR","background_color":"#f4f5f8","theme_color":"#eceef6",'
+        '"description":"Concursos, editais, pós-docs e artigos em ordem de afinidade",'
+        '"icons":[{"src":"icone-192.png","sizes":"192x192","type":"image/png","purpose":"any"},'
+        '{"src":"icone-512.png","sizes":"512x512","type":"image/png","purpose":"any"},'
         '{"src":"icone-180.png","sizes":"180x180","type":"image/png"}]}', encoding="utf-8")
 
 
@@ -304,7 +355,7 @@ def ficha(e, contagem, atualizado):
     campos = dict(resumir.campos_do_registro(reg))
     titulo = e["titulo"]
     fim = e.get("fim")
-    topo = (f"<div class='ficha-topo'><a class='voltar' href='../#{_aba_link(e)}'>← {esc(e['etiqueta'])}</a>"
+    topo = (f"<div class='ficha-topo'><a class='voltar' href='../{rota(_aba_link(e))}'>← {esc(e['etiqueta'])}</a>"
             f"<h1 class='serif'>{esc(titulo)}</h1><div class='linha1'>{afinidade(e['estrelas'], mini=True)}"
             f"<span>{esc(e['ranking_nome'])} {esc(e['nivel'])} · {e['pontos']} pontos</span>"
             + ("<span class='destaque'>DESTAQUE · 5 ESTRELAS</span>" if e["estrelas"] == 5 else "")
@@ -769,8 +820,8 @@ def _painel_acompanhando(itens, preparo=None, fichas=None):
                 "<button class='acao levar' hidden>Levar para outro aparelho</button>"
                 "</div>"
                 "<p class='vazio seguidos-vazio'>Você ainda não segue nada. Toque em <b>☆ Seguir</b> "
-                "num edital de <a href='#concursos'>Física</a> ou <a href='#farmacia'>Farmácia</a>, numa "
-                "<a href='#oportunidades'>oportunidade</a> ou num <a href='#posdocs'>pós-doc</a>.</p>"
+                "num edital de <a href='fisica/'>Física</a> ou <a href='farmacia/'>Farmácia</a>, numa "
+                "<a href='fisica/oportunidades/'>oportunidade</a> ou num <a href='fisica/posdocs/'>pós-doc</a>.</p>"
                 # v140: oportunidades e pos-docs seguidos (montados no navegador a partir dos cards da pagina)
                 # v140: sub-abas por tipo (Fisica, Farmacia, Oportunidades, Pos-docs), so as que tem item
                 "<nav class='area-nav seg-nav' aria-label='O que você segue, por tipo' hidden></nav>"
@@ -947,11 +998,11 @@ def _painel_hoje(por_aba, artigos, eventos, contagem, previstos=None):
     if docs:          # documentos novos dos concursos da lista fixa (se houver)
         seg = ("<div class='bloco bq bq-acompanhando'>"
                + _cab_bloco(_NOME_HOJE["acompanhando"], len(docs), "documentos novos desde a última atualização",
-                            "<a href='#acompanhando'>ver →</a>")
+                            "<a href='seguindo/'>ver →</a>")
                + "<div class='lista-compacta'>" + "".join(_card_compacto(e) for e in docs) + "</div></div>")
     partes.append(_area_hoje("acompanhando area-seguindo", "Seguindo",
                   "<div class='hoje-seguindo'><div class='bq-cab'><h2>O que você segue</h2>"
-                  "<a href='#acompanhando'>ver em Seguindo →</a></div><ul><li class='seg-vazio'>Você ainda não segue "
+                  "<a href='seguindo/'>ver em Seguindo →</a></div><ul><li class='seg-vazio'>Você ainda não segue "
                   "nada. Toque em ☆ Seguir num edital, numa oportunidade ou num pós-doc e ele aparece aqui, com a "
                   "próxima data.</li></ul></div>" + seg))
 
@@ -968,14 +1019,14 @@ def _painel_hoje(por_aba, artigos, eventos, contagem, previstos=None):
         explica = (f"novo{'s' if len(novos) != 1 else ''} desde a última atualização"
                    + (f", {fortes} com 4 ou 5 de afinidade" if fortes else ""))
         return (f"<div class='bloco bq bq-{aba}'>" + _cab_bloco(nome, len(novos), explica,
-                                                                f"<a href='#{aba}'>ver todos ({len(itens)}) →</a>")
+                                                                f"<a href='{rota(aba)}'>ver todos ({len(itens)}) →</a>")
                 + "<div class='lista-compacta'>" + "".join(_card_compacto(e) for e in novos) + "</div></div>")
     art = ""
     if artigos and artigos[0].get("data"):
         lote = lotes_de_artigos(artigos)[0][1]         # v135: o ultimo lote publicado, nao o dia do calendario
         art = ("<div class='bloco bq bq-artigos'>"
                + _cab_bloco("Artigos do dia", len(lote), "os de maior afinidade entre os lidos das revistas "
-                            "na última noite", "<a href='#artigos'>ver anteriores →</a>")
+                            "na última noite", "<a href='fisica/artigos/'>ver os dos últimos 30 dias →</a>")
                + "<div class='lista lista-grade'>" + "".join(_card_artigo(a, True) for a in lote) + "</div></div>")
     nov_fis = (bloco_novos("concursos", "Editais de Física") + _previstos_do_hoje(previstos, "concursos")
                + bloco_novos("posdocs", "Pós-docs") + bloco_novos("oportunidades", "Oportunidades"))
@@ -990,9 +1041,9 @@ def _painel_hoje(por_aba, artigos, eventos, contagem, previstos=None):
         f"<a href='e/{e['guid']}.html'>{esc(e['titulo'])}</a>{selo_prazo(e['fim'], 'até')}</div>"
         for e in semana if id_seguir(e))
     partes.append(_area_hoje("semana", "Esta semana",
-        "<div class='bloco bq bq-prazo hoje-semana'>"
+        "<div class='bloco bq bq-prazo hoje-semana' id='hoje-semana'>"
         + _cab_bloco("Fecham nos próximos 7 dias", 0, "inscrições do que você segue que terminam nesta semana",
-                     "<a href='#calendario'>calendário →</a>")
+                     "<a href='calendario/'>calendário →</a>")
         + "<div class='linhas' hidden>" + linhas + "</div>"
         "<div class='nada semana-vazia'>Nada do que você segue termina nos próximos 7 dias.</div></div>"))
 
@@ -1002,7 +1053,7 @@ def _painel_hoje(por_aba, artigos, eventos, contagem, previstos=None):
                    and not x.get("observacao"))
 
     def atalho(href, pag, nome, n, novos, legenda):
-        return (f"<a class='atalho' href='#{href}' data-pag='{pag}'><b>{n}</b><span>{esc(nome)}</span>"
+        return (f"<a class='atalho' href='{rota(href, pag)}'><b>{n}</b><span>{esc(nome)}</span>"
                 + (f"<i>{novos} novo{'s' if novos != 1 else ''}</i>" if novos else f"<small>{esc(legenda)}</small>")
                 + "</a>")
 
@@ -1056,8 +1107,15 @@ def _nav_area(painel):
     """Barra de secoes das abas Fisica e Farmacia (o JavaScript marca a secao aberta)."""
     secoes, rotulo = (_AREA_FARMACIA, "Farmácia") if painel == "farmacia" else (_AREA_FISICA, "Física")
     return (f"<nav class='area-nav' aria-label='Seções de {rotulo}'>" + "".join(
-        f"<a href='#{p}' data-pag='{i}' data-sec='{p}:{i}'{' class=ativa' if p == painel and i == 0 else ''}>{nome}</a>"
+        f"<a href='{rota(p, i)}' data-sec='{p}:{i}'{' class=ativa aria-current=page' if (p, i) == _sec_atual(painel) else ''}>{nome}</a>"
         for p, i, nome in secoes) + "</nav>")
+
+
+def _sec_atual(painel):
+    """Secao marcada na barra da area: a subpagina aberta, ou o comeco do painel (Temas nao esta na barra)."""
+    atual = (painel, _GER["pag"] or 0) if _GER["aba"] == painel else (painel, 0)
+    secs = {(p, i) for p, i, _ in _AREA_FISICA + _AREA_FARMACIA}
+    return atual if atual in secs else (painel, 0)
 
 
 def _cab_bloco(nome, n, explica, link=""):
@@ -1292,20 +1350,27 @@ PARTES = {}
 
 
 def _adiado(nome, html_, busca=False):
-    """busca=True: a parte tem cartoes que a busca do topo e as buscas salvas procuram (v144)."""
-    PARTES[nome] = html_
-    return (f"<div class='parte'{' data-busca=1' if busca else ''} data-parte='partes/{nome}.html'><p class='carregando'>Carregando…</p>"
-            f"<noscript><a href='partes/{nome}.html'>abrir</a></noscript></div>")
+    """v146: cada secao virou uma pagina propria, entao nada mais fica para depois: o HTML sai pronto."""
+    return html_
 
 
 def _subpaginas(paginas_):
-    """Subpaginas dentro de uma aba: [(rotulo html, conteudo html)]. A primeira abre."""
-    botoes = "".join(f"<button class='pag{' ativa' if i == 0 else ''}' data-p='{i}' role='tab' "
-                     f"aria-selected='{'true' if i == 0 else 'false'}'>{rot}</button>"
+    """Subpaginas de um painel: [(rotulo html, conteudo html)]. v146: cada uma e uma pagina com endereco proprio;
+    as abas sao links e so o conteudo da subpagina aberta vai no HTML (na pagina de busca, vao todas)."""
+    aba, atual = _GER["aba"], _GER["pag"]
+    todas = atual is None
+    atual = atual or 0
+    botoes = "".join(f"<a class='pag{' ativa' if i == atual else ''}' href='{rota(aba, i)}'"
+                     f"{' aria-current=page' if i == atual else ''}>{rot}</a>"
                      for i, (rot, _) in enumerate(paginas_))
-    corpo = "".join(f"<div class='subpagina{' ativa' if i == 0 else ''}' data-p='{i}' role='tabpanel'>{html_}</div>"
-                    for i, (_, html_) in enumerate(paginas_))
-    return f"<div class='paginas-abas' role='tablist'>{botoes}</div>{corpo}"
+    corpo = "".join(f"<div class='subpagina{' ativa' if i == atual else ''}' data-p='{i}'>{html_}</div>"
+                    for i, (_, html_) in enumerate(paginas_)
+                    if i == atual or (todas and "data-q" in html_))      # na busca, so o que tem cartao para achar
+    # v146: Temas fica a vista, em abas lado a lado no topo da secao; onde todas as subpaginas ja estao na barra
+    # da area (Editais | Previstos), as abas daqui nao se repetem
+    secs = {(p, i) for p, i, _ in _AREA_FISICA + _AREA_FARMACIA}
+    repete = all((aba, i) in secs for i in range(len(paginas_)))
+    return (f"<nav class='paginas-abas{' na-barra' if repete else ''}' aria-label='Subpáginas'>{botoes}</nav>{corpo}")
 
 
 _SITUACAO = {"edital": ("Edital publicado", "ed"), "banca": ("Banca definida", "ba"), "autorizado": ("Autorizado", "au"),
@@ -1462,7 +1527,7 @@ def _previstos_do_hoje(previstos, aba=None):
               (f"{len(lista) - novos} com atualização" if len(lista) > novos else "") + " desde ontem"
     abas = sorted({x.get("aba") or "concursos" for x in lista}, key=lambda a: [k for k, _ in ABAS].index(a)
                   if a in nomes else 99)
-    links = " · ".join(f"<a href='#{a}' data-pag='1'>{'ver o funil' if aba else 'funil de ' + nomes.get(a, a)} →</a>"
+    links = " · ".join(f"<a href='{rota(a, 1)}'>{'ver o funil' if aba else 'funil de ' + nomes.get(a, a)} →</a>"
                        for a in abas)
     cards = "".join(_cartao_previsto(x, rotulo_aba="" if aba else nomes.get(x.get("aba") or "concursos"))
                     for x in lista[:6])
@@ -1482,14 +1547,14 @@ def _radar_previstos(previstos, aba, so_link=False):
     agora = time.time()
     mexeu = sorted((x for x in lista if _prev_novo(x) or agora - (x.get("mudou") or 0) < DIAS_PREV_NOVO * 86400),
                    key=lambda x: -(x.get("mudou") or 0))
-    ver = (f"<a class='radar-ver' href='#{aba}' data-pag='1'>ver os {len(lista)} previsto"
+    ver = (f"<a class='radar-ver' href='{rota(aba, 1)}'>ver os {len(lista)} previsto"
            f"{'s' if len(lista) != 1 else ''} →</a>")
     if so_link and mexeu:            # v136: os novos ja estao em destaque no topo do Hoje
         return (f"<div class='radar'><span class='radar-rot'>Radar</span><span>{len(mexeu)} previsto"
                 f"{'s' if len(mexeu) != 1 else ''} com novidade, mais abaixo em Concursos previstos</span>{ver}</div>")
     if not mexeu:
         return f"<div class='radar'><span class='radar-rot'>Radar</span><span>nenhum previsto novo nesta semana</span>{ver}</div>"
-    itens = "".join(f"<li><a href='#{aba}' data-pag='1'>{esc(x['nome'])}</a>"
+    itens = "".join(f"<li><a href='{rota(aba, 1)}'>{esc(x['nome'])}</a>"
                     f"<span class='radar-sit'>{'novo · ' if _prev_novo(x) else 'agora '}"
                     f"{esc(_SITUACAO.get(x['situacao'], ('previsto', ''))[0].lower())}</span></li>" for x in mexeu[:5])
     return (f"<div class='radar'><span class='radar-rot'>Radar</span><ul>{itens}</ul>{ver}</div>")
@@ -1544,14 +1609,25 @@ def _temas_artigos(recorrentes=None):
                         "Assuntos de todos os artigos lidos das revistas (não só os 5 publicados por dia).")
 
 
+_DIAS_CURTOS = ["seg", "ter", "qua", "qui", "sex", "sáb", "dom"]
+
+
+def _marca_dia(d):
+    """v146: marcador da linha do tempo dos artigos (dia, mes e dia da semana na barra lateral)."""
+    if d is None:
+        return "<div class='dia-marca' aria-hidden='true'><b>?</b></div>"
+    return (f"<div class='dia-marca' aria-hidden='true'><b>{d.day:02d}</b><span>{_MESES_CURTOS[d.month - 1]}</span>"
+            f"<small>{_DIAS_CURTOS[d.weekday()]}</small></div>")
+
+
 def _painel_artigos(artigos, recorrentes=None):
+    n_temas = len(((recorrentes or {}).get("artigos") or [[]])[0])
     if not artigos:
-        n_temas = len(((recorrentes or {}).get("artigos") or [[]])[0])
         return ("<section class='painel area-fisica' id='p-artigos'>" + _nav_area("artigos")
-                + _subpaginas([("Artigos", "<p class='vazio'>Nenhum artigo publicado ainda.</p>"),
+                + _subpaginas([("Artigos", "<p class='vazio'>Nenhum artigo publicado nos últimos 30 dias.</p>"),
                                (f"Temas <span class='n'>{n_temas}</span>", _temas_artigos(recorrentes))])
                 + "</section>")
-    # um bloco por dia: os 5 do dia mais recente em destaque, os dias anteriores mais discretos
+    # v146: os 5 de cada dia dos ultimos 30 dias, numa linha do tempo: a barra lateral marca a data de cada lote
     dias = lotes_de_artigos(artigos)                  # v135: um bloco por lote publicado
     dia_hoje = hoje()
     blocos = []
@@ -1562,18 +1638,20 @@ def _painel_artigos(artigos, recorrentes=None):
         elif destaque:
             nome = ("Os 5 de hoje" if d >= dia_hoje else "Os 5 mais recentes") + f" · {d:%d/%m}"
         else:
-            nome = f"{d:%d/%m}"
+            nome = f"{DIAS_SEMANA[d.weekday()].capitalize()}, {d.day} de {MESES[d.month - 1]}"
         if d and i and dias[i - 1][0] == d and lote[0].get("data"):   # raro: 2 lotes no mesmo dia (rodada atrasada)
             nome += f" · {datetime.datetime.fromtimestamp(lote[0]['data'], FUSO):%Hh%M}"
-        blocos.append(f"<div class='dia-artigos{' destaque' if destaque else ''}'>"
-                      f"<div class='dia-topo'><h2>{nome}</h2><span class='qtd'>{len(lote)}</span></div>"
-                      "<div class='lista'>" + "".join(_card_artigo(a, destaque) for a in lote) + "</div></div>")
-    n_temas = len(((recorrentes or {}).get("artigos") or [[]])[0])
+        blocos.append(f"<div class='dia-artigos{' destaque' if destaque else ''}'>" + _marca_dia(d)
+                      + f"<div class='dia-corpo'><div class='dia-topo'><h2>{nome}</h2><span class='qtd'>{len(lote)}</span></div>"
+                      "<div class='lista'>" + "".join(_card_artigo(a, destaque) for a in lote) + "</div></div></div>")
+    n_dias = len({d for d, _ in dias})
     return ("<section class='painel area-fisica' id='p-artigos'>" + _nav_area("artigos")
-            + "<p class='intro'>Os artigos de maior afinidade lidos das revistas a cada noite, 5 por dia.</p>"
-            + _subpaginas([("Artigos", "".join(blocos[:1]) + (
+            + "<p class='intro'>Os artigos de maior afinidade lidos das revistas a cada noite, 5 por dia, "
+              f"dos últimos 30 dias ({n_dias} dia{'s' if n_dias != 1 else ''} com artigos). A barra à esquerda marca a data.</p>"
+            + _subpaginas([("Artigos", "<div class='artigos-tempo'>" + "".join(blocos[:1]) + (
                                "<div class='dias-anteriores'><h2 class='dia-sep'>Dias anteriores</h2>"
-                               + _adiado("artigos-anteriores", "".join(blocos[1:]), busca=True) + "</div>" if blocos[1:] else "")),
+                               + _adiado("artigos-anteriores", "".join(blocos[1:]), busca=True) + "</div>" if blocos[1:] else "")
+                            + "</div>"),
                            (f"Temas <span class='n'>{n_temas}</span>", _adiado("temas-artigos", _temas_artigos(recorrentes)))])
             + "</section>")
 
@@ -1668,7 +1746,7 @@ def eventos_calendario(entradas, fichas):
             pseudo = {"guid": k, "ficha": k, "titulo": f.get("nome") or k, "andamento": True,
                       "estrelas": base_e["estrelas"] if base_e else 3,
                       "etiqueta": base_e["etiqueta"] if base_e else "Concurso",
-                      "href": f"e/{base_e['guid']}.html" if base_e else "./#acompanhando"}
+                      "href": f"e/{base_e['guid']}.html" if base_e else "./#seguindo"}
             eventos.append((d, n, _classe_etapa(n), pseudo))
     return sorted(eventos, key=lambda x: (x[0], -x[3]["estrelas"]))
 SEM_CURTO = ("seg", "ter", "qua", "qui", "sex", "sáb", "dom")
@@ -1688,8 +1766,8 @@ def _calendario(eventos):
             f"<p class='cal-resumo'>Prazos, provas e resultados dos próximos {DIAS_NO_CALENDARIO} dias, só do que "
             "você segue.</p></div></div>"
             "<div class='cal-vazio' hidden><b>Seu calendário está vazio por enquanto.</b> Toque em <b>☆ Seguir</b> "
-            "num <a href='#concursos'>edital</a>, numa <a href='#oportunidades'>oportunidade</a> ou num "
-            "<a href='#posdocs'>pós-doc</a>: os prazos, provas e resultados dele aparecem aqui. Cada item seguido "
+            "num <a href='fisica/'>edital</a>, numa <a href='fisica/oportunidades/'>oportunidade</a> ou num "
+            "<a href='fisica/posdocs/'>pós-doc</a>: os prazos, provas e resultados dele aparecem aqui. Cada item seguido "
             "também tem um calendário próprio para assinar no Google Agenda.</div>")
     linhas, mes_atual = [], None
     for d in sorted(set(por_dia) | {h}):
@@ -1718,9 +1796,9 @@ def _redireciona_calendario():
     """O calendario agora e uma aba da pagina principal (sem troca de pagina); o endereco antigo leva ate ela."""
     return ("<!DOCTYPE html><html lang='pt-BR'><head><meta charset='utf-8'>"
             "<meta name='robots' content='noindex,nofollow'>"
-            "<meta http-equiv='refresh' content='0;url=./#calendario'>"
-            "<script>location.replace('./#calendario')</script><title>Calendário</title></head>"
-            "<body><a href='./#calendario'>Calendário</a></body></html>\n")
+            "<meta http-equiv='refresh' content='0;url=calendario/'>"
+            "<script>location.replace('calendario/')</script><title>Calendário</title></head>"
+            "<body><a href='calendario/'>Calendário</a></body></html>\n")
 
 
 def _ics_item(k, nome, eventos, base):
@@ -1835,7 +1913,7 @@ def _pagina_saude(det, contagem, atualizado, oficiais=None, rodada=None):
               "Uma fonte com problema costuma ser um site que mudou de layout ou ficou fora do ar; "
               "o resto do site continua funcionando. Itens = elementos que a página trouxe antes dos filtros.</p>")
     corpo = (cabecalho("", "", contagem, atualizado) + "<main id='conteudo'><div class='ficha-topo'>"
-             "<a class='voltar' href='./#hoje'>← Início</a><h1 class='serif'>Saúde das fontes</h1>"
+             "<a class='voltar' href='./'>← Início</a><h1 class='serif'>Saúde das fontes</h1>"
              f"{resumo}</div><div class='tabela-saude'><table><thead><tr><th>Situação</th><th>Fonte</th>"
              "<th>Última leitura boa</th><th>Itens</th></tr></thead><tbody>" + "".join(linhas)
              + "</tbody></table></div>" + _saude_oficiais(oficiais or [], quando)
@@ -1903,7 +1981,7 @@ def _pagina_arquivo(lista, contagem, atualizado):
     vazio = ("<p class='vazio'>Ainda vazio: os itens de 4 e 5 estrelas entram aqui quando saem do site "
              "(prazo vencido, encerrado ou uma semana sem prazo).</p>") if not lista else ""
     corpo = (cabecalho("", "", contagem, atualizado) + "<main id='conteudo'><div class='ficha-topo'>"
-             "<a class='voltar' href='./#hoje'>← Início</a><h1 class='serif'>Arquivo</h1>"
+             "<a class='voltar' href='./'>← Início</a><h1 class='serif'>Arquivo</h1>"
              "<p class='intro'>Concursos, pós-docs e oportunidades de 4 e 5 estrelas que já saíram do site, "
              "guardados por 2 anos. Mostra com que frequência e em que época a sua área abre vagas.</p></div>"
              + (f"<div class='secao'><h2>Itens arquivados por mês</h2><div class='grafico-meses'>{barras}</div></div>"
@@ -1960,48 +2038,106 @@ def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="",
     stats = (f"<nav class='stats stats3' aria-label='Resumo do dia'>"
              f"<a class='stat novo' href='#hoje-novidades'><b>{novos}</b><span>novos</span></a>"
              f"<a class='stat urg' href='#hoje-semana'><b class='n-semana'>0</b><span>seguidos fecham em 7 dias</span></a>"
-             f"<a class='stat seg' href='#calendario'><b class='n-seg'>0</b><span>datas do que você segue</span></a></nav>")
-    hoje_html = _painel_hoje(por_aba, artigos, eventos, contagem, previstos)
-    hoje_html = hoje_html.replace("</div>", "</div>" + stats, 1)       # numeros logo abaixo da data
+             f"<a class='stat seg' href='calendario/'><b class='n-seg'>0</b><span>datas do que você segue</span></a></nav>")
     rec = recorrentes or {}
     # v139: Pos-docs e Oportunidades voltam a ser secoes proprias, cada uma com a sua subpagina de Temas
     def temas(chave, titulo, legenda):
         n = len({x[0] for x in (rec.get(chave) or [[]])[0]})
-        return (f"Temas <span class='n'>{n}</span>", _adiado(f"temas-{chave}", "<div class='temas-duas'>"
-                + _bloco_temas(titulo, rec.get(chave), legenda) + "</div>"))
-    paineis = hoje_html + "".join(
-        _painel_acompanhando(por_aba[aba], preparo, fichas) if aba == "acompanhando"
-        else _painel_itens("posdocs", por_aba["posdocs"], temas(
-            "posdoc", "Temas dos pós-docs", "Assuntos das vagas de pós-doutorado (Brasil e exterior) que passaram "
-            "pela seção.")) if aba == "posdocs"
-        else _painel_itens(aba, por_aba[aba], temas(
-            "oportunidades", "Temas das oportunidades", "Assuntos das bolsas, editais, chamadas, FADE/ICTi e "
-            "trabalhos extras (pós-docs e concursos não entram).")) if aba == "oportunidades"
-        else _painel_itens(aba, por_aba[aba], _previstos_adiados(previstos, aba))
-        for aba in ("acompanhando", "concursos", "posdocs", "oportunidades", "farmacia"))
-    corpo = (cabecalho("", "hoje", contagem, atualizado) + "<main id='conteudo'>"
-             + "<section class='painel' id='p-busca'><div class='busca-topo'><h2>Resultados</h2>"
-               "<span class='qtd'></span><button class='acao salvar-busca' hidden>Salvar esta busca</button>"
-               "<button class='acao limpar-busca'>Limpar busca ✕</button></div>"
-               "<p class='legenda busca-dica'>Dica: \"frase exata\", -palavra para excluir, uf:pe, prazo:15 "
-               "(fecha em até 15 dias), af:4 (afinidade 4 ou 5). Enter abre o primeiro resultado.</p>"
-               "<div class='busca-info' aria-live='polite'></div><div class='busca-res'></div></section>" + paineis
-             + _painel_artigos(artigos, recorrentes)
-             + "<section class='painel' id='p-calendario'>" + _calendario(eventos) + "</section>"
-             + _painel_feeds(grupos, sufixo)
-             + "<p class='legenda'>Afinidade em barras: " + afinidade(5, mini=True) + " alta (destaque) · "
+        return (f"Temas <span class='n'>{n}</span>", "<div class='temas-duas'>"
+                + _bloco_temas(titulo, rec.get(chave), legenda) + "</div>")
+
+    def painel(aba):
+        """HTML de um painel, para a subpagina em _GER (todas, quando _GER['pag'] e None)."""
+        if aba == "hoje":
+            return _painel_hoje(por_aba, artigos, eventos, contagem, previstos).replace("</div>", "</div>" + stats, 1)
+        if aba == "acompanhando":
+            return _painel_acompanhando(por_aba[aba], preparo, fichas)
+        if aba == "posdocs":
+            return _painel_itens("posdocs", por_aba["posdocs"], temas(
+                "posdoc", "Temas dos pós-docs", "Assuntos das vagas de pós-doutorado (Brasil e exterior) que passaram "
+                "pela seção."))
+        if aba == "oportunidades":
+            return _painel_itens(aba, por_aba[aba], temas(
+                "oportunidades", "Temas das oportunidades", "Assuntos das bolsas, editais, chamadas, FADE/ICTi e "
+                "trabalhos extras (pós-docs e concursos não entram)."))
+        if aba in ("concursos", "farmacia"):
+            return _painel_itens(aba, por_aba[aba], _previstos_adiados(previstos, aba))
+        if aba == "artigos":
+            return _painel_artigos(artigos, recorrentes)
+        if aba == "calendario":
+            return "<section class='painel' id='p-calendario'>" + _calendario(eventos) + "</section>"
+        if aba == "feeds":
+            return _painel_feeds(grupos, sufixo)
+        return ""
+
+    legenda = ("<p class='legenda'>Afinidade em barras: " + afinidade(5, mini=True) + " alta (destaque) · "
                + afinidade(4, mini=True) + " boa · " + afinidade(3, mini=True) + " média · "
                + afinidade(2, mini=True) + " baixa · " + afinidade(1, mini=True) + " muito baixa. "
                "O ponto verde marca o que é novo. "
-               "Itens de afinidade baixa não saem; saem só os de inscrição encerrada. "
-               "</p></main>")
-    (saida / "index.html").write_text(pagina("Meus feeds", corpo, ["index.js", "busca.js"]), encoding="utf-8")
+               "Itens de afinidade baixa não saem; saem só os de inscrição encerrada. </p>")
+    fixos = [k for k, f in (fichas or {}).items() if f.get("fixo")]
+    # v146: o que o navegador precisa para montar Seguindo, Esta semana e a contagem de datas em qualquer pagina
+    # (oportunidades e pos-docs seguidos e as datas dos proximos dias), sem baixar as outras paginas
+    h0 = hoje()
+    t_itens = "".join(f"<i data-f='{esc(id_seguir(e))}' data-nome='{esc(e['titulo'])}' data-tipo='{aba}' "
+                      f"data-fim='{int(e.get('fim') or 0)}'></i>"
+                      for aba in ("posdocs", "oportunidades") for e in por_aba[aba] if id_seguir(e) and not e.get("ficha"))
+    t_ev = "".join(f"<i data-f='{esc(id_seguir(e))}' data-d='{(d - h0).days}'></i>"
+                   for d, _, _, e in eventos if id_seguir(e) and 0 <= (d - h0).days < DIAS_NO_CALENDARIO)
+    dados = (f"<template id='t-itens'>{t_itens}</template><template id='t-ev'>{t_ev}</template>")
+    t_fichas = f"<template id='t-fichas' data-src='fichas.html' data-fixos='{esc(','.join(fixos))}'></template>"
+    titulos = {"hoje": "Meus feeds", "acompanhando": "Seguindo", "concursos": "Física", "posdocs": "Pós-docs · Física",
+               "oportunidades": "Oportunidades · Física", "artigos": "Artigos · Física", "farmacia": "Farmácia",
+               "calendario": "Calendário", "feeds": "Feeds RSS"}
+    sub = {("concursos", 1): "Previstos", ("farmacia", 1): "Previstos", ("posdocs", 1): "Temas",
+           ("oportunidades", 1): "Temas", ("artigos", 1): "Temas"}
+    gravadas = set()
+    for (aba, pag), caminho in ROTAS.items():
+        if aba == "busca":
+            continue
+        _GER.update(aba=aba, pag=pag)
+        corpo = painel(aba).replace("<section class='painel", "<section class='painel ativo", 1)
+        extra = dados + (t_fichas if aba == "hoje" else "")
+        if aba == "acompanhando":
+            corpo = corpo.replace("<p class='vazio seguidos-vazio'>", "<noscript><p class='vazio'>Seguir guarda a sua lista neste "
+                                  "navegador e precisa de JavaScript ligado. Sem ele, as seções Física e Farmácia e o Calendário "
+                                  "funcionam normalmente.</p></noscript><p class='vazio seguidos-vazio so-js'>", 1)
+        html_ = (cabecalho("", _GRUPO_ABA.get(aba, aba), contagem, atualizado) + "<main id='conteudo'>" + corpo
+                 + (legenda if aba not in ("calendario", "feeds") else "") + extra + "</main>")
+        titulo = " · ".join(x for x in (sub.get((aba, pag)), titulos.get(aba)) if x)
+        titulo = titulo if aba == "hoje" else titulo + " · Meus feeds"
+        destino = saida / caminho if caminho else saida
+        destino.mkdir(parents=True, exist_ok=True)
+        (destino / "index.html").write_text(pagina(titulo, html_, ["index.js", "busca.js"], aqui=caminho), encoding="utf-8")
+        gravadas.add(caminho)
+    # pagina de busca: os resultados e, escondido, todo o conteudo do site (que a busca procura)
+    _GER.update(aba=None, pag=None)
+    todos = ""
+    for a in ("acompanhando", "concursos", "posdocs", "oportunidades", "farmacia", "artigos"):
+        _GER.update(aba=a, pag=None)
+        todos += painel(a)
+    _GER.update(aba=None, pag=None)
+    busca_html = (cabecalho("", "", contagem, atualizado) + "<main id='conteudo'>"
+                  "<section class='painel ativo' id='p-busca'><div class='busca-topo'><h2>Resultados</h2>"
+                  "<span class='qtd'></span><button class='acao salvar-busca' hidden>Salvar esta busca</button>"
+                  "<button class='acao limpar-busca'>Limpar busca ✕</button></div>"
+                  "<p class='legenda busca-dica'>Dica: \"frase exata\", -palavra para excluir, uf:pe, prazo:15 "
+                  "(fecha em até 15 dias), af:4 (afinidade 4 ou 5). Enter abre o primeiro resultado.</p>"
+                  "<noscript><p class='vazio'>A busca precisa de JavaScript. Sem ele, use as seções do menu.</p></noscript>"
+                  "<div class='busca-info' aria-live='polite'></div><div class='busca-res'></div></section>"
+                  + todos + "</main>")
+    (saida / "busca").mkdir(exist_ok=True)
+    (saida / "busca" / "index.html").write_text(pagina("Busca · Meus feeds", busca_html, ["index.js", "busca.js"],
+                                                      aqui="busca/"), encoding="utf-8")
+    _GER.update(aba=None, pag=None)
+    # v146: as partes adiadas acabaram (cada secao e uma pagina); a pasta antiga sai
     pasta_p = saida / "partes"
-    pasta_p.mkdir(exist_ok=True)
-    for nome, html_ in PARTES.items():
-        (pasta_p / f"{nome}.html").write_text(html_, encoding="utf-8")
-    for velho in pasta_p.glob("*.html"):
-        if velho.stem not in PARTES:
+    if pasta_p.exists():
+        for velho in pasta_p.glob("*.html"):
             velho.unlink()
+        try:
+            pasta_p.rmdir()
+        except OSError:
+            pass
     # v136: fichas dos concursos (Acompanhando), num arquivo a parte
     (saida / "fichas.html").write_text("".join(_ficha(k, f) for k, f in (fichas or {}).items()), encoding="utf-8")

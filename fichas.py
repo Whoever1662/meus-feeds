@@ -634,7 +634,7 @@ def rss_seguidos(estado, base="", agora=None):
     if not fixas:
         return None
     itens = [i for k, f in fixas.items() for i in _itens_da_ficha(k, f, agora)]
-    pagina = (base.rstrip("/") + "/#acompanhando") if base else "#acompanhando"
+    pagina = (base.rstrip("/") + "/seguindo/") if base else "seguindo/"
     return _rss("Meus feeds · Concursos seguidos", pagina,
                 "Documentos novos, avisos e próximas etapas dos concursos da lista seguindo", itens, agora)
 
@@ -661,7 +661,7 @@ def feeds_por_concurso(estado, base="", agora=None):
                 "página oficial do concurso.")
         if prox:
             desc += f" Próxima etapa: {prox[1]}, {_dia(prox[0])}."
-        saida[k] = _rss(f"{nome} · Meus feeds", f.get("link") or f"{raiz or './'}#acompanhando",
+        saida[k] = _rss(f"{nome} · Meus feeds", f.get("link") or f"{raiz or './'}seguindo/",
                         desc, itens, agora, limite=60)
     return saida
 

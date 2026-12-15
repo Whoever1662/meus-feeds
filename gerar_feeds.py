@@ -1517,6 +1517,22 @@ def montar_juntado(cfg, estado):
 FAIXAS_ARTIGOS = [(30, 5, "alta"), (20, 4, "boa"), (12, 3, "média"),
                   (6, 2, "baixa"), (float("-inf"), 1, "muito baixa")]
 
+DIAS_ARTIGOS_SITE = 30       # v146: o site mostra os 5 de cada dia dos ultimos 30 dias
+
+
+def artigos_para_site(estado, agora=None):
+    """Os artigos do dia publicados nos ultimos DIAS_ARTIGOS_SITE dias (mais novos primeiro), com as estrelas."""
+    limite = (agora or time.time()) - DIAS_ARTIGOS_SITE * 86400
+    saida = []
+    for a in (estado.get("_artigos_dia") or {}).get("publicados", []):
+        if (a.get("data") or 0) < limite:
+            continue
+        m = re.search(r"\((-?\d+) pontos\)", a.get("descricao_html") or "")
+        n = next(n for limite_, n, _ in FAIXAS_ARTIGOS if int(m.group(1)) >= limite_) if m else 0
+        saida.append(dict(a, _estrelas=n))
+    return saida[:5 * (DIAS_ARTIGOS_SITE + 2)]
+
+
 def artigos_do_dia(cfg, itens, estado):
     """Junta os artigos encontrados em todas as execucoes e, so na ultima
     execucao da noite (0h de Brasilia), publica os N de maior
@@ -1577,7 +1593,9 @@ def artigos_do_dia(cfg, itens, estado):
         for link in [k for k, v in dados["fila"].items() if v["link"] in publicados_links]:
             dados["vistos"][link] = agora
             del dados["fila"][link]
-        dados["publicados"] = (lote + dados["publicados"])[:100]
+        # v146: guarda os publicados dos ultimos 31 dias (o site mostra 30); o feed continua com os 100 mais novos
+        guardar_ate = agora - (DIAS_ARTIGOS_SITE + 1) * 86400
+        dados["publicados"] = [a for a in lote + dados["publicados"] if (a.get("data") or agora) >= guardar_ate][:5 * 40]
         # a primeira publicacao fora do horario nao conta como "a do dia": a das
         # 0h ainda sai, com o que chegar ate la
         dados["ultimo_dia"] = hoje if noite or dados["ultima_vez"] else None
@@ -1588,7 +1606,7 @@ def artigos_do_dia(cfg, itens, estado):
               f"a seleção do dia sai na execução da 0h")
     limite = agora - 120 * 86400
     dados["vistos"] = {k: v for k, v in dados["vistos"].items() if v > limite}
-    return [dict(p) for p in dados["publicados"]]
+    return [dict(p) for p in dados["publicados"][:100]]
 
 
 def itens_de_crossref(dados, cfg):
@@ -1810,7 +1828,7 @@ def escrever_feeds_juntos(estado, base, juntos=None):
                 rot = previstos.rotulo_situacao(it.get("situacao")).upper()
                 itens.append({**it, "titulo": f"[{rot}] {tit}{area}"})
         nome = str(regra.get("nome") or slug)
-        cfg = {"nome": f"Meus feeds · {nome}", "url": f"{base or './'}#{abas[0] if abas else 'hoje'}",
+        cfg = {"nome": f"Meus feeds · {nome}", "url": f"{base or './'}{paginas.rota_area(abas[0]).lstrip('./') if abas else ''}",
                "max_no_feed": 300,
                "descricao_feed": f"{nome}: editais, previstos, pós-docs e bolsas numa lista só. O tipo vem no "
                                  "começo do título ([EDITAL], [PÓS-DOC], [BOLSA]; os previstos trazem a etapa: [ANUNCIADO], "
@@ -2108,11 +2126,7 @@ def main():
     agora_br = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3)))
     for velha in SAIDA.glob("*-ranking.html"):     # paginas de ranking antigas (viraram abas)
         velha.unlink()
-    artigos = []
-    for a in (estado.get("_artigos_dia") or {}).get("publicados", [])[:30]:
-        m = re.search(r"\((-?\d+) pontos\)", a.get("descricao_html") or "")
-        n = next(n for limite, n, _ in FAIXAS_ARTIGOS if int(m.group(1)) >= limite) if m else 0
-        artigos.append(dict(a, _estrelas=n))
+    artigos = artigos_para_site(estado)
     # itens que apareceram no site pela primeira vez nesta atualizacao ficam em destaque
     visto = estado.get("_visto_site")
     primeira = visto is None

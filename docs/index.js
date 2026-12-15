@@ -17,44 +17,16 @@ document.addEventListener('click',function(e){var m=e.target.closest('.card .mot
 document.addEventListener('keydown',function(e){var m=e.target.closest&&e.target.closest('.card .motivos');
  if(m&&(e.key=='Enter'||e.key==' ')){e.preventDefault();m.classList.toggle('aberto')}});
 aplicarOcultos();
-function abrir(id){if(id=='seguindo')id='acompanhando';if(id=='pos-docs')id='posdocs';if(!document.getElementById('p-'+id))id='hoje';window.scrollTo({top:0,behavior:'instant'});
-document.querySelectorAll('.painel').forEach(function(p){p.classList.toggle('ativo',p.id=='p-'+id)});
-var g={oportunidades:'concursos',posdocs:'concursos',artigos:'concursos'}[id]||id;
-document.querySelectorAll('nav .abas a[data-aba]').forEach(function(b){var on=b.dataset.aba==g;b.classList.toggle('ativa',on);
- if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
-var pn=document.getElementById('p-'+id),sp=pn&&(pn.querySelector('.subpagina.ativa')||pn);if(sp&&window.MF)MF.partes(null,sp);
-var na=document.querySelector("nav .abas a[data-aba='"+g+"']");document.title=(na&&g!='hoje'?na.firstChild.textContent.trim()+' · ':'')+'Meus feeds';marcarArea()}
-function marcarArea(){var p=document.querySelector('.painel.ativo');if(!p)return;var b=p.querySelector('.paginas-abas .pag.ativa'),
- sec=p.id.slice(2)+':'+(b?b.dataset.p:'0'),ls=p.querySelectorAll('.area-nav a'),
- exato=[].some.call(ls,function(a){return a.dataset.sec==sec});
- ls.forEach(function(a){var on=exato?a.dataset.sec==sec:a.dataset.sec==p.id.slice(2)+':0';a.classList.toggle('ativa',on);
-  if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
- var vt=p.querySelector('.ver-sub');if(vt){var em=b&&b.dataset.p!='0';vt.textContent=em?'← Voltar à lista':vt.dataset.rot;vt.dataset.ir=em?'0':vt.dataset.p}}
-window.addEventListener('hashchange',function(){abrir(location.hash.slice(1))});
+/* v146: cada secao e uma pagina; o painel aberto ja vem marcado no HTML */
+var PAINEL=document.querySelector('main > .painel.ativo');
+function painelDaUrl(){return PAINEL?PAINEL.id.slice(2):''}
 document.addEventListener('click',function(e){var b=e.target.closest('button.copiar');if(!b)return;
- var u=new URL(b.dataset.href,location.href).href;function ok(){var t=b.textContent;b.textContent='Copiado ✓';
+ var u=new URL(b.dataset.href,MF.raiz).href;function ok(){var t=b.textContent;b.textContent='Copiado ✓';
  setTimeout(function(){b.textContent=t},1600)}
  if(navigator.clipboard)navigator.clipboard.writeText(u).then(ok,function(){prompt('Copie o endereço:',u)});
  else prompt('Copie o endereço:',u)});
-document.addEventListener('click',function(e){var a=e.target.closest('a[data-pag]');if(!a)return;
- setTimeout(function(){var p=document.getElementById('p-'+a.getAttribute('href').slice(1)),
-  b=p&&p.querySelector('.paginas-abas .pag[data-p="'+a.dataset.pag+'"]');if(b)b.click()},0)});
-abrir((location.hash||'#hoje').slice(1));
-document.querySelectorAll('.paginas-abas').forEach(function(barra){var p=barra.parentNode,
- bs=barra.querySelectorAll('.pag'),ss=[].filter.call(p.children,function(c){return c.classList.contains('subpagina')});
- bs.forEach(function(b){b.onclick=function(){bs.forEach(function(x){x.classList.toggle('ativa',x==b)});
-  bs.forEach(function(x){x.setAttribute('aria-selected',x==b)});
-  ss.forEach(function(s){var on=s.dataset.p==b.dataset.p;s.classList.toggle('ativa',on);if(on&&window.MF)MF.partes(null,s)});marcarArea()}})});
-/* v143 (L1): uma barra por area. Nas abas Fisica e Farmacia as subpaginas que ja estao na barra da area (Editais,
-   Previstos) nao repetem; a que nao esta (Temas) vira um botao "Ver temas" no topo da secao. */
-document.querySelectorAll('.painel.area-fisica').forEach(function(p){var barra=p.querySelector('.paginas-abas');if(!barra)return;
- var aba=p.id.slice(2),nav=p.querySelector('.area-nav');
- [].forEach.call(barra.querySelectorAll('.pag'),function(b){if(nav&&nav.querySelector('a[data-sec="'+aba+':'+b.dataset.p+'"]'))return;
-  var v=document.createElement('button');v.className='acao ver-sub';v.dataset.p=b.dataset.p;v.dataset.ir=b.dataset.p;
-  v.dataset.rot='Ver '+b.childNodes[0].textContent.trim().toLowerCase()+(b.querySelector('.n')?' ('+b.querySelector('.n').textContent+')':'');
-  v.textContent=v.dataset.rot;v.onclick=function(){var alvo=barra.querySelector('.pag[data-p="'+v.dataset.ir+'"]');if(alvo)alvo.click()};
-  (nav||barra).insertAdjacentElement('afterend',v)})});
-function gcalUrl(id){var u=new URL('cal/'+id+'.ics',location.href).href.replace(/^https?:/,'webcal:');
+
+function gcalUrl(id){var u=new URL('cal/'+id+'.ics',MF.raiz).href.replace(/^https?:/,'webcal:');
  return 'https://calendar.google.com/calendar/render?cid='+encodeURIComponent(u)}
 window.ligarGcal=function(raiz){(raiz||document).querySelectorAll('a.gcal[data-cal]').forEach(function(a){a.href=gcalUrl(a.dataset.cal)})};
 function botao(cls,txt,href){var c=document.createElement(href?'a':'button');c.className='acao '+cls;c.textContent=txt;
@@ -76,9 +48,9 @@ function avisoFeed(id,tipo){var v=document.getElementById('aviso-feed');if(v)v.r
  function lerL(){try{return JSON.parse(localStorage.getItem('seguidos')||'[]')}catch(e){return []}}
  function lerS(){var l=lerL();fixos.forEach(function(x){if(l.indexOf(x)<0)l.push(x)});return l}
  function gravar(l){try{localStorage.setItem('seguidos',JSON.stringify(l))}catch(e){}}
- var m=(location.hash||'').match(/^#seguir=([A-Za-z0-9_,-]+)/);
+ var m=(location.hash||'').match(/^#seguir=([A-Za-z0-9_,-]+)/)||(location.search||'').match(/[?&]seguir=([A-Za-z0-9_,-]+)/);
  if(m){var l=lerL();m[1].split(',').forEach(function(x){if(x&&l.indexOf(x)<0)l.push(x)});gravar(l);
-  history.replaceState(null,'',location.pathname+'#acompanhando');abrir('acompanhando')}
+  location.replace(MF.raiz+'seguindo/');return}
  function ficha(id){return t?t.content.querySelector('.ficha[data-f="'+id+'"]'):null}
  function botoes(){var l=lerS();document.querySelectorAll('button.seguir').forEach(function(b){
    var on=l.indexOf(b.dataset.f)>=0,fx=fixos.indexOf(b.dataset.f)>=0;b.setAttribute('aria-pressed',on);
@@ -91,7 +63,7 @@ function avisoFeed(id,tipo){var v=document.getElementById('aviso-feed');if(v)v.r
  function hojeLista(){var h=document.querySelector('.hoje-seguindo');if(!h)return;var ul=h.querySelector('ul'),l=lerS(),
    agora=Date.now()/1000,n=0;ul.innerHTML='';
   l.forEach(function(id){var f=ficha(id);if(!f)return;n++;var p=+f.dataset.prox,li=document.createElement('li'),
-    a=document.createElement('a');a.href='#acompanhando';a.textContent=f.dataset.nome;a.onclick=function(){setTimeout(function(){verC('f'+id)},0)};
+    a=document.createElement('a');a.href='seguindo/?c=f'+encodeURIComponent(id);a.textContent=f.dataset.nome;
     li.appendChild(a);var s=document.createElement('span');s.className='pts';
     if(p){var d=Math.round((p-agora)/86400);s.textContent=(d<=0?'hoje':d==1?'amanhã':'em '+d+' dias')+': '+f.dataset.proxn}
     else s.textContent='sem próxima etapa com data';li.appendChild(s);
@@ -103,10 +75,11 @@ function avisoFeed(id,tipo){var v=document.getElementById('aviso-feed');if(v)v.r
   if(!n)ul.innerHTML="<li class='seg-vazio'>Você ainda não segue nada. Toque em ☆ Seguir num edital, numa oportunidade ou "+
    "num pós-doc e ele aparece aqui, com a próxima data.</li>"}
  // v140: oportunidades e pos-docs seguidos (o que se sabe deles vem do card na propria pagina)
- function itens(){var r=[],agora=Date.now()/1000;lerS().forEach(function(id){if(!/^[A-Za-z0-9_-]+$/.test(id)||ficha(id))return;
-   var b=document.querySelector('.card button.seguir[data-t="o"][data-f="'+id+'"]'),c=b&&b.closest('.card');if(!c)return;
-   var h=c.querySelector('h3 a'),fim=+c.dataset.ord,d=fim?Math.round((fim-agora)/86400):null;
-   r.push({id:id,nome:h?h.textContent:id,tipo:document.querySelector('#p-posdocs button.seguir[data-f="'+id+'"]')?'Pós-doc':'Oportunidade',
+ var TI=document.getElementById('t-itens');
+ function itens(){var r=[],agora=Date.now()/1000;if(!TI)return r;lerS().forEach(function(id){if(!/^[A-Za-z0-9_-]+$/.test(id)||ficha(id))return;
+   var c=TI.content.querySelector('i[data-f="'+id+'"]');if(!c)return;
+   var fim=+c.dataset.fim,d=fim?Math.round((fim-agora)/86400):null;
+   r.push({id:id,nome:c.dataset.nome,tipo:c.dataset.tipo=='posdocs'?'Pós-doc':'Oportunidade',
     prazo:d===null?'sem prazo informado':d<0?'prazo encerrado':d==0?'fecha hoje':d==1?'fecha amanhã':'fecha em '+d+' dias'})});return r}
  function montarItens(){var box=pa&&pa.querySelector('.seguidos-itens');if(!box)return 0;var ul=box.querySelector('ul'),its=itens();
   ul.innerHTML='';its.forEach(function(it){var li=document.createElement('li'),a=document.createElement('a');a.href='e/'+it.id+'.html';
@@ -122,7 +95,7 @@ function avisoFeed(id,tipo){var v=document.getElementById('aviso-feed');if(v)v.r
    ['oportunidades','Oportunidades'],['posdocs','Pós-docs']],n={};
   pa.querySelectorAll('.subaba').forEach(function(b){var k=b.dataset.aba||'concursos';n[k]=(n[k]||0)+1});
   pa.querySelectorAll('.seguidos-itens li').forEach(function(li){n[li.dataset.tipo]=(n[li.dataset.tipo]||0)+1});
-  nav.innerHTML='';nomes.forEach(function(x){if(!n[x[0]])return;var a=document.createElement('a');a.href='#acompanhando';
+  nav.innerHTML='';nomes.forEach(function(x){if(!n[x[0]])return;var a=document.createElement('a');a.href='seguindo/';
    a.dataset.tipo=x[0];a.textContent=x[1]+' ';var c=document.createElement('span');c.className='n';c.textContent=n[x[0]];a.appendChild(c);
    a.onclick=function(e){e.preventDefault();verTipo(x[0])};nav.appendChild(a)});
   nav.hidden=!nav.children.length;if(!n[tipoAt])tipoAt=(nav.firstChild&&nav.firstChild.dataset.tipo)||'';verTipo(tipoAt)}
@@ -135,22 +108,22 @@ function avisoFeed(id,tipo){var v=document.getElementById('aviso-feed');if(v)v.r
   var at=pa.querySelector('.subaba.ativa:not([hidden])');if(conc&&!at&&bs[0])bs[0].click()}
  window.verTipoSeguido=function(k){if(pa)verTipo(k)};
  // v140: o Calendario mostra so o que voce segue
- function cal(){var a=document.querySelector('#p-calendario .agenda'),l=lerS(),tot=0,sem=0;
-  /* v144: a agenda fica em partes/calendario.html e so baixa quando ha algo seguido (ou a aba abre) */
-  if(!a){var pt=document.querySelector('#p-calendario .parte[data-parte]');
-   var ns0=document.querySelector('#p-hoje .n-seg');if(ns0)ns0.textContent=0;
-   var vz0=document.querySelector('#p-calendario .cal-vazio');if(vz0)vz0.hidden=!!l.length;
-   if(pt&&l.length&&window.MF)MF.parte(pt);return}
+ function cal(){var a=document.querySelector('#p-calendario .agenda'),l=lerS(),tot=0,sem=0,
+   ns=document.querySelector('#p-hoje .n-seg');
+  if(!a){var te=document.getElementById('t-ev');if(ns&&te){te.content.querySelectorAll('i').forEach(function(i){
+     if(l.indexOf(i.dataset.f)>=0)tot++});ns.textContent=tot}return}
+  /* v146: sem nada seguido, o calendario mostra todas as datas (como sem JavaScript) */
+  var geral=!l.length;
   a.querySelectorAll('.ag-dia').forEach(function(d){var n=0;d.querySelectorAll('.ag-ev').forEach(function(ev){
-    var on=!!ev.dataset.f&&l.indexOf(ev.dataset.f)>=0;ev.hidden=!on;if(on)n++});
+    var on=geral||(!!ev.dataset.f&&l.indexOf(ev.dataset.f)>=0);ev.hidden=!on;if(on)n++});
    var hj=d.classList.contains('hoje');d.hidden=!n&&!hj;var nd=d.querySelector('.ag-nada');if(nd)nd.hidden=n>0;
    tot+=n;if(hj||d.classList.contains('perto'))sem+=n});
   a.querySelectorAll('.ag-mes').forEach(function(h){var x=h.nextElementSibling,vis=false;
    while(x&&!x.classList.contains('ag-mes')){if(!x.hidden)vis=true;x=x.nextElementSibling}h.hidden=!vis});
-  var ns=document.querySelector('#p-hoje .n-seg');if(ns)ns.textContent=tot;
-  var vz=document.querySelector('#p-calendario .cal-vazio');if(vz)vz.hidden=tot>0;a.hidden=!tot;
-  var rs=document.querySelector('#p-calendario .cal-resumo');if(rs)rs.innerHTML=tot?'<b>'+tot+'</b> evento'+(tot>1?'s':'')+
-   ' do que você segue nos próximos dias, <b>'+sem+'</b> nos próximos 7 dias.':'Prazos, provas e resultados do que você segue.'}
+  var vz=document.querySelector('#p-calendario .cal-vazio');if(vz)vz.hidden=!geral;a.hidden=false;
+  var rs=document.querySelector('#p-calendario .cal-resumo');if(rs)rs.innerHTML=geral?'Todas as datas dos próximos dias.':
+   tot?'<b>'+tot+'</b> evento'+(tot>1?'s':'')+' do que você segue nos próximos dias, <b>'+sem+'</b> nos próximos 7 dias.':
+   'Nada do que você segue tem data nos próximos dias.'}
  window.marcarCal=cal;
  // v144: no Hoje, "Fecham nos proximos 7 dias" mostra so o que voce segue
  function semana(){var b=document.querySelector('#p-hoje .hoje-semana');if(!b)return;var l=lerS(),n=0;
@@ -158,7 +131,7 @@ function avisoFeed(id,tipo){var v=document.getElementById('aviso-feed');if(v)v.r
   var ls=b.querySelector('.linhas');if(ls)ls.hidden=!n;var vz=b.querySelector('.semana-vazia');if(vz)vz.hidden=!!n;
   var c=b.querySelector('.funil-passo');if(c)c.textContent=n;var st=document.querySelector('.n-semana');if(st)st.textContent=n}
  document.addEventListener('parte-carregada',function(e){if(e.detail&&e.detail.closest&&e.detail.closest('#p-calendario'))cal()});
- function montar(){if(!pa||!t)return;var l=lerS(),barra=pa.querySelector('.subabas');
+ function montar(){if(!pa||!t){botoes();hojeLista();return}var l=lerS(),barra=pa.querySelector('.subabas');
   pa.querySelectorAll('.subaba.dyn,.concurso.ficha').forEach(function(x){x.remove()});var n=0,primeiro=null;
   l.forEach(function(id){var f=ficha(id);if(!f)return;n++;var c=f.cloneNode(true),b=document.createElement('button');
    b.className='subaba dyn';b.dataset.c='f'+id;b.dataset.aba=f.dataset.aba||'concursos';b.setAttribute('role','tab');b.textContent=f.dataset.nome.slice(0,48);
@@ -170,14 +143,16 @@ function avisoFeed(id,tipo){var v=document.getElementById('aviso-feed');if(v)v.r
    (fixos.length?' ('+fixos.length+' fixo'+(fixos.length>1?'s':'')+')':' neste aparelho'):'';
   if(!pa.querySelector('.concurso.ativo')&&primeiro)verC(primeiro);
   var nv=document.querySelector("nav .abas a[data-aba='acompanhando'] .n");
-  tipos();if(nv)nv.textContent=(pa.querySelectorAll('.subaba').length+ni||'');if(window.ligarGcal)ligarGcal(pa);botoes();hojeLista()}
+  tipos();var cq=new URLSearchParams(location.search).get('c'),sb=cq&&/^[A-Za-z0-9_-]+$/.test(cq)&&pa.querySelector('.subaba[data-c="'+cq+'"]');
+  if(sb){verTipo(sb.dataset.aba||'concursos');verC(cq)}
+  if(nv)nv.textContent=(pa.querySelectorAll('.subaba').length+ni||'');if(window.ligarGcal)ligarGcal(pa);botoes();hojeLista()}
  document.addEventListener('click',function(e){var b=e.target.closest('button.seguir');
   if(b){e.preventDefault();e.stopPropagation();
    if(fixos.indexOf(b.dataset.f)>=0){alert('Este concurso está fixo na configuração do site. Para deixar de seguir, tire-o da lista "seguindo".');return}
    var l=lerL(),i=l.indexOf(b.dataset.f);if(i>=0)l.splice(i,1);else l.push(b.dataset.f);
    gravar(l);var ativo=pa&&pa.querySelector('.concurso.ativo');botoes();if(i<0)avisoFeed(b.dataset.f,b.dataset.t);
    carregarFichas(function(){montar();if(ativo&&ativo.isConnected)verC(ativo.dataset.c)});return}
-  var lv=e.target.closest('button.levar');if(lv){var u=location.origin+location.pathname+'#seguir='+lerL().join(',');
+  var lv=e.target.closest('button.levar');if(lv){var u=MF.raiz+'seguindo/?seguir='+lerL().join(',');
    if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){lv.textContent='Link copiado: abra no outro aparelho'},
     function(){prompt('Abra este link no outro aparelho:',u)});else prompt('Abra este link no outro aparelho:',u)}},true);
  window.montarSeguidos=montar;
@@ -247,12 +222,12 @@ document.querySelectorAll('.painel').forEach(function(p){
   if(!semUrl)gravarUrl(f)}
  p._aplicar=function(){aplicar(true)};
  var empurrou=false;
- function gravarUrl(f){if(location.hash.slice(1)!=aba&&!(location.hash==''&&aba=='hoje'))return;var u=new URL(location.href);
+ function gravarUrl(f){if(painelDaUrl()!=aba)return;var u=new URL(location.href);
   var fs=Object.keys(f).map(function(k){return k+':'+f[k]});if(chip)fs.push('chip:'+chip);
   if(busca.value.trim())u.searchParams.set('b',busca.value.trim());else u.searchParams.delete('b');
   if(fs.length)u.searchParams.set('f',fs.join(';'));else u.searchParams.delete('f');
   if(u.href==location.href)return;if(!empurrou){history.pushState({},'',u);empurrou=true}else history.replaceState({},'',u)}
- function lerUrl(){if(location.hash.slice(1)!=aba)return false;var u=new URLSearchParams(location.search),f={};
+ function lerUrl(){if(painelDaUrl()!=aba)return false;var u=new URLSearchParams(location.search),f={};
   (u.get('f')||'').split(';').forEach(function(x){var i=x.indexOf(':');if(i>0)f[x.slice(0,i)]=x.slice(i+1)});
   busca.value=u.get('b')||'';chip=f.chip||'';delete f.chip;
   fbox.querySelectorAll('[data-f]').forEach(function(x){var v=f[x.dataset.f]||'';if(x.type=='checkbox')x.checked=!!v;else x.value=v});

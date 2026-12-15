@@ -3,16 +3,22 @@
    ordena por relevancia, destaca o termo, grava ?q= no endereco (Voltar desfaz) e guarda buscas. */
 (function(){var inp=document.getElementById('busca');if(!inp)return;
  var res=document.getElementById('p-busca'),url=new URLSearchParams(location.search),q0=url.get('q');if(q0)inp.value=q0;
- if(!res)return;                     /* outras paginas: o formulario leva ao indice com ?q= */
+ /* v146: a busca tem pagina propria (busca/). Nas outras, digitar leva para la, com o que foi digitado */
+ if(!res){var tq;inp.addEventListener('input',function(){clearTimeout(tq);var v=inp.value.trim();if(v.length<2)return;
+   tq=setTimeout(function(){try{sessionStorage.setItem('busca-foco','1')}catch(e){}
+    location.href=MF.raiz+'busca/?q='+encodeURIComponent(inp.value.trim())},450)});
+  minhas();return}
+ try{if(sessionStorage.getItem('busca-foco')){sessionStorage.removeItem('busca-foco');inp.focus();
+  inp.setSelectionRange(inp.value.length,inp.value.length)}}catch(e){}
  inp.form.onsubmit=function(e){e.preventDefault();var a=res.querySelector('.busca-res h3 a');if(a&&inp.value)a.click()};
  var NOMES={concursos:'Editais de Física',posdocs:'Pós-docs',oportunidades:'Oportunidades',farmacia:'Editais de Farmácia',artigos:'Artigos',
   acompanhando:'Seguindo'};
  function grupo(el){var p=el.closest('.painel');if(!p)return null;var aba=p.id.slice(2);
   if(aba=='busca'||aba=='hoje'||aba=='feeds'||aba=='calendario')return null;
-  if(el.classList.contains('prev'))return {k:aba+'-prev',nome:'Previstos · '+(aba=='farmacia'?'Farmácia':'Física'),href:'#'+aba,pag:1};
-  if(el.classList.contains('ficha'))return {k:'seg',nome:'Seguindo',href:'#acompanhando'};
-  return {k:aba,nome:NOMES[aba]||aba,href:'#'+aba,pag:0}}
- function itens(){return [].slice.call(document.querySelectorAll('main > .painel .card[data-q], main > .painel .prev[data-q], #p-acompanhando > .concurso.ficha[data-q]'))}
+  if(el.classList.contains('prev'))return {k:aba+'-prev',nome:'Previstos · '+(aba=='farmacia'?'Farmácia':'Física'),href:MF.rota(aba,1)};
+  if(el.classList.contains('ficha'))return {k:'seg',nome:'Seguindo',href:'seguindo/'};
+  return {k:aba,nome:NOMES[aba]||aba,href:MF.rota(aba,0)}}
+ function itens(d){return [].slice.call((d||document).querySelectorAll('main > .painel .card[data-q], main > .painel .prev[data-q], #p-acompanhando > .concurso.ficha[data-q]'))}
  function lerB(){try{return JSON.parse(localStorage.getItem('buscas')||'[]')}catch(e){return []}}
  function gravarB(l){try{localStorage.setItem('buscas',JSON.stringify(l.slice(0,12)))}catch(e){}}
  function achar(P){var vistos={},gs={};itens().forEach(function(el){if(el.classList.contains('oculto'))return;
@@ -24,19 +30,18 @@
    (+a.el.dataset.ord||9e12)-(+b.el.dataset.ord||9e12)});G.max=G.l[0].pt});
   lista.sort(function(a,b){return b.max-a.max||b.l.length-a.l.length});return lista}
  function copia(el){if(el.classList.contains('ficha')){var c=document.createElement('div');c.className='card v143 seg-res';
-   c.dataset.qt=el.dataset.qt;var h=document.createElement('h3'),a=document.createElement('a');a.href='#acompanhando';a.textContent=el.dataset.nome;
-   a.onclick=function(){setTimeout(function(){window.verConcurso&&verConcurso(el.dataset.c)},0)};h.appendChild(a);c.appendChild(h);
+   c.dataset.qt=el.dataset.qt;var h=document.createElement('h3'),a=document.createElement('a');a.href='seguindo/?c='+encodeURIComponent(el.dataset.c);a.textContent=el.dataset.nome;h.appendChild(a);c.appendChild(h);
    if(el.dataset.proxn){var p=document.createElement('p');p.className='card-linha';p.textContent='Próxima etapa: '+el.dataset.proxn;c.appendChild(p)}return c}
   var k=el.cloneNode(true);k.classList.remove('oculto');k.style.display='';k.removeAttribute('hidden');return k}
  var t,empurrou=false;
  function busca(opc){opc=opc||{};var txt=inp.value.trim(),box=res.querySelector('.busca-res'),info=res.querySelector('.busca-info');
   if(!opc.semUrl)urlQ(txt);
   if(txt.length<2){document.body.classList.remove('buscando');box.innerHTML='';info.innerHTML='';return}
-  MF.partes(function(){var P=MF.parse(txt),lista=achar(P),aviso='';
+  (function(){var P=MF.parse(txt),lista=achar(P),aviso='';
    if(!lista.length){var c=MF.corrigir(P,itens());if(c){P=MF.parse(c);lista=achar(P);if(lista.length)aviso='Mostrando resultados para “'+c+'”.'}}
    var total=0,fr=document.createDocumentFragment();
    lista.forEach(function(G){total+=G.l.length;var h=document.createElement('h3');h.className='busca-aba';
-    var a=document.createElement('a');a.href=G.g.href;if(G.g.pag!=null)a.dataset.pag=G.g.pag;a.textContent=G.g.nome;h.appendChild(a);
+    var a=document.createElement('a');a.href=G.g.href;a.textContent=G.g.nome;h.appendChild(a);
     var n=document.createElement('span');n.className='qtd';n.textContent=G.l.length;h.appendChild(document.createTextNode(' '));h.appendChild(n);
     fr.appendChild(h);var l=document.createElement('div');l.className='lista lista-grade';
     G.l.forEach(function(r){var k=copia(r.el);MF.realce(k,P);l.appendChild(k)});fr.appendChild(l)});
@@ -47,8 +52,10 @@
    if(total<5){var ar=document.createElement('p');ar.className='busca-arq';var aa=document.createElement('a');
     aa.href='arquivo.html?q='+encodeURIComponent(txt);aa.textContent='Procurar também no Arquivo (itens que já saíram) →';ar.appendChild(aa);box.appendChild(ar)}
    if(window.botoesSeguir)botoesSeguir();
-   var sv=res.querySelector('.salvar-busca'),ja=lerB().some(function(b){return b.q==txt});sv.hidden=!total;sv.disabled=ja;sv.textContent=ja?'Busca salva ✓':'Salvar esta busca';
-   document.body.classList.add('buscando');if(!opc.manterRolagem)window.scrollTo(0,0)},null,true)}
+   var lb=lerB(),k=-1;lb.forEach(function(b,i){if(b.q==txt)k=i});
+   if(k>=0){var ids=[];lista.forEach(function(G){G.l.forEach(function(r){ids.push(r.id)})});lb[k].v=ids;gravarB(lb)}
+   var sv=res.querySelector('.salvar-busca'),ja=k>=0;sv.hidden=!total;sv.disabled=ja;sv.textContent=ja?'Busca salva ✓':'Salvar esta busca';
+   document.body.classList.add('buscando');if(!opc.manterRolagem)window.scrollTo(0,0)})()}
  /* B7: o termo vai para o endereco; a primeira tecla cria uma entrada no historico (Voltar desfaz a busca) */
  function urlQ(txt){var u=new URL(location.href);if((u.searchParams.get('q')||'')==txt)return;
   if(txt.length>=2)u.searchParams.set('q',txt);else u.searchParams.delete('q');
@@ -69,14 +76,16 @@
  res.querySelector('.salvar-busca').onclick=function(){var txt=inp.value.trim(),l=lerB();if(!txt)return;
   var ids=[];achar(MF.parse(txt)).forEach(function(G){G.l.forEach(function(r){ids.push(r.id)})});
   l.unshift({q:txt,v:ids});gravarB(l);this.disabled=true;this.textContent='Busca salva ✓';minhas()};
- function minhas(){var box=document.getElementById('hoje-buscas');if(!box)return;var ul=box.querySelector('ul'),l=lerB();ul.innerHTML='';
+ /* v146: as buscas salvas ficam no Hoje; a conta usa o conteudo da pagina de busca, baixado so quando ha busca salva */
+ function minhas(){var box=document.getElementById('hoje-buscas');if(!box)return;var ul=box.querySelector('ul'),l=lerB();
   box.hidden=!l.length;if(!l.length)return;
-  /* v144: os Previstos ficam numa parte a parte; com buscas salvas, ela baixa antes da conta */
-  if(!minhas.ok){minhas.ok=1;return MF.partes(minhas,null,true)}var tudo=itens();
+  if(!minhas.tudo){if(minhas.indo)return;minhas.indo=1;
+   fetch(MF.raiz+'busca/').then(function(r){return r.ok?r.text():''}).then(function(h){
+    minhas.tudo=itens(new DOMParser().parseFromString(h,'text/html'));minhas()}).catch(function(){minhas.tudo=[];minhas()});return}
+  var tudo=minhas.tudo;ul.innerHTML='';
   l.forEach(function(b,i){var P=MF.parse(b.q),ids=[],novos=0;tudo.forEach(function(el){if(grupo(el)&&MF.casa(el,P)){var id=el.dataset.id||el.dataset.f;
      if(ids.indexOf(id)<0){ids.push(id);if((b.v||[]).indexOf(id)<0)novos++}}});
-   var li=document.createElement('li'),a=document.createElement('a');a.href='?q='+encodeURIComponent(b.q)+'#hoje';a.textContent=b.q;
-   a.onclick=function(e){e.preventDefault();var l2=lerB();l2[i].v=ids;gravarB(l2);inp.value=b.q;busca();minhas()};li.appendChild(a);
+   var li=document.createElement('li'),a=document.createElement('a');a.href='busca/?q='+encodeURIComponent(b.q);a.textContent=b.q;li.appendChild(a);
    var s=document.createElement('span');s.className='pts';s.textContent=ids.length+' ite'+(ids.length==1?'m':'ns')+(novos?' · ':'');li.appendChild(s);
    if(novos){var nv=document.createElement('b');nv.className='nv';nv.textContent=novos+' novo'+(novos>1?'s':'');li.appendChild(nv)}
    var x=document.createElement('button');x.className='tirar';x.setAttribute('aria-label','Apagar a busca salva '+b.q);x.textContent='✕';

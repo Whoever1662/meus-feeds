@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//meus-feeds//calendario//PT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Pé-de-meia Licenciaturas
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:bdb64d1691533caa-20261218-insc@meus-feeds
+DTSTAMP:20261215T155216Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:Fim das inscrições · Pé-de-meia Licenciaturas
+DESCRIPTION:Editais e bolsas · https://whoever1662.github.io/meus-feeds/e/
+ bdb64d1691533caa.html
+URL:https://whoever1662.github.io/meus-feeds/e/bdb64d1691533caa.html
+END:VEVENT
+END:VCALENDAR

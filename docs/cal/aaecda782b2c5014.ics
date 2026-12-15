@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//meus-feeds//calendario//PT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Programa de Doutorado-sanduíche no Exterior (PDSE)
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:aaecda782b2c5014-20261222-abre@meus-feeds
+DTSTAMP:20261215T155216Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:Início das inscrições · Programa de Doutorado-sanduíche no Ext
+ erior (PDSE)
+DESCRIPTION:Editais e bolsas · https://whoever1662.github.io/meus-feeds/e/
+ aaecda782b2c5014.html
+URL:https://whoever1662.github.io/meus-feeds/e/aaecda782b2c5014.html
+END:VEVENT
+END:VCALENDAR

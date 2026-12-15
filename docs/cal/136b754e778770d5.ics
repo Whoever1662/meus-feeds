@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//meus-feeds//calendario//PT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Chamada CNPq nº 33/2026 - Bolsas de Produtividade do CNPq
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:136b754e778770d5-20270107-insc@meus-feeds
+DTSTAMP:20261215T155216Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:Fim das inscrições · Chamada CNPq nº 33/2026 - Bolsas de Produt
+ ividade do CNPq
+DESCRIPTION:Editais e bolsas · https://whoever1662.github.io/meus-feeds/e/
+ 136b754e778770d5.html
+URL:https://whoever1662.github.io/meus-feeds/e/136b754e778770d5.html
+END:VEVENT
+END:VCALENDAR

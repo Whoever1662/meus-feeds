@@ -1,0 +1,55 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//meus-feeds//calendario//PT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:UFRN - RN abre processo seletivo para docente com 36 vagas e r
+ eserva
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:cb1a90939f6ab6a2-20261211-insc@meus-feeds
+DTSTAMP:20261215T155216Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:Início das inscrições · UFRN - RN abre processo seletivo para d
+ ocente com 36 vagas e reserva
+DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/cb1a90939
+ f6ab6a2.html
+URL:https://whoever1662.github.io/meus-feeds/e/cb1a90939f6ab6a2.html
+END:VEVENT
+BEGIN:VEVENT
+UID:cb1a90939f6ab6a2-20261222-isen@meus-feeds
+DTSTAMP:20261215T155216Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:Fim do pedido de isenção · UFRN - RN abre processo seletivo para
+  docente com 36 vagas e reserva
+DESCRIPTION:Farmácia · https://whoever1662.github.io/meus-feeds/e/cb1a909
+ 39f6ab6a2.html
+URL:https://whoever1662.github.io/meus-feeds/e/cb1a90939f6ab6a2.html
+END:VEVENT
+BEGIN:VEVENT
+UID:cb1a90939f6ab6a2-20261223-insc@meus-feeds
+DTSTAMP:20261215T155216Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:Fim das inscrições · UFRN - RN abre processo seletivo para docen
+ te com 36 vagas e reserva
+DESCRIPTION:Farmácia · https://whoever1662.github.io/meus-feeds/e/cb1a909
+ 39f6ab6a2.html
+URL:https://whoever1662.github.io/meus-feeds/e/cb1a90939f6ab6a2.html
+END:VEVENT
+BEGIN:VEVENT
+UID:cb1a90939f6ab6a2-20270228-prova@meus-feeds
+DTSTAMP:20261215T155216Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:Prova · UFRN - RN abre processo seletivo para docente com 36 vagas
+  e reserva
+DESCRIPTION:Farmácia · https://whoever1662.github.io/meus-feeds/e/cb1a909
+ 39f6ab6a2.html
+URL:https://whoever1662.github.io/meus-feeds/e/cb1a90939f6ab6a2.html
+END:VEVENT
+END:VCALENDAR

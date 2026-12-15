@@ -1,0 +1,44 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//meus-feeds//calendario//PT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:IFMG - MG abre vagas para professor visitante em Computação 
+ e Física
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:6186a9738606d56e-20261130-insc@meus-feeds
+DTSTAMP:20261215T155216Z
+DTSTART;VALUE=DATE:20261130
+DTEND;VALUE=DATE:20261201
+SUMMARY:Início das inscrições · IFMG - MG abre vagas para professor vis
+ itante em Computação e Física
+DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/6186a9738
+ 606d56e.html
+URL:https://whoever1662.github.io/meus-feeds/e/6186a9738606d56e.html
+END:VEVENT
+BEGIN:VEVENT
+UID:6186a9738606d56e-20261211-isen@meus-feeds
+DTSTAMP:20261215T155216Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:Fim do pedido de isenção · IFMG - MG abre vagas para professor v
+ isitante em Computação e Física
+DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/6186a9738
+ 606d56e.html
+URL:https://whoever1662.github.io/meus-feeds/e/6186a9738606d56e.html
+END:VEVENT
+BEGIN:VEVENT
+UID:6186a9738606d56e-20270122-insc@meus-feeds
+DTSTAMP:20261215T155216Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+SUMMARY:Fim das inscrições · IFMG - MG abre vagas para professor visitan
+ te em Computação e Física
+DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/6186a9738
+ 606d56e.html
+URL:https://whoever1662.github.io/meus-feeds/e/6186a9738606d56e.html
+END:VEVENT
+END:VCALENDAR

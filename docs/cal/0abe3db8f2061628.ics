@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//meus-feeds//calendario//PT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Postdoctoral position in spintronics for neuromorphic computin
+ g · Gren
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:0abe3db8f2061628-20261225-insc@meus-feeds
+DTSTAMP:20261215T155216Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Fim das inscrições · Postdoctoral position in spintronics for ne
+ uromorphic computing · Grenoble\, France
+DESCRIPTION:Pós-doc exterior · https://whoever1662.github.io/meus-feeds/e
+ /0abe3db8f2061628.html
+URL:https://whoever1662.github.io/meus-feeds/e/0abe3db8f2061628.html
+END:VEVENT
+END:VCALENDAR

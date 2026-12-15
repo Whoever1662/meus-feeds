@@ -1,0 +1,44 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//meus-feeds//calendario//PT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:UFRA: Concurso Público para Professor do Magistério Superior
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:08f474f301b80850-20261204-etapa@meus-feeds
+DTSTAMP:20261215T155216Z
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20261205
+SUMMARY:Os interessados devem ficar atentos aos prazos estabelecidos no Ane
+ xo I do edital. O... (início) · UFRA: Concurso Público para Professor d
+ o Magistério Superior
+DESCRIPTION:Docentes · https://whoever1662.github.io/meus-feeds/e/08f474f3
+ 01b80850.html
+URL:https://whoever1662.github.io/meus-feeds/e/08f474f301b80850.html
+END:VEVENT
+BEGIN:VEVENT
+UID:08f474f301b80850-20261207-isen@meus-feeds
+DTSTAMP:20261215T155216Z
+DTSTART;VALUE=DATE:20261207
+DTEND;VALUE=DATE:20261208
+SUMMARY:Fim do pedido de isenção · UFRA: Concurso Público para Professo
+ r do Magistério Superior
+DESCRIPTION:Docentes · https://whoever1662.github.io/meus-feeds/e/08f474f3
+ 01b80850.html
+URL:https://whoever1662.github.io/meus-feeds/e/08f474f301b80850.html
+END:VEVENT
+BEGIN:VEVENT
+UID:08f474f301b80850-20261218-insc@meus-feeds
+DTSTAMP:20261215T155216Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:Fim das inscrições · UFRA: Concurso Público para Professor do M
+ agistério Superior
+DESCRIPTION:Docentes · https://whoever1662.github.io/meus-feeds/e/08f474f3
+ 01b80850.html
+URL:https://whoever1662.github.io/meus-feeds/e/08f474f301b80850.html
+END:VEVENT
+END:VCALENDAR

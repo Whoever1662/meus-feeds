@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//meus-feeds//calendario//PT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Chamada CNPq/MCTI/FNDCT - CT-HIDRO Nº 27/2026 – Vulnerabili
+ dades em Ev
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:ac99eae7289586b8-20270201-insc@meus-feeds
+DTSTAMP:20261215T155216Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Fim das inscrições · Chamada CNPq/MCTI/FNDCT - CT-HIDRO Nº 27/2
+ 026 – Vulnerabilidades em Eventos Climáticos Extremos
+DESCRIPTION:Editais e bolsas · https://whoever1662.github.io/meus-feeds/e/
+ ac99eae7289586b8.html
+URL:https://whoever1662.github.io/meus-feeds/e/ac99eae7289586b8.html
+END:VEVENT
+END:VCALENDAR

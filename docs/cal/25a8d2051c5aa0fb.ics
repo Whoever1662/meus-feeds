@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//meus-feeds//calendario//PT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Chamada CNPq/MIR Nº 23/2026 - Programa Lélia Gonzalez de fom
+ ento a pes
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:25a8d2051c5aa0fb-20270301-insc@meus-feeds
+DTSTAMP:20261215T155216Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:Fim das inscrições · Chamada CNPq/MIR Nº 23/2026 - Programa Lé
+ lia Gonzalez de fomento a pesquisas sobre desigualdades étnico-raciais na
+  ciência\, na educação e na sociedade brasileiras
+DESCRIPTION:Editais e bolsas · https://whoever1662.github.io/meus-feeds/e/
+ 25a8d2051c5aa0fb.html
+URL:https://whoever1662.github.io/meus-feeds/e/25a8d2051c5aa0fb.html
+END:VEVENT
+END:VCALENDAR

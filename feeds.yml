@@ -1,0 +1,410 @@
+# Lista de paginas transformadas em feed.
+#
+# Campos de cada entrada:
+#   nome                   nome do feed (aparece no leitor de RSS)
+#   grupo                  site ou categoria; vira um titulo na pagina Meus feeds
+#                          e uma pasta no leitor quando voce importa o OPML
+#   url                    endereco da pagina (num feed com varias paginas, a principal)
+#   urls                   lista de paginas juntadas num feed so (opcional)
+#   item                   seletor CSS de cada item; pode ser uma lista de seletores,
+#                          e o primeiro que encontrar algo e usado
+#   titulo_atributo        usa este atributo do link como titulo (ex.: title)
+#   contexto: auto         usa o bloco em volta do link (com datas, vagas etc.)
+#                          nos filtros e na descricao do item
+#   contem                 so inclui itens com pelo menos uma destas palavras
+#   nao_contem             exclui itens com qualquer uma destas palavras
+#                          ("municipa" pega municipal, municipais e intermunicipal)
+#   titulo_nao_contem      igual a nao_contem, mas olha so o titulo do item
+#   excluir_se_apenas      exclui so quando o termo e o unico motivo do item; ex.:
+#                          termo "educação física" com salvo_se_tiver ["física"]
+#                          descarta vagas so de Educacao Fisica, mas mantem editais
+#                          que tambem tem vaga de Fisica
+#   ignorar                trechos desconsiderados antes de aplicar nao_contem
+#                          (ex.: "pós-doutorado" para nao ser barrado por "doutorado")
+#   ano_atual_ou_seguinte  true: so inclui itens que mencionam o ano atual ou o
+#                          seguinte (muda sozinho na virada do ano)
+#   data_no_texto          true: usa como data do item a primeira data dd/mm/aaaa
+#                          (e hora, se houver) que aparece junto dele no site
+#   tipo: dou              feed especial do Diario Oficial da Uniao (nao usa seletor)
+#   urls com rotulo        cada pagina pode ser {url: ..., rotulo: "UFC"}; o rotulo
+#                          vai no inicio do titulo, e a pagina pode ter item/contem proprios
+#   verificar_conteudo     abre cada item (pagina e, se preciso, PDFs) e so mantem
+#                          os que tem Fisica (fisica: true) ou algum dos "termos";
+#                          os que tem algum termo de "destacar" ganham o prefixo_destaque
+#   max_pdfs               maximo de PDFs lidos por item (padrao 10)
+#   resumir: true          abre a pagina de cada item novo (e o PDF do edital, se
+#                          houver) e poe no feed: cargo, requisitos, remuneracao,
+#                          datas principais e prova. Usa a IA gratuita do GitHub
+#                          e, se ela nao estiver disponivel, regras simples
+#   arquivo                nome do .xml gerado (opcional)
+#
+# Os filtros ignoram maiusculas e acentos: "educacao fisica" tambem pega
+# "Educação Física".
+#
+# A ordem aqui e a ordem da pagina Meus feeds e do OPML.
+#
+# Avisos: se um feed passar 1 dia (6 rodadas) sem conseguir ler a pagina
+# (erro ou site com layout novo), aparece um item no feed "Avisos do sistema".
+# Quando ele volta ao normal, sai outro aviso.
+
+# Versao dos enderecos dos feeds: o OPML e a pagina Meus feeds usam
+# "arquivo.xml?v=N". O site entrega o mesmo arquivo com ou sem o ?v=, mas para o
+# CommaFeed cada versao e um feed novo, baixado do zero. Para forcar o CommaFeed
+# a baixar tudo de novo, troque o numero, reimporte o OPML e apague os antigos.
+versao_feeds: 3
+
+
+# Ocultar do site e dos feeds das abas: qualquer item cujo título contenha um
+# destes trechos (sem diferença de maiúsculas/acentos). Uma linha por item, ex.:
+#   - "Critérios de avaliação – Edital nº 48/2026/CCV/UFC"
+#   - "Marinha do Brasil"
+ocultar: []
+
+
+# Critérios do ranking (estrelas), temas dos artigos, fontes e filtros dos feeds
+# marcados "completar": ficam em criterios.yml e fontes.yml, ao lado deste arquivo.
+
+# Datas oficiais de inscricao do PCI Concursos (servidor MCP publico deles, so leitura):
+# corrigem os prazos lidos do texto das noticias do PCI. Cada busca e uma consulta por
+# atualizacao; itens que nao aparecerem aqui sao procurados pelo orgao (ate 15 por vez).
+pci_oficial:
+  # Os feeds de Física e Farmácia consultam o serviço direto (fonte "pci:").
+  # Aqui ficam buscas extras, só para corrigir o prazo de itens do PCI vindos de
+  # outras fontes (ex.: Oportunidades Docentes).
+  buscas:
+    - {tipo: cargo, valor: "professor"}
+
+# Concursos previstos (subpáginas Física > Previstos e Farmácia > Previstos): todos automáticos,
+# criados a partir dos blogs e do Google Notícias (bloco previstos_auto abaixo). Não há lista manual.
+
+# Descoberta automática de novos previstos (cartões criados sozinhos a partir dos feeds RSS dos blogs
+# Estratégia e Gran; os dois permitem leitura automática do feed). Estratégia: feed por categoria
+# (educacional = redes estaduais, IFs e universidades; saude = secretarias de saúde e EBSERH). Gran: só há o
+# feed geral, então "categoria" filtra pelas categorias do post. Só o título do post é usado.
+# Cada post vira a chave do órgão (Seduc PI = SEE PI = Seduc Piauí = EDU-PI; SES/SESAB = SAUDE-<UF>), então
+# vários posts do mesmo concurso viram um cartão só. A banca citada no título não separa cartões (Ebserh AOCP =
+# EBSERH) e apelidos se juntam (HU Brasil = Ebserh). O link do cartão é o post mais recente sobre ele.
+# "anunciado" só vira cartão com 2 posts diferentes sobre ele. Notícia com mais de 18 meses, de concurso de
+# ano anterior ou de prova/gabarito/resultado não cria cartão (concurso que já passou não é previsto).
+# v136: previsão com mais de 60 dias só aparece depois de uma verificação (busca pelo órgão no Google Notícias
+# e no Gran procurando prova, gabarito, resultado ou edital mais novos). "area": em universidade e instituto
+# federal ("area_tipos") o cartão só entra no funil se a área aparecer num título ou no texto da notícia;
+# sem confirmação fica em "Em observação"; notícia que detalha as vagas sem citar a área tira o cartão.
+# "busca" na fonte do Gran: endereço de busca do blog ({q} = órgão), usado só na verificação.
+# Cartão novo e mudança de situação viram aviso SÓ no feed de previstos da aba (aba-concursos-previstos.xml,
+# aba-farmacia-previstos.xml), nunca nos feeds de editais (sem flood: ver previstos.itens_de_aviso).
+# Para barrar um órgão ou assunto: acrescente uma expressão em "ignorar" da aba.
+# Estratégia saiu: o site responde 403 (bloqueio anti-robô) ao GitHub; não contornamos. Fica só o Gran.
+# Google Notícias voltou com filtro contra fofoca: cada notícia pesa pelo site de origem (oficial 3,
+# portal de concurso 2, jornal conhecido 1, outros sites 0 = ignorados); manchete especulativa ("?",
+# "pode sair", "expectativa"...) não sobe a situação; ver previstos._apurar.
+previstos_auto:
+  concursos:
+    regiao: nordeste_ou_nacional
+    fontes:
+      - {nome: "Gran", url: "https://blog.grancursosonline.com.br/feed/", paginas: 10,
+         categoria: "educacao|professor|universidade|instituto federal",
+         busca: "https://blog.grancursosonline.com.br/feed/?s={q}"}
+      - {tipo: google_noticias, buscas: ['concurso (professor OR professores OR docente) (autorizado OR "comissão formada" OR "banca definida" OR "edital publicado")',
+                                         'concurso ("instituto federal" OR universidade) professor efetivo',
+                                         'concurso professor (Seduc OR "rede estadual") (Bahia OR Pernambuco OR Ceará OR Maranhão OR Piauí OR Paraíba)',
+                                         'concurso professor (Seduc OR "rede estadual") ("Rio Grande do Norte" OR Alagoas OR Sergipe)',
+                                         'concurso "universidade estadual" professor (UEMA OR UESPI OR UEFS OR UESC OR UESB OR UNEB OR UPE OR UERN OR UEPB OR URCA OR UECE)',
+                                         'concurso (EBTT OR "institutos federais" OR "universidades federais") vagas MEC autoriza',
+                                         '"Prova Nacional Docente"',
+                                         'concurso UEMA professor', 'concurso UESPI professor', 'concurso (UEFS OR UESC OR UESB) professor',
+                                         'concurso SEC Bahia professor', 'concurso SEEC RN professor', 'concurso unificado Maranhão Seduc professor',
+                                         'concurso institutos federais professor EBTT', 'universidades federais vagas professor portaria MEC']}
+    exigir: "professor|docente|magisterio|educacao|seduc|\\bsee\\b|\\bsec\\b|\\bsed\\b|seec|universidade|instituto federal|\\bif[a-z]{1,6}\\b|\\bue[a-z]{1,4}\\b"
+    area: "\\bfisica\\b"                     # sem acento; "educação física", "pessoa física" etc. não contam
+    area_nome: "Física"
+    area_tipos: [universidade, instituto]   # rede estadual (Seduc) sempre tem Física: não precisa confirmar
+    verificar_com: "professor"
+    ignorar: []
+  farmacia:
+    regiao: nordeste_ou_nacional
+    fontes:
+      - {nome: "Gran", url: "https://blog.grancursosonline.com.br/feed/", paginas: 10,
+         categoria: "saude|ebserh|farmac|hospital",
+         busca: "https://blog.grancursosonline.com.br/feed/?s={q}"}
+      - {tipo: google_noticias, buscas: ['concurso (saúde OR farmacêutico OR "hospital universitário" OR Ebserh) (autorizado OR "comissão formada" OR "banca definida" OR "edital publicado")',
+                                         'concurso (SES OR "secretaria de saúde") (Bahia OR Pernambuco OR Ceará OR Maranhão OR Piauí OR Paraíba OR "Rio Grande do Norte" OR Alagoas OR Sergipe)',
+                                         'concurso (Anvisa OR "Ministério da Saúde" OR Ebserh OR Fiocruz) vagas autorizado',
+                                         'concurso Anvisa', 'concurso Ministério da Saúde', 'concurso Ebserh 2027',
+                                         'concurso SES MA', 'concurso SES PE', 'universidades federais técnico-administrativo farmacêutico']}
+    exigir: "saude|farmac|hospital|ebserh|hu brasil|anvisa|lacen|hemo|\\bses\\b|sesa|sesau|sesab|sesap|vigilancia sanitaria|pericia|politec|pefoce"
+    area: "farmac"
+    area_nome: "Farmácia"
+    area_tipos: [universidade, instituto]   # Ebserh, Anvisa e secretarias de saúde sempre têm farmacêutico
+    verificar_com: "saúde"
+    ignorar: []
+
+
+# v138: feeds de vagas que voce assina no leitor. Cada item traz o tipo no comeco do titulo:
+# [EDITAL], [PREVISTO], [PÓS-DOC], [BOLSA] ou [OPORTUNIDADE]. Os artigos continuam no feed proprio.
+# Para juntar Fisica e Farmacia num feed so, troque as duas linhas por:
+#   vagas: {nome: "Vagas de Física e Farmácia", abas: [concursos, oportunidades, farmacia]}
+feeds_juntos:
+  vagas-fisica: {nome: "Vagas de Física", abas: [concursos, oportunidades]}
+  vagas-farmacia: {nome: "Vagas de Farmácia", abas: [farmacia]}
+
+feeds:
+
+  # ==================== CAPES ====================
+
+  - nome: "CAPES - Editais abertos"
+    grupo: "Oportunidades"
+    url: "https://www.gov.br/capes/pt-br/assuntos/editais-e-resultados-capes"
+    item: ["#content-core a", "#content a", "main a"]
+    resumir: true
+    max_pdfs: 3           # as páginas da CAPES têm muitos PDFs; lê só os 3 primeiros (edital antes)
+    descartar_encerrados: true
+    oculto: true          # só alimenta "Editais CAPES e CNPq"
+    arquivo: "capes-editais"
+
+  # ==================== Concursos que acompanho ====================
+  # Aba "Acompanhando" do site (e um feed RSS só). Para acompanhar outro
+  # concurso, acrescente UMA linha em "urls" (em fontes.yml, bloco
+  # "acompanhando"), com um nome curto e a página
+  # oficial do concurso, por exemplo:
+  #     - {nome: "Concurso X 2027", url: "https://www.exemplo.edu.br/concursos/..."}
+  # O sistema lista os documentos da página (edital, retificações, comunicados,
+  # resultados, PDFs) e dá estrelas de importância (resultado final e
+  # convocação no topo). Se a página for diferente, dá para indicar na mesma
+  # linha quais links pegar:  item: "a[href*='/arquivos/']"
+  - nome: "Concursos que acompanho"
+    completar: true        # fontes e filtros em fontes.yml
+    grupo: "Oportunidades"
+    # Cada linha pode ter também (opcional): prova: "AAAA-MM-DD" (data da prova),
+    # programa: "link do conteúdo programático" (vira a lista de tópicos para marcar),
+    # topicos: ["...", "..."] (lista própria) e provas_pci: "termo" (provas anteriores no PCI).
+    # links que costumam ser documentos do concurso
+    item: "a[href$='.pdf'], a[href$='.PDF'], a[href*='.pdf?'], a[href*='edital'], a[href*='comunicado'],
+           a[href*='resultado'], a[href*='convoca'], a[href*='retifica'], a[href*='gabarito'],
+           a[href*='cronograma'], a[href*='homologa']"
+    contexto: auto
+    data_no_texto: true
+    max_itens: 300
+    # sublinks de serviço que se repetem em várias entradas
+    titulo_nao_contem: ["recurso", "consulta individual", "solicitação de", "envio da documentação",
+                        "reimpressão", "alteração de dados", "recuperação de", "área do candidato",
+                        "fale conosco", "login", "recuperação do pedido", "e/ou senha"]
+    aba: acompanhando
+    etiqueta_da_origem: true        # o filtro de cada concurso no site é o "nome" da linha
+    ranking_nome: "Importância"     # aqui as estrelas dizem o quanto o documento importa
+    arquivo: "acompanhando"
+
+  # ==================== CNPq ====================
+  # Só as chamadas abertas para submissão (a página oficial que reúne todas).
+  - nome: "CNPq - Chamadas abertas"
+    grupo: "Oportunidades"
+    url: "https://www.gov.br/cnpq/pt-br/chamadas/abertas-para-submissao"
+    # só links da própria página de cada chamada (não os de compartilhar, que
+    # levam o endereço da chamada dentro deles, nem os PDFs soltos)
+    item: ["#content-core a[href^='https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/']",
+           "#content-core a[href^='http://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/']",
+           "#content-core a[href^='/cnpq/pt-br/chamadas/todas-as-chamadas/']"]
+    link_nao_contem: ["sharer", "facebook.com", "whatsapp", "linkedin", "twitter.com", "x.com/",
+                      ".pdf", "@@download", "/view"]
+    titulo_deve_ter: ["nº", "n°", "no ", "/20"]   # "Chamada Pública CNPq Nº 21/2026"
+    contexto: auto
+    titulo_nao_contem: ["retificação", "resultado", "faq", "anexo", "errata", "compartilhe"]
+    resumir: true
+    max_pdfs: 3
+    descartar_encerrados: true
+    oculto: true          # só alimenta "Editais CAPES e CNPq"
+    arquivo: "cnpq-editais"
+
+  # ==================== Serrapilheira ====================
+  # O feed do instituto mistura notícias, colunas e chamadas. Entram só as
+  # chamadas/editais/programas com inscrição (título ou categoria); notícias,
+  # colunas e resultados ficam de fora.
+  - nome: "Serrapilheira - Chamadas"
+    grupo: "Oportunidades"
+    urls:
+      - {url: "https://serrapilheira.org/feed/", rss: true, resumir_links: true}
+      - {url: "https://serrapilheira.org/feed/?paged=2", rss: true, resumir_links: true}
+      - {url: "https://serrapilheira.org/feed/?paged=3", rss: true, resumir_links: true}
+    filtrar_com_categorias: true
+    contem: [chamada, chamadas, edital, editais, inscrições, "inscreva-se", "seleção", "processo seletivo",
+             "camp serrapilheira", "programa de formação", "programa serrapilheira", "call for", "open call",
+             "apoio à pesquisa", "jovens cientistas", "bolsa", "bolsas", "oportunidade"]
+    nao_contem: ["resultado", "selecionados", "selecionadas", "contemplados", "aprovados", "conheça os"]
+    excluir_categorias: ["Coluna Ciência Fundamental", "Divulgação científica", "Institucional",
+                         "Encontros Serrapilheira", "Ciências ambientais"]
+    resumir: true
+    descartar_encerrados: true
+    oculto: true          # só alimenta "Editais e chamadas"
+    arquivo: "serrapilheira"
+
+  # ==================== Editais CAPES e CNPq (feed juntado) ====================
+  # Junta os dois feeds acima, depois de cada um passar pelas próprias regras.
+  - nome: "Editais e chamadas (CAPES, CNPq, Serrapilheira)"
+    grupo: "Oportunidades"
+    url: "https://www.gov.br/cnpq/pt-br/chamadas/abertas-para-submissao"
+    juntar: ["capes-editais", "cnpq-editais", "serrapilheira"]
+    aba: oportunidades
+    etiqueta: "Editais e bolsas"
+    max_no_feed: 200
+    ranking: criterios      # pontos por tema em criterios.yml
+    arquivo: "editais-capes-cnpq"
+
+  # ==================== Concursos de Física (feed único) ====================
+  - nome: "Concursos de Física"
+    completar: true        # fontes e filtros em fontes.yml
+    grupo: "Oportunidades"
+    descartar_encerrados: true   # sai o edital cujas inscrições já terminaram
+    # verificar_conteudo: em criterios.yml
+    resumir: true
+    oculto: true          # só alimenta "Oportunidades em Física"
+    arquivo: "concursos-fisica"
+
+  # ==================== Oportunidades em Física (feed juntado) ====================
+  # Concursos de Física + Pós-doc em Física (Brasil), cada um com as próprias
+  # regras (checagem, região, encerrados). O mesmo item nas duas
+  # fontes aparece uma vez só.
+  - nome: "Oportunidades em Física"
+    grupo: "Oportunidades"
+    url: "https://valorfinal.com.br/concursos"
+    juntar: ["concursos-fisica", "posdoc-fisica"]
+    aba: concursos
+    etiqueta: "Física"
+    aba_por_fonte: {posdoc-fisica: oportunidades}
+    etiqueta_por_fonte: {posdoc-fisica: "Pós-doc"}
+    max_no_feed: 200
+    ranking: criterios      # pontos por tema em criterios.yml
+    arquivo: "oportunidades-fisica"
+
+  # ==================== ICTi Itaú ====================
+
+  - nome: "ICTi Itaú - Bolsas para doutores"
+    grupo: "Oportunidades"
+    url: "https://www.icti.org.br/quem-somos/bolsistas/"
+    # cada vaga e um link para o portal de vagas do IEL (pandape.infojobs)
+    item: "a[href*='pandape.infojobs.com.br/Detail']"
+    contem: ["doutor"]
+    nao_contem: ["doutorando"]
+    resumir: true
+    descartar_encerrados: true
+    aba: oportunidades
+    etiqueta: "FADE e ICTi Itaú"
+    ranking: criterios      # pontos por tema em criterios.yml
+    arquivo: "icti-bolsas-doutores"
+
+  # ==================== Oportunidades Docentes ====================
+  # Entram: concursos e seleções de professor (superior, EBTT, substituto,
+  # visitante, educação básica estadual), seleção de pesquisadores, bolsas para
+  # doutores e trabalhos extras pagos (elaborador de questões do Inep, avaliador
+  # do MEC, professor formador). Saem: cursos, especializações, Libras, estágio,
+  # mestrado/doutorado, tutor EaD, técnico-administrativo e concursos não docentes.
+  - nome: "Oportunidades Docentes"
+    grupo: "Oportunidades"
+    url: "https://www.oportunidadesdocentes.com/"
+    item: "a[href*='blogspot.com']"
+    resumir: true
+    # Tipo do item pelo título (vale a primeira regra que casar; o resto é "Docentes")
+    aba: concursos
+    etiqueta: "Docentes"
+    # pós-doc, trabalho extra e editais/bolsas vão para a aba Oportunidades
+    aba_por_etiqueta: {"Pós-doc": oportunidades, "Trabalho extra": oportunidades,
+                       "Editais e bolsas": oportunidades}
+    etiqueta_se_tiver:
+      "Pós-doc": ["pós-doutorado", "pós doutorado", "pós-doutoral", "pós-doc", postdoc, pdj,
+                  "pesquisador visitante", "jovens pesquisadores", "fixação"]
+      "Trabalho extra": [avaliador, elaborar, elaboração, colaboradores, "banco de questões",
+                         formador, consultor, revisar]
+      "Editais e bolsas": [chamada, "edital universal", prêmio, bolsas, bolsista, fomento]
+      "Docentes temporários": [substitut, temporári, visitante, "processo seletivo", "seleção simplificada",
+                      contratação]
+    ranking: criterios      # pontos por tema em criterios.yml
+    arquivo: "oportunidades-docentes"
+
+  - nome: "Concursos de Farmácia"
+    completar: true        # fontes e filtros em fontes.yml
+    grupo: "Oportunidades"
+    item: "a[href*='/noticias/']"
+    titulo_atributo: "title"
+    contexto: auto
+    ano_atual_ou_seguinte: true
+    resumir: true
+    descartar_encerrados: true
+    aba: farmacia
+    etiqueta: "Farmácia"
+    ranking: criterios      # pontos por tema em criterios.yml
+    arquivo: "pci-farmacia"
+
+  # ==================== FADE ====================
+  # Dois feeds: exatas/computação (aba Docentes) e farmácia/saúde (aba Farmácia).
+  - nome: "FADE - Exatas e computação"
+    completar: true        # fontes e filtros em fontes.yml
+    grupo: "Oportunidades"
+    filtrar_no_texto: true
+    excluir_categorias: ["Finalizados"]
+    resumir: true
+    descartar_encerrados: true
+    aba: oportunidades
+    etiqueta: "FADE e ICTi Itaú"
+    ranking: criterios      # pontos por tema em criterios.yml
+    arquivo: "fade-exatas"
+
+  - nome: "FADE - Farmácia e saúde"
+    completar: true        # fontes e filtros em fontes.yml
+    grupo: "Oportunidades"
+    filtrar_no_texto: true
+    excluir_categorias: ["Finalizados"]
+    resumir: true
+    descartar_encerrados: true
+    aba: farmacia
+    etiqueta: "FADE"
+    ranking: criterios      # pontos por tema em criterios.yml
+    arquivo: "fade-farmacia"
+
+  # ==================== Pós-docs no exterior ====================
+  - nome: "Pós-docs no exterior"
+    completar: true        # fontes e filtros em fontes.yml
+    grupo: "Oportunidades"
+    resumir: true
+    descartar_encerrados: true
+    max_no_feed: 60
+    aba: oportunidades
+    etiqueta: "Pós-doc exterior"
+    ranking: criterios      # pontos por tema em criterios.yml
+    local_no_titulo: true     # "Postdoc in ... · Vienna, Austria"
+    arquivo: "posdoc-exterior"
+
+  # ==================== Pós-doc em Física (Brasil) ====================
+  - nome: "Pós-doc em Física (Brasil)"
+    completar: true        # fontes e filtros em fontes.yml
+    grupo: "Oportunidades"
+    # verificar_conteudo: em criterios.yml
+    resumir: true
+    max_pdfs: 4
+    descartar_encerrados: true
+    oculto: true          # só alimenta "Oportunidades em Física"
+    arquivo: "posdoc-fisica"
+
+  # ==================== Artigos do dia ====================
+  # Um feed só, com os 5 artigos de maior afinidade com o seu trabalho por dia.
+  # Em todas as execuções o sistema lê as revistas e guarda os artigos numa fila;
+  # na execução da noite (0h) publica os 5 de maior pontuação, em ordem
+  # (1º = mais próximo). Quem não entra continua na fila e concorre de novo nos
+  # dias seguintes, por até 7 dias; depois sai.
+  # Pontos: tema central 10, combinação 8, tema geral 3; o dobro se estiver no
+  # título; revistas de maior alcance ganham até 3 e preprints do arXiv perdem 1.
+  # (Elsevier e IEEE não divulgam o abstract: nesses só o título conta.)
+  - nome: "Artigos do dia"
+    completar: true        # fontes e filtros em fontes.yml
+    grupo: "Artigos"
+    rss: true
+    artigos: true
+    diario: true
+    max_por_dia: 5        # título com estrelas: ★★★★★ 30+ pontos, ★★★★☆ 20+, ★★★☆☆ 12+, ★★☆☆☆ 6+
+    dias_na_fila: 7       # quem não entra no dia concorre de novo por até 7 dias
+    ano_atual_ou_seguinte: false
+    max_por_pagina: 200
+    max_itens: 2000
+    # temas centrais do seu trabalho (10 pontos)
+    # temas gerais (3 pontos)
+    # temas: em criterios.yml
+    # combinações (8 pontos)
+    arquivo: "artigos-do-dia"

@@ -1,0 +1,924 @@
+# criterios.yml: pontos por tema de cada feed (ranking), vocabulario da pagina de temas
+# e autores com destaque nos artigos. Lido por ajustes.py junto com o feeds.yml.
+
+feeds:
+  editais-capes-cnpq:
+    ranking:
+    - motivo: pós-doc / jovem doutor / fixação
+      pontos: 10
+      termos:
+      - pós-doutorado
+      - pós doutorado
+      - pós-doutoral
+      - pós-doc
+      - pdj
+      - pds
+      - pnpd
+      - jovem pesquisador
+      - jovens pesquisadores
+      - jovens doutores
+      - recém-doutor
+      - recém doutor
+      - fixação
+      - desenvolvimento científico regional
+      - dcr
+      - jovens cientistas
+      - jovem cientista
+      - início de carreira
+      - early career
+      - pesquisador visitante
+      - conhecimento brasil
+      - atração de
+    - motivo: projeto de pesquisa / Universal
+      pontos: 6
+      termos:
+      - universal
+      - auxílio à pesquisa
+      - apoio a projetos
+      - projetos de pesquisa
+      - pesquisa básica
+    - motivo: física / exatas / materiais
+      pontos: 6
+      termos:
+      - de física
+      - em física
+      - ciências físicas
+      - ciências exatas
+      - exatas e da terra
+      - materiais
+      - nanotecnologia
+      - nanociência
+      - quântic
+      - spintrôn
+      - magnet
+      - semicondutor
+      - fotônica
+    - motivo: internacional / mobilidade
+      pontos: 3
+      termos:
+      - mobilidade
+      - internacional
+      - exterior
+      - print
+      - visitante
+    - motivo: equipamentos / infraestrutura
+      pontos: 3
+      termos:
+      - equipamentos
+      - infraestrutura
+      - multiusuário
+    - &id001
+      motivo: região preferida
+      pontos: 3
+      termos:
+      - pernambuco
+      - paraíba
+      - rio grande do norte
+      - ceará
+      - bahia
+      - alagoas
+      - sergipe
+      - piauí
+      - maranhão
+      - nordeste
+      - recife
+      - joão pessoa
+      - campina grande
+      - fortaleza
+      - salvador
+      - maceió
+      - aracaju
+      - teresina
+      - são luís
+      - natal/rn
+      - natal-rn
+      - natal (rn)
+      - natal, rn
+      - mossoró
+      - petrolina
+      - caruaru
+      - juazeiro
+      - feira de santana
+      - vitória da conquista
+      - ilhéus
+      - sobral
+      - parnaíba
+      - garanhuns
+      - serra talhada
+      - vitória de santo antão
+      - cabo de santo agostinho
+      - arapiraca
+      - delmiro gouveia
+      - itabaiana
+      - cajazeiras
+      - crato
+      - barbalha
+      - imperatriz
+      - picos
+      - floriano
+      - cruz das almas
+      - santo antônio de jesus
+      - pau dos ferros
+      - caicó
+      - currais novos
+      - angicos
+      - quixadá
+      - russas
+      - crateús
+      - barreiras
+      - ufpe
+      - ufrpe
+      - ufape
+      - upe
+      - ufpb
+      - ufcg
+      - uepb
+      - ufrn
+      - ufersa
+      - uern
+      - ufc
+      - uece
+      - ufca
+      - unilab
+      - urca
+      - ufba
+      - ufrb
+      - ufsb
+      - ufob
+      - uesc
+      - uefs
+      - uesb
+      - uneb
+      - ufal
+      - uneal
+      - uncisal
+      - ufs
+      - ufpi
+      - ufdpar
+      - uespi
+      - ufma
+      - uema
+      - univasf
+      - ifpe
+      - ifpb
+      - ifrn
+      - ifce
+      - ifba
+      - ifal
+      - ifs
+      - ifpi
+      - ifma
+      - if sertão
+      - if baiano
+      - cetene
+      - crcn-ne
+    - motivo: fora do perfil
+      pontos: -5
+      termos:
+      - educação básica
+      - ensino médio
+      - iniciação científica
+      - pibic
+      - pibid
+      - residência pedagógica
+      - mestrado profissional
+      - saúde
+      - agropecuári
+      - olimpíada
+      - doutorado sanduíche
+  oportunidades-fisica:
+    ranking:
+    - &id003
+      motivo: estado sólido / matéria condensada / magnetismo
+      pontos: 10
+      termos:
+      - estado sólido
+      - matéria condensada
+      - condensed matter
+      - magnetismo
+      - magnétic
+      - magnetic
+      - spintrôn
+      - spintron
+      - magnon
+      - materiais quânticos
+      - física de materiais
+      - física dos materiais
+      - ciência dos materiais
+      - física experimental
+      - baixas temperaturas
+      - física aplicada
+      - ressonância magnética
+      - propriedades eletrônicas
+    - motivo: física geral / básica
+      pontos: 5
+      termos:
+      - física geral
+      - física básica
+      - física fundamental
+      - física moderna
+      - física clássica
+      - eletromagnetismo
+      - laboratório de física
+    - motivo: teórica / métodos matemáticos
+      pontos: 3
+      termos:
+      - física teórica
+      - física matemática
+      - métodos matemáticos
+      - mecânica quântica
+      - geometria diferencial
+      - física computacional
+    - motivo: ensino de física
+      pontos: 2
+      termos:
+      - ensino de física
+      - licenciatura em física
+    - &id004
+      motivo: área distante
+      pontos: -5
+      termos:
+      - astronomia
+      - astrofísica
+      - cosmologia
+      - física médica
+      - radioterapia
+      - radiologia
+      - física nuclear
+      - partículas elementares
+      - altas energias
+      - biofísica
+      - geofísica
+      - oceanografia
+    - &id005
+      motivo: magistério superior
+      pontos: 6
+      termos:
+      - magistério superior
+      - professor adjunto
+      - professor efetivo
+    - &id006
+      motivo: EBTT
+      pontos: 2
+      termos:
+      - ebtt
+      - ensino básico, técnico e tecnológico
+      - ensino básico técnico
+    - &id007
+      motivo: substituto / temporário
+      pontos: -4
+      termos:
+      - substitut
+      - temporári
+      - contrato por tempo determinado
+    - *id001
+    - &id008
+      motivo: pede doutorado
+      pontos: 2
+      termos:
+      - doutorado
+      - título de doutor
+    - &id009
+      motivo: pós-doutorado / fixação de doutores
+      pontos: 4
+      termos:
+      - pós-doutorado
+      - pós doutorado
+      - pós-doutoral
+      - pós-doc
+      - postdoc
+      - post-doc
+      - postdoctoral
+      - pdj
+      - pds
+      - pnpd
+      - pipd
+      - profix
+      - fixação
+      - pesquisador visitante
+      - jovens pesquisadores
+      - jovem pesquisador
+      - desenvolvimento científico regional
+  icti-bolsas-doutores:
+    ranking:
+    - motivo: física / materiais / quântica
+      pontos: 10
+      termos:
+      - de física
+      - em física
+      - physics
+      - quântic
+      - quantum
+      - materiais
+      - magnet
+      - spintrôn
+      - nanotecnologia
+      - semicondutor
+      - fotônica
+      - matéria condensada
+    - motivo: computação / engenharia
+      pontos: 3
+      termos:
+      - computação
+      - ciência de dados
+      - engenharia
+      - inteligência artificial
+      - simulação
+    - *id001
+    - motivo: área distante
+      pontos: -5
+      termos:
+      - saúde
+      - agro
+      - finanças
+      - economia
+      - ciências sociais
+      - direito
+      - marketing
+  oportunidades-docentes:
+    ranking:
+    - motivo: vaga de Física
+      pontos: 8
+      termos:
+      - de física
+      - em física
+      - física geral
+      - física básica
+      - física experimental
+      - física teórica
+      - ciências físicas
+      - physics
+    - *id003
+    - *id004
+    - *id005
+    - *id006
+    - *id007
+    - *id001
+    - *id008
+    - *id009
+    - motivo: trabalho extra pago (Inep, MEC)
+      pontos: 2
+      termos:
+      - avaliador
+      - elaborador
+      - banco de questões
+      - formador
+  pci-farmacia:
+    ranking:
+    - motivo: farmacêutico (nível superior)
+      pontos: 6
+      termos:
+      - farmacêutic
+      - farmácia hospitalar
+      - bioquímic
+    - motivo: técnico / auxiliar
+      pontos: -3
+      termos:
+      - técnico em farmácia
+      - auxiliar de farmácia
+    - motivo: docência
+      pontos: 4
+      termos:
+      - professor
+      - docente
+      - magistério
+    - motivo: órgão federal ou estadual
+      pontos: 4
+      termos:
+      - universidade
+      - instituto federal
+      - ebserh
+      - hospital universitário
+      - tribunal
+      - governo do estado
+      - secretaria estadual
+      - federal
+    - *id007
+    - *id001
+  fade-exatas:
+    ranking:
+    - motivo: física / materiais / quântica
+      pontos: 10
+      termos:
+      - física
+      - materiais
+      - quântic
+      - magnet
+      - spintrôn
+      - estado sólido
+      - nanotecnologia
+    - motivo: pesquisa / bolsa de pesquisa
+      pontos: 5
+      termos:
+      - pesquisador
+      - bolsista de pesquisa
+      - pesquisa e desenvolvimento
+      - P&D
+      - projeto de pesquisa
+    - motivo: computação / dados
+      pontos: 4
+      termos:
+      - computação
+      - ciência de dados
+      - cientista de dados
+      - inteligência artificial
+      - machine learning
+      - simulação
+      - modelagem
+      - software
+      - sistemas
+    - *id008
+    - motivo: nível superior / pós-graduação
+      pontos: 2
+      termos:
+      - mestrado
+      - pós-graduação
+      - nível superior
+  fade-farmacia:
+    ranking:
+    - motivo: farmácia / bioquímica
+      pontos: 10
+      termos:
+      - farmac
+      - bioquímic
+      - análises clínicas
+      - medicamento
+      - toxicolog
+      - assistência farmacêutica
+    - motivo: laboratório / pesquisa
+      pontos: 5
+      termos:
+      - laboratório
+      - pesquisador
+      - bolsista de pesquisa
+      - microbiolog
+      - biotecnolog
+      - controle de qualidade
+    - motivo: saúde em geral
+      pontos: 2
+      termos:
+      - saúde
+      - hospital
+      - enfermag
+      - nutrição
+    - motivo: estágio
+      pontos: -2
+      termos:
+      - estágio
+      - estagio
+  posdoc-exterior:
+    ranking:
+    - motivo: tema principal
+      pontos: 10
+      termos:
+      - magnon
+      - magnonic
+      - magnonics
+      - spintronic
+      - spintronics
+      - spin current
+      - spin pumping
+      - spin seebeck
+      - spin caloritronics
+      - antiferromagnet
+      - antiferromagnetic
+      - altermagnet
+      - ferromagnetic resonance
+      - magnetic resonance
+      - fmr
+      - magnetization dynamics
+      - curvilinear
+      - magnetoimpedance
+      - cavity magnon
+      - spin wave
+      - spin waves
+    - motivo: magnetismo / matéria condensada
+      pontos: 6
+      termos:
+      - magnetism
+      - magnetic
+      - nanomagnetism
+      - condensed matter
+      - quantum materials
+      - 2d materials
+      - thin film
+      - thin films
+      - spin
+      - van der waals
+      - superconduct
+    - motivo: experimental
+      pontos: 3
+      termos:
+      - experimental
+      - experiment
+      - measurement
+      - cryogenic
+      - low temperature
+      - low-temperature
+      - spectroscopy
+      - fabrication
+      - microwave
+    - motivo: teoria / geometria
+      pontos: 2
+      termos:
+      - theory
+      - theoretical
+      - geometry
+      - topological
+      - simulation
+    - motivo: Europa (bolsas e mobilidade mais fáceis)
+      pontos: 2
+      termos:
+      - germany
+      - france
+      - spain
+      - portugal
+      - italy
+      - netherlands
+      - austria
+      - switzerland
+      - sweden
+      - denmark
+      - united kingdom
+      - belgium
+      - czech
+      - poland
+    - motivo: área distante
+      pontos: -5
+      termos:
+      - astrophysics
+      - cosmology
+      - particle physics
+      - nuclear
+      - biology
+      - biomedical
+      - machine learning engineer
+      - finance
+  artigos-do-dia:
+    temas_fortes:
+    - curvilinear
+    - curved magnetic
+    - curved magnet
+    - curvature induced
+    - curvature driven
+    - geometry induced
+    - geometrically induced
+    - magnetic nanotube
+    - Mobius
+    - antiferromagnetic resonance
+    - AFMR
+    - uniaxial antiferromagnet
+    - easy axis antiferromagnet
+    - magnetoimpedance
+    - magneto impedance
+    - GMI
+    - spin Seebeck
+    - cavity magnonic
+    - cavity magnon
+    - magnon polariton
+    - magnon photon
+    - altermagnet
+    temas:
+    - magnon
+    - magnonic
+    - spin wave
+    - magnetization dynamics
+    - ferromagnetic resonance
+    - FMR
+    - Gilbert damping
+    - Landau Lifshitz
+    - antiferromagnet
+    - ferrimagnet
+    - Dzyaloshinskii
+    - skyrmion
+    - spintronic
+    - spin current
+    - spin pumping
+    - spin Hall
+    - spin orbit torque
+    - spin transfer torque
+    - spin caloritronic
+    - orbitronic
+    - orbital Hall
+    - pure spin
+    - YIG
+    - yttrium iron garnet
+    temas_juntos:
+    - - fluoride
+      - antiferromagnet
+    - - fluoride
+      - magnon
+    - - antiferromagnet
+      - magnon
+    - - antiferromagnet
+      - spin pumping
+    - - antiferromagnet
+      - terahertz
+    - - curv
+      - magnon
+    - - curv
+      - spin wave
+    - - geometr
+      - magnon
+    - - neuromorphic
+      - spin
+    - - neuromorphic
+      - magnet
+    - - reservoir computing
+      - magnet
+    - - reservoir computing
+      - spin
+    nao_temas:
+    - magnetar
+    - magnetosphere
+    - magnetohydrodynamic
+    - black hole
+    - neutron star
+    - solar wind
+    - magnetic resonance imaging
+    - galaxy
+    - tokamak
+  concursos-fisica:
+    verificar_conteudo:
+      fisica: true
+      licenciatura: true
+      mostrar_trecho: true
+  posdoc-fisica:
+    verificar_conteudo:
+      fisica: true
+      termos:
+      - magnetismo
+      - magnético
+      - magnética
+      - spintrônica
+      - spintronics
+      - 'spin '
+      - spin-
+      - spins
+      - neuromórfic
+      - neuromorphic
+      - matéria condensada
+      - condensed matter
+      - magnon
+      - materiais quânticos
+      - quantum materials
+      - nanomateriais
+      - fotônica
+      destacar:
+      - magnetismo
+      - magnétic
+      - magnetic
+      - spintrôn
+      - spintron
+      - 'spin '
+      - spin-
+      - spins
+      - neuromórf
+      - neuromorph
+      - magnon
+      - skyrmion
+      - memristor
+      - ferromagn
+      - antiferromagn
+      - magnetorresist
+      - magnetoimped
+
+autores_seguidos:
+  - "Eiji Saitoh"
+  - "Gerrit E. W. Bauer"
+  - "Manuel Vázquez"
+  # spin caloritrônica, bombeamento e correntes de spin
+  - "Ken-ichi Uchida"
+  - "Sadamichi Maekawa"
+  - "Yaroslav Tserkovnyak"
+  - "Arne Brataas"
+  - "Rembert A. Duine"
+  - "Sebastian T. B. Goennenwein"
+  - "Rudolf Gross"
+  - "Hans Huebl"
+  - "Matthias Althammer"
+  - "Joseph P. Heremans"
+  - "Mathias Weiler"
+  - "Olivier Klein"
+  - "Grégoire de Loubens"
+  - "Laurent Vila"
+  - "Jing Shi"
+  - "Ran Cheng"
+  # magnônica
+  - "Burkard Hillebrands"
+  - "Andrii V. Chumak"
+  - "Sergej O. Demokritov"
+  - "Dirk Grundler"
+  - "Maciej Krawczyk"
+  - "Anjan Barman"
+  - "Volodymyr V. Kruglyak"
+  - "Gianluca Gubbiotti"
+  - "Philipp Pirro"
+  - "Helmut Schultheiss"
+  - "Haiming Yu"
+  - "Mikhail Kostylev"
+  # magnônica quântica e sistemas híbridos (cavity magnonics)
+  - "Yasunobu Nakamura"
+  - "Dany Lachance-Quirion"
+  - "Can-Ming Hu"
+  - "Hong X. Tang"
+  - "Xufeng Zhang"
+  - "Silvia Viola Kusminskiy"
+  - "Benedetta Flebus"
+  # antiferromagnetos e altermagnetos
+  - "Tomas Jungwirth"
+  - "Libor Šmejkal"
+  - "Jairo Sinova"
+  - "Mathias Kläui"
+  - "Olena Gomonay"
+  - "Peter Wadley"
+  - "Satoru Nakatsuji"
+  - "Kirill Belashchenko"
+  - "Igor Mazin"
+  # dinâmica ultrarrápida e THz
+  - "Alexey V. Kimel"
+  - "Theo Rasing"
+  - "Andrei Kirilyuk"
+  - "Stefano Bonetti"
+  - "Tobias Kampfrath"
+  - "Ulrich Nowak"
+  # torque spin-órbita, paredes de domínio, memórias
+  - "Stuart S. P. Parkin"
+  - "Albert Fert"
+  - "Vincent Cros"
+  - "Pietro Gambardella"
+  - "Luqiao Liu"
+  - "Daniel C. Ralph"
+  - "Robert A. Buhrman"
+  - "Geoffrey S. D. Beach"
+  - "Axel Hoffmann"
+  - "Kang L. Wang"
+  - "Hyunsoo Yang"
+  - "YoshiChika Otani"
+  - "Teruo Ono"
+  - "Kyung-Jin Lee"
+  - "Byong-Guk Park"
+  - "Andrew D. Kent"
+  - "Hideo Ohno"
+  - "Shunsuke Fukami"
+  - "Yuriy Mokrousov"
+  - "Stefan Blügel"
+  - "Ingrid Mertig"
+  - "Mark D. Stiles"
+  - "Igor Žutić"
+  - "Jaroslav Fabian"
+  - "Henri Jaffrès"
+  - "Jean-Philippe Attané"
+  # spintrônica neuromórfica e computação não convencional
+  - "Julie Grollier"
+  - "Damien Querlioz"
+  - "Kerem Y. Camsari"
+  - "Supriyo Datta"
+  # magnetismo curvilíneo e 3D
+  - "Denys Makarov"
+  - "Denis D. Sheka"
+  - "Volodymyr P. Kravchuk"
+  - "Oleksandr V. Pylypovskyi"
+  - "Kostiantyn V. Yershov"
+  - "Yuri Gaididei"
+  - "Robert Streubel"
+  - "Attila Kákay"
+  - "Jürgen Fassbender"
+  - "Amalio Fernández-Pacheco"
+  - "Claire Donnelly"
+  - "Peter Fischer"
+  - "Carmine Ortix"
+  - "Paola Gentile"
+  # GMI, microfios e nanofios magnéticos
+  - "Arcady Zhukov"
+  - "Valentina Zhukova"
+  - "Larissa V. Panina"
+  - "Kleber R. Pirota"
+  - "Marcelo Knobel"
+  - "Fernando Bohn"
+  - "Marcio A. Correa"
+  # skyrmions e texturas
+  - "Christian Pfleiderer"
+  - "Naoto Nagaosa"
+  - "Yoshinori Tokura"
+  - "Roland Wiesendanger"
+  - "Kirsten von Bergmann"
+  - "Christoforos Moutafis"
+  # magnetismo 2D
+  - "Xiaodong Xu"
+  - "Pablo Jarillo-Herrero"
+
+# Vocabulário da página de temas: [nome, expressão regular] (texto sem acento, minúsculo)
+assuntos:
+- [Magnetismo curvilíneo, 'curvilinear|curvilineo|curved magnet|curvature[- ](?:induced|driven)|geometry[- ]induced']
+- [Superfícies curvas e potencial de da Costa, 'da costa|geometric potential|confining potential.{0,40}curv|curved (?:surface|thin[- ]film|shell|nanoshell|2d)|quantum (?:particle|mechanics) on (?:a )?curved|catenoid|helicoid|nanotubes? with curvature']
+- [Buracos de minhoca e geometria efetiva, 'wormhole|buraco de minhoca|analogue gravity|analog gravity|effective (?:metric|geometry)|optical metric|transformation optics']
+- [Cavity magnonics, 'cavity magnon|magnon[- ]polariton|magnon[- ]photon']
+- [Mágnons / ondas de spin, 'magnon|spin waves?|ondas? de spin|magnonic']
+- [Spintrônica, 'spintronic|spintronica|spin[- ]orbit|spin[- ]hall|spin current|corrente de spin|spin pumping|bombeamento de spin|spin[- ]transfer|spin[- ]polari[sz]']
+- [Spin caloritrônica, spin seebeck|caloritronic|caloritronica|anomalous nernst|nernst]
+- [Antiferromagnetos / altermagnetos, antiferromagn|altermagn]
+- ['Ressonância magnética (FMR, EPR, RMN)', ferromagnetic resonance|ressonancia ferromagnetica|\bfmr\b|\bafmr\b|\bepr\b|\besr\b|\bnmr\b|\brmn\b|magnetic resonance|ressonancia magnetica]
+- [Magnetoimpedância (GMI), 'magneto-?impedanc|magnetoimpedanc|\bgmi\b']
+- [YIG / granadas, \byig\b|garnet|granada]
+- ['Skyrmions, paredes de domínio, vórtices', skyrmion|domain wall|parede de dominio|vortex|vortice|spin textur|textura]
+- ['Memórias e junções túnel (MTJ, MRAM)', tunnel junction|juncao tunel|\bmtj\b|\bmram\b|racetrack]
+- [Nanomagnetismo e nanoestruturas, nanomagnet|nanostruct|nanoestrutur|nanowire|nanofio|nanopartic|nanoparticul|3d nano]
+- [Magnetismo (geral), magnet]
+- [Materiais 2D / van der Waals, '\b2d (?:material|magnet|semicond)|two-dimensional|bidimension|van der waals|graphene|grafeno|\bmos2\b|tmd']
+- [Materiais quânticos e topológicos, quantum material|materiais quanticos|topolog|weyl|dirac]
+- [Supercondutividade, supercondu]
+- [Informação e computação quântica, qubit|quantum comput|quantum information|computacao quantica|informacao quantica|quantum technolog|tecnologias quanticas]
+- ['Sensores quânticos, NV, magnetometria', 'quantum sens|nv cent|centros? nv|magnetometr|magnetic sensor|sensores? magnetic|sensing']
+- [Computação neuromórfica / memristores, neuromorph|neuromorf|memrist|reservoir comput|unconventional comput|in-memory comput]
+- [Dinâmica ultrarrápida / THz, ultrafast|ultrarrapid|terahertz|\bthz\b|femtosecond|femtossegund]
+- [Magneto-ótica, 'magneto-?optic|magneto-?otic|\bkerr\b|\bmoke\b|faraday rotation']
+- ['Fotônica, ótica e plasmônica', photonic|fotonic|optical|optica|\botica|laser|plasmon|metamaterial|metassuperf|metasurface]
+- [Filmes finos e crescimento, 'thin films?|filmes? finos?|epitax|sputter|\bmbe\b|pulsed laser|heterostructur|heteroestrutur|multilayer|multicamada']
+- [Nanofabricação e dispositivos, nanofabric|lithograph|litograf|cleanroom|sala limpa|device|dispositiv]
+- [Ferroelétricos e multiferroicos, ferroelectr|ferroeletr|multiferroic|multiferroico|piezo]
+- [Óxidos e perovskitas, '\boxides?\b|\boxidos?\b|perovskit']
+- [Semicondutores, semicondu]
+- ['Simulação, DFT e micromagnetismo', 'first[- ]principles|primeiros principios|\bdft\b|density functional|funcional da densidade|ab initio|micromagnet|simulat|simulac|monte carlo|molecular dynamics|dinamica molecular|computational']
+- [IA e aprendizado de máquina, 'machine learning|deep learning|neural network|redes? neura|artificial intelligence|inteligencia artificial|aprendizado de maquina|\bai\b|\bia\b|\bllm']
+- ['Raios X, síncrotron e nêutrons', 'x-ray|raios?[- ]x|synchrotron|sincrotron|neutron|neutron|sirius|xmcd|arpes']
+- [Baixas temperaturas e criogenia, 'cryogen|criogen|low temperatur|baixas? temperatura|millikelvin|dilution refrig']
+- ['Energia (baterias, solar, hidrogênio)', 'batter|bateri|energy storage|armazenamento de energia|photovolt|fotovolt|solar|hydrogen|hidrogenio|fuel cell|celulas? a combustivel|electrochem|eletroquim|catalys|catalis']
+- [Biomedicina e saúde, biomedic|medical|medic|saude|cancer|hyperthermia|hipertermia|drug|farmac|clinic|biolog]
+- [Física estatística e sistemas complexos, 'statistical physics|fisica estatistica|complex systems?|sistemas complexos|non-equilibrium|fora do equilibrio']
+- ['Altas energias, astro e cosmologia', astrophys|astrofis|cosmolog|high energy|altas energias|particle physics|yang-mills|gravitation|gravitac]
+- [Anisotropia e exchange bias, anisotrop|exchange bias|exchange coupling|acoplamento de troca]
+- [Dzyaloshinskii-Moriya e magnetismo quiral, dzyaloshinskii|\bdmi\b|chiral magnet|magnetismo quiral|helimagnet]
+- ['Frustração, spin ice e líquidos de spin', 'frustrat|frustrac|spin ice|spin liquid|liquidos? de spin|kagome|pyrochlore|pirocloro|triangular lattice']
+- [Torque spin-órbita e chaveamento, 'spin[- ]orbit torque|\bsot\b|spin[- ]transfer torque|\bstt\b|magnetization switching|chaveamento|switching']
+- [Orbitrônica, orbitronic|orbital hall|orbital torque|orbital angular momentum|orbitronica]
+- [Magnetorresistência e spin valves, magnetoresist|magnetorresist|spin valve|\bgmr\b|\btmr\b|\bamr\b]
+- ['Efeitos Hall (anômalo, topológico, quântico)', hall effect|efeito hall|anomalous hall|hall anomalo|quantum hall|topological hall]
+- [Magnetocalórico, magnetocaloric|magnetocalor]
+- [Magnetoelástico e ondas acústicas, magnetostrict|magnetostric|magnetoelastic|magnetoelast|magnetoacoustic|surface acoustic|acoustic wave|onda acustica]
+- [Ímãs permanentes e ferritas, 'permanent magnet|imas? permanentes?|hard magnet|ferrite|ferrita|coercivit|coercivid|nd2fe14b|smco']
+- [Ligas de Heusler e ligas magnéticas, 'heusler|soft magnetic|amorphous|amorf|permalloy|\bnife\b|\bcofeb\b|magnetic alloy|ligas? magnetic']
+- [Manganitas e magnetorresistência colossal, manganit|colossal magnetores|double perovskite]
+- [Terras raras, 'rare[- ]earth|terras? raras?|lanthan|lantan|gadolin|\bdy\b']
+- [Magnetismo molecular e MOFs, 'single[- ]molecule magnet|molecular magnet|spin[- ]crossover|metal[- ]organic|\bmofs?\b|magnetismo molecular|coordination polymer']
+- [Ferrofluidos e nanopartículas magnéticas, 'ferrofluid|magnetic nanopartic|nanoparticulas? magnetic|magnetic fluid|fluido magnetico']
+- ['Micro-ondas, RF e cavidades', 'microwave|micro-?ondas|radio[- ]?frequenc|radiofrequenc|\brf\b|resonator|ressonador|cavity|cavidade|coplanar|waveguide|guia de onda']
+- [Transporte elétrico, electronic transport|electrical transport|transporte eletr|resistivit|resistividad|conductance|condutancia|mobility|mobilidade]
+- [Fônons e transporte térmico, phonon|fonon|thermal conductiv|condutividade termica|thermal transport|transporte termico|heat transport]
+- [Termoeletricidade, thermoelectr|termoeletr|peltier]
+- [Interfaces e heteroestruturas, interfac|heterostructur|heteroestrutur|superlattice|superrede]
+- [Rashba e acoplamento spin-órbita, 'rashba|edelstein|spin[- ]orbit coupling|acoplamento spin[- ]orbita|spin[- ]momentum locking']
+- [Fortemente correlacionados e muitos corpos, 'strongly correlated|fortemente correlac|many[- ]body|muitos corpos|hubbard|kondo|\bmott\b|heavy fermion']
+- [Transições de fase e criticalidade, 'phase transition|transic(?:ao|oes) de fase|critical behavio|criticalidade|critical exponent|expoente critico']
+- [Fase de Berry e geometria, berry phase|berry curvature|fase de berry|geometric phase|fase geometrica|differential geometry|geometria diferencial|gauge field]
+- ['Microscopia (STM, AFM, MFM, TEM)', 'microscop|\bstm\b|\bafm\b|\bmfm\b|\btem\b|\bsem\b(?= image)|lorentz micro|electron holograph']
+- ['Espectroscopia (Raman, IR, Brillouin)', raman|infrared|infravermelh|spectroscop|espectroscop|brillouin|\bbls\b|photoemission|fotoemiss]
+- [Pontos quânticos e nanocristais, 'quantum dots?|pontos? quanticos?|nanocrystal|nanocrist']
+- [Optoeletrônica e éxcitons, 'exciton|excit[oô]n|optoelectron|optoeletron|photodetector|fotodetector|light[- ]emitting|\bleds?\b|electroluminesc']
+- [Ótica quântica e emaranhamento, 'quantum optic|otica quantica|single[- ]photon|foton unico|entangle|emaranhament|squeez|cavity qed|circuit qed']
+- [Átomos frios e íons aprisionados, 'cold atom|atomos frios|ultracold|bose[- ]einstein|optical lattice|trapped ion|ion trap|rydberg']
+- ['Matéria mole, polímeros e coloides', 'soft matter|materia mole|polymer|polimer|colloid|coloid|liquid crystal|cristal liquido|hydrogel|hidrogel|\bgels?\b']
+- [Biofísica, biophys|biofisic|protein|proteina|\bdna\b|membran|molecular motor]
+- [Fluidos e turbulência, turbulen|hydrodynamic|hidrodinamic|navier|fluid dynamic|dinamica de fluidos]
+- ['Dinâmica não linear, caos e sólitons', chaos|chaotic|\bcaos\b|caotic|nonlinear dynamic|dinamica nao linear|soliton|soliton|bifurcat|bifurcac]
+- [Física de plasmas, '\bplasma(?!on|s? membran)|plasmas\b|tokamak|fusion plasma']
+- [Física médica e radiação, medical physics|fisica medica|radiotherap|radioterap|dosimetr|radiolog|radiation therapy|protecao radiologica]
+- [Geofísica e paleomagnetismo, geophys|geofisic|paleomagnet|rock magnet|seismic|sismic]
+- ['Clima, ambiente e sustentabilidade', climat|clima\b|environment|ambient|sustainab|sustentab|carbon capture|captura de carbono]
+- [Engenharia, engenharia|engineering|engineer]
+- [Química, chemistry|quimica|chemical|quimic]
+- [Inovação e transferência de tecnologia, inovac|innovation|startup|empreend|transferencia de tecnologia|technology transfer|patente|patent]
+- [Gestão e administração, gestao|administrac|management|project manager|gerente|coordenac]
+- [Física nuclear e de partículas, nuclear|particle physics|fisica de particulas|hadron|neutrino]
+- ['Software, dados e computação', software|desenvolvimento de sistemas|python|\bdados\b|data science|ciencia de dados|analytics|\bbi\b|cloud|nuvem|computacao|computing|programac|devops|backend|frontend]
+- [Cooperação internacional, cooperac|internacional|international|bilateral|intercambio|exchange program]
+- [Ensino e divulgação, \bensino\b|teaching|educacao|educacional|divulgac|outreach]
+# assunto geral que só conta se nenhum dos específicos aparecer
+assuntos_gerais:
+  Magnetismo (geral):
+  - Anisotropia e exchange bias
+  - Antiferromagnetos / altermagnetos
+  - Cavity magnonics
+  - Dzyaloshinskii-Moriya e magnetismo quiral
+  - Ferrofluidos e nanopartículas magnéticas
+  - Frustração, spin ice e líquidos de spin
+  - Geofísica e paleomagnetismo
+  - Ligas de Heusler e ligas magnéticas
+  - Magnetismo curvilíneo
+  - Magnetismo molecular e MOFs
+  - Magneto-ótica
+  - Magnetocalórico
+  - Magnetoelástico e ondas acústicas
+  - Magnetoimpedância (GMI)
+  - Magnetorresistência e spin valves
+  - Manganitas e magnetorresistência colossal
+  - Memórias e junções túnel (MTJ, MRAM)
+  - Mágnons / ondas de spin
+  - Nanomagnetismo e nanoestruturas
+  - Ressonância magnética (FMR, EPR, RMN)
+  - Skyrmions, paredes de domínio, vórtices
+  - Spin caloritrônica
+  - Spintrônica
+  - Torque spin-órbita e chaveamento
+  - YIG / granadas
+  - Ímãs permanentes e ferritas

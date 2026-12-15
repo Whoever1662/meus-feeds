@@ -1810,7 +1810,7 @@ def escrever_feeds_juntos(estado, base, juntos=None):
                 rot = previstos.rotulo_situacao(it.get("situacao")).upper()
                 itens.append({**it, "titulo": f"[{rot}] {tit}{area}"})
         nome = str(regra.get("nome") or slug)
-        cfg = {"nome": f"Meus feeds · {nome}", "url": f"{base}index.html#{abas[0] if abas else 'hoje'}",
+        cfg = {"nome": f"Meus feeds · {nome}", "url": f"{base or './'}#{abas[0] if abas else 'hoje'}",
                "max_no_feed": 300,
                "descricao_feed": f"{nome}: editais, previstos, pós-docs e bolsas numa lista só. O tipo vem no "
                                  "começo do título ([EDITAL], [PÓS-DOC], [BOLSA]; os previstos trazem a etapa: [ANUNCIADO], "

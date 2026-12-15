@@ -175,6 +175,7 @@ def _hora_atualizado(atualizado):
 
 
 def cabecalho(raiz, ativa, contagem, atualizado):
+    inicio = raiz or "./"        # v144: a pagina inicial e a pasta (sem /index.html no endereco)
     links = []
     for aba, nome in ABAS:
         if aba in ("oportunidades", "artigos"):       # v136: secoes da aba Fisica (links antigos continuam valendo)
@@ -182,19 +183,19 @@ def cabecalho(raiz, ativa, contagem, atualizado):
         n = contagem.get(aba)
         if aba == "concursos":
             n = (n or 0) + (contagem.get("oportunidades") or 0) or None
-        links.append(f"<a href='{raiz}index.html#{aba}' data-aba='{aba}'"
+        links.append(f"<a href='{inicio}#{aba}' data-aba='{aba}'"
                      f"{' class=ativa' if aba == ativa else ''}>{nome}"
                      f"<span class='n'>{n or ''}</span>"
                      + (f"<span class='n nv'>+{_novos_menu(contagem, aba)}</span>" if _novos_menu(contagem, aba) else "")
                      + "</a>")
-    links.insert(len(links) - 1, f"<a href='{raiz}index.html#calendario' data-aba='calendario'"
+    links.insert(len(links) - 1, f"<a href='{inicio}#calendario' data-aba='calendario'"
                     f"{' class=ativa' if ativa == 'calendario' else ''}>Calendário</a>")
     return (f"<a class='pular' href='#conteudo'>Pular para o conteúdo</a><header class='topo'><div class='topo-in'>"
-            f"<a class='marca' href='{raiz}index.html'><img class='logo' src='{raiz}favicon.svg' alt='' width='34' height='34'>"
+            f"<a class='marca' href='{inicio}'><img class='logo' src='{raiz}favicon.svg' alt='' width='34' height='34'>"
             "<span><b class='serif'>Meus feeds</b><small>Concursos, editais, pós-docs e artigos, "
             "em ordem de afinidade</small></span></a>"
             "<button type='button' class='abrir-busca' aria-label='Abrir a busca' aria-expanded='false'>⌕</button>"
-            f"<form class='busca' action='{raiz}index.html' role='search'>"
+            f"<form class='busca' action='{inicio}' role='search'>"
             "<input type='search' name='q' id='busca' placeholder='Buscar em tudo (tecla /)' "
             "autocomplete='off' enterkeyhint='search' aria-label='Buscar em todas as abas'></form>"
             f"<div class='quando' title='Atualizado em {esc(atualizado)}'><span class='pulso'></span>"
@@ -205,9 +206,9 @@ def cabecalho(raiz, ativa, contagem, atualizado):
 RODAPE = ("<footer class='rodape-site'><div><img src='{raiz}favicon.svg' alt='' width='22' height='22'>"
           "<b>Meus feeds</b> · gerado automaticamente a partir de páginas públicas · "
           "confira sempre o edital oficial</div><div>"
-          "<a href='{raiz}index.html#hoje'>Hoje</a> · <a href='{raiz}index.html#calendario'>Calendário</a> · "
+          "<a href='{inicio}#hoje'>Hoje</a> · <a href='{inicio}#calendario'>Calendário</a> · "
           "<a href='{raiz}arquivo.html'>Arquivo</a> · <a href='{raiz}saude.html'>Saúde das fontes</a> · "
-          "<a href='{raiz}index.html#feeds'>Feeds RSS</a> · <a href='#'>topo ↑</a></div></footer>")
+          "<a href='{inicio}#feeds'>Feeds RSS</a> · <a href='#'>topo ↑</a></div></footer>")
 
 
 # arquivos de site/ copiados para docs/ (o ?v= muda quando o conteudo muda)
@@ -248,8 +249,8 @@ def pagina(titulo, corpo, scripts=(), raiz=""):
             f"<link rel='apple-touch-icon' href='{raiz}icone-180.png'>"
             f"<link rel='manifest' href='{raiz}manifest.webmanifest'>"
             f"<title>{esc(titulo)}</title><link rel='stylesheet' href='{raiz}{ARQ_CSS}?v={_versao(ARQ_CSS)}'>"
-            + "".join(f"<link rel='prefetch' href='{raiz}{p_}'>" for p_ in ('index.html',)) +
-            f"</head><body>{corpo}{RODAPE.format(raiz=raiz)}{tags}</body></html>\n")
+            + "".join(f"<link rel='prefetch' href='{raiz}{p_}'>" for p_ in ('./',)) +
+            f"</head><body>{corpo}{RODAPE.format(raiz=raiz, inicio=raiz or './')}{tags}</body></html>\n")
 
 
 # ---------------------------------------------------------------- icones
@@ -273,7 +274,7 @@ def escrever_icones(saida):
     for n, dados in ICONES_PNG.items():
         (saida / f"icone-{n}.png").write_bytes(base64.b64decode(dados))
     (saida / "manifest.webmanifest").write_text(
-        '{"name":"Meus feeds","short_name":"Meus feeds","start_url":"index.html","display":"standalone",'
+        '{"name":"Meus feeds","short_name":"Meus feeds","start_url":"./","display":"standalone",'
         '"background_color":"#f7f7f8","theme_color":"#141417","description":"Concursos, editais, pós-docs e artigos em ordem de afinidade",'
         '"icons":[{"src":"icone-192.png","sizes":"192x192","type":"image/png"},'
         '{"src":"icone-180.png","sizes":"180x180","type":"image/png"}]}', encoding="utf-8")
@@ -303,7 +304,7 @@ def ficha(e, contagem, atualizado):
     campos = dict(resumir.campos_do_registro(reg))
     titulo = e["titulo"]
     fim = e.get("fim")
-    topo = (f"<div class='ficha-topo'><a class='voltar' href='../index.html#{_aba_link(e)}'>← {esc(e['etiqueta'])}</a>"
+    topo = (f"<div class='ficha-topo'><a class='voltar' href='../#{_aba_link(e)}'>← {esc(e['etiqueta'])}</a>"
             f"<h1 class='serif'>{esc(titulo)}</h1><div class='linha1'>{afinidade(e['estrelas'], mini=True)}"
             f"<span>{esc(e['ranking_nome'])} {esc(e['nivel'])} · {e['pontos']} pontos</span>"
             + ("<span class='destaque'>DESTAQUE · 5 ESTRELAS</span>" if e["estrelas"] == 5 else "")
@@ -913,18 +914,18 @@ DIAS_SEMANA = ["segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", 
 def _painel_hoje(por_aba, artigos, eventos, contagem, previstos=None):
     """v140: o Hoje numa ordem fixa e previsivel, sem item repetido:
     1. Seguindo: o que voce segue, com a proxima data (montado no navegador);
-    2. Novidades: so as secoes com algo novo, sempre na mesma ordem (Fisica: editais, previstos, pos-docs,
-       oportunidades, artigos do dia; Farmacia: editais, previstos), com o mesmo formato de bloco;
-    3. Fecham nos proximos 7 dias: as inscricoes que terminam nesta semana;
-    4. Fisica e Farmacia: um atalho por secao, com quantos itens tem e quantos sao novos."""
+    2. Fecham nos proximos 7 dias: so as inscricoes do que voce segue (filtradas no navegador);
+    3. Fisica e depois Farmacia: um atalho por secao, com quantos itens tem e quantos sao novos, e logo
+       abaixo as novidades daquela area (so as secoes com algo novo, sempre na mesma ordem);
+    4. v144: os artigos do dia, por ultimo."""
     h = hoje()
     unicos = {e["guid"]: e for aba in por_aba for e in por_aba[aba]}.values()
     novos_total = sum(1 for e in unicos if e.get("novo"))
     partes = [f"<section class='painel' id='p-hoje'><div class='hoje-topo'>"
               f"<h1 class='serif'>{DIAS_SEMANA[h.weekday()].capitalize()}, {h.day} de {MESES[h.month - 1]}</h1>"
               f"<p>{novos_total} ite{'ns' if novos_total != 1 else 'm'} novo{'s' if novos_total != 1 else ''} "
-              "desde a última atualização. Primeiro o que você segue, depois as novidades, os prazos da semana "
-              "e as seções de cada área.</p></div>"]
+              "desde a última atualização. Primeiro o que você segue e os prazos da semana, depois "
+              "Física e Farmácia, cada uma com as suas novidades, e, por último, os artigos do dia.</p></div>"]
 
     # 1. Seguindo
     seg = ""
@@ -943,7 +944,7 @@ def _painel_hoje(por_aba, artigos, eventos, contagem, previstos=None):
     partes.append("<div class='area area-buscas' id='hoje-buscas' hidden><h2 class='area-tit'><span></span>Minhas buscas</h2>"
                   "<ul class='minhas-buscas'></ul></div>")
 
-    # 2. Novidades, na ordem das areas
+    # Novidades de cada area (v144: ficam dentro da area, logo abaixo dos atalhos)
     def bloco_novos(aba, nome):
         itens = por_aba.get(aba) or []
         novos = sorted((e for e in itens if e.get("novo")), key=lambda e: (-e["pontos"], e.get("fim") or 9e12))
@@ -962,27 +963,24 @@ def _painel_hoje(por_aba, artigos, eventos, contagem, previstos=None):
                + _cab_bloco("Artigos do dia", len(lote), "os de maior afinidade entre os lidos das revistas "
                             "na última noite", "<a href='#artigos'>ver anteriores →</a>")
                + "<div class='lista lista-grade'>" + "".join(_card_artigo(a, True) for a in lote) + "</div></div>")
-    novidades = (bloco_novos("concursos", "Editais de Física") + _previstos_do_hoje(previstos, "concursos")
-                 + bloco_novos("posdocs", "Pós-docs") + bloco_novos("oportunidades", "Oportunidades") + art
-                 + bloco_novos("farmacia", "Editais de Farmácia") + _previstos_do_hoje(previstos, "farmacia"))
-    pos_novidades = len(partes)
-    partes.append(_area_hoje("novidades", "Novidades", novidades or
-                             "<div class='nada'>Nada novo desde a última atualização.</div>"))
+    nov_fis = (bloco_novos("concursos", "Editais de Física") + _previstos_do_hoje(previstos, "concursos")
+               + bloco_novos("posdocs", "Pós-docs") + bloco_novos("oportunidades", "Oportunidades"))
+    nov_far = bloco_novos("farmacia", "Editais de Farmácia") + _previstos_do_hoje(previstos, "farmacia")
 
-    # 3. Prazos da semana
+    # 2. Prazos da semana (v144: logo depois do Seguindo; as novidades foram para dentro de cada area)
     semana = sorted((e for e in unicos if e.get("fim") and 0 <= (dia_de(e["fim"]) - h).days <= 7),
                     key=lambda e: (e["fim"], -e["estrelas"]))
-    partes.append(_area_hoje("semana", "Esta semana", (
-        "<div class='bloco bq bq-prazo'>"
-        + _cab_bloco("Fecham nos próximos 7 dias", len(semana), "inscrições que terminam nesta semana",
+    # v144: so o que voce segue; todas as linhas vao no HTML com o id de seguir e o navegador esconde o resto
+    linhas = "".join(
+        f"<div class='linha' data-f='{esc(id_seguir(e) or '')}' hidden>{afinidade(e['estrelas'], mini=True)}"
+        f"<a href='e/{e['guid']}.html'>{esc(e['titulo'])}</a>{selo_prazo(e['fim'], 'até')}</div>"
+        for e in semana if id_seguir(e))
+    partes.append(_area_hoje("semana", "Esta semana",
+        "<div class='bloco bq bq-prazo hoje-semana'>"
+        + _cab_bloco("Fecham nos próximos 7 dias", 0, "inscrições do que você segue que terminam nesta semana",
                      "<a href='#calendario'>calendário →</a>")
-        + "<div class='linhas'>" + "".join(
-            f"<div class='linha'>{afinidade(e['estrelas'], mini=True)}"
-            f"<a href='e/{e['guid']}.html'>{esc(e['titulo'])}</a>{selo_prazo(e['fim'], 'até')}</div>"
-            for e in semana) + "</div></div>") if semana else
-        "<div class='nada'>Nenhuma inscrição termina nos próximos 7 dias.</div>"))
-    if any((dia_de(e["fim"]) - h).days <= 3 for e in semana):       # v143: prazo de ate 3 dias sobe
-        partes.insert(pos_novidades, partes.pop())
+        + "<div class='linhas' hidden>" + linhas + "</div>"
+        "<div class='nada semana-vazia'>Nada do que você segue termina nos próximos 7 dias.</div></div>"))
 
     # 4. As areas, cada secao num atalho do mesmo formato
     def n_prev(aba):
@@ -1005,8 +1003,20 @@ def _painel_hoje(por_aba, artigos, eventos, contagem, previstos=None):
            atalho("artigos", 0, "Artigos", n_art, 0, "no último dia")]
     far = [atalho("farmacia", 0, "Editais", *conta("farmacia"), "abertos"),
            atalho("farmacia", 1, "Previstos", n_prev("farmacia"), 0, "no funil")]
-    partes.append(_area_hoje("fisica", "Física", "<div class='atalhos'>" + "".join(fis) + "</div>"))
-    partes.append(_area_hoje("farmacia", "Farmácia", "<div class='atalhos'>" + "".join(far) + "</div>"))
+    # v144: cada area com seus atalhos e, logo abaixo, as suas novidades (o numero "novos" do topo
+    # leva para a primeira area que tem novidade)
+    alvo = "farmacia" if nov_far and not nov_fis else "fisica"
+
+    def novidades(area, html_):
+        ident = " id='hoje-novidades'" if area == alvo else ""
+        return (f"<div class='hoje-nov'{ident}><h3 class='hoje-nov-tit'>Novidades</h3>"
+                + (html_ or "<div class='nada'>Nada novo desde a última atualização.</div>") + "</div>")
+    partes.append(_area_hoje("fisica", "Física", "<div class='atalhos'>" + "".join(fis) + "</div>"
+                             + novidades("fisica", nov_fis)))
+    partes.append(_area_hoje("farmacia", "Farmácia", "<div class='atalhos'>" + "".join(far) + "</div>"
+                             + novidades("farmacia", nov_far)))
+    if art:                     # v144: os artigos do dia sao a ultima coisa do Hoje
+        partes.append(_area_hoje("artigos", "Artigos", art))
     partes.append("</section>")
     contagem["hoje"] = novos_total or None
     contagem["hoje_novos"] = 0
@@ -1267,9 +1277,10 @@ def _destaques_temas(lista, un, tendencia):
 PARTES = {}
 
 
-def _adiado(nome, html_):
+def _adiado(nome, html_, busca=False):
+    """busca=True: a parte tem cartoes que a busca do topo e as buscas salvas procuram (v144)."""
     PARTES[nome] = html_
-    return (f"<div class='parte' data-parte='partes/{nome}.html'><p class='carregando'>Carregando…</p>"
+    return (f"<div class='parte'{' data-busca=1' if busca else ''} data-parte='partes/{nome}.html'><p class='carregando'>Carregando…</p>"
             f"<noscript><a href='partes/{nome}.html'>abrir</a></noscript></div>")
 
 
@@ -1374,6 +1385,15 @@ def _rotulo_previstos(previstos):
     novos = sum(1 for x in previstos if _prev_novo(x))
     return (f"Previstos <span class='n'>{len(previstos)}</span>"
             + (f"<span class='n novos' title='novos nos últimos {DIAS_PREV_NOVO} dias'>+{novos}</span>" if novos else ""))
+
+
+def _previstos_adiados(previstos, aba):
+    """v144 (L10): a subpagina Previstos (funil) vai para docs/partes/ e so baixa quando abre ou quando a busca
+    precisa dela; o rotulo com o numero continua na barra."""
+    q = _quadro_previstos(previstos, aba)
+    if not q:
+        return ""
+    return (q[0], _adiado(f"previstos-{aba}", q[1], busca=True))
 
 
 def _quadro_previstos(previstos, aba="concursos"):
@@ -1539,7 +1559,7 @@ def _painel_artigos(artigos, recorrentes=None):
             + "<p class='intro'>Os artigos de maior afinidade lidos das revistas a cada noite, 5 por dia.</p>"
             + _subpaginas([("Artigos", "".join(blocos[:1]) + (
                                "<div class='dias-anteriores'><h2 class='dia-sep'>Dias anteriores</h2>"
-                               + _adiado("artigos-anteriores", "".join(blocos[1:])) + "</div>" if blocos[1:] else "")),
+                               + _adiado("artigos-anteriores", "".join(blocos[1:]), busca=True) + "</div>" if blocos[1:] else "")),
                            (f"Temas <span class='n'>{n_temas}</span>", _adiado("temas-artigos", _temas_artigos(recorrentes)))])
             + "</section>")
 
@@ -1634,7 +1654,7 @@ def eventos_calendario(entradas, fichas):
             pseudo = {"guid": k, "ficha": k, "titulo": f.get("nome") or k, "andamento": True,
                       "estrelas": base_e["estrelas"] if base_e else 3,
                       "etiqueta": base_e["etiqueta"] if base_e else "Concurso",
-                      "href": f"e/{base_e['guid']}.html" if base_e else "index.html#acompanhando"}
+                      "href": f"e/{base_e['guid']}.html" if base_e else "./#acompanhando"}
             eventos.append((d, n, _classe_etapa(n), pseudo))
     return sorted(eventos, key=lambda x: (x[0], -x[3]["estrelas"]))
 SEM_CURTO = ("seg", "ter", "qua", "qui", "sex", "sáb", "dom")
@@ -1676,16 +1696,17 @@ def _calendario(eventos):
         linhas.append(f"<div class='ag-dia{' hoje' if dias == 0 else ''}{' perto' if 0 < dias < 7 else ''}'>"
                       f"<div class='ag-data'><b>{d.day}</b><span>{SEM_CURTO[d.weekday()]}</span></div>"
                       f"<div class='ag-evs'><div class='ag-quando'>{quando}</div>{itens}</div></div>")
-    return topo + "<div class='agenda'>" + "".join(linhas) + "</div>"
+    # v144 (L10): a agenda (todos os eventos, filtrados no navegador) so baixa quando ha algo seguido
+    return topo + _adiado("calendario", "<div class='agenda'>" + "".join(linhas) + "</div>")
 
 
 def _redireciona_calendario():
     """O calendario agora e uma aba da pagina principal (sem troca de pagina); o endereco antigo leva ate ela."""
     return ("<!DOCTYPE html><html lang='pt-BR'><head><meta charset='utf-8'>"
             "<meta name='robots' content='noindex,nofollow'>"
-            "<meta http-equiv='refresh' content='0;url=index.html#calendario'>"
-            "<script>location.replace('index.html#calendario')</script><title>Calendário</title></head>"
-            "<body><a href='index.html#calendario'>Calendário</a></body></html>\n")
+            "<meta http-equiv='refresh' content='0;url=./#calendario'>"
+            "<script>location.replace('./#calendario')</script><title>Calendário</title></head>"
+            "<body><a href='./#calendario'>Calendário</a></body></html>\n")
 
 
 def _ics_item(k, nome, eventos, base):
@@ -1800,7 +1821,7 @@ def _pagina_saude(det, contagem, atualizado, oficiais=None, rodada=None):
               "Uma fonte com problema costuma ser um site que mudou de layout ou ficou fora do ar; "
               "o resto do site continua funcionando. Itens = elementos que a página trouxe antes dos filtros.</p>")
     corpo = (cabecalho("", "", contagem, atualizado) + "<main id='conteudo'><div class='ficha-topo'>"
-             "<a class='voltar' href='index.html#hoje'>← Início</a><h1 class='serif'>Saúde das fontes</h1>"
+             "<a class='voltar' href='./#hoje'>← Início</a><h1 class='serif'>Saúde das fontes</h1>"
              f"{resumo}</div><div class='tabela-saude'><table><thead><tr><th>Situação</th><th>Fonte</th>"
              "<th>Última leitura boa</th><th>Itens</th></tr></thead><tbody>" + "".join(linhas)
              + "</tbody></table></div>" + _saude_oficiais(oficiais or [], quando)
@@ -1868,7 +1889,7 @@ def _pagina_arquivo(lista, contagem, atualizado):
     vazio = ("<p class='vazio'>Ainda vazio: os itens de 4 e 5 estrelas entram aqui quando saem do site "
              "(prazo vencido, encerrado ou uma semana sem prazo).</p>") if not lista else ""
     corpo = (cabecalho("", "", contagem, atualizado) + "<main id='conteudo'><div class='ficha-topo'>"
-             "<a class='voltar' href='index.html#hoje'>← Início</a><h1 class='serif'>Arquivo</h1>"
+             "<a class='voltar' href='./#hoje'>← Início</a><h1 class='serif'>Arquivo</h1>"
              "<p class='intro'>Concursos, pós-docs e oportunidades de 4 e 5 estrelas que já saíram do site, "
              "guardados por 2 anos. Mostra com que frequência e em que época a sua área abre vagas.</p></div>"
              + (f"<div class='secao'><h2>Itens arquivados por mês</h2><div class='grafico-meses'>{barras}</div></div>"
@@ -1920,12 +1941,11 @@ def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="",
 
     unicos = {e["guid"]: e for e in entradas}.values()
     novos = sum(1 for e in unicos if e.get("novo"))
-    semana = sum(1 for e in unicos if e.get("fim") and 0 <= (dia_de(e["fim"]) - hoje()).days <= 7)
     fortes = sum(1 for e in unicos if e["estrelas"] >= 4)
     # v143 (L8): tres numeros que levam ao bloco certo; o terceiro e contado no navegador (o que voce segue)
     stats = (f"<nav class='stats stats3' aria-label='Resumo do dia'>"
              f"<a class='stat novo' href='#hoje-novidades'><b>{novos}</b><span>novos</span></a>"
-             f"<a class='stat urg' href='#hoje-semana'><b>{semana}</b><span>fecham em 7 dias</span></a>"
+             f"<a class='stat urg' href='#hoje-semana'><b class='n-semana'>0</b><span>seguidos fecham em 7 dias</span></a>"
              f"<a class='stat seg' href='#calendario'><b class='n-seg'>0</b><span>datas do que você segue</span></a></nav>")
     hoje_html = _painel_hoje(por_aba, artigos, eventos, contagem, previstos)
     hoje_html = hoje_html.replace("</div>", "</div>" + stats, 1)       # numeros logo abaixo da data
@@ -1943,7 +1963,7 @@ def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="",
         else _painel_itens(aba, por_aba[aba], temas(
             "oportunidades", "Temas das oportunidades", "Assuntos das bolsas, editais, chamadas, FADE/ICTi e "
             "trabalhos extras (pós-docs e concursos não entram).")) if aba == "oportunidades"
-        else _painel_itens(aba, por_aba[aba], _quadro_previstos(previstos, aba) or "")
+        else _painel_itens(aba, por_aba[aba], _previstos_adiados(previstos, aba))
         for aba in ("acompanhando", "concursos", "posdocs", "oportunidades", "farmacia"))
     corpo = (cabecalho("", "hoje", contagem, atualizado) + "<main id='conteudo'>"
              + "<section class='painel' id='p-busca'><div class='busca-topo'><h2>Resultados</h2>"

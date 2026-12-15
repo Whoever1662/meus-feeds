@@ -1380,7 +1380,7 @@ def itens_de_aviso(estado, aba="concursos", base="", visiveis=None):
             ch = _cartao_do_aviso({**a, "k": _aviso_canonico(str(a.get("k") or ""))}).split(":")[-1]
             if not ((m and m.group(1).strip().lower() in nomes) or ch in chaves):
                 continue
-        desc = a["x"] + (f" Todos os previstos: {base}index.html#{aba}" if base else "")
+        desc = a["x"] + (f" Todos os previstos: {base}#{aba}" if base else "")
         saida.append({"titulo": re.sub(r"^\[PREVISTO\]\s*", "", a["t"]), "link": a["l"], "descricao": desc,
                       "data": a["d"], "guid": hashlib.sha1(f"prev|{a.get('k')}".encode()).hexdigest()[:16],
                       "_previsto": True, "situacao": situacao_do_aviso(a)})

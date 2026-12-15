@@ -661,7 +661,7 @@ def feeds_por_concurso(estado, base="", agora=None):
                 "página oficial do concurso.")
         if prox:
             desc += f" Próxima etapa: {prox[1]}, {_dia(prox[0])}."
-        saida[k] = _rss(f"{nome} · Meus feeds", f.get("link") or f"{raiz}index.html#acompanhando",
+        saida[k] = _rss(f"{nome} · Meus feeds", f.get("link") or f"{raiz or './'}#acompanhando",
                         desc, itens, agora, limite=60)
     return saida
 

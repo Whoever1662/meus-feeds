@@ -48,7 +48,7 @@
     aa.href='arquivo.html?q='+encodeURIComponent(txt);aa.textContent='Procurar também no Arquivo (itens que já saíram) →';ar.appendChild(aa);box.appendChild(ar)}
    if(window.botoesSeguir)botoesSeguir();
    var sv=res.querySelector('.salvar-busca'),ja=lerB().some(function(b){return b.q==txt});sv.hidden=!total;sv.disabled=ja;sv.textContent=ja?'Busca salva ✓':'Salvar esta busca';
-   document.body.classList.add('buscando');if(!opc.manterRolagem)window.scrollTo(0,0)})}
+   document.body.classList.add('buscando');if(!opc.manterRolagem)window.scrollTo(0,0)},null,true)}
  /* B7: o termo vai para o endereco; a primeira tecla cria uma entrada no historico (Voltar desfaz a busca) */
  function urlQ(txt){var u=new URL(location.href);if((u.searchParams.get('q')||'')==txt)return;
   if(txt.length>=2)u.searchParams.set('q',txt);else u.searchParams.delete('q');
@@ -70,7 +70,9 @@
   var ids=[];achar(MF.parse(txt)).forEach(function(G){G.l.forEach(function(r){ids.push(r.id)})});
   l.unshift({q:txt,v:ids});gravarB(l);this.disabled=true;this.textContent='Busca salva ✓';minhas()};
  function minhas(){var box=document.getElementById('hoje-buscas');if(!box)return;var ul=box.querySelector('ul'),l=lerB();ul.innerHTML='';
-  box.hidden=!l.length;if(!l.length)return;var tudo=itens();
+  box.hidden=!l.length;if(!l.length)return;
+  /* v144: os Previstos ficam numa parte a parte; com buscas salvas, ela baixa antes da conta */
+  if(!minhas.ok){minhas.ok=1;return MF.partes(minhas,null,true)}var tudo=itens();
   l.forEach(function(b,i){var P=MF.parse(b.q),ids=[],novos=0;tudo.forEach(function(el){if(grupo(el)&&MF.casa(el,P)){var id=el.dataset.id||el.dataset.f;
      if(ids.indexOf(id)<0){ids.push(id);if((b.v||[]).indexOf(id)<0)novos++}}});
    var li=document.createElement('li'),a=document.createElement('a');a.href='?q='+encodeURIComponent(b.q)+'#hoje';a.textContent=b.q;

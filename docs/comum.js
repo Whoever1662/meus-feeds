@@ -1,3 +1,5 @@
+/* v144: a pagina inicial e a pasta; um endereco antigo terminado em /index.html perde esse final (sem recarregar) */
+(function(){var p=location.pathname;if(/\/index\.html$/.test(p)&&history.replaceState)history.replaceState(history.state,'',p.slice(0,-10)+location.search+location.hash)})();
 function dias(ts){var a=new Date(ts*1000),h=new Date();a.setHours(0,0,0,0);h.setHours(0,0,0,0);return Math.round((a-h)/864e5)}
 document.querySelectorAll('.prazo[data-fim]').forEach(function(el){
  var d=dias(+el.dataset.fim),txt=el.dataset.txt;
@@ -79,8 +81,12 @@ window.MF=(function(){
  function parte(el,cb){if(el.dataset.ok){cb&&cb();return}el.dataset.ok='1';
   fetch(el.dataset.parte,{cache:'no-cache'}).then(function(r){return r.ok?r.text():''}).then(function(h){
    el.innerHTML=h||"<p class='vazio'>Não deu para carregar agora. Tente de novo mais tarde.</p>";
-   if(window.aplicarOcultos)aplicarOcultos();cb&&cb()}).catch(function(){el.dataset.ok='';cb&&cb()})}
- function partes(cb,raiz){var ps=[].slice.call((raiz||document).querySelectorAll('.parte[data-parte]')),n=ps.length;
+   if(window.aplicarOcultos)aplicarOcultos();
+   /* v144: quem depende do conteudo (Calendario, Seguir) refaz o que precisa quando uma parte chega */
+   try{document.dispatchEvent(new CustomEvent('parte-carregada',{detail:el}))}catch(e){}
+   cb&&cb()}).catch(function(){el.dataset.ok='';cb&&cb()})}
+ /* so=true: so as partes com cartoes que a busca procura (Previstos, artigos anteriores), nao os Temas */
+ function partes(cb,raiz,so){var ps=[].slice.call((raiz||document).querySelectorAll('.parte[data-parte]'+(so?'[data-busca]':''))),n=ps.length;
   if(!n)return cb&&cb();ps.forEach(function(p){parte(p,function(){if(--n==0&&cb)cb()})})}
  return {norm:norm,parse:parse,casa:casa,corrigir:corrigir,realce:realce,parte:parte,partes:partes,dias:dias}})();
 /* v143 (L5): no celular a busca do topo abre por um botao */

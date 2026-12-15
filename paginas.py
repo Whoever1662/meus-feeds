@@ -12,6 +12,7 @@ import hashlib
 import html
 import re
 import time
+import unicodedata as _ud
 from pathlib import Path
 from urllib.parse import quote, urlsplit
 
@@ -165,6 +166,14 @@ def _novos_menu(contagem, aba):
     return n + (contagem.get("oportunidades_novos") or 0) if aba == "concursos" else n
 
 
+def _hora_atualizado(atualizado):
+    """v143 (L8): a data aparece uma vez so (o Hoje ja diz o dia); no topo fica so a hora, ou dia e hora."""
+    m = re.match(r"(\d\d/\d\d)/(\d{4}) às (\S+)$", str(atualizado or ""))
+    if not m:
+        return str(atualizado or "")
+    return f"às {m.group(3)}" if m.group(1) == f"{hoje():%d/%m}" else f"em {m.group(1)} às {m.group(3)}"
+
+
 def cabecalho(raiz, ativa, contagem, atualizado):
     links = []
     for aba, nome in ABAS:
@@ -180,16 +189,17 @@ def cabecalho(raiz, ativa, contagem, atualizado):
                      + "</a>")
     links.insert(len(links) - 1, f"<a href='{raiz}index.html#calendario' data-aba='calendario'"
                     f"{' class=ativa' if ativa == 'calendario' else ''}>Calendário</a>")
-    return (f"<header class='topo'><div class='topo-in'>"
+    return (f"<a class='pular' href='#conteudo'>Pular para o conteúdo</a><header class='topo'><div class='topo-in'>"
             f"<a class='marca' href='{raiz}index.html'><img class='logo' src='{raiz}favicon.svg' alt='' width='34' height='34'>"
             "<span><b class='serif'>Meus feeds</b><small>Concursos, editais, pós-docs e artigos, "
             "em ordem de afinidade</small></span></a>"
+            "<button type='button' class='abrir-busca' aria-label='Abrir a busca' aria-expanded='false'>⌕</button>"
             f"<form class='busca' action='{raiz}index.html' role='search'>"
-            "<input type='search' name='q' id='busca' placeholder='Buscar em todas as abas…' "
-            "autocomplete='off' aria-label='Buscar em todas as abas'></form>"
-            f"<div class='quando'><span class='pulso'></span><b>Atualizado em {esc(atualizado)}</b>"
-            "</div></div></header>"
-            f"<nav class='abas-faixa'><div class='abas'>{''.join(links)}</div></nav>")
+            "<input type='search' name='q' id='busca' placeholder='Buscar em tudo (tecla /)' "
+            "autocomplete='off' enterkeyhint='search' aria-label='Buscar em todas as abas'></form>"
+            f"<div class='quando' title='Atualizado em {esc(atualizado)}'><span class='pulso'></span>"
+            f"<b>atualizado {esc(_hora_atualizado(atualizado))}</b></div></div></header>"
+            f"<nav class='abas-faixa' aria-label='Abas do site'><div class='abas'>{''.join(links)}</div></nav>")
 
 
 RODAPE = ("<footer class='rodape-site'><div><img src='{raiz}favicon.svg' alt='' width='22' height='22'>"
@@ -382,7 +392,7 @@ def ficha(e, contagem, atualizado):
                             + "".join(f"<li>{esc(t)}</li>" for t in lista) + "</ul></div>")
     meio.append("<p class='legenda'>Extraído automaticamente da página e dos PDFs do edital. "
                 "Confira sempre no edital oficial.</p>")
-    corpo = (cabecalho("../", e["aba"], contagem, atualizado) + "<main>" + topo
+    corpo = (cabecalho("../", e["aba"], contagem, atualizado) + "<main id='conteudo'>" + topo
              + f"<div class='grade'><div>{''.join(meio)}</div><aside class='lateral'>{''.join(lado)}</aside></div></main>")
     return pagina(titulo, corpo, raiz="../")
 
@@ -391,8 +401,13 @@ def ficha(e, contagem, atualizado):
 
 def _card_compacto(e):
     """Linha curta (aba Hoje): estrelas, titulo, fonte e prazo."""
-    return (f"<div class='card compacto s{e['estrelas']}{' novo' if e.get('novo') else ''}' data-id='{e['guid']}'>"
-            "<button class='ocultar' title='Tirar este item do site (neste navegador)'>✕</button>"
+    org, loc = _orgao_local(e)
+    return (f"<div class='card compacto s{e['estrelas']}{' novo' if e.get('novo') else ''}' data-id='{e['guid']}' "
+            f"data-s='{e['estrelas']}' data-pts='{e['pontos']}' data-ord='{int(e.get('fim') or 0)}'"
+            + attrs_busca(e.get("titulo") or "", org, loc, e.get("etiqueta") or "", " ".join(e.get("motivos") or []))
+            + ">"
+            "<button class='ocultar' aria-label='Ocultar este item neste navegador' "
+            "title='Tirar este item do site (neste navegador)'>✕</button>"
             + afinidade(e["estrelas"], dica=f"afinidade {e['estrelas']} de 5 · {e['pontos']} pontos", mini=True)
             + f"<h3><a href='e/{e['guid']}.html'>{esc(e['titulo'])}</a></h3>"
             f"<div class='meta'><span class='tag'>{esc(e['etiqueta'])}</span>"
@@ -427,42 +442,155 @@ def id_seguir(e):
     return k if k and _ID_OK.fullmatch(str(k)) else ""
 
 
+
+
+# ---------------------------------------------------------------- v143: indice de busca e filtros
+# Cada cartao leva o texto ja normalizado dos campos uteis (titulo, orgao, local, cargos, etiqueta, motivos),
+# mais estado, regiao, tipo de vaga e se tem salario. A busca e os filtros do site leem so esses atributos.
+
+_UFS = {"AC": ("Acre", "N"), "AL": ("Alagoas", "NE"), "AP": ("Amapá", "N"), "AM": ("Amazonas", "N"),
+        "BA": ("Bahia", "NE"), "CE": ("Ceará", "NE"), "DF": ("Distrito Federal", "CO"), "ES": ("Espírito Santo", "SE"),
+        "GO": ("Goiás", "CO"), "MA": ("Maranhão", "NE"), "MT": ("Mato Grosso", "CO"), "MS": ("Mato Grosso do Sul", "CO"),
+        "MG": ("Minas Gerais", "SE"), "PA": ("Pará", "N"), "PB": ("Paraíba", "NE"), "PR": ("Paraná", "S"),
+        "PE": ("Pernambuco", "NE"), "PI": ("Piauí", "NE"), "RJ": ("Rio de Janeiro", "SE"),
+        "RN": ("Rio Grande do Norte", "NE"), "RS": ("Rio Grande do Sul", "S"), "RO": ("Rondônia", "N"),
+        "RR": ("Roraima", "N"), "SC": ("Santa Catarina", "S"), "SP": ("São Paulo", "SE"), "SE": ("Sergipe", "NE"),
+        "TO": ("Tocantins", "N")}
+REGIOES = {"NE": "Nordeste", "N": "Norte", "CO": "Centro-Oeste", "SE": "Sudeste", "S": "Sul",
+           "BR": "Nacional", "EX": "Exterior"}
+
+
+def norm(txt):
+    """Sem acento, minusculas, hifen e pontuacao viram espaco (a mesma regra do comum.js)."""
+    t = _ud.normalize("NFD", str(txt or ""))
+    t = "".join(c for c in t if not _ud.combining(c)).lower()
+    return " ".join(re.sub(r"[^a-z0-9]+", " ", t).split())
+
+
+# nomes mais longos primeiro ("mato grosso do sul" antes de "mato grosso")
+_UF_NOMES = sorted(((norm(n), uf) for uf, (n, _) in _UFS.items()), key=lambda x: -len(x[0]))
+_UF_SIGLA = re.compile(r"(?:[-/(,]\s*|\b(?:UF|IF|UFR|UE|UNI)\s?)(" + "|".join(_UFS) + r")\b|\b(" + "|".join(_UFS) + r")\)?$")
+_PAISES = re.compile(r"\b(france|germany|spain|italy|portugal|usa|united states|uk|united kingdom|england|netherlands|"
+                     r"switzerland|belgium|sweden|denmark|norway|finland|austria|poland|czech|japan|china|canada|"
+                     r"australia|singapore|korea|ireland|israel|chile|argentina|mexico|exterior)\b")
+
+
+def ufs_de(texto):
+    """Estados citados no texto (nome do estado ou sigla: 'UFPE', '- PE', '/PE')."""
+    achou = []
+    n = " " + norm(texto) + " "
+    for nome, uf in _UF_NOMES:
+        if f" {nome} " in n and uf not in achou:
+            achou.append(uf)
+            n = n.replace(f" {nome} ", " ")
+    for m in _UF_SIGLA.finditer(str(texto or "")):
+        uf = m.group(1) or m.group(2)
+        if uf and uf not in achou:
+            achou.append(uf)
+    return achou[:3]
+
+
+def regiao_de(texto, ufs=None):
+    ufs = ufs if ufs is not None else ufs_de(texto)
+    if ufs:
+        return _UFS[ufs[0]][1]
+    if _PAISES.search(norm(texto)):
+        return "EX"
+    return "BR"
+
+
+_TIPOS_VAGA = [("posdoc", r"pos ?doc|postdoc|post doc|pdj|pds|pnpd|pos doutor"),
+               ("bolsa", r"\bbolsa|fellowship|scholarship|\bprograma\b.*\bbolsa"),
+               ("substituto", r"substitut|temporari|contrato temporario|\bpss\b|selecao simplificada"),
+               ("visitante", r"visitante"),
+               ("efetivo", r"efetiv|concurso publico|magisterio superior|professor adjunto|classe a\b|\bebtt\b")]
+
+
+def tipos_vaga(texto):
+    t = norm(texto)
+    return [k for k, rx in _TIPOS_VAGA if re.search(rx, t)]
+
+
+# siglas e nomes que a busca tambem acha (o texto do cartao ganha os dois)
+_APELIDOS = [(r"\binstituto federal\b", "if"), (r"\bsubstitut", "subst"), (r"\bprofessor", "prof"),
+             (r"\bpos doutor|\bpostdoc|\bpost doc", "posdoc pos doc"), (r"\buniversidade federal\b", "uf")]
+
+
+def campos_busca(titulo, orgao="", local="", resto="", motivos=""):
+    """(qt, qo, q, qm): titulo, orgao, tudo (com estado, regiao e apelidos) e motivos, ja normalizados."""
+    todo = " ".join(x for x in (titulo, orgao, local, resto) if x)
+    ufs = ufs_de(todo)
+    extra = []
+    for uf in ufs:
+        extra += [uf.lower(), norm(_UFS[uf][0]), norm(REGIOES[_UFS[uf][1]])]
+    n = norm(todo)
+    for rx, ap in _APELIDOS:
+        if re.search(rx, n):
+            extra.append(ap)
+    return norm(titulo), norm(orgao), " ".join([n] + extra), norm(motivos)
+
+
+def attrs_busca(titulo, orgao="", local="", resto="", motivos="", tipo_txt=""):
+    """Atributos data-* da busca e dos filtros (B2 e B6)."""
+    qt, qo, q, qm = campos_busca(titulo, orgao, local, resto, motivos)
+    todo = " ".join((titulo, orgao, local, resto))
+    ufs = ufs_de(todo)
+    reg = regiao_de(todo, ufs)
+    tipos = tipos_vaga(tipo_txt or todo)
+    return (f" data-qt='{esc(qt)}' data-qo='{esc(qo)}' data-q='{esc(q)}' data-qm='{esc(qm)}'"
+            f" data-uf='{' '.join(ufs)}' data-reg='{reg}' data-tipo='{' '.join(tipos)}'")
+
+
+def _orgao_local(e):
+    campos = dict(resumir.campos_do_registro(e.get("registro") or {}))
+    org = campos.get("Instituição") or campos.get("Órgão") or e.get("_inst") or ""
+    loc = campos.get("Local") or ""
+    return (org if isinstance(org, str) else ""), (loc if isinstance(loc, str) else "")
+
+
 def _card(e, sem_estrelas=False):
-    """v136: cartao no desenho dos previstos: tipo em cima a esquerda, selos a direita, titulo, afinidade em
-    barrinhas, etiquetas e, embaixo, os motivos em cinza."""
+    """v143: cartao com hierarquia: titulo; orgao e local com o prazo a direita; afinidade pequena e no maximo
+    dois selos; motivos numa linha que abre ao tocar; Seguir e Ocultar numa linha de acoes no pe."""
     fim = e.get("fim") or 0
     selos = ("<span class='destaque'>DESTAQUE</span>" if not sem_estrelas and e["estrelas"] == 5 else "")
     selos += "<span class='selo-novo'>NOVO HOJE</span>" if e.get("novo") else ""
     sid = id_seguir(e)
-    if sid and e.get("ficha"):   # v136: seguir o concurso (vai para a aba Seguindo, neste aparelho)
-        selos += (f"<button class='seguir' data-f='{esc(sid)}' aria-pressed='false' "
-                  "title='Seguir: o concurso aparece na aba Seguindo e no Calendário'>☆ Seguir</button>")
-    elif sid:                    # v140: oportunidades e pos-docs tambem se seguem
-        selos += (f"<button class='seguir' data-f='{esc(sid)}' data-t='o' aria-pressed='false' "
-                  "title='Seguir: o item aparece na aba Seguindo e no Calendário'>☆ Seguir</button>")
-    topo = (f"<span class='card-tipo'>{esc(e['etiqueta'])}</span>"
-            + (f"<span class='card-selos'>{selos}</span>" if selos else ""))
-    afin = ("" if sem_estrelas else
-            "<div class='afin-linha'>" + afinidade(e["estrelas"], e["pontos"],
-                                                   f"{e['ranking_nome']} {e['nivel']}") + "</div>")
+    seguir = ""
+    if sid:
+        seguir = (f"<button class='seguir' data-f='{esc(sid)}'" + ("" if e.get("ficha") else " data-t='o'")
+                  + " aria-pressed='false' title='Seguir: o item aparece na aba Seguindo e no Calendário'>☆ Seguir</button>")
+    org, loc = _orgao_local(e)
+    ufs = ufs_de(" ".join((e.get("titulo") or "", org, loc)))
+    onde = loc or (", ".join(ufs) if ufs else "")
+    linha_org = " · ".join(x for x in (org[:90], onde[:60]) if x)
+    cargos = e.get("cargos") or []
+    attrs = attrs_busca(e.get("titulo") or "", org, loc,
+                        " ".join([e.get("etiqueta") or "", " ".join(cargos), e.get("pci_vagas") or "",
+                                  e.get("pci_formacao") or ""]), " ".join(e.get("motivos") or []),
+                        " ".join([e.get("titulo") or "", e.get("etiqueta") or "", " ".join(cargos)]))
+    afin = ("" if sem_estrelas else afinidade(e["estrelas"], e["pontos"], f"{e['ranking_nome']} {e['nivel']}"))
     classe = "doc" if sem_estrelas else f"s{e['estrelas']}"
-    return (f"<div class='card v136 {classe}{' novo' if e.get('novo') else ''}' data-id='{e['guid']}' data-et='{esc(e['etiqueta'])}' data-grp='{esc(e.get('aba') or '')}' "
-            f"data-pts='{e['pontos']}' data-ord='{int(fim)}' data-visto='{int(e.get('visto') or 0)}'>"
-            f"<div class='linha1 card-topo'>{topo}</div>"
-            "<button class='ocultar' title='Tirar este item do site (neste navegador)'>✕</button>"
-            f"<h3><a href='e/{e['guid']}.html'>{esc(e['titulo'])}</a></h3>" + afin
-            + f"<div class='meta'><span class='tag tag-et'>{esc(e['etiqueta'])}</span>"
-            + selo_item(e) + _selo_local(e)
-            + (f"<a class='tag provas' href='e/{e['guid']}.html#provas' title='Provas anteriores do mesmo órgão (PCI)'>"
-               f"📝 {len(e['provas'])} prova{'s' if len(e['provas']) > 1 else ''} anterior{'es' if len(e['provas']) > 1 else ''}</a>"
-               if e.get("provas") else "")
-            + (f"<span class='tag salario' title='convertido pelo câmbio do BCE; valor bruto aproximado'>"
-               f"{esc(e['salario_brl'])}</span>" if e.get("salario_brl") else "") + "</div>"
-            + (f"<div class='cargos'>{esc(_cargos_curto(e['cargos']))}"
+    sub = (afin + f"<span class='tag tag-et'>{esc(e['etiqueta'])}</span>"
+           + (f"<span class='card-selos'>{selos}</span>" if selos else "")
+           + (f"<a class='tag provas' href='e/{e['guid']}.html#provas' title='Provas anteriores do mesmo órgão (PCI)'>"
+              f"📝 {len(e['provas'])} prova{'s' if len(e['provas']) > 1 else ''}</a>" if e.get("provas") else "")
+           + (f"<span class='tag salario' title='convertido pelo câmbio do BCE; valor bruto aproximado'>"
+              f"{esc(e['salario_brl'])}</span>" if e.get("salario_brl") else ""))
+    return (f"<div class='card v143 {classe}{' novo' if e.get('novo') else ''}' data-id='{e['guid']}' "
+            f"data-et='{esc(e['etiqueta'])}' data-grp='{esc(e.get('aba') or '')}' data-s='{0 if sem_estrelas else e['estrelas']}' "
+            f"data-pts='{e['pontos']}' data-ord='{int(fim)}' data-visto='{int(e.get('visto') or 0)}'"
+            f" data-sal='{1 if e.get('salario_brl') else 0}'{attrs}>"
+            f"<h3><a href='e/{e['guid']}.html'>{esc(e['titulo'])}</a></h3>"
+            f"<div class='card-linha'><span class='card-org'>{esc(linha_org)}</span>{selo_item(e)}</div>"
+            f"<div class='card-sub'>{sub}</div>"
+            + (f"<div class='cargos'>{esc(_cargos_curto(cargos))}"
                + (f"<span class='pci-vagas'> · {esc(e['pci_vagas'])}</span>" if e.get("pci_vagas") else "")
-               + "</div>" if e.get("cargos") else "")
-            + (f"<div class='motivos' title='{esc('; '.join(e['motivos']))}'>{esc(' · '.join(e['motivos']))}</div>"
+               + "</div>" if cargos else "")
+            + (f"<p class='motivos' tabindex='0' title='Toque para ver todos os motivos'>{esc(' · '.join(e['motivos']))}</p>"
                if e.get("motivos") else "")
+            + f"<div class='card-acoes'>{seguir}<a class='acao abrir' href='e/{e['guid']}.html'>Abrir</a>"
+              "<button class='ocultar' aria-label='Ocultar este item neste navegador' "
+              "title='Tirar este item do site (neste navegador)'>✕ Ocultar</button></div>"
             + "</div>")
 
 
@@ -588,6 +716,7 @@ def _ficha(fid, f):
               + (f" · <a href='{esc(f['url'])}'>página do concurso ↗</a>" if url_segura(f.get("url")) else "")
               + (" · a página oficial não abriu na última tentativa" if f.get("erro") else "") + "</p>")
     return (f"<div class='concurso ficha' data-c='f{esc(fid)}' data-f='{esc(fid)}' data-nome='{esc(f.get('nome'))}' "
+            + attrs_busca(f.get("nome") or "", "", "", " ".join(str(v) for _, v in f.get("resumo") or [])) + " "
             f"data-prox='{int(prox[0]) if prox else 0}' data-proxn='{esc(prox[1]) if prox else ''}' "
             f"data-aba='{esc(f.get('aba') or '')}'"
             + (f" data-alerta='{esc(alertas[0].get('n') or '')}'" if alertas else "")
@@ -698,16 +827,12 @@ def _painel_itens(aba, itens, quadro="", extras=()):
     if len(grupos) > 1:           # v138: Fisica junta editais e pos-docs; o filtro separa de novo
         chips += [f"<button class='chip grupo' data-et='g:{g}'>{_NOME_GRUPO[g]} "
                   f"<span class='n'>{sum(1 for e in itens if e.get('aba') == g)}</span></button>" for g in grupos]
-    if 1 < len(etiquetas) <= 14:
-        chips += [f"<button class='chip' data-et='{esc(t)}'>{esc(t)} "
-                  f"<span class='n'>{sum(1 for e in itens if e['etiqueta'] == t)}</span></button>" for t in etiquetas]
-    ordem = sorted(itens, key=lambda e: (not e.get("novo"), -e["pontos"], e.get("fim") or 9e12))
     intro = f"<p class='intro'>{INTRO[aba]}</p>" if aba in INTRO else ""
-    lista_html = (f"<div class='ferramentas'>{''.join(chips)}</div>"
-            "<div class='ferramentas'><input type='search' placeholder='Buscar instituição, área, cidade…'>"
-            "<select><option value='novos'>Novos do dia, depois afinidade</option>"
-            "<option value='pts'>Só por afinidade</option><option value='prazo'>Prazo mais próximo</option></select></div>"
-            "<div class='lista lista-grade'>" + _com_divisores(ordem, novos) + "</div>")
+    lista_html = (_ferramentas(aba, itens, etiquetas, chips)
+                  + "<p class='contagem' aria-live='polite'></p>"
+                  "<div class='lista lista-grade'>" + _com_divisores(ordem_itens(itens), novos) + "</div>"
+                  "<p class='sem-resultado' hidden>Nada sobrou com esta busca e estes filtros. "
+                  "<button class='acao limpar-filtros'>Limpar busca e filtros</button></p>")
     lista_html = f"<div class='quadro-lista q-{aba}'>{lista_html}</div>"     # v136: painel como as colunas do funil
     nav = _nav_area(aba) if aba in PAINEIS_FISICA + ("farmacia",) else ""
     classe = " area-fisica" if nav else ""
@@ -717,6 +842,60 @@ def _painel_itens(aba, itens, quadro="", extras=()):
     return (f"<section class='painel{classe}' id='p-{aba}'>{nav}{intro}"
             + _subpaginas([(f"{_ROT_LISTA.get(aba, 'Editais')} <span class='n'>{len(itens)}</span>", lista_html)]
                           + paginas_) + "</section>")
+
+
+def ordem_itens(itens):
+    return sorted(itens, key=lambda e: (not e.get("novo"), -e["pontos"], e.get("fim") or 9e12))
+
+
+_NOME_TIPO = {"efetivo": "Efetivo", "substituto": "Substituto", "visitante": "Visitante", "posdoc": "Pós-doc",
+              "bolsa": "Bolsa"}
+
+
+def _ferramentas(aba, itens, etiquetas, chips):
+    """v143 (L2, B6, L4): busca da secao, botao Filtros, ordem e modo lista numa linha que fica presa no topo;
+    os chips rapidos (Todos, Novos hoje) logo abaixo; os filtros que se somam num painel."""
+    textos = [" ".join([e.get("titulo") or "", *_orgao_local(e)]) for e in itens]
+    ufs, regs, tipos = {}, {}, {}
+    for e, t in zip(itens, textos):
+        us = ufs_de(t)
+        for u in us:
+            ufs[u] = ufs.get(u, 0) + 1
+        r = regiao_de(t, us)
+        regs[r] = regs.get(r, 0) + 1
+        for k in tipos_vaga(" ".join([e.get("titulo") or "", e.get("etiqueta") or "", " ".join(e.get("cargos") or [])])):
+            tipos[k] = tipos.get(k, 0) + 1
+
+    def sel(chave, rotulo, opcoes, vazio="Todos"):
+        if not opcoes:
+            return ""
+        return (f"<label>{rotulo}<select data-f='{chave}'><option value=''>{vazio}</option>"
+                + "".join(f"<option value='{esc(v)}'>{esc(n)}</option>" for v, n in opcoes) + "</select></label>")
+    op_reg = ([("NE,BR", "Nordeste e nacionais")] if "NE" in regs and "BR" in regs else []) + [
+        (k, f"{REGIOES[k]} ({regs[k]})") for k in ("NE", "BR", "N", "CO", "SE", "S", "EX") if k in regs]
+    filtros = (sel("reg", "Região", op_reg if len(regs) > 1 else [], "Todas")
+               + sel("uf", "Estado", [(u, f"{_UFS[u][0]} ({n})") for u, n in sorted(ufs.items())] if ufs else [])
+               + sel("prazo", "Prazo", [("7", "Fecha em até 7 dias"), ("30", "Fecha em até 30 dias"),
+                                        ("sem", "Sem data de prazo")], "Qualquer")
+               + sel("af", "Afinidade", [("4", "4 ou 5"), ("5", "Só 5")], "Qualquer")
+               + sel("tipo", "Tipo de vaga", [(k, f"{_NOME_TIPO[k]} ({tipos[k]})") for k in _NOME_TIPO if k in tipos])
+               + sel("et", "Etiqueta", [(t, f"{t} ({sum(1 for e in itens if e['etiqueta'] == t)})")
+                                        for t in etiquetas] if len(etiquetas) > 1 else [])
+               + ("<label class='ck'><input type='checkbox' data-f='sal'> Com salário</label>"
+                  if any(e.get("salario_brl") for e in itens) else "")
+               + "<label class='ck'><input type='checkbox' data-f='novo'> Só novos</label>"
+                 "<label class='ck'><input type='checkbox' data-f='seg'> Só seguidos</label>"
+                 "<button class='acao limpar-filtros'>Limpar filtros</button>")
+    return (f"<div class='ferramentas fixa' role='search' aria-label='Busca e filtros desta seção'>"
+            "<input type='search' class='busca-aba' placeholder='Buscar nesta seção…' aria-label='Buscar nesta seção' "
+            "autocomplete='off'>"
+            f"<button class='acao abrir-filtros' aria-expanded='false' aria-controls='f-{aba}'>Filtros "
+            "<span class='nf'></span></button>"
+            "<select class='ordem' aria-label='Ordenar'><option value='novos'>Novos, depois afinidade</option>"
+            "<option value='pts'>Só por afinidade</option><option value='prazo'>Prazo mais próximo</option></select>"
+            "<button class='acao modo' aria-pressed='false' title='Trocar entre cartões e lista compacta'>Lista</button>"
+            f"</div><div class='chips-rapidos'>{''.join(chips)}</div>"
+            f"<div class='filtros' id='f-{aba}'>{filtros}</div>")
 
 
 def _aba_link(e):
@@ -761,6 +940,9 @@ def _painel_hoje(por_aba, artigos, eventos, contagem, previstos=None):
                   "nada. Toque em ☆ Seguir num edital, numa oportunidade ou num pós-doc e ele aparece aqui, com a "
                   "próxima data.</li></ul></div>" + seg))
 
+    partes.append("<div class='area area-buscas' id='hoje-buscas' hidden><h2 class='area-tit'><span></span>Minhas buscas</h2>"
+                  "<ul class='minhas-buscas'></ul></div>")
+
     # 2. Novidades, na ordem das areas
     def bloco_novos(aba, nome):
         itens = por_aba.get(aba) or []
@@ -783,6 +965,7 @@ def _painel_hoje(por_aba, artigos, eventos, contagem, previstos=None):
     novidades = (bloco_novos("concursos", "Editais de Física") + _previstos_do_hoje(previstos, "concursos")
                  + bloco_novos("posdocs", "Pós-docs") + bloco_novos("oportunidades", "Oportunidades") + art
                  + bloco_novos("farmacia", "Editais de Farmácia") + _previstos_do_hoje(previstos, "farmacia"))
+    pos_novidades = len(partes)
     partes.append(_area_hoje("novidades", "Novidades", novidades or
                              "<div class='nada'>Nada novo desde a última atualização.</div>"))
 
@@ -798,6 +981,8 @@ def _painel_hoje(por_aba, artigos, eventos, contagem, previstos=None):
             f"<a href='e/{e['guid']}.html'>{esc(e['titulo'])}</a>{selo_prazo(e['fim'], 'até')}</div>"
             for e in semana) + "</div></div>") if semana else
         "<div class='nada'>Nenhuma inscrição termina nos próximos 7 dias.</div>"))
+    if any((dia_de(e["fim"]) - h).days <= 3 for e in semana):       # v143: prazo de ate 3 dias sobe
+        partes.insert(pos_novidades, partes.pop())
 
     # 4. As areas, cada secao num atalho do mesmo formato
     def n_prev(aba):
@@ -829,7 +1014,7 @@ def _painel_hoje(por_aba, artigos, eventos, contagem, previstos=None):
 
 
 def _area_hoje(classe, nome, conteudo):
-    return (f"<div class='area area-{classe}'><h2 class='area-tit'><span></span>{nome}</h2>{conteudo}</div>")
+    return (f"<div class='area area-{classe}' id='hoje-{classe.split()[0]}'><h2 class='area-tit'><span></span>{nome}</h2>{conteudo}</div>")
 
 
 _NOME_HOJE = {"concursos": "Editais de Física", "posdocs": "Pós-docs", "oportunidades": "Oportunidades",
@@ -873,7 +1058,10 @@ def _card_artigo(a, novo):
     tipo = " · ".join(x for x in ((f"{pos}º do dia" if pos else ""), revista, quando) if x)
     selos = (("<span class='selo-novo'>NOVO HOJE</span>" if novo else "")
              + ("<span class='selo-grupo'>grupo seguido</span>" if a.get("_seguido") else ""))
-    return (f"<div class='card v136 artigo s{n}{' novo' if novo else ''}' data-id='{esc(chave)}'>"
+    m_aut = re.search(r"<b>Autores:</b>\s*([^<]+)", a.get("descricao_html") or "")
+    autores = html.unescape(m_aut.group(1)) if m_aut else ""
+    return (f"<div class='card v136 artigo s{n}{' novo' if novo else ''}' data-id='{esc(chave)}' data-s='{n}'"
+            + attrs_busca(titulo, revista, "", autores, a.get("descricao") or "", "-") + ">"
             f"<div class='linha1 card-topo'><span class='card-tipo'>{esc(tipo)}</span>"
             + (f"<span class='card-selos'>{selos}</span>" if selos else "") + "</div>"
             f"<h3><a href='{esc(url_segura(a.get('link')))}'>{esc(titulo)}</a></h3>"
@@ -1074,13 +1262,25 @@ def _destaques_temas(lista, un, tendencia):
     return "<div class='funil temas-dest'>" + "".join(html_) + "</div>"
 
 
+# v143 (L10): partes pesadas (Temas e artigos de dias anteriores) vao para docs/partes/ e so sao baixadas
+# quando a subpagina abre (ou quando a busca precisa delas).
+PARTES = {}
+
+
+def _adiado(nome, html_):
+    PARTES[nome] = html_
+    return (f"<div class='parte' data-parte='partes/{nome}.html'><p class='carregando'>Carregando…</p>"
+            f"<noscript><a href='partes/{nome}.html'>abrir</a></noscript></div>")
+
+
 def _subpaginas(paginas_):
     """Subpaginas dentro de uma aba: [(rotulo html, conteudo html)]. A primeira abre."""
-    botoes = "".join(f"<button class='pag{' ativa' if i == 0 else ''}' data-p='{i}'>{rot}</button>"
+    botoes = "".join(f"<button class='pag{' ativa' if i == 0 else ''}' data-p='{i}' role='tab' "
+                     f"aria-selected='{'true' if i == 0 else 'false'}'>{rot}</button>"
                      for i, (rot, _) in enumerate(paginas_))
-    corpo = "".join(f"<div class='subpagina{' ativa' if i == 0 else ''}' data-p='{i}'>{html_}</div>"
+    corpo = "".join(f"<div class='subpagina{' ativa' if i == 0 else ''}' data-p='{i}' role='tabpanel'>{html_}</div>"
                     for i, (_, html_) in enumerate(paginas_))
-    return f"<div class='paginas-abas'>{botoes}</div>{corpo}"
+    return f"<div class='paginas-abas' role='tablist'>{botoes}</div>{corpo}"
 
 
 _SITUACAO = {"edital": ("Edital publicado", "ed"), "banca": ("Banca definida", "ba"), "autorizado": ("Autorizado", "au"),
@@ -1155,7 +1355,11 @@ def _cartao_previsto(x, rotulo_aba=""):
         links = ", ".join(f"<a href='{esc(url_segura(f['l']))}' target='_blank' rel='noopener' title='{esc(f.get('t') or '')}'>"
                           f"{esc(f.get('f') or 'fonte')}</a>" for f in fontes)
         linhas.append(f"<div class='prev-rodape'>{n} notícia{'s' if n != 1 else ''} · Fontes: {links}</div>")
-    return (f"<article class='prev prev-{cls}{' prev-novo' if novo else ''}' data-s='{esc(x['situacao'])}'>"
+    return (f"<article class='prev prev-{cls}{' prev-novo' if novo else ''}' data-s='{esc(x['situacao'])}' "
+            f"data-id='p{hashlib.sha1(norm(x['nome']).encode()).hexdigest()[:10]}'"
+            + attrs_busca(x["nome"], _TIPO.get(x.get("tipo"), x.get("tipo") or ""), "",
+                          " ".join(str(x.get(k) or "") for k in ("resumo", "exigencia", "quando", "area_ok")), "", "-")
+            + ">"
             f"<div class='prev-topo'><span class='prev-tipo'>{esc((rotulo_aba + ' · ') if rotulo_aba else '')}"
             f"{esc(_TIPO.get(x.get('tipo'), x.get('tipo') or ''))}</span>"
             + ("<span class='selo-novo'>NOVO</span>" if novo else "") + "</div>"
@@ -1333,8 +1537,10 @@ def _painel_artigos(artigos, recorrentes=None):
     n_temas = len(((recorrentes or {}).get("artigos") or [[]])[0])
     return ("<section class='painel area-fisica' id='p-artigos'>" + _nav_area("artigos")
             + "<p class='intro'>Os artigos de maior afinidade lidos das revistas a cada noite, 5 por dia.</p>"
-            + _subpaginas([("Artigos", "".join(blocos)),      # v139: Temas dos artigos de volta como subpagina
-                           (f"Temas <span class='n'>{n_temas}</span>", _temas_artigos(recorrentes))])
+            + _subpaginas([("Artigos", "".join(blocos[:1]) + (
+                               "<div class='dias-anteriores'><h2 class='dia-sep'>Dias anteriores</h2>"
+                               + _adiado("artigos-anteriores", "".join(blocos[1:])) + "</div>" if blocos[1:] else "")),
+                           (f"Temas <span class='n'>{n_temas}</span>", _adiado("temas-artigos", _temas_artigos(recorrentes)))])
             + "</section>")
 
 
@@ -1593,7 +1799,7 @@ def _pagina_saude(det, contagem, atualizado, oficiais=None, rodada=None):
     resumo = (f"<p class='intro'><b>{len(det)}</b> fontes · <b>{problemas}</b> com problema agora. "
               "Uma fonte com problema costuma ser um site que mudou de layout ou ficou fora do ar; "
               "o resto do site continua funcionando. Itens = elementos que a página trouxe antes dos filtros.</p>")
-    corpo = (cabecalho("", "", contagem, atualizado) + "<main><div class='ficha-topo'>"
+    corpo = (cabecalho("", "", contagem, atualizado) + "<main id='conteudo'><div class='ficha-topo'>"
              "<a class='voltar' href='index.html#hoje'>← Início</a><h1 class='serif'>Saúde das fontes</h1>"
              f"{resumo}</div><div class='tabela-saude'><table><thead><tr><th>Situação</th><th>Fonte</th>"
              "<th>Última leitura boa</th><th>Itens</th></tr></thead><tbody>" + "".join(linhas)
@@ -1651,7 +1857,8 @@ def _pagina_arquivo(lista, contagem, atualizado):
             if v.get("p"):
                 datas.append(f"apareceu {data_br(v['p'])}")
             extra = " · ".join(x for x in (v.get("i"), v.get("loc")) if x)
-            itens_.append(f"<li data-a='{esc(v.get('a') or '')}'>{afinidade(v.get('s') or 0, mini=True)} "
+            itens_.append(f"<li data-a='{esc(v.get('a') or '')}'"
+                          + attrs_busca(v.get("t") or "", v.get("i") or "", v.get("loc") or "", v.get("et") or "") + f">{afinidade(v.get('s') or 0, mini=True)} "
                           + (f"<a href='{esc(v['l'])}'>{esc(v.get('t'))}</a>" if url_segura(v.get("l")) else esc(v.get("t")))
                           + f"<div class='pts'>{esc(NOMES_ABA.get(v.get('a'), v.get('a') or ''))} · "
                           f"{esc(v.get('et') or '')}" + (f" · {esc(extra)}" if extra else "")
@@ -1660,13 +1867,15 @@ def _pagina_arquivo(lista, contagem, atualizado):
                       f"<ul class='arq'>{''.join(itens_)}</ul></div>")
     vazio = ("<p class='vazio'>Ainda vazio: os itens de 4 e 5 estrelas entram aqui quando saem do site "
              "(prazo vencido, encerrado ou uma semana sem prazo).</p>") if not lista else ""
-    corpo = (cabecalho("", "", contagem, atualizado) + "<main><div class='ficha-topo'>"
+    corpo = (cabecalho("", "", contagem, atualizado) + "<main id='conteudo'><div class='ficha-topo'>"
              "<a class='voltar' href='index.html#hoje'>← Início</a><h1 class='serif'>Arquivo</h1>"
              "<p class='intro'>Concursos, pós-docs e oportunidades de 4 e 5 estrelas que já saíram do site, "
              "guardados por 2 anos. Mostra com que frequência e em que época a sua área abre vagas.</p></div>"
              + (f"<div class='secao'><h2>Itens arquivados por mês</h2><div class='grafico-meses'>{barras}</div></div>"
                 if barras else "")
-             + f"<div class='ferramentas'>{chips}</div>{vazio}" + "".join(blocos) + "</main>")
+             + f"<div class='ferramentas'>{chips}</div><div class='ferramentas fixa'><input type='search' class='busca-arq' "
+               "placeholder='Buscar no arquivo…' aria-label='Buscar no arquivo' autocomplete='off'></div>"
+               "<p class='contagem' aria-live='polite'></p>" + vazio + "".join(blocos) + "</main>")
     return pagina("Arquivo · Meus feeds", corpo, ["arquivo.js"])
 
 
@@ -1685,6 +1894,7 @@ def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="",
     contagem["acompanhando"] = len({e["etiqueta"] for e in por_aba["acompanhando"]} | set(preparo or {})) or None
     contagem["artigos"] = None        # a aba Artigos fica sem numero
 
+    PARTES.clear()
     escrever_icones(saida)
     escrever_arquivos_site(saida)
     (saida / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
@@ -1712,18 +1922,19 @@ def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="",
     novos = sum(1 for e in unicos if e.get("novo"))
     semana = sum(1 for e in unicos if e.get("fim") and 0 <= (dia_de(e["fim"]) - hoje()).days <= 7)
     fortes = sum(1 for e in unicos if e["estrelas"] >= 4)
-    stats = (f"<div class='stats'><div class='stat'><b>{len(unicos)}</b><span>abertos agora</span></div>"
-             f"<div class='stat novo'><b>{novos}</b><span>novos hoje</span></div>"
-             f"<div class='stat urg'><b>{semana}</b><span>fecham em 7 dias</span></div>"
-             f"<div class='stat'><b>{fortes}</b><span>com 4 ou 5 estrelas</span></div></div>")
+    # v143 (L8): tres numeros que levam ao bloco certo; o terceiro e contado no navegador (o que voce segue)
+    stats = (f"<nav class='stats stats3' aria-label='Resumo do dia'>"
+             f"<a class='stat novo' href='#hoje-novidades'><b>{novos}</b><span>novos</span></a>"
+             f"<a class='stat urg' href='#hoje-semana'><b>{semana}</b><span>fecham em 7 dias</span></a>"
+             f"<a class='stat seg' href='#calendario'><b class='n-seg'>0</b><span>datas do que você segue</span></a></nav>")
     hoje_html = _painel_hoje(por_aba, artigos, eventos, contagem, previstos)
     hoje_html = hoje_html.replace("</div>", "</div>" + stats, 1)       # numeros logo abaixo da data
     rec = recorrentes or {}
     # v139: Pos-docs e Oportunidades voltam a ser secoes proprias, cada uma com a sua subpagina de Temas
     def temas(chave, titulo, legenda):
         n = len({x[0] for x in (rec.get(chave) or [[]])[0]})
-        return (f"Temas <span class='n'>{n}</span>", "<div class='temas-duas'>"
-                + _bloco_temas(titulo, rec.get(chave), legenda) + "</div>")
+        return (f"Temas <span class='n'>{n}</span>", _adiado(f"temas-{chave}", "<div class='temas-duas'>"
+                + _bloco_temas(titulo, rec.get(chave), legenda) + "</div>"))
     paineis = hoje_html + "".join(
         _painel_acompanhando(por_aba[aba], preparo, fichas) if aba == "acompanhando"
         else _painel_itens("posdocs", por_aba["posdocs"], temas(
@@ -1734,10 +1945,13 @@ def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="",
             "trabalhos extras (pós-docs e concursos não entram).")) if aba == "oportunidades"
         else _painel_itens(aba, por_aba[aba], _quadro_previstos(previstos, aba) or "")
         for aba in ("acompanhando", "concursos", "posdocs", "oportunidades", "farmacia"))
-    corpo = (cabecalho("", "hoje", contagem, atualizado) + "<main>"
+    corpo = (cabecalho("", "hoje", contagem, atualizado) + "<main id='conteudo'>"
              + "<section class='painel' id='p-busca'><div class='busca-topo'><h2>Resultados</h2>"
-               "<span class='qtd'></span><button class='acao limpar-busca'>limpar busca ✕</button></div>"
-               "<div class='busca-res'></div></section>" + paineis
+               "<span class='qtd'></span><button class='acao salvar-busca' hidden>Salvar esta busca</button>"
+               "<button class='acao limpar-busca'>Limpar busca ✕</button></div>"
+               "<p class='legenda busca-dica'>Dica: \"frase exata\", -palavra para excluir, uf:pe, prazo:15 "
+               "(fecha em até 15 dias), af:4 (afinidade 4 ou 5). Enter abre o primeiro resultado.</p>"
+               "<div class='busca-info' aria-live='polite'></div><div class='busca-res'></div></section>" + paineis
              + _painel_artigos(artigos, recorrentes)
              + "<section class='painel' id='p-calendario'>" + _calendario(eventos) + "</section>"
              + _painel_feeds(grupos, sufixo)
@@ -1748,5 +1962,12 @@ def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="",
                "Itens de afinidade baixa não saem; saem só os de inscrição encerrada. "
                "</p></main>")
     (saida / "index.html").write_text(pagina("Meus feeds", corpo, ["index.js", "busca.js"]), encoding="utf-8")
+    pasta_p = saida / "partes"
+    pasta_p.mkdir(exist_ok=True)
+    for nome, html_ in PARTES.items():
+        (pasta_p / f"{nome}.html").write_text(html_, encoding="utf-8")
+    for velho in pasta_p.glob("*.html"):
+        if velho.stem not in PARTES:
+            velho.unlink()
     # v136: fichas dos concursos (Acompanhando), num arquivo a parte
     (saida / "fichas.html").write_text("".join(_ficha(k, f) for k, f in (fichas or {}).items()), encoding="utf-8")

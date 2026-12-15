@@ -218,7 +218,7 @@ document.querySelectorAll('.painel').forEach(function(p){
  var lista=p.querySelector('.lista.lista-grade'),busca=p.querySelector('input.busca-aba'),ordem=p.querySelector('select.ordem');
  if(!lista||!busca)return;
  var chips=p.querySelectorAll('.chips-rapidos .chip'),fbox=p.querySelector('.filtros'),fbtn=p.querySelector('.abrir-filtros'),
-  cont=p.querySelector('.contagem'),semr=p.querySelector('.sem-resultado'),chip='',aba=p.id.slice(2);
+  cont=p.querySelector('.conta-itens'),semr=p.querySelector('.sem-resultado'),chip='',aba=p.id.slice(2);
  var cards=[].slice.call(lista.querySelectorAll('.card'));
  function F(){var f={};fbox.querySelectorAll('[data-f]').forEach(function(x){var v=x.type=='checkbox'?(x.checked?'1':''):x.value;if(v)f[x.dataset.f]=v});return f}
  function passa(c,f,semChip){var d=c.dataset;

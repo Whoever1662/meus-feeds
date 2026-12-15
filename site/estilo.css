@@ -1065,8 +1065,8 @@ form.busca input,.ferramentas input,.ferramentas select,.filtros select,input[ty
 .filtros select{padding:6px 10px;border-radius:8px;border:1px solid var(--borda);background:var(--sup);color:var(--tinta);min-height:40px}
 .filtros input[type=checkbox]{width:18px;height:18px;accent-color:var(--acento)}
 .abrir-filtros.com{border-color:var(--acento);color:var(--acento)}
-.contagem{font-size:.85rem;color:var(--sub);margin:0 0 8px}
-.contagem:empty{display:none}
+.conta-itens{font-size:.85rem;color:var(--sub);margin:0 0 8px}
+.conta-itens:empty{display:none}
 .sem-resultado{padding:18px;text-align:center;color:var(--sub);border:1px dashed var(--borda);border-radius:12px}
 @media (min-width:761px){
 .abrir-filtros{display:none}
@@ -1256,6 +1256,13 @@ nav.abas-faixa a.ativa .n{background:var(--acento);color:#fff}
 .area-artigos .area-tit span{background:var(--c-art)}
 .hoje-nov{margin-top:16px}
 .hoje-nov-tit{font-size:.95rem;font-weight:700;margin:0 2px 8px}
+.lista,.lista-grade,.lista-compacta,.dia-artigos .lista,.bq-artigos .lista-grade{align-items:stretch}
+.lista>.card,.lista-grade>.card,.lista-compacta>.card{width:auto;max-width:none;margin:0;box-sizing:border-box}
 .hoje-nov .bq+.bq{margin-top:18px}
 
+}
+@layer v144{
+.sub-docs{list-style:none;margin:4px 0 0;padding:0 0 0 12px;border-left:2px solid var(--borda);font-size:.85rem;line-height:1.5}
+.sub-docs a{color:var(--sub);text-decoration:none}
+.sub-docs a:hover{color:var(--acento);text-decoration:underline}
 }

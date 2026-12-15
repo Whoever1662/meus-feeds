@@ -1,5 +1,5 @@
 /* v143: arquivo com chips por aba e a mesma busca do resto do site (le ?q= do endereco) */
-(function(){var chip='',inp=document.querySelector('input.busca-arq'),cont=document.querySelector('.contagem'),
+(function(){var chip='',inp=document.querySelector('input.busca-arq'),cont=document.querySelector('.conta-itens'),
  lis=[].slice.call(document.querySelectorAll('.arq li'));
  function aplicar(){var P=window.MF?MF.parse(inp?inp.value:''):{vazio:true},n=0;
   lis.forEach(function(li){var ok=(!chip||li.dataset.a==chip)&&(P.vazio||MF.casa(li,P)>0);li.style.display=ok?'':'none';if(ok)n++});

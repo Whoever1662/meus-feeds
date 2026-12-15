@@ -689,14 +689,28 @@ def _ficha(fid, f):
     etapas = f.get("etapas") or []
     prox = next(((t, n) for t, n in etapas if (dia_de(t) - hoje()).days >= 0), None)
     docs = f.get("docs") or []
-    linhas = []
-    for d in docs[:25]:
-        if not url_segura(d.get("l")):
+    # v145: um link sem data quase sempre e parte do item com data logo acima dele na pagina oficial
+    # (recurso, consulta individual, reimpressao...): vira sub-item desse item, sem repetir nomes.
+    def _limpo(t):
+        return re.sub(r"^[\s•·\-–]+", "", str(t or "")).strip()
+    grupos = []
+    for d in docs[:40]:
+        if not url_segura(d.get("l")) or not _limpo(d.get("t")):
             continue
+        if not d.get("d") and grupos and grupos[-1][0].get("d"):
+            subs = grupos[-1][1]
+            if _limpo(d["t"]).lower() not in {_limpo(x["t"]).lower() for x in subs}:
+                subs.append(d)
+            continue
+        grupos.append((d, []))
+    linhas = []
+    for d, subs in grupos[:25]:
         quando = data_br(d["d"]) if d.get("d") else "sem data"
         dica = "data do documento" if d.get("d") else "o site ainda não achou a data deste documento"
+        sub = ("<ul class='sub-docs'>" + "".join(
+            f"<li><a href='{esc(url_segura(x['l']))}'>{esc(_limpo(x['t']))}</a></li>" for x in subs) + "</ul>") if subs else ""
         linhas.append(f"<li><span class='quando' title='{dica}'>{quando}</span>"
-                      f"<div class='card doc mini-doc'><h3><a href='{esc(url_segura(d['l']))}'>{esc(d['t'])}</a></h3></div></li>")
+                      f"<div class='card doc mini-doc'><h3><a href='{esc(url_segura(d['l']))}'>{esc(_limpo(d['t']))}</a></h3>{sub}</div></li>")
     resumo = "".join(f"<div><dt>{esc(r)}</dt><dd>{esc(v)}</dd></div>" for r, v in f.get("resumo") or [])
     # v137: avisos (edital trocado no site, retificacao, errata, novo cronograma...)
     alertas = f.get("alertas") or []
@@ -830,7 +844,7 @@ def _painel_itens(aba, itens, quadro="", extras=()):
                   f"<span class='n'>{sum(1 for e in itens if e.get('aba') == g)}</span></button>" for g in grupos]
     intro = f"<p class='intro'>{INTRO[aba]}</p>" if aba in INTRO else ""
     lista_html = (_ferramentas(aba, itens, etiquetas, chips)
-                  + "<p class='contagem' aria-live='polite'></p>"
+                  + "<p class='conta-itens' aria-live='polite'></p>"
                   "<div class='lista lista-grade'>" + _com_divisores(ordem_itens(itens), novos) + "</div>"
                   "<p class='sem-resultado' hidden>Nada sobrou com esta busca e estes filtros. "
                   "<button class='acao limpar-filtros'>Limpar busca e filtros</button></p>")
@@ -1896,7 +1910,7 @@ def _pagina_arquivo(lista, contagem, atualizado):
                 if barras else "")
              + f"<div class='ferramentas'>{chips}</div><div class='ferramentas fixa'><input type='search' class='busca-arq' "
                "placeholder='Buscar no arquivo…' aria-label='Buscar no arquivo' autocomplete='off'></div>"
-               "<p class='contagem' aria-live='polite'></p>" + vazio + "".join(blocos) + "</main>")
+               "<p class='conta-itens' aria-live='polite'></p>" + vazio + "".join(blocos) + "</main>")
     return pagina("Arquivo · Meus feeds", corpo, ["arquivo.js"])
 
 

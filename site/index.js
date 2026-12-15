@@ -1,23 +1,35 @@
 var OCULTOS={};try{OCULTOS=JSON.parse(localStorage.getItem('ocultos')||'{}')}catch(e){}
 function salvarOcultos(){try{localStorage.setItem('ocultos',JSON.stringify(OCULTOS))}catch(e){}}
+window.aplicarOcultos=aplicarOcultos;
 function aplicarOcultos(){document.querySelectorAll('.card[data-id]').forEach(function(c){c.classList.toggle('oculto',!!OCULTOS[c.dataset.id])});
  document.querySelectorAll('.painel').forEach(function(p){var n=p.querySelectorAll('.card.oculto').length,m=p.querySelector('.mostrar-ocultos');
   if(!m){m=document.createElement('p');m.className='mostrar-ocultos';p.appendChild(m)}
   m.innerHTML=n?(n+' item(ns) ocultado(s) por você nesta aba · <button>mostrar de novo</button>'):'';
   var b=m.querySelector('button');if(b)b.onclick=function(){p.querySelectorAll('.card.oculto').forEach(function(c){delete OCULTOS[c.dataset.id]});
    salvarOcultos();aplicarOcultos()}})}
-document.querySelectorAll('.card .ocultar').forEach(function(b){b.onclick=function(ev){ev.preventDefault();
- OCULTOS[b.closest('.card').dataset.id]=Date.now();salvarOcultos();aplicarOcultos()}});
+/* v143 (B9): tratado no documento, assim o botao funciona tambem nas copias dos resultados da busca */
+document.addEventListener('click',function(ev){var b=ev.target.closest('.card .ocultar');if(!b)return;ev.preventDefault();
+ var id=b.closest('.card').dataset.id;OCULTOS[id]=Date.now();salvarOcultos();
+ document.querySelectorAll('#p-busca .card[data-id="'+id+'"]').forEach(function(c){c.remove()});aplicarOcultos();
+ document.querySelectorAll('.painel').forEach(function(p){if(p._aplicar)p._aplicar()})});
+/* v143 (L3): os motivos ficam numa linha; um toque abre o texto todo */
+document.addEventListener('click',function(e){var m=e.target.closest('.card .motivos');if(m)m.classList.toggle('aberto')});
+document.addEventListener('keydown',function(e){var m=e.target.closest&&e.target.closest('.card .motivos');
+ if(m&&(e.key=='Enter'||e.key==' ')){e.preventDefault();m.classList.toggle('aberto')}});
 aplicarOcultos();
 function abrir(id){if(id=='seguindo')id='acompanhando';if(id=='pos-docs')id='posdocs';if(!document.getElementById('p-'+id))id='hoje';window.scrollTo({top:0,behavior:'instant'});
 document.querySelectorAll('.painel').forEach(function(p){p.classList.toggle('ativo',p.id=='p-'+id)});
 var g={oportunidades:'concursos',posdocs:'concursos',artigos:'concursos'}[id]||id;
-document.querySelectorAll('nav .abas a[data-aba]').forEach(function(b){b.classList.toggle('ativa',b.dataset.aba==g)});
+document.querySelectorAll('nav .abas a[data-aba]').forEach(function(b){var on=b.dataset.aba==g;b.classList.toggle('ativa',on);
+ if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+var pn=document.getElementById('p-'+id),sp=pn&&(pn.querySelector('.subpagina.ativa')||pn);if(sp&&window.MF)MF.partes(null,sp);
 var na=document.querySelector("nav .abas a[data-aba='"+g+"']");document.title=(na&&g!='hoje'?na.firstChild.textContent.trim()+' · ':'')+'Meus feeds';marcarArea()}
 function marcarArea(){var p=document.querySelector('.painel.ativo');if(!p)return;var b=p.querySelector('.paginas-abas .pag.ativa'),
  sec=p.id.slice(2)+':'+(b?b.dataset.p:'0'),ls=p.querySelectorAll('.area-nav a'),
  exato=[].some.call(ls,function(a){return a.dataset.sec==sec});
- ls.forEach(function(a){a.classList.toggle('ativa',exato?a.dataset.sec==sec:a.dataset.sec==p.id.slice(2)+':0')})}
+ ls.forEach(function(a){var on=exato?a.dataset.sec==sec:a.dataset.sec==p.id.slice(2)+':0';a.classList.toggle('ativa',on);
+  if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+ var vt=p.querySelector('.ver-sub');if(vt){var em=b&&b.dataset.p!='0';vt.textContent=em?'← Voltar à lista':vt.dataset.rot;vt.dataset.ir=em?'0':vt.dataset.p}}
 window.addEventListener('hashchange',function(){abrir(location.hash.slice(1))});
 document.addEventListener('click',function(e){var b=e.target.closest('button.copiar');if(!b)return;
  var u=new URL(b.dataset.href,location.href).href;function ok(){var t=b.textContent;b.textContent='Copiado ✓';
@@ -31,7 +43,17 @@ abrir((location.hash||'#hoje').slice(1));
 document.querySelectorAll('.paginas-abas').forEach(function(barra){var p=barra.parentNode,
  bs=barra.querySelectorAll('.pag'),ss=[].filter.call(p.children,function(c){return c.classList.contains('subpagina')});
  bs.forEach(function(b){b.onclick=function(){bs.forEach(function(x){x.classList.toggle('ativa',x==b)});
-  ss.forEach(function(s){s.classList.toggle('ativa',s.dataset.p==b.dataset.p)});marcarArea()}})});
+  bs.forEach(function(x){x.setAttribute('aria-selected',x==b)});
+  ss.forEach(function(s){var on=s.dataset.p==b.dataset.p;s.classList.toggle('ativa',on);if(on&&window.MF)MF.partes(null,s)});marcarArea()}})});
+/* v143 (L1): uma barra por area. Nas abas Fisica e Farmacia as subpaginas que ja estao na barra da area (Editais,
+   Previstos) nao repetem; a que nao esta (Temas) vira um botao "Ver temas" no topo da secao. */
+document.querySelectorAll('.painel.area-fisica').forEach(function(p){var barra=p.querySelector('.paginas-abas');if(!barra)return;
+ var aba=p.id.slice(2),nav=p.querySelector('.area-nav');
+ [].forEach.call(barra.querySelectorAll('.pag'),function(b){if(nav&&nav.querySelector('a[data-sec="'+aba+':'+b.dataset.p+'"]'))return;
+  var v=document.createElement('button');v.className='acao ver-sub';v.dataset.p=b.dataset.p;v.dataset.ir=b.dataset.p;
+  v.dataset.rot='Ver '+b.childNodes[0].textContent.trim().toLowerCase()+(b.querySelector('.n')?' ('+b.querySelector('.n').textContent+')':'');
+  v.textContent=v.dataset.rot;v.onclick=function(){var alvo=barra.querySelector('.pag[data-p="'+v.dataset.ir+'"]');if(alvo)alvo.click()};
+  (nav||barra).insertAdjacentElement('afterend',v)})});
 function gcalUrl(id){var u=new URL('cal/'+id+'.ics',location.href).href.replace(/^https?:/,'webcal:');
  return 'https://calendar.google.com/calendar/render?cid='+encodeURIComponent(u)}
 window.ligarGcal=function(raiz){(raiz||document).querySelectorAll('a.gcal[data-cal]').forEach(function(a){a.href=gcalUrl(a.dataset.cal)})};
@@ -60,7 +82,9 @@ function avisoFeed(id,tipo){var v=document.getElementById('aviso-feed');if(v)v.r
  function ficha(id){return t?t.content.querySelector('.ficha[data-f="'+id+'"]'):null}
  function botoes(){var l=lerS();document.querySelectorAll('button.seguir').forEach(function(b){
    var on=l.indexOf(b.dataset.f)>=0,fx=fixos.indexOf(b.dataset.f)>=0;b.setAttribute('aria-pressed',on);
-   b.textContent=on?(fx?'★ Seguindo (fixo)':'★ Seguindo'):'☆ Seguir'});cal()}
+   b.textContent=on?(fx?'★ Seguindo (fixo)':'★ Seguindo'):'☆ Seguir';
+   b.setAttribute('aria-label',on?'Deixar de seguir este item':'Seguir este item')});cal()}
+ window.botoesSeguir=botoes;
  function verC(id){if(!pa)return;pa.querySelectorAll('.subaba').forEach(function(b){b.classList.toggle('ativa',b.dataset.c==id)});
   pa.querySelectorAll('.concurso').forEach(function(c){c.classList.toggle('ativo',c.dataset.c==id)})}
  window.verConcurso=verC;
@@ -118,6 +142,7 @@ function avisoFeed(id,tipo){var v=document.getElementById('aviso-feed');if(v)v.r
    tot+=n;if(hj||d.classList.contains('perto'))sem+=n});
   a.querySelectorAll('.ag-mes').forEach(function(h){var x=h.nextElementSibling,vis=false;
    while(x&&!x.classList.contains('ag-mes')){if(!x.hidden)vis=true;x=x.nextElementSibling}h.hidden=!vis});
+  var ns=document.querySelector('#p-hoje .n-seg');if(ns)ns.textContent=tot;
   var vz=document.querySelector('#p-calendario .cal-vazio');if(vz)vz.hidden=tot>0;a.hidden=!tot;
   var rs=document.querySelector('#p-calendario .cal-resumo');if(rs)rs.innerHTML=tot?'<b>'+tot+'</b> evento'+(tot>1?'s':'')+
    ' do que você segue nos próximos dias, <b>'+sem+'</b> nos próximos 7 dias.':'Prazos, provas e resultados do que você segue.'}
@@ -169,27 +194,74 @@ ligarTopicos(document);carregarFichas(montarSeguidos);
  ct.forEach(function(c){[].slice.call(c.querySelector('.linha-tempo').children).forEach(function(x,i){x.dataset.i=i});
   c.querySelector('.inverter').onclick=function(){inv=!inv;try{localStorage.setItem('acomp-antigos',inv?'1':'0')}catch(e){}ordem()}});
  ordem()})();
+/* v143 (B1, B5, B6, B7, L2, L4): busca e filtros de cada secao. A caixa usa o mesmo motor da busca do topo;
+   os filtros se somam (regiao, estado, prazo, afinidade, tipo de vaga, etiqueta, salario, novos, seguidos);
+   tudo vai para o endereco (?b= e ?f=), e o Voltar desfaz. */
+function lerSeguidos(){try{return JSON.parse(localStorage.getItem('seguidos')||'[]')}catch(e){return []}}
+(function(){var modo='';try{modo=localStorage.getItem('modo')||''}catch(e){}
+ function poe(m){modo=m;document.body.classList.toggle('modo-lista',m=='lista');
+  document.querySelectorAll('button.modo').forEach(function(b){b.setAttribute('aria-pressed',m=='lista');b.textContent=m=='lista'?'Cartões':'Lista'})}
+ poe(modo);document.addEventListener('click',function(e){var b=e.target.closest('button.modo');if(!b)return;
+  var m=modo=='lista'?'':'lista';try{localStorage.setItem('modo',m)}catch(x){}poe(m)})})();
 document.querySelectorAll('.painel').forEach(function(p){
- var chips=p.querySelectorAll('.chip'),busca=p.querySelector('input'),ordem=p.querySelector('select'),
- lista=p.querySelector('.lista');if(!lista)return;var filtro='';
- function aplicar(){var q=(busca&&busca.value||'').toLowerCase(),
-   divs=!filtro&&!q&&(!ordem||ordem.value=='novos');
-  lista.querySelectorAll('.divisor').forEach(function(d){d.style.display=divs?'':'none'});
-  lista.querySelectorAll('.card').forEach(function(c){
-   var ok=(!filtro||(filtro=='novo'?c.classList.contains('novo'):filtro.indexOf('g:')==0?c.dataset.grp==filtro.slice(2):c.dataset.et==filtro))&&
-          (!q||c.textContent.toLowerCase().indexOf(q)>=0);
-   c.style.display=ok?'':'none'});}
- chips.forEach(function(ch){ch.onclick=function(){chips.forEach(function(x){x.classList.remove('ativo')});
-  ch.classList.add('ativo');filtro=ch.dataset.et;aplicar()}});
- if(busca)busca.oninput=aplicar;
- if(ordem)ordem.onchange=function(){var cs=[].slice.call(lista.querySelectorAll('.card')),
-   novos=lista.querySelector('.novo-div'),ant=[].slice.call(lista.querySelectorAll('.divisor')).pop();
+ var lista=p.querySelector('.lista.lista-grade'),busca=p.querySelector('input.busca-aba'),ordem=p.querySelector('select.ordem');
+ if(!lista||!busca)return;
+ var chips=p.querySelectorAll('.chips-rapidos .chip'),fbox=p.querySelector('.filtros'),fbtn=p.querySelector('.abrir-filtros'),
+  cont=p.querySelector('.contagem'),semr=p.querySelector('.sem-resultado'),chip='',aba=p.id.slice(2);
+ var cards=[].slice.call(lista.querySelectorAll('.card'));
+ function F(){var f={};fbox.querySelectorAll('[data-f]').forEach(function(x){var v=x.type=='checkbox'?(x.checked?'1':''):x.value;if(v)f[x.dataset.f]=v});return f}
+ function passa(c,f,semChip){var d=c.dataset;
+  if(!semChip&&chip&&!(chip=='novo'?c.classList.contains('novo'):chip.indexOf('g:')==0?d.grp==chip.slice(2):d.et==chip))return false;
+  if(f.reg&&f.reg.split(',').indexOf(d.reg)<0)return false;
+  if(f.uf&&(' '+(d.uf||'')+' ').indexOf(' '+f.uf+' ')<0)return false;
+  if(f.prazo){var o=+d.ord;if(f.prazo=='sem'){if(o)return false}else{if(!o)return false;var k=MF.dias(o);if(k<0||k>+f.prazo)return false}}
+  if(f.af&&(+d.s||0)<+f.af)return false;
+  if(f.tipo&&(' '+(d.tipo||'')+' ').indexOf(' '+f.tipo+' ')<0)return false;
+  if(f.et&&d.et!=f.et)return false;
+  if(f.sal&&d.sal!='1')return false;
+  if(f.novo&&!c.classList.contains('novo'))return false;
+  if(f.seg){var b=c.querySelector('button.seguir');if(!b||lerSeguidos().indexOf(b.dataset.f)<0)return false}
+  return true}
+ function aplicar(semUrl){var P=MF.parse(busca.value),f=F(),n=0,tot=0,nf=Object.keys(f).length,limpo=!chip&&!nf&&P.vazio;
+  lista.querySelectorAll('.divisor').forEach(function(d){d.style.display=limpo&&(!ordem||ordem.value=='novos')?'':'none'});
+  cards.forEach(function(c){if(c.classList.contains('oculto'))return;tot++;var ok=passa(c,f)&&MF.casa(c,P)>0;c.style.display=ok?'':'none';
+   c.querySelectorAll('mark').forEach(function(m){m.replaceWith(document.createTextNode(m.textContent))});
+   if(ok){n++;if(!P.vazio)MF.realce(c,P)}});
+  /* os numeros dos chips acompanham a busca e os filtros */
+  chips.forEach(function(ch){var k=ch.dataset.et,m=0;cards.forEach(function(c){if(c.classList.contains('oculto'))return;
+    var antes=chip;chip=k;if(passa(c,f)&&MF.casa(c,P)>0)m++;chip=antes});var s=ch.querySelector('.n');if(s)s.textContent=m});
+  cont.textContent=limpo?'':(n+' de '+tot+(tot==1?' item':' itens'));
+  if(semr)semr.hidden=n>0;if(fbtn)fbtn.querySelector('.nf').textContent=nf?'('+nf+')':'';
+  if(fbtn)fbtn.classList.toggle('com',nf>0);
+  if(!semUrl)gravarUrl(f)}
+ p._aplicar=function(){aplicar(true)};
+ var empurrou=false;
+ function gravarUrl(f){if(location.hash.slice(1)!=aba&&!(location.hash==''&&aba=='hoje'))return;var u=new URL(location.href);
+  var fs=Object.keys(f).map(function(k){return k+':'+f[k]});if(chip)fs.push('chip:'+chip);
+  if(busca.value.trim())u.searchParams.set('b',busca.value.trim());else u.searchParams.delete('b');
+  if(fs.length)u.searchParams.set('f',fs.join(';'));else u.searchParams.delete('f');
+  if(u.href==location.href)return;if(!empurrou){history.pushState({},'',u);empurrou=true}else history.replaceState({},'',u)}
+ function lerUrl(){if(location.hash.slice(1)!=aba)return false;var u=new URLSearchParams(location.search),f={};
+  (u.get('f')||'').split(';').forEach(function(x){var i=x.indexOf(':');if(i>0)f[x.slice(0,i)]=x.slice(i+1)});
+  busca.value=u.get('b')||'';chip=f.chip||'';delete f.chip;
+  fbox.querySelectorAll('[data-f]').forEach(function(x){var v=f[x.dataset.f]||'';if(x.type=='checkbox')x.checked=!!v;else x.value=v});
+  chips.forEach(function(x){x.classList.toggle('ativo',x.dataset.et==chip)});return true}
+ window.addEventListener('popstate',function(){if(lerUrl()){empurrou=false;aplicar(true)}});
+ chips.forEach(function(ch){ch.setAttribute('aria-pressed',ch.classList.contains('ativo'));ch.onclick=function(){
+  chips.forEach(function(x){x.classList.toggle('ativo',x==ch);x.setAttribute('aria-pressed',x==ch)});chip=ch.dataset.et;empurrou=false;aplicar()}});
+ var tb;busca.addEventListener('input',function(){clearTimeout(tb);tb=setTimeout(aplicar,120)});
+ busca.addEventListener('keydown',function(e){if(e.key=='Enter'){var a=[].filter.call(lista.querySelectorAll('.card h3 a'),function(x){
+  return x.closest('.card').style.display!='none'})[0];if(a)a.click()}});
+ fbox.addEventListener('change',function(){empurrou=false;aplicar()});
+ if(fbtn)fbtn.onclick=function(){var on=!p.classList.contains('filtros-abertos');p.classList.toggle('filtros-abertos',on);fbtn.setAttribute('aria-expanded',on)};
+ p.querySelectorAll('.limpar-filtros').forEach(function(b){b.onclick=function(){busca.value='';chip='';
+  fbox.querySelectorAll('[data-f]').forEach(function(x){if(x.type=='checkbox')x.checked=false;else x.value=''});
+  chips.forEach(function(x,i){x.classList.toggle('ativo',i==0)});empurrou=false;aplicar()}});
+ if(ordem)ordem.onchange=function(){var cs=cards.slice(),novos=lista.querySelector('.novo-div'),ant=[].slice.call(lista.querySelectorAll('.divisor')).pop();
   function est(a,b){return (+b.dataset.pts)-(+a.dataset.pts)||(+a.dataset.ord||9e12)-(+b.dataset.ord||9e12)}
   if(ordem.value=='novos'&&novos){var n=cs.filter(function(c){return c.classList.contains('novo')}).sort(est),
     v=cs.filter(function(c){return !c.classList.contains('novo')}).sort(est);
-   lista.appendChild(novos);n.forEach(function(c){lista.appendChild(c)});lista.appendChild(ant);
-   v.forEach(function(c){lista.appendChild(c)})}
-  else{cs.sort(ordem.value=='prazo'?function(a,b){return (+a.dataset.ord||9e12)-(+b.dataset.ord||9e12)}:est);
-   cs.forEach(function(c){lista.appendChild(c)})}
-  aplicar()};
-});
+   lista.appendChild(novos);n.forEach(function(c){lista.appendChild(c)});lista.appendChild(ant);v.forEach(function(c){lista.appendChild(c)})}
+  else{cs.sort(ordem.value=='prazo'?function(a,b){return (+a.dataset.ord||9e12)-(+b.dataset.ord||9e12)}:est);cs.forEach(function(c){lista.appendChild(c)})}
+  aplicar(true)};
+ if(lerUrl())aplicar(true)});

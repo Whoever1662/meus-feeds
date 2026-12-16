@@ -1,10 +1,12 @@
+/* ---- css/00-camadas.css ---- */
 /* v144: sem !important. As regras ficam em tres camadas (cascade layers), nesta ordem:
    base    = o estilo de sempre;
    ajustes = o que antes levava !important (mesmos seletores, mesma ordem); por ser camada posterior,
              vence a base sem precisar de !important, como antes;
    v144    = o que entrou na v144.
    Para mudar algo, edite a regra na camada onde ela esta, ou acrescente em v144. */
-@layer base, ajustes, v144, v146, v147;
+@layer base, ajustes, v144, v146, v147, v148;
+/* ---- css/10-base-cores-topo-cartoes.css ---- */
 @layer base{
 /* ===== cores e medidas: um bloco so para o modo claro e um para o escuro (v143) ===== */
 :root{--bg:#eef0f4;--sup:#fff;--tinta:#18181b;--sub:#686873;--borda:#dfe2e8;--acento:#4f46e5;--acento2:#eef0ff;--ouro:#d97706;--verm:#dc2626;--verm2:#fef2f2;--verde:#15803d;--verde2:#f0fdf4;--novo:#047857;--novo2:#ecfdf5;--s5:#d97706;--s5bg:#fff8eb;--s4:#f0a92e;--s4bg:#fffcf3;--s3:#a5adf7;--s2:#d4d4da;--cinza2:#eceef3;--azul2:#e9f1fd;--azul:#1f5fbf;--acento3:#c9cdfb;--topo:#141417;--topo2:#1f1f24;--sombra:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.05);--c-con:var(--acento);--c-far:#0e7490;--c-opo:#7c3aed;--c-aco:var(--s5);--c-art:#c2410c;--c-prev:var(--novo);--raio:12px;--linha:#dfe2e8;--sombra2:0 4px 14px rgba(16,24,40,.08);--dest1:#fff6d6;--dest2:#fffbec;--dest-borda:#f3d98b;--dest-tinta:#8a5a00}
@@ -484,6 +486,9 @@ main{padding:16px 12px 70px}
 dl{grid-template-columns:1fr;gap:2px}
 dt{font-weight:600;color:var(--tinta);margin-top:8px}
 }
+}
+/* ---- css/11-visual-limpo-e-funil.css ---- */
+@layer base{
 /* ===== v133: visual limpo e coerente (sobrepõe o que vem antes) ===== */
 body{font-size:15px}
 header.topo{background:linear-gradient(135deg,var(--topo),var(--topo2))}
@@ -617,6 +622,9 @@ to{opacity:1;transform:none}
 @media (max-width:760px){
 .funil{grid-template-columns:1fr}
 }
+}
+/* ---- css/12-cartoes-e-paleta-v136.css ---- */
+@layer base{
 /* ===== v136: o site todo no desenho do funil dos previstos ===== */
 /* cartao: tipo em cima, selos a direita, afinidade em barrinhas */
 .card.v136 .card-topo{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
@@ -797,6 +805,9 @@ button.seguir[aria-pressed=true]{background:var(--acento);border-color:var(--ace
 .ficha-alertas{background:#3a2c08;border-color:#7a5a12;color:#fde68a}
 }
 .hoje-seguindo .pts{color:var(--sub);font-size:.82rem}
+}
+/* ---- css/13-listas-v138.css ---- */
+@layer base{
 /* ===================== v138: acabamento geral =====================    Listas no lugar de cartoes (os previstos continuam em cartoes), topo mais limpo,    abas com sublinhado, menos bordas coloridas, mais respiro e tipografia mais firme. */
 html{-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--tinta);font-feature-settings:'cv11','ss01';-webkit-font-smoothing:antialiased;font-family:'Inter',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.5}
@@ -964,6 +975,9 @@ details.pg-bloco summary b{color:var(--tinta)}
 /* previsto novo: um contorno fino verde em vez do anel duplo */
 .prev{transition:border-color .15s}
 .prev:hover{border-color:var(--acento3)}
+}
+/* ---- css/14-coerencia-v140-v142.css ---- */
+@layer base{
 /* ===================== v140: coerencia visual =====================    Fundo um tom mais escuro para os cartoes se destacarem; a aba e a secao abertas bem marcadas;    destaque (5 estrelas) num amarelo suave em degrade no cartao inteiro; mesmas bordas, raios,    sombras e botoes em todas as abas. */
 /* todas as caixas: mesma superficie, borda, raio e sombra */
 .temas-duas>.secao{padding:14px 16px}
@@ -1035,6 +1049,9 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
 .busca input:focus+.limpar-campo:hover{background:var(--cinza2);color:var(--tinta)}
 /* destaque de artigo so com afinidade 5: o de 4 fica como os demais */
 .card.artigo.s4{background:var(--sup);border-left:4px solid var(--s3)}
+}
+/* ---- css/15-ferramentas-e-celular-v143.css ---- */
+@layer base{
 /* ======================================================================================================
    v143: componentes de busca, filtros, cartao, navegacao e acessibilidade.
    Ordem: base, ferramentas, cartao, modo lista, Hoje, busca, celular. Esta camada nao usa important.
@@ -1140,6 +1157,7 @@ body{padding-bottom:68px}
 .stats.stats3 .stat b{font-size:1.25rem}
 }
 }
+/* ---- css/20-ajustes.css ---- */
 @layer ajustes{
 .card.oculto{display:none}
 @media (max-width:760px){
@@ -1243,6 +1261,7 @@ nav.abas-faixa a.ativa .n{background:var(--acento);color:#fff}
 .campo-busca input{padding-right:34px}
 .card.artigo.s4::after{background:var(--s3)}
 }
+/* ---- css/30-itens-em-caixa-v144.css ---- */
 @layer v144{
 /* v144: um pequeno espaco entre os itens das listas, cada item na sua caixa,
    e o filete da esquerda tambem nos itens sem destaque, em cinza (afinidade 3, 4 e 5 seguem com a cor deles). */
@@ -1266,6 +1285,7 @@ nav.abas-faixa a.ativa .n{background:var(--acento);color:#fff}
 .sub-docs a{color:var(--sub);text-decoration:none}
 .sub-docs a:hover{color:var(--acento);text-decoration:underline}
 }
+/* ---- css/40-paleta-e-celular-v146.css ---- */
 @layer v146{
 /* ===== v146: paleta "Ardósia e índigo". Todas as cores do site saem daqui (claro e escuro).
    Fundo cinza-azulado bem claro, texto grafite (não preto), acento índigo suave;
@@ -1375,6 +1395,7 @@ nav.abas-faixa .ic{width:17px;height:17px;flex:none}
 .ag-ev[hidden],.card[hidden],.linha[hidden]{display:none}
 .linha:last-child{border-bottom:1px solid var(--borda)}
 }
+/* ---- css/45-navegador-antigo.css ---- */
 /* v146: navegador antigo (sem suporte as camadas acima): um visual simples e legivel, sem nada moderno.
    Navegadores atuais ignoram este bloco. */
 @supports not (aspect-ratio:1/1){
@@ -1393,6 +1414,7 @@ nav.abas-faixa a.ativa,.area-nav a.ativa,.paginas-abas a.ativa{background:#4c56c
 .subpagina{display:none}.subpagina.ativa{display:block}
 [hidden]{display:none}
 }
+/* ---- css/50-lupa-e-celular-v147.css ---- */
 /* v147: busca no topo pela lupa, ferramentas da secao recolhidas no celular, botao Abrir em destaque,
    nada mais largo que a tela e troca de pagina suave */
 @view-transition{navigation:auto}
@@ -1443,4 +1465,132 @@ nav.abas-faixa{view-transition-name:abas}
  main,.painel,.quadro-lista,.lista,.card{min-width:0;max-width:100%}
  .card h3,.card a{overflow-wrap:anywhere}
 }
+}
+/* ---- css/60-paleta-e-paginas-v148.css ---- */
+@layer v148{
+/* ===== v148: paleta única. As cores antigas (âmbar, vermelho, verde, roxo de versões passadas) passam a
+   sair da mesma família "Ardósia e índigo": tons mais suaves, iguais em todo o site. Para mudar uma cor,
+   mude aqui. Cores de estado: --ok (verde), --aviso (âmbar), --erro (vermelho). ===== */
+:root{--ouro:#b7791f;--s5:#b7791f;--s4:#e0b45a;--s5bg:#fbf4e4;--s4bg:#fdf9ef;
+ --dest1:#fbf4e4;--dest2:#fdf9ef;--dest-borda:#ecd49a;--dest-tinta:#7d5a14;
+ --verm:#c0443b;--verm2:#fbeeec;--verde:#2f7d57;--verde2:#e8f4ed;--novo:#2f7d57;--novo2:#e8f4ed;
+ --c-opo:#7a5ccc;--c-art:#b8613a;--azul:#3d6e99;--azul2:#e8f0f7;--c-aco:var(--s5);--c-prev:var(--novo);
+ --ok:var(--verde);--ok2:var(--verde2);--aviso:#9a6b12;--aviso2:#fbf4e4;--aviso3:#ecd49a;--erro:var(--verm);--erro2:var(--verm2);
+ --sobre-acento:#fff;--suave:var(--sub)}
+@media (prefers-color-scheme:dark){
+:root{--ouro:#e3b25c;--s5:#e3b25c;--s4:#c99a45;--s5bg:#2a2416;--s4bg:#221e14;
+ --dest1:#2a2416;--dest2:#221e14;--dest-borda:#5a4a22;--dest-tinta:#ecc879;
+ --verm:#ef8a80;--verm2:#2e1a1a;--verde:#7fc9a8;--verde2:#18291f;--novo:#7fc9a8;--novo2:#18291f;
+ --c-opo:#b8a3f0;--c-art:#e5a07c;--azul:#86b3da;--azul2:#1c2733;
+ --aviso:#e3b25c;--aviso2:#2a2416;--aviso3:#5a4a22;--sobre-acento:#14161c}}
+
+/* cores fixas que sobraram de versões antigas, agora pelas variáveis */
+.pci-vagas{color:var(--sub)}
+.temas-art .sobe,.temas-art .pt-num b.sobe{color:var(--ok)}
+.temas-art .desce,.temas-art .pt-num b.desce{color:var(--erro)}
+.temas-art .selo-forte,.temas-art .pt-bot.tem-top{color:var(--dest-tinta);background:var(--dest1);border-color:var(--dest-borda)}
+.temas-art .pt-lista li.pt-top{background:var(--dest2)}
+.prev-au .prev-passos i.ok{background:var(--acento)}
+.prev-ba .prev-passos i.ok{background:var(--c-opo)}
+.prazo.ok{color:var(--ok);background:var(--ok2)}
+.prazo.urgente{color:var(--erro);background:var(--erro2)}
+.prazo-fecha{background:var(--erro);color:#fff}
+.selo-novo{color:var(--novo);background:var(--novo2);border-color:var(--novo)}
+.selo-grupo{color:var(--c-opo);border-color:var(--c-opo)}
+.chip.ativo,nav.abas-faixa a.ativa .n,a.botao,.card a.acao.abrir{color:var(--sobre-acento)}
+.pulso{margin-left:4px}
+
+/* "destaque" era também o nome do selo dourado: o dia mais recente dos artigos herdava negrito,
+   letras espaçadas e cor do selo. Aqui o dia volta ao texto normal. */
+.dia-artigos.destaque{font-weight:inherit;font-size:inherit;letter-spacing:normal;color:inherit;background:none;border:0;padding:0;border-radius:0;box-shadow:none}
+
+/* busca da seção: não gruda mais no topo ao rolar (computador e celular) */
+.ferramentas.fixa,.ferr-aberta>.ferramentas.fixa{position:static;top:auto;z-index:auto}
+
+/* calendário sem JavaScript: aviso no mesmo estilo do "nada seguido" */
+.cal-sem-js{background:var(--sup);border:1px dashed var(--borda);border-radius:var(--raio,14px);padding:16px 18px;font-size:.92rem;line-height:1.5;color:var(--sub)}
+
+/* ---- Artigos: cartão mais leve; autores discretos; resumo em até 4 linhas (um toque abre) ---- */
+.card.artigo h3{font-size:1rem;line-height:1.35;margin:4px 0 6px}
+.card.artigo .autores{font-weight:500;color:var(--sub);font-size:.82rem;letter-spacing:normal;margin:0 0 6px}
+.card.artigo .motivos{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;line-clamp:4;overflow:hidden;
+ white-space:normal;font-weight:400;font-size:.84rem;line-height:1.5;letter-spacing:normal;color:var(--sub);cursor:pointer}
+.card.artigo .motivos.aberto{display:block;-webkit-line-clamp:unset;line-clamp:none}
+.card.artigo .card-tipo{letter-spacing:.03em}
+.dia-topo h2{font-size:1.02rem;font-weight:650}
+
+/* ---- Temas dos artigos ---- */
+.temas-art .pt-rev{white-space:normal;overflow-wrap:anywhere}
+.temas-art .pt-lista a{min-width:0;overflow-wrap:anywhere}
+.temas-art .nome{min-width:0}
+.tema-card{min-width:0}
+.tema-card b{overflow-wrap:anywhere}
+@media (max-width:640px){
+ .temas-art li.cab{display:none}
+ .temas-art li{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'nome n30' 'barra barra' 'n6 n6';row-gap:6px;padding:12px}
+ .temas-art li>.ult30{font-size:1.15rem;line-height:1.1}
+ .temas-art li>.ult30::after{content:"30 dias";display:block;font-size:.68rem;font-weight:500;color:var(--sub);letter-spacing:.02em}
+ .temas-art li>.n:not(.ult30){text-align:left;font-size:.76rem}
+ .temas-art li>.n:not(.ult30)::before{content:"2 anos: "}
+ .temas-art li>.n:not(.ult30) small{display:inline;margin-left:4px}
+ .temas-art li>.n:not(.ult30) small::before{content:"· "}
+ .temas-art .pt-bot{width:100%;justify-content:flex-start}
+ /* os três destaques viram uma faixa que desliza para o lado, em vez de três listas longas */
+ .funil.temas-dest{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:6px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+ .funil.temas-dest>.funil-col{flex:0 0 86%;scroll-snap-align:start;min-width:0}
+}
+
+/* ---- Feeds RSS: ícone, nome e para que serve ---- */
+.feeds-lista li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px}
+.fl-ico{width:36px;height:36px;border-radius:10px;background:var(--acento2);position:relative;flex:none}
+.fl-ico::before{content:"";position:absolute;inset:9px;background:var(--acento);
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 3a16 16 0 0 1 16 16h-3A13 13 0 0 0 5 6zm0 6a10 10 0 0 1 10 10h-3a7 7 0 0 0-7-7zm2 7a2 2 0 1 1 0 4 2 2 0 0 1 0-4z'/%3E%3C/svg%3E") center/contain no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 3a16 16 0 0 1 16 16h-3A13 13 0 0 0 5 6zm0 6a10 10 0 0 1 10 10h-3a7 7 0 0 0-7-7zm2 7a2 2 0 1 1 0 4 2 2 0 0 1 0-4z'/%3E%3C/svg%3E") center/contain no-repeat}
+.fl-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.fl-txt a{font-weight:600;color:var(--tinta)}
+.fl-desc{font-size:.8rem;color:var(--sub);line-height:1.35}
+.feeds-lista .copiar{white-space:nowrap}
+@media (max-width:420px){.feeds-lista li{grid-template-columns:auto minmax(0,1fr)}.feeds-lista .copiar{grid-column:2;justify-self:start}}
+
+/* ---- Saúde das fontes: resumo no topo e um cartão por fonte, problemas primeiro ---- */
+.sd-resumo{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.sd-cont{display:inline-flex;align-items:baseline;gap:6px;padding:6px 12px;border-radius:999px;background:var(--sup);border:1px solid var(--borda);font-size:.88rem;color:var(--sub)}
+.sd-cont b{font-size:1.1rem;color:var(--tinta);font-variant-numeric:tabular-nums}
+.sd-cont.erro b{color:var(--erro)}.sd-cont.aviso b{color:var(--aviso)}.sd-cont.ok b{color:var(--ok)}
+.sd-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:10px;margin:8px 0 18px}
+.sd-card{background:var(--sup);border:1px solid var(--borda);border-left:4px solid var(--ok);border-radius:var(--raio,12px);padding:12px 14px;box-shadow:var(--sombra);min-width:0}
+.sd-card.aviso{border-left-color:var(--aviso)}.sd-card.erro{border-left-color:var(--erro)}
+.sd-topo{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.sd-nome{font-weight:600;min-width:0;overflow-wrap:anywhere}
+.sd-nome a{color:var(--tinta)}
+.sd-selo{flex:none;display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.sd-selo .bola{width:7px;height:7px;border-radius:50%;background:currentColor}
+.sd-selo.ok{color:var(--ok);background:var(--ok2)}.sd-selo.aviso{color:var(--aviso);background:var(--aviso2)}.sd-selo.erro{color:var(--erro);background:var(--erro2)}
+.sd-meta{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:.78rem;color:var(--sub);margin-top:4px}
+.sd-erros{margin:8px 0 0;padding-left:18px;font-size:.86rem}
+.sd-erros li{margin:2px 0}
+.sd-mais{font-size:.78rem;color:var(--sub);margin:4px 0 0}
+.sd-tec{margin-top:6px;font-size:.78rem}
+.sd-tec summary{cursor:pointer;color:var(--sub)}
+.sd-tec pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.74rem;background:var(--cinza2);padding:8px;border-radius:8px;margin:6px 0 0;max-height:12em;overflow:auto}
+h2.sd-tit{font-size:1.1rem;margin:22px 0 4px}
+h2.sd-tit .qtd{font-size:.85rem;font-weight:400;color:var(--sub)}
+}
+@layer v148{
+/* "Como ler esta página": a explicação longa fica recolhida */
+details.como-ler{margin:2px 0 12px}
+details.como-ler>summary{cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:600;color:var(--acento);list-style:none}
+details.como-ler>summary::-webkit-details-marker{display:none}
+details.como-ler>summary::before{content:"?";display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--acento2);font-size:.72rem}
+details.como-ler>.legenda{margin:8px 0 0}
+/* topo: um respiro entre o nome e "atualizado" */
+.pulso{margin-left:0}
+.quando{margin-left:8px}
+}
+@layer v148{h2.sd-tit+.legenda{text-align:left;margin:0 0 6px}}
+@layer v148{
+/* topo no celular: o nome "Meus feeds" não encolhe por baixo do "atualizado" */
+.marca{flex:none}
+.topo-in .quando{min-width:0;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:400px){.q-pal{display:none}}
 }

@@ -1,0 +1,73 @@
+@layer base{
+/* ===================== v140: coerencia visual =====================    Fundo um tom mais escuro para os cartoes se destacarem; a aba e a secao abertas bem marcadas;    destaque (5 estrelas) num amarelo suave em degrade no cartao inteiro; mesmas bordas, raios,    sombras e botoes em todas as abas. */
+/* todas as caixas: mesma superficie, borda, raio e sombra */
+.temas-duas>.secao{padding:14px 16px}
+/* destaque: amarelo suave em degrade no cartao todo (lista, Hoje, artigos e Seguindo) */
+/* aba aberta no topo: texto branco, fundo claro e sublinhado grosso no acento */
+nav.abas-faixa a.ativa{font-weight:700}
+/* secao aberta dentro de Fisica e Farmacia: botao cheio no acento */
+.area-nav{gap:6px;padding:4px 0 12px;margin-bottom:10px;border-bottom:1px solid var(--borda)}
+.area-nav a{color:var(--sub);font-weight:600}
+.area-nav a:hover{color:var(--tinta)}
+.area-nav a.ativa{box-shadow:0 2px 8px rgba(79,70,229,.25)}
+/* sub-abas (Lista | Temas): sublinhado no acento, como o topo */
+.paginas-abas{margin:2px 0 14px}
+.paginas-abas .pag{color:var(--sub)}
+.paginas-abas .pag.ativa{font-weight:700}
+/* chips, subabas do Seguindo e botoes: um desenho so */
+.chip,.subaba{color:var(--tinta)}
+.acao,.copiar,.seguir{border-radius:8px}
+.ferramentas input[type=search],.ferramentas select{background:var(--sup);border:1px solid var(--borda);border-radius:10px}
+/* cabecalhos de area do Hoje: mesma linha fina e cor */
+@media (prefers-color-scheme:dark){
+.area-nav a.ativa{box-shadow:none}
+}
+/* v140: Hoje com atalhos por secao; calendario so do que e seguido; Seguindo por tipo */
+.atalhos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:8px}
+.atalho{display:flex;flex-direction:column;gap:2px;padding:12px 14px;background:var(--sup);border:1px solid var(--borda);border-radius:var(--raio,14px);box-shadow:var(--sombra)}
+.atalho:hover{border-color:var(--acento)}
+.atalho b{font-size:1.5rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.atalho span{font-weight:650}
+.atalho small{color:var(--sub);font-size:.76rem}
+.atalho i{font-style:normal;font-size:.75rem;font-weight:700;color:var(--dest-tinta);background:var(--dest1);border:1px solid var(--dest-borda);border-radius:999px;padding:1px 8px;align-self:flex-start;margin-top:2px}
+.area-novidades .bq+.bq{margin-top:18px}
+.ag-ev .ag-tit{font-weight:600}
+.ag-seg{flex:none;font-size:.75rem;font-weight:700;color:var(--dest-tinta);background:var(--dest1);border:1px solid var(--dest-borda);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.ag-ev{border-radius:8px;margin:2px -8px;background:linear-gradient(115deg,var(--dest1),var(--dest2) 60%,transparent)}
+.ag-tipo.t-etapa{background:var(--cinza2);color:var(--sub)}
+.cal-vazio{background:var(--sup);border:1px dashed var(--borda);border-radius:var(--raio,14px);padding:16px 18px;font-size:.92rem;line-height:1.5}
+.seguidos-itens ul{list-style:none;margin:8px 0 0;padding:0;background:var(--sup);border:1px solid var(--borda);border-radius:var(--raio,14px);box-shadow:var(--sombra)}
+.seguidos-itens li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:11px 14px;border-bottom:1px solid var(--borda)}
+.seguidos-itens li:last-child{border-bottom:0}
+.seguidos-itens .si-tit{flex:1 1 18rem;font-weight:600;color:var(--tinta)}
+.seguidos-itens .pts{color:var(--sub);font-size:.82rem}
+.si-botoes{display:flex;flex-wrap:wrap;gap:6px;flex-basis:100%}
+.seg-nav{margin-top:6px}
+.seg-nav a .n{font-size:.75rem;opacity:.8;margin-left:2px}
+.aviso-botoes{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+a.acao.gcal{border:1px solid var(--acento);color:var(--acento);border-radius:8px;padding:4px 10px;font-size:.8rem;font-weight:600;text-decoration:none}
+a.acao.gcal:hover{background:var(--acento);color:#fff}
+.cal-concurso{margin-top:8px}
+@media (max-width:560px){
+.atalhos{grid-template-columns:repeat(2,1fr)}
+.bq-topo{padding-left:36px}
+}
+/* ===================== v142 ===================== */
+/* faixas de sub-abas, secoes e abas do topo: sem barra de rolagem sobrando (rolam com o dedo ou o trackpad) */
+nav.abas-faixa .abas,.paginas-abas,.subabas,.area-nav,.seg-nav{overflow-y:hidden;scrollbar-width:none}
+nav.abas-faixa .abas::-webkit-scrollbar,.paginas-abas::-webkit-scrollbar,.subabas::-webkit-scrollbar, .area-nav::-webkit-scrollbar,.seg-nav::-webkit-scrollbar{display:none}
+/* botao x para limpar as caixas de busca */
+.campo-busca{position:relative;display:flex;align-items:center;flex:1;min-width:180px}
+.busca .campo-busca{display:block;min-width:0}
+.campo-busca input{flex:1;min-width:0;width:100%}
+input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
+.limpar-campo{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:24px;height:24px;border:0;border-radius:50%;background:transparent;color:var(--sub);font:inherit;font-size:1.15rem;line-height:1;cursor:pointer;padding:0}
+.limpar-campo:hover{background:var(--cinza2);color:var(--tinta)}
+.limpar-campo[hidden]{display:none}
+.busca .limpar-campo{color:rgba(255,255,255,.8)}
+.busca .limpar-campo:hover{background:rgba(255,255,255,.16);color:#fff}
+.busca input:focus+.limpar-campo{color:var(--sub)}
+.busca input:focus+.limpar-campo:hover{background:var(--cinza2);color:var(--tinta)}
+/* destaque de artigo so com afinidade 5: o de 4 fica como os demais */
+.card.artigo.s4{background:var(--sup);border-left:4px solid var(--s3)}
+}

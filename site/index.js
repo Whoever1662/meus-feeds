@@ -112,16 +112,16 @@ function avisoFeed(id,tipo){var v=document.getElementById('aviso-feed');if(v)v.r
    ns=document.querySelector('#p-hoje .n-seg');
   if(!a){var te=document.getElementById('t-ev');if(ns&&te){te.content.querySelectorAll('i').forEach(function(i){
      if(l.indexOf(i.dataset.f)>=0)tot++});ns.textContent=tot}return}
-  /* v146: sem nada seguido, o calendario mostra todas as datas (como sem JavaScript) */
-  var geral=!l.length;
+  /* v148: o calendario mostra so o que voce segue; sem nada seguido, so o aviso */
+  var geral=false;
   a.querySelectorAll('.ag-dia').forEach(function(d){var n=0;d.querySelectorAll('.ag-ev').forEach(function(ev){
     var on=geral||(!!ev.dataset.f&&l.indexOf(ev.dataset.f)>=0);ev.hidden=!on;if(on)n++});
    var hj=d.classList.contains('hoje');d.hidden=!n&&!hj;var nd=d.querySelector('.ag-nada');if(nd)nd.hidden=n>0;
    tot+=n;if(hj||d.classList.contains('perto'))sem+=n});
   a.querySelectorAll('.ag-mes').forEach(function(h){var x=h.nextElementSibling,vis=false;
    while(x&&!x.classList.contains('ag-mes')){if(!x.hidden)vis=true;x=x.nextElementSibling}h.hidden=!vis});
-  var vz=document.querySelector('#p-calendario .cal-vazio');if(vz)vz.hidden=!geral;a.hidden=false;
-  var rs=document.querySelector('#p-calendario .cal-resumo');if(rs)rs.innerHTML=geral?'Todas as datas dos próximos dias.':
+  var vz=document.querySelector('#p-calendario .cal-vazio');if(vz)vz.hidden=!!l.length;a.hidden=!l.length;
+  var rs=document.querySelector('#p-calendario .cal-resumo');if(rs)rs.innerHTML=!l.length?'Prazos, provas e resultados só do que você segue.':
    tot?'<b>'+tot+'</b> evento'+(tot>1?'s':'')+' do que você segue nos próximos dias, <b>'+sem+'</b> nos próximos 7 dias.':
    'Nada do que você segue tem data nos próximos dias.'}
  window.marcarCal=cal;

@@ -1,0 +1,106 @@
+@layer base{
+/* ======================================================================================================
+   v143: componentes de busca, filtros, cartao, navegacao e acessibilidade.
+   Ordem: base, ferramentas, cartao, modo lista, Hoje, busca, celular. Esta camada nao usa important.
+   ====================================================================================================== */
+/* --- base: foco visivel, pular para o conteudo, destaque do termo achado, 16 px nas caixas (sem zoom no iPhone) */
+:focus-visible{outline:2px solid var(--acento);outline-offset:2px;border-radius:6px}
+.pular{position:absolute;left:-9999px;top:6px;z-index:100;background:var(--sup);color:var(--tinta);padding:8px 14px;border-radius:8px}
+.pular:focus{left:8px}
+mark{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
+@media (prefers-color-scheme:dark){
+mark{background:#6b5713}
+}
+form.busca input,.ferramentas input,.ferramentas select,.filtros select,input[type=search]{font-size:16px}
+.abrir-busca{display:none}
+/* --- L1: uma barra por area (as pilulas); Temas abre por um botao */
+.painel.area-fisica>.paginas-abas{display:none}
+.ver-sub{margin:0 0 12px}
+/* --- L2 e B6: ferramentas numa linha presa no topo, chips rapidos, painel de filtros */
+.ferramentas.fixa{position:sticky;top:50px;z-index:4;display:flex;flex-wrap:nowrap;gap:8px;align-items:center;margin:0 0 8px;padding:8px 0;background:var(--bg)}
+.ferramentas.fixa input{flex:1 1 auto;min-width:0}
+.ferramentas.fixa .acao,.ferramentas.fixa select{flex:none;min-height:40px}
+.chips-rapidos{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 8px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.chips-rapidos::-webkit-scrollbar{display:none}
+.chips-rapidos .chip{flex:none}
+.filtros{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:flex-end;margin:0 0 10px;padding:10px 12px;border:1px solid var(--borda);border-radius:12px;background:var(--sup);font-size:.85rem;color:var(--sub)}
+.filtros label{display:flex;flex-direction:column;gap:3px}
+.filtros label.ck{flex-direction:row;align-items:center;gap:6px;min-height:40px}
+.filtros select{padding:6px 10px;border-radius:8px;border:1px solid var(--borda);background:var(--sup);color:var(--tinta);min-height:40px}
+.filtros input[type=checkbox]{width:18px;height:18px;accent-color:var(--acento)}
+.abrir-filtros.com{border-color:var(--acento);color:var(--acento)}
+.conta-itens{font-size:.85rem;color:var(--sub);margin:0 0 8px}
+.conta-itens:empty{display:none}
+.sem-resultado{padding:18px;text-align:center;color:var(--sub);border:1px dashed var(--borda);border-radius:12px}
+@media (min-width:761px){
+.abrir-filtros{display:none}
+}
+/* --- L3: cartao com hierarquia; acoes no pe com area de toque de 42 px; nada abaixo de 12 px */
+.card.v143{display:flex;flex-direction:column;gap:6px}
+.card.v143 h3{margin:0;font-size:1.02rem;line-height:1.35}
+.card.v143 .card-linha{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;justify-content:space-between;font-size:.87rem;color:var(--sub)}
+.card.v143 .card-org:empty{display:none}
+.card.v143 .card-linha .prazo,.card.v143 .card-linha .prazo-fecha{margin-left:auto;white-space:nowrap;font-size:.82rem}
+.card.v143 .card-sub{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.8rem}
+.card.v143 .card-sub .afin>span:not(.estrelas){font-size:.75rem}
+.card.v143 .card-selos{display:inline-flex;gap:4px}
+.card.v143 .cargos{font-size:.85rem}
+.card.v143 .motivos{margin:0;font-size:.8rem;cursor:pointer;border-top:0;padding-top:0}
+.card.v143 .motivos.aberto{white-space:normal}
+.card.v143 .card-acoes{display:flex;gap:8px;align-items:center;margin-top:auto;padding-top:8px;border-top:1px solid var(--linha)}
+.card.v143 .card-acoes>*{min-height:42px;display:inline-flex;align-items:center;padding:0 14px;border-radius:10px;font-size:.85rem}
+.card.v143 .card-acoes .ocultar{position:static;width:auto;height:auto;margin-left:auto;opacity:1;border:1px solid transparent;background:none;color:var(--sub)}
+.card.v143 .card-acoes .ocultar:hover{border-color:var(--verm);color:var(--verm)}
+.card.v143 .card-acoes button.seguir{font-size:.85rem;padding:0 14px}
+.card.compacto .ocultar{width:40px;height:40px;opacity:.7}
+.dia-artigos:not(.destaque) .card{opacity:1}
+.dias-anteriores .dia-sep{font-size:1rem;color:var(--sub);margin:22px 0 8px}
+/* --- L4: modo lista compacta (guardado no navegador) */
+body.modo-lista .lista-grade{display:block}
+body.modo-lista .lista-grade>.card.v143{flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:10px 14px;margin:0 0 6px}
+body.modo-lista .lista-grade>.card.v143 h3{flex:1 1 60%;font-size:.95rem}
+body.modo-lista .lista-grade>.card.v143 .card-linha{flex:1 1 100%;order:2}
+body.modo-lista .lista-grade>.card.v143 .card-sub,body.modo-lista .lista-grade>.card.v143 .cargos,body.modo-lista .lista-grade>.card.v143 .motivos{display:none}
+body.modo-lista .lista-grade>.card.v143 .card-acoes{border:0;padding:0;margin:0;order:1}
+body.modo-lista .lista-grade>.card.v143 .card-acoes .abrir{display:none}
+/* --- L8: Hoje com tres numeros tocaveis; minhas buscas */
+.stats.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 16px}
+.stats.stats3 .stat{display:flex;flex-direction:column;padding:10px 12px;border:1px solid var(--borda);border-radius:12px;background:var(--sup);color:var(--tinta);text-decoration:none}
+.stats.stats3 .stat b{font-size:1.45rem}
+.stats.stats3 .stat span{font-size:.8rem;color:var(--sub)}
+.stats.stats3 .stat:hover{border-color:var(--acento)}
+.minhas-buscas{list-style:none;margin:0;padding:0}
+.minhas-buscas li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--linha)}
+.minhas-buscas li a{font-weight:600}
+.minhas-buscas .nv{color:var(--novo);font-size:.8rem}
+.minhas-buscas .tirar{margin-left:auto;width:40px;height:40px;border:0;background:none;color:var(--sub);cursor:pointer}
+/* --- busca do topo: avisos e link do Arquivo */
+.busca-dica{margin:0 0 10px}
+.busca-aviso{color:var(--acento);font-weight:600}
+.busca-arq{margin:14px 0}
+.busca-res .lista-grade{margin-bottom:12px}
+/* --- L10: o navegador so desenha o que aparece na tela */
+.dia-artigos,.funil-col,.temas-duas{content-visibility:auto;contain-intrinsic-size:auto 600px}
+.parte .carregando{color:var(--sub);font-size:.85rem}
+/* --- L6 e L5: celular com letra de leitura maior, topo de uma linha e abas no pe da tela */
+@media (max-width:760px){
+body{font-size:15.5px}
+.topo-in{flex-wrap:nowrap;padding:10px 12px;gap:10px}
+.marca small{display:none}
+.marca img{width:28px;height:28px}
+.quando{margin-left:auto;width:auto;font-size:.75rem;text-align:right}
+.quando b{font-size:.75rem}
+.abrir-busca{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;flex:none;border:0;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font-size:1.3rem;cursor:pointer}
+form.busca{display:none}
+body.busca-aberta form.busca{display:block;position:absolute;left:10px;right:10px;top:60px;max-width:none;z-index:60}
+.topo{position:relative}
+nav.abas-faixa{position:fixed;top:auto;bottom:0;left:0;right:0;z-index:50;padding-bottom:env(safe-area-inset-bottom)}
+nav.abas-faixa .abas{justify-content:space-around;padding:6px 4px}
+nav.abas-faixa a{display:flex;flex-direction:column;align-items:center;padding:6px 8px;font-size:.78rem}
+nav.abas-faixa a[data-aba=feeds]{display:none}
+nav.abas-faixa .n{margin-left:0}
+body{padding-bottom:68px}
+.ferramentas.fixa{top:0}
+.stats.stats3 .stat b{font-size:1.25rem}
+}
+}

@@ -1,0 +1,51 @@
+/* v147: busca no topo pela lupa, ferramentas da secao recolhidas no celular, botao Abrir em destaque,
+   nada mais largo que a tela e troca de pagina suave */
+@view-transition{navigation:auto}
+@layer v147{
+::view-transition-old(root),::view-transition-new(root){animation-duration:.16s}
+header.topo{view-transition-name:topo}
+nav.abas-faixa{view-transition-name:abas}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none}}
+/* botao Abrir: pilula na cor de destaque, igual em todas as paginas */
+.card a.acao.abrir,.card.v143 .card-acoes a.abrir{background:var(--acento);color:#fff;font-weight:700;border:0;border-radius:999px;
+ padding:0 18px;text-decoration:none;box-shadow:0 1px 2px rgba(35,40,56,.18)}
+.card a.acao.abrir:hover,.card a.acao.abrir:focus-visible{filter:brightness(1.08);text-decoration:none}
+.card a.acao.abrir::after{content:"\2192";margin-left:6px}
+@media (prefers-color-scheme:dark){.card a.acao.abrir,.card.v143 .card-acoes a.abrir{color:#14161c}}
+/* filtros so aparecem quando pedidos pelo botao Filtros */
+.abrir-ferr{display:none}
+@media (max-width:760px){
+ .painel:not(.filtros-abertos) .filtros{display:none}
+ /* busca e filtros da secao: um botao fino que abre o bloco */
+ .abrir-ferr{display:flex;align-items:center;gap:8px;width:100%;margin:0 0 10px;padding:9px 14px;border:1px solid var(--borda);
+  border-radius:999px;background:var(--sup);color:var(--sub);font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;text-align:left}
+ .abrir-ferr svg{width:18px;height:18px;flex:none}
+ .abrir-ferr .seta{margin-left:auto;transition:transform .15s}
+ .abrir-ferr[aria-expanded=true] .seta{transform:rotate(180deg)}
+ .abrir-ferr .nb:not(:empty){background:var(--acento);color:#fff;border-radius:999px;font-size:.72rem;padding:0 7px;line-height:1.6}
+ .abrir-ferr.com{border-color:var(--acento);color:var(--acento)}
+ :not(.ferr-aberta)>.abrir-ferr~.ferramentas,:not(.ferr-aberta)>.abrir-ferr~.chips-rapidos,:not(.ferr-aberta)>.abrir-ferr~.filtros{display:none}
+ .ferr-aberta>.ferramentas.fixa{position:static}
+ /* busca no topo: a lupa abre o campo no lugar do nome */
+ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+ .aviso-feed{bottom:calc(72px + env(safe-area-inset-bottom))}
+ .topo-in{flex-wrap:nowrap;align-items:center;gap:8px;min-height:44px}
+ .topo-in .quando{margin-left:auto;white-space:nowrap;font-size:.72rem}
+ .marca{min-width:0}
+ .marca b{white-space:nowrap;font-size:1.12rem}
+ .abrir-busca{display:inline-flex;align-items:center;justify-content:center;order:5;width:42px;height:42px;flex:none;border:1px solid var(--topo-borda);
+  border-radius:999px;background:var(--sup);color:var(--topo-tinta);cursor:pointer;padding:0}
+ .abrir-busca svg{width:20px;height:20px}
+ .abrir-busca .ic-fechar,body.busca-aberta .abrir-busca .ic-lupa{display:none}
+ body.busca-aberta .abrir-busca .ic-fechar{display:block}
+ form.busca{display:none}
+ body.busca-aberta form.busca{display:block;position:static;order:2;flex:1 1 auto;min-width:0;margin:0;padding:0;background:none;border:0;transform:none;max-width:none}
+ body.busca-aberta form.busca input{width:100%;box-sizing:border-box;border-radius:999px;padding:9px 14px}
+ body.busca-aberta .marca span,body.busca-aberta .topo-in .quando{display:none}
+ /* nada mais largo que a tela */
+ .card.v143 .card-linha .prazo,.card.v143 .card-linha .prazo-fecha{white-space:normal;text-align:right;max-width:100%}
+ .botao{white-space:normal;max-width:100%;box-sizing:border-box}
+ main,.painel,.quadro-lista,.lista,.card{min-width:0;max-width:100%}
+ .card h3,.card a{overflow-wrap:anywhere}
+}
+}

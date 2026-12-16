@@ -1,0 +1,109 @@
+@layer v146{
+/* ===== v146: paleta "Ardósia e índigo". Todas as cores do site saem daqui (claro e escuro).
+   Fundo cinza-azulado bem claro, texto grafite (não preto), acento índigo suave;
+   Física em azul-ardósia, Farmácia em verde-sálvia. O topo e a barra de abas são claros, iguais no celular e no computador. ===== */
+:root{--bg:#f4f5f8;--sup:#fff;--tinta:#232838;--sub:#5f6677;--borda:#e1e4ec;--linha:#e1e4ec;--cinza2:#eceef4;
+ --acento:#4c56c9;--acento2:#eceefb;--acento3:#c8ccf3;--s3:#a9b0ee;--s2:#d3d6df;
+ --fisica:#3d6e99;--fisica2:#e8f0f7;--farmacia:#3f8a6b;--farmacia2:#e7f3ee;--c-con:var(--fisica);--c-far:var(--farmacia);
+ --topo:#eceef6;--topo2:#e4e7f2;--topo-tinta:#2a3050;--topo-sub:#5d6482;--topo-borda:#d8dcea;
+ --sombra:0 1px 2px rgba(35,40,56,.05),0 1px 3px rgba(35,40,56,.04);--sombra2:0 4px 14px rgba(35,40,56,.08)}
+@media (prefers-color-scheme:dark){
+:root{--bg:#14161c;--sup:#1b1e26;--tinta:#e6e8ef;--sub:#a3a8b8;--borda:#2c303c;--linha:#2c303c;--cinza2:#232733;
+ --acento:#939af0;--acento2:#23264a;--acento3:#3d4280;--s3:#6a71d6;--s2:#3d4250;
+ --fisica:#86b3da;--fisica2:#1c2733;--farmacia:#7fc9a8;--farmacia2:#18291f;
+ --topo:#1d2029;--topo2:#22252f;--topo-tinta:#e6e8ef;--topo-sub:#a3a8b8;--topo-borda:#2e3240}}
+html{background:var(--bg)}
+/* topo e barra de abas claros */
+header.topo,header.topo{background:var(--topo);border-bottom:1px solid var(--topo-borda);color:var(--topo-tinta)}
+.marca,.marca b{color:var(--topo-tinta)}
+.marca small,.quando{color:var(--topo-sub);opacity:1}
+.pulso{background:var(--farmacia)}
+form.busca input{background:var(--sup);color:var(--tinta);border:1px solid var(--topo-borda)}
+form.busca input::placeholder{color:var(--sub)}
+nav.abas-faixa{background:var(--topo);box-shadow:inset 0 -1px 0 var(--topo-borda)}
+nav.abas-faixa a{color:var(--topo-sub);background:none}
+nav.abas-faixa a:hover{color:var(--topo-tinta)}
+nav.abas-faixa a.ativa{color:var(--acento);background:none;box-shadow:inset 0 -3px 0 var(--acento)}
+nav.abas-faixa .n{background:var(--cinza2);color:var(--topo-sub)}
+nav.abas-faixa a.ativa .n{background:var(--acento);color:#fff}
+nav.abas-faixa .n.nv,nav.abas-faixa a.ativa .n.nv{background:var(--farmacia2);color:var(--farmacia)}
+nav.abas-faixa a{display:inline-flex;align-items:center;gap:6px}
+nav.abas-faixa .ic{width:17px;height:17px;flex:none}
+.contagem{background:var(--acento2);color:var(--tinta)}
+.aviso-feed{background:var(--sup);color:var(--tinta);border:1px solid var(--borda);box-shadow:var(--sombra2)}
+.logo{background:none}
+/* cores de area discretas */
+.area-fisica .area-nav a.ativa,#p-concursos .area-nav a.ativa{color:var(--fisica);box-shadow:inset 0 -2px 0 var(--fisica)}
+#p-farmacia .area-nav a.ativa{color:var(--farmacia);box-shadow:inset 0 -2px 0 var(--farmacia)}
+.area-fisica .area-tit span,#p-concursos .area-tit span{background:var(--fisica)}
+/* subpaginas: Lista | Temas a vista (some so quando a barra da area ja mostra todas) */
+.painel.area-fisica>.paginas-abas{display:flex}
+.paginas-abas.na-barra,.painel.area-fisica>.paginas-abas.na-barra{display:none}
+.paginas-abas a.pag{text-decoration:none}
+.paginas-abas a.pag:hover{color:var(--tinta)}
+/* artigos: barra lateral com a data de cada dia */
+.artigos-tempo{display:flex;flex-direction:column;gap:18px}
+.dia-artigos{display:grid;grid-template-columns:58px 1fr;gap:0 14px;position:relative}
+.dia-artigos::before{content:"";position:absolute;left:28px;top:52px;bottom:-18px;width:2px;background:var(--borda)}
+.dia-artigos:last-child::before{bottom:0}
+.dia-marca{position:sticky;top:64px;align-self:start;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ width:56px;padding:6px 0;border-radius:12px;background:var(--sup);border:1px solid var(--borda);box-shadow:var(--sombra);line-height:1.05;z-index:1}
+.dia-marca b{font-size:1.25rem;font-weight:700;color:var(--tinta)}
+.dia-marca span{font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--fisica);font-weight:700}
+.dia-marca small{font-size:.68rem;color:var(--sub)}
+.dia-artigos.destaque .dia-marca{background:var(--fisica);border-color:var(--fisica)}
+.dia-artigos.destaque .dia-marca b,.dia-artigos.destaque .dia-marca span,.dia-artigos.destaque .dia-marca small{color:#fff}
+.dia-corpo{min-width:0}
+.dia-topo{display:flex;align-items:baseline;gap:8px;margin:4px 0 8px}
+.dia-topo h2{font-size:1rem;margin:0}
+.dia-topo .qtd{font-size:.8rem;color:var(--sub)}
+.dias-anteriores{display:flex;flex-direction:column;gap:18px}
+.ver-sub{display:none}
+@media (max-width:760px){
+ .dia-artigos{grid-template-columns:44px 1fr;gap:0 10px}
+ .dia-artigos::before{left:21px;top:46px}
+ .dia-marca{width:44px;top:10px;border-radius:10px}
+ .dia-marca b{font-size:1.05rem}
+ /* barra de abas no pe da tela, com icone e nome pequeno; a busca logo acima dela */
+ body{padding-bottom:calc(122px + env(safe-area-inset-bottom))}
+ nav.abas-faixa{position:fixed;top:auto;bottom:0;left:0;right:0;z-index:100;transform:translateZ(0);
+  padding-bottom:env(safe-area-inset-bottom);background:var(--topo);box-shadow:0 -1px 0 var(--topo-borda),0 -6px 18px rgba(35,40,56,.06)}
+ nav.abas-faixa .abas{display:flex;justify-content:space-around;gap:0;padding:4px 2px 2px;overflow:visible}
+ nav.abas-faixa a,nav.abas-faixa a[data-aba=feeds]{display:flex;flex-direction:column;align-items:center;gap:2px;flex:1 1 0;min-width:0;
+  padding:6px 2px 5px;font-size:.66rem;font-weight:600;position:relative;box-shadow:none;border-radius:10px;line-height:1.1}
+ nav.abas-faixa a.ativa{box-shadow:none;background:var(--acento2)}
+ nav.abas-faixa .ic{width:22px;height:22px}
+ nav.abas-faixa .rot{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+ nav.abas-faixa .n{position:absolute;top:1px;left:calc(50% + 6px);margin:0;font-size:.6rem;padding:0 5px;line-height:1.5}
+ nav.abas-faixa .n.nv{display:none}
+ .abrir-busca{display:none}
+ form.busca,body.busca-aberta form.busca{display:block;position:fixed;left:0;right:0;top:auto;bottom:calc(58px + env(safe-area-inset-bottom));
+  z-index:99;margin:0;max-width:none;padding:8px 10px;background:var(--topo);border-top:1px solid var(--topo-borda);transform:translateZ(0)}
+ form.busca input{width:100%;box-sizing:border-box;border-radius:999px;padding:10px 16px}
+ .aviso-feed{bottom:calc(130px + env(safe-area-inset-bottom))}
+}
+/* abas da area: a ativa em pilula com a cor da area e texto branco */
+.area-nav a.ativa,.area-fisica .area-nav a.ativa,#p-concursos .area-nav a.ativa{background:var(--fisica);border-color:var(--fisica);color:#fff;box-shadow:none}
+#p-farmacia .area-nav a.ativa{background:var(--farmacia);border-color:var(--farmacia);color:#fff}
+@media (max-width:760px){
+ .ferramentas.fixa{flex-wrap:wrap}
+ .ferramentas.fixa .campo-busca{flex:1 1 100%}
+ .ferramentas .acao,.ferramentas.fixa .acao{width:auto;flex:none}
+}
+/* v146: um so estilo de item no site todo (editais, previstos, pos-docs, oportunidades, artigos, Seguindo,
+   Calendario, Hoje, Arquivo): caixa branca, borda fina, cantos de 12px e um filete a esquerda com a cor da afinidade */
+.card,.prev,.linha,.ag-ev,.hoje-seguindo li,.seguidos-itens li,.arq li,.lista-compacta>.card{background:var(--sup);
+ border:1px solid var(--borda);border-left:4px solid var(--s2);border-radius:12px;box-shadow:var(--sombra);padding:12px 14px;margin:0;opacity:1}
+.card.s5,.prev.s5{border-left-color:var(--s5);background:var(--sup);box-shadow:var(--sombra)}
+.card.s4{border-left-color:var(--s4)}
+.card.s3{border-left-color:var(--s3)}
+.prev{border-left-color:var(--acento3)}
+.card::after,.lista>.card::after,.lista-grade>.card::after,.lista-compacta>.card::after{display:none}
+.card:hover,.prev:hover,.ag-ev:hover,.linha:hover{border-top-color:var(--acento3);border-right-color:var(--acento3);border-bottom-color:var(--acento3);box-shadow:var(--sombra2)}
+.lista,.lista-grade,.lista-compacta,.linhas,.ag-evs,.hoje-seguindo ul,.seguidos-itens ul,.arq ul,.funil-col{display:flex;flex-direction:column;gap:8px}
+.hoje-seguindo ul,.seguidos-itens ul,.arq ul{list-style:none;margin:0;padding:0}
+.hoje-seguindo li.seg-vazio{border-left-color:var(--borda);box-shadow:none;color:var(--sub)}
+.ag-ev{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;color:var(--tinta);text-decoration:none}
+.ag-ev[hidden],.card[hidden],.linha[hidden]{display:none}
+.linha:last-child{border-bottom:1px solid var(--borda)}
+}

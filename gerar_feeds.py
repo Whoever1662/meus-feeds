@@ -1228,6 +1228,7 @@ def reaproveitar(cfg, slug, estado):
                                       it["descricao_html"], flags=re.S)
     if cfg.get("ranking") and itens and not cfg.get("oculto"):
         pontuar_itens(itens, cfg["ranking"], cfg.get("ranking_nome", "Afinidade"))
+        itens = cortar_afinidade(cfg, itens)
         guardar_para_site(cfg, itens, estado)
         (SAIDA / f"{slug}.xml").write_text(xml_seguro(montar_rss(cfg, itens, estado.setdefault(slug, {}))),
                                            encoding="utf-8")
@@ -1458,6 +1459,30 @@ def pontuar_itens(itens, criterios, nome="Afinidade"):
             it["descricao_html"] = cabeca + (f"<p>{escape(it['descricao'])}</p>" if it.get("descricao") else "")
 
 
+_DATA_NO_LINK = re.compile(r"/(20\d\d)/(0[1-9]|1[0-2])/")
+
+
+def cortar_afinidade(cfg, itens):
+    """v148: menos falsos positivos. Dois cortes opcionais por feed (em criterios.yml):
+      estrelas_minimas: 2       tira os itens de afinidade 1 (nenhum tema seu apareceu)
+      link_mais_antigo_dias: 180  tira posts cujo endereco traz um mes velho (/2025/11/)
+    Itens de autores ou concursos seguidos nao passam por aqui (so feeds com ranking)."""
+    minimo = int(cfg.get("estrelas_minimas") or 1)
+    dias = cfg.get("link_mais_antigo_dias")
+    hoje_ = datetime.date.today()
+    fica = []
+    for it in itens:
+        if it.get("_estrelas", 5) < minimo:
+            continue
+        m = _DATA_NO_LINK.search(it.get("link") or "") if dias else None
+        if m and (hoje_ - datetime.date(int(m.group(1)), int(m.group(2)), 28)).days > int(dias):
+            continue
+        fica.append(it)
+    if len(fica) != len(itens):
+        print(f"[AFINIDADE] {cfg.get('nome', '')}: {len(itens) - len(fica)} itens sem tema seu ou antigos saíram")
+    return fica
+
+
 def ler_feed_gerado(slug):
     """Le de volta um .xml ja gerado em docs/ (itens com guid, data e resumo)."""
     arq = SAIDA / f"{slug}.xml"
@@ -1500,6 +1525,7 @@ def montar_juntado(cfg, estado):
     itens = [it for it in itens if not resumir.encerrado(cache.get(it["link"]))]
     if cfg.get("ranking") and itens:
         pontuar_itens(itens, cfg["ranking"], cfg.get("ranking_nome", "Afinidade"))
+        itens = cortar_afinidade(cfg, itens)
         guardar_para_site(cfg, itens, estado)
     estado_feed = estado.setdefault(slug, {})
     (SAIDA / f"{slug}.xml").write_text(xml_seguro(montar_rss(cfg, itens, estado_feed)), encoding="utf-8")
@@ -2069,6 +2095,7 @@ def main():
         if cfg.get("ranking") and itens:
             try:
                 pontuar_itens(itens, cfg["ranking"], cfg.get("ranking_nome", "Afinidade"))
+                itens = cortar_afinidade(cfg, itens)
                 if not cfg.get("oculto"):
                     guardar_para_site(cfg, itens, estado)
             except Exception as exc:  # ranking nunca derruba o feed

@@ -1,0 +1,103 @@
+@layer ajustes{
+.card.oculto{display:none}
+@media (max-width:760px){
+.card.compacto h3{flex:1 1 100%}
+}
+.botao{color:#fff}
+.botao.sec{color:var(--acento)}
+.temas-art li{grid-template-columns:minmax(0,1fr) 4.2rem 4.2rem;column-gap:12px;row-gap:4px;margin:0}
+@media (max-width:560px){
+.temas-art li{grid-template-columns:minmax(0,1fr) 3.6rem 3.4rem;column-gap:8px}
+}
+body.buscando main>.painel{display:none}
+body.buscando #p-busca{display:block}
+.temas-art .pt-lista li.pt-top{padding:7px 8px}
+.temas-art .sem-art li{grid-template-columns:none}
+.temas-art .pt-lista li{display:flex;padding:7px 0;border-bottom:1px solid var(--borda)}
+.temas-art .pt-lista li:last-child{border-bottom:0}
+.temas-art li{border:1px solid var(--borda);padding:10px 14px}
+.temas-art li.cab{border:0;padding:0 14px 0}
+.temas-art li.forte,.temas-art li.top-semana{padding-left:14px}
+.temas-art .pt-lista li.pt-top{border:0}
+.card-tipo{white-space:normal;flex:1 1 auto}
+.bq-topo{align-items:flex-start}
+.dia-artigos.destaque{background:var(--cinza2);border:0;border-top:4px solid var(--c-art);box-shadow:none}
+.temas-duas{grid-template-columns:minmax(0,1fr)}
+[hidden]{display:none}
+header.topo{background:var(--topo)}
+.logo{background:none}
+nav.abas-faixa{background:var(--topo);box-shadow:inset 0 -1px 0 rgba(255,255,255,.08)}
+nav.abas-faixa a{border-radius:0;background:none;box-shadow:inset 0 -2px 0 transparent}
+nav.abas-faixa a.ativa{box-shadow:inset 0 -2px 0 var(--acento)}
+nav.abas-faixa .n{background:rgba(255,255,255,.1);color:rgba(255,255,255,.75)}
+nav.abas-faixa .n.nv{background:rgba(52,211,153,.18);color:#6ee7b7}
+.stats{display:flex;gap:0}
+.stat{border:0;border-radius:0;box-shadow:none;background:none;padding:12px 16px;border-right:1px solid var(--linha)}
+.stat:last-child{border-right:0}
+.stat b{font-size:1.35rem}
+.stat span{font-size:.76rem}
+.bloco.bq{background:none;border:0}
+.bq .funil-passo{box-shadow:none;background:var(--bq,var(--cinza2));color:#fff}
+.area-tit{margin-top:30px}
+.lista,.lista-grade,.lista-compacta,.dia-artigos .lista,.bq-artigos .lista-grade{display:block;box-shadow:none}
+.lista>.card,.lista-grade>.card,.lista-compacta>.card{margin:0;border:0;border-bottom:1px solid var(--linha);border-radius:0;box-shadow:none;background:var(--sup);opacity:1}
+.lista>.card:last-child,.lista-grade>.card:last-child,.lista-compacta>.card:last-child{border-bottom:0}
+.lista>.card:hover,.lista-grade>.card:hover,.lista-compacta>.card:hover{background:var(--bg)}
+.card.s5::after{background:var(--s5)}
+.card.s4::after{background:var(--s4)}
+.card.s3::after{background:var(--s3)}
+.lista>.divisor,.lista-grade>.divisor{margin:0}
+.card .motivos,.card.v136 .motivos{border-top:0;padding-top:0}
+.dia-artigos.destaque{background:none;border:0;padding:0}
+.linha-tempo>li .card{border:0;border-radius:0;box-shadow:none;background:none;padding:2px 0 10px;border-bottom:1px solid var(--linha)}
+.linha-tempo>li:last-child .card{border-bottom:0}
+.area-nav a.ativa{background:var(--cinza2);color:var(--tinta);border-color:transparent}
+.quadro-lista{background:none;border:0;padding:0;box-shadow:none}
+.radar{border:1px solid var(--linha)}
+.bq-previstos{background:none}
+@media (max-width:760px){
+.stat{border-bottom:1px solid var(--linha)}
+.stat:nth-child(2n){border-right:0}
+.stat:nth-last-child(-n+2){border-bottom:0}
+}
+@media (prefers-color-scheme:dark){
+.lista>.card:hover,.lista-grade>.card:hover,.lista-compacta>.card:hover{background:#1b1b21}
+}
+@media (max-width:760px){
+.bq-topo{display:block}
+.bq-topo>a,.bq-topo .bq-links{margin:4px 0 0}
+}
+.botao{color:#fff;text-decoration:none}
+.pg-nota{text-align:left}
+.ag-ev{color:var(--tinta);text-decoration:none;border:0;background:none;box-shadow:none}
+.prev-novo{box-shadow:none;border-color:var(--novo)}
+.lista,.lista-grade,.lista-compacta,.dia-artigos .lista,.stats,.radar,.hoje-seguindo,.prev,.feeds-lista,.agenda, .feed-concurso,.ficha .ficha-resumo,.preparo,.nada,.vazio,.temas-art:not(.secao),.temas-duas>.secao,.tabela-saude table{background:var(--sup);border:1px solid var(--borda);border-radius:var(--raio);box-shadow:var(--sombra)}
+.hoje-seguindo{border-left:4px solid var(--s5)}
+.lista>.card:hover,.lista-grade>.card:hover,.lista-compacta>.card:hover{background:#f7f8fb}
+.lista>.card.s5,.lista-grade>.card.s5,.lista-compacta>.card.s5,.card.v136.s5,.card.compacto.s5,.dia-artigos .card.s5{background:linear-gradient(115deg,var(--dest1) 0%,var(--dest2) 48%,var(--sup) 100%)}
+.lista>.card.s5:hover,.lista-grade>.card.s5:hover,.lista-compacta>.card.s5:hover{background:linear-gradient(115deg,var(--dest1) 0%,var(--dest1) 30%,var(--sup) 100%)}
+.card.s5::after{background:var(--s5);width:4px}
+.card .destaque,.card.v136 .destaque{background:var(--dest1);color:var(--dest-tinta);border:1px solid var(--dest-borda);box-shadow:none;border-radius:999px;padding:0 8px}
+nav.abas-faixa a{border-radius:8px 8px 0 0}
+nav.abas-faixa a.ativa{color:#fff;background:rgba(255,255,255,.10);box-shadow:inset 0 -3px 0 var(--acento)}
+nav.abas-faixa a.ativa .n{background:var(--acento);color:#fff}
+.area-nav a{border-radius:999px;padding:6px 14px;border:1px solid var(--borda);background:var(--sup)}
+.area-nav a:hover{border-color:var(--acento3)}
+.area-nav a.ativa{background:var(--acento);color:#fff;border-color:var(--acento)}
+.paginas-abas{border-bottom:1px solid var(--borda)}
+.paginas-abas .pag{border-bottom:3px solid transparent}
+.paginas-abas .pag.ativa{color:var(--acento);border-bottom-color:var(--acento)}
+.paginas-abas .pag.ativa .n{background:var(--acento);color:#fff}
+.chip,.subaba{border-radius:999px;border:1px solid var(--borda);background:var(--sup)}
+.chip.ativo,.subaba.ativa{background:var(--acento);border-color:var(--acento);color:#fff}
+.chip.ativo .n,.subaba.ativa .n{background:rgba(255,255,255,.22);color:#fff}
+.area-tit{color:var(--sub)}
+@media (prefers-color-scheme:dark){
+.lista>.card:hover,.lista-grade>.card:hover,.lista-compacta>.card:hover{background:#1d1d24}
+}
+.atalho{color:var(--tinta);text-decoration:none}
+.ag-ev{padding:5px 8px}
+#p-calendario [hidden],.seguidos-itens [hidden]{display:none}
+.campo-busca input{padding-right:34px}
+.card.artigo.s4::after{background:var(--s3)}
+}

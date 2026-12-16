@@ -3,7 +3,15 @@
 
 feeds:
   editais-capes-cnpq:
+    # v148: itens de afinidade 1 (nenhum tema seu) saem do site e do feed; ponha 1 para voltar
+    estrelas_minimas: 2
     ranking:
+    - motivo: bolsa para pesquisador doutor
+      pontos: 4
+      termos:
+      - produtividade
+      - bolsa pq
+      - pesquisador doutor
     - motivo: pós-doc / jovem doutor / fixação
       pontos: 10
       termos:
@@ -300,6 +308,8 @@ feeds:
       - jovem pesquisador
       - desenvolvimento científico regional
   icti-bolsas-doutores:
+    # v148: itens de afinidade 1 (nenhum tema seu) saem do site e do feed; ponha 1 para voltar
+    estrelas_minimas: 2
     ranking:
     - motivo: física / materiais / quântica
       pontos: 10
@@ -336,6 +346,9 @@ feeds:
       - direito
       - marketing
   oportunidades-docentes:
+    # v148: itens de afinidade 1 (nenhum tema seu) saem do site e do feed; ponha 1 para voltar
+    estrelas_minimas: 2
+    link_mais_antigo_dias: 180
     ranking:
     - motivo: vaga de Física
       pontos: 8

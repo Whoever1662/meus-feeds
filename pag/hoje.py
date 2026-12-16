@@ -1,0 +1,162 @@
+"""Pagina Hoje (inicio) e a navegacao dentro de cada area (Fisica, Farmacia).
+
+Os nomes de uma parte ficam visiveis nas outras: o paginas.py os compartilha ao importar."""
+import datetime
+import hashlib
+import html
+import re
+import time
+import unicodedata as _ud
+from pathlib import Path
+from urllib.parse import quote, urlsplit
+
+import recorrentes as rec_mod
+import resumir
+
+
+def _painel_hoje(por_aba, artigos, eventos, contagem, previstos=None):
+    """v140: o Hoje numa ordem fixa e previsivel, sem item repetido:
+    1. Seguindo: o que voce segue, com a proxima data (montado no navegador);
+    2. Fecham nos proximos 7 dias: so as inscricoes do que voce segue (filtradas no navegador);
+    3. Fisica e depois Farmacia: um atalho por secao, com quantos itens tem e quantos sao novos, e logo
+       abaixo as novidades daquela area (so as secoes com algo novo, sempre na mesma ordem);
+    4. v144: os artigos do dia, por ultimo."""
+    h = hoje()
+    unicos = {e["guid"]: e for aba in por_aba for e in por_aba[aba]}.values()
+    novos_total = sum(1 for e in unicos if e.get("novo"))
+    partes = [f"<section class='painel' id='p-hoje'><div class='hoje-topo'>"
+              f"<h1 class='serif'>{DIAS_SEMANA[h.weekday()].capitalize()}, {h.day} de {MESES[h.month - 1]}</h1>"
+              f"<p>{novos_total} ite{'ns' if novos_total != 1 else 'm'} novo{'s' if novos_total != 1 else ''} "
+              "desde a última atualização. Primeiro o que você segue e os prazos da semana, depois "
+              "Física e Farmácia, cada uma com as suas novidades, e, por último, os artigos do dia.</p></div>"]
+
+    # 1. Seguindo
+    seg = ""
+    docs = [e for e in por_aba.get("acompanhando") or [] if e.get("novo")]
+    if docs:          # documentos novos dos concursos da lista fixa (se houver)
+        seg = ("<div class='bloco bq bq-acompanhando'>"
+               + _cab_bloco(_NOME_HOJE["acompanhando"], len(docs), "documentos novos desde a última atualização",
+                            "<a href='seguindo/'>ver →</a>")
+               + "<div class='lista-compacta'>" + "".join(_card_compacto(e) for e in docs) + "</div></div>")
+    partes.append(_area_hoje("acompanhando area-seguindo", "Seguindo",
+                  "<div class='hoje-seguindo'><div class='bq-cab'><h2>O que você segue</h2>"
+                  "<a href='seguindo/'>ver em Seguindo →</a></div><ul><li class='seg-vazio'>Você ainda não segue "
+                  "nada. Toque em ☆ Seguir num edital, numa oportunidade ou num pós-doc e ele aparece aqui, com a "
+                  "próxima data.</li></ul></div>" + seg))
+
+    partes.append("<div class='area area-buscas' id='hoje-buscas' hidden><h2 class='area-tit'><span></span>Minhas buscas</h2>"
+                  "<ul class='minhas-buscas'></ul></div>")
+
+    # Novidades de cada area (v144: ficam dentro da area, logo abaixo dos atalhos)
+    def bloco_novos(aba, nome):
+        itens = por_aba.get(aba) or []
+        novos = sorted((e for e in itens if e.get("novo")), key=lambda e: (-e["pontos"], e.get("fim") or 9e12))
+        if not novos:
+            return ""
+        fortes = sum(1 for e in novos if e["estrelas"] >= 4)
+        explica = (f"novo{'s' if len(novos) != 1 else ''} desde a última atualização"
+                   + (f", {fortes} com 4 ou 5 de afinidade" if fortes else ""))
+        return (f"<div class='bloco bq bq-{aba}'>" + _cab_bloco(nome, len(novos), explica,
+                                                                f"<a href='{rota(aba)}'>ver todos ({len(itens)}) →</a>")
+                + "<div class='lista-compacta'>" + "".join(_card_compacto(e) for e in novos) + "</div></div>")
+    art = ""
+    if artigos and artigos[0].get("data"):
+        lote = lotes_de_artigos(artigos)[0][1]         # v135: o ultimo lote publicado, nao o dia do calendario
+        art = ("<div class='bloco bq bq-artigos'>"
+               + _cab_bloco("Artigos do dia", len(lote), "os de maior afinidade entre os lidos das revistas "
+                            "na última noite", "<a href='fisica/artigos/'>ver os dos últimos 30 dias →</a>")
+               + "<div class='lista lista-grade'>" + "".join(_card_artigo(a, True) for a in lote) + "</div></div>")
+    nov_fis = (bloco_novos("concursos", "Editais de Física") + _previstos_do_hoje(previstos, "concursos")
+               + bloco_novos("posdocs", "Pós-docs") + bloco_novos("oportunidades", "Oportunidades"))
+    nov_far = bloco_novos("farmacia", "Editais de Farmácia") + _previstos_do_hoje(previstos, "farmacia")
+
+    # 2. Prazos da semana (v144: logo depois do Seguindo; as novidades foram para dentro de cada area)
+    semana = sorted((e for e in unicos if e.get("fim") and 0 <= (dia_de(e["fim"]) - h).days <= 7),
+                    key=lambda e: (e["fim"], -e["estrelas"]))
+    # v144: so o que voce segue; todas as linhas vao no HTML com o id de seguir e o navegador esconde o resto
+    linhas = "".join(
+        f"<div class='linha' data-f='{esc(id_seguir(e) or '')}' hidden>{afinidade(e['estrelas'], mini=True)}"
+        f"<a href='e/{e['guid']}.html'>{esc(e['titulo'])}</a>{selo_prazo(e['fim'], 'até')}</div>"
+        for e in semana if id_seguir(e))
+    partes.append(_area_hoje("semana", "Esta semana",
+        "<div class='bloco bq bq-prazo hoje-semana' id='hoje-semana'>"
+        + _cab_bloco("Fecham nos próximos 7 dias", 0, "inscrições do que você segue que terminam nesta semana",
+                     "<a href='calendario/'>calendário →</a>")
+        + "<div class='linhas' hidden>" + linhas + "</div>"
+        "<div class='nada semana-vazia'>Nada do que você segue termina nos próximos 7 dias.</div></div>"))
+
+    # 4. As areas, cada secao num atalho do mesmo formato
+    def n_prev(aba):
+        return sum(1 for x in previstos or [] if (x.get("aba") or "concursos") == aba and not x.get("saiu")
+                   and not x.get("observacao"))
+
+    def atalho(href, pag, nome, n, novos, legenda):
+        return (f"<a class='atalho' href='{rota(href, pag)}'><b>{n}</b><span>{esc(nome)}</span>"
+                + (f"<i>{novos} novo{'s' if novos != 1 else ''}</i>" if novos else f"<small>{esc(legenda)}</small>")
+                + "</a>")
+
+    def conta(aba):
+        itens = por_aba.get(aba) or []
+        return len(itens), sum(1 for e in itens if e.get("novo"))
+    n_art = len(lotes_de_artigos(artigos)[0][1]) if artigos and artigos[0].get("data") else 0
+    fis = [atalho("concursos", 0, "Editais", *conta("concursos"), "abertos"),
+           atalho("concursos", 1, "Previstos", n_prev("concursos"), 0, "no funil"),
+           atalho("posdocs", 0, "Pós-docs", *conta("posdocs"), "abertos"),
+           atalho("oportunidades", 0, "Oportunidades", *conta("oportunidades"), "abertas"),
+           atalho("artigos", 0, "Artigos", n_art, 0, "no último dia")]
+    far = [atalho("farmacia", 0, "Editais", *conta("farmacia"), "abertos"),
+           atalho("farmacia", 1, "Previstos", n_prev("farmacia"), 0, "no funil")]
+    # v144: cada area com seus atalhos e, logo abaixo, as suas novidades (o numero "novos" do topo
+    # leva para a primeira area que tem novidade)
+    alvo = "farmacia" if nov_far and not nov_fis else "fisica"
+
+    def novidades(area, html_):
+        ident = " id='hoje-novidades'" if area == alvo else ""
+        return (f"<div class='hoje-nov'{ident}><h3 class='hoje-nov-tit'>Novidades</h3>"
+                + (html_ or "<div class='nada'>Nada novo desde a última atualização.</div>") + "</div>")
+    partes.append(_area_hoje("fisica", "Física", "<div class='atalhos'>" + "".join(fis) + "</div>"
+                             + novidades("fisica", nov_fis)))
+    partes.append(_area_hoje("farmacia", "Farmácia", "<div class='atalhos'>" + "".join(far) + "</div>"
+                             + novidades("farmacia", nov_far)))
+    if art:                     # v144: os artigos do dia sao a ultima coisa do Hoje
+        partes.append(_area_hoje("artigos", "Artigos", art))
+    partes.append("</section>")
+    contagem["hoje"] = novos_total or None
+    contagem["hoje_novos"] = 0
+    return "".join(partes)
+
+
+def _area_hoje(classe, nome, conteudo):
+    return (f"<div class='area area-{classe}' id='hoje-{classe.split()[0]}'><h2 class='area-tit'><span></span>{nome}</h2>{conteudo}</div>")
+
+
+_NOME_HOJE = {"concursos": "Editais de Física", "posdocs": "Pós-docs", "oportunidades": "Oportunidades",
+              "farmacia": "Editais de Farmácia", "acompanhando": "Documentos dos concursos seguidos"}
+# v136: a aba Fisica junta varios paineis, cada um com subpaginas
+# v139: uma secao por tipo, como antes: Editais (com Previstos), Pos-docs, Oportunidades e Artigos.
+# Pos-docs, Oportunidades e Artigos tem cada um a sua subpagina de Temas. Farmacia: Editais e Previstos.
+_AREA_FISICA = [("concursos", 0, "Editais"), ("concursos", 1, "Previstos"), ("posdocs", 0, "Pós-docs"),
+                ("oportunidades", 0, "Oportunidades"), ("artigos", 0, "Artigos")]
+_AREA_FARMACIA = [("farmacia", 0, "Editais"), ("farmacia", 1, "Previstos")]
+PAINEIS_FISICA = ("concursos", "posdocs", "oportunidades", "artigos")
+
+
+def _nav_area(painel):
+    """Barra de secoes das abas Fisica e Farmacia (o JavaScript marca a secao aberta)."""
+    secoes, rotulo = (_AREA_FARMACIA, "Farmácia") if painel == "farmacia" else (_AREA_FISICA, "Física")
+    return (f"<nav class='area-nav' aria-label='Seções de {rotulo}'>" + "".join(
+        f"<a href='{rota(p, i)}' data-sec='{p}:{i}'{' class=ativa aria-current=page' if (p, i) == _sec_atual(painel) else ''}>{nome}</a>"
+        for p, i, nome in secoes) + "</nav>")
+
+
+def _sec_atual(painel):
+    """Secao marcada na barra da area: a subpagina aberta, ou o comeco do painel (Temas nao esta na barra)."""
+    atual = (painel, _GER["pag"] or 0) if _GER["aba"] == painel else (painel, 0)
+    secs = {(p, i) for p, i, _ in _AREA_FISICA + _AREA_FARMACIA}
+    return atual if atual in secs else (painel, 0)
+
+
+def _cab_bloco(nome, n, explica, link=""):
+    """v136: cabecalho de bloco do Hoje no desenho das colunas do funil (numero na bolinha e explicacao)."""
+    return (f"<div class='bloco-topo bq-topo'><span class='funil-passo'>{n}</span>"
+            f"<div><h2>{esc(nome)}</h2><small>{esc(explica)}</small></div>{link}</div>")

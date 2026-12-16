@@ -229,7 +229,8 @@ feeds:
     contem: [chamada, chamadas, edital, editais, inscrições, "inscreva-se", "seleção", "processo seletivo",
              "camp serrapilheira", "programa de formação", "programa serrapilheira", "call for", "open call",
              "apoio à pesquisa", "jovens cientistas", "bolsa", "bolsas", "oportunidade"]
-    nao_contem: ["resultado", "selecionados", "selecionadas", "contemplados", "aprovados", "conheça os"]
+    nao_contem: ["resultado", "selecionados", "selecionadas", "contemplados", "aprovados", "conheça os",
+                 "serão apoiados", "foram apoiados", "anuncia os", "anuncia pesquisadores"]   # v148: anúncio de resultado
     excluir_categorias: ["Coluna Ciência Fundamental", "Divulgação científica", "Institucional",
                          "Encontros Serrapilheira", "Ciências ambientais"]
     resumir: true

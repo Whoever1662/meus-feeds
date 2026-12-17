@@ -537,15 +537,19 @@ def para_site(estado, agora=None):
     return saida
 
 
-def entradas_em_andamento(estado, entradas, agora=None):
+def entradas_em_andamento(estado, entradas, agora=None, ignorar=()):
     """v138: concursos que sairam da fonte (inscricoes encerradas) mas ainda tem etapa por vir (prova,
     gabarito, resultado): continuam na aba de Fisica ou Farmacia, com a etapa atual e o botao Seguir,
     ate ANDAMENTO_FOLGA_DIAS depois da ultima etapa conhecida. Entram tambem os da lista em_andamento."""
     agora = agora or time.time()
-    ja = {e.get("guid") for e in entradas} | {e.get("ficha") for e in entradas if e.get("ficha")}
+    ja = {e.get("guid") for e in entradas} | {e.get("ficha") for e in entradas if e.get("ficha")} | set(ignorar)
+    # v151: o mesmo concurso com outro nome de ficha tambem conta (mesmo titulo na mesma aba)
+    titulos = {(e.get("aba"), _nome_norm(e.get("titulo"))) for e in entradas}
     saida = []
     for k, f in (estado.get("_fichas") or {}).items():
-        if k in ja or f.get("aba") not in ABAS:
+        if k in ja or f.get("link") in ja or f.get("aba") not in ABAS:
+            continue
+        if (f.get("aba"), _nome_norm(f.get("nome") or k)) in titulos:
             continue
         if not f.get("andamento_cfg") and agora - f.get("visto", 0) > ANDAMENTO_MAX_DIAS * 86400:
             continue
@@ -553,6 +557,11 @@ def entradas_em_andamento(estado, entradas, agora=None):
         if not etapas or agora - _ultima_etapa(f) > ANDAMENTO_FOLGA_DIAS * 86400:
             continue
         hoje0 = agora - (agora - 3 * 3600) % 86400            # meia-noite de hoje em Brasilia
+        # v151: etapa de inscricao ainda por vir (fim das inscricoes, isencao...) quer dizer que as inscricoes
+        # NAO encerraram: o item so saiu da fonte (ou do filtro). Nao vira "em andamento".
+        if not f.get("andamento_cfg") and any(t >= hoje0 and _ETAPA_INSCRICAO.search(resumir.sem_acento(n).lower())
+                                              for t, n, _ in etapas):
+            continue
         prox = next(((t, n) for t, n, _ in etapas if t >= hoje0), None)
         ult = max(((t, n) for t, n, _ in etapas if t < hoje0), default=None)
         it = dict(f.get("item") or {})
@@ -569,6 +578,14 @@ def entradas_em_andamento(estado, entradas, agora=None):
             "dias_sem_prazo": 0, "andamento": {"prox": prox, "ult": ult},
             "etapas": [(t, n) for t, n, _ in etapas]})
     return saida
+
+
+_ETAPA_INSCRICAO = re.compile(r"inscric|isenc")
+
+
+def _nome_norm(t):
+    """Titulo sem acento, caixa, pontuacao e estrelas, para achar o mesmo concurso com outro id."""
+    return re.sub(r"[^a-z0-9]+", " ", resumir.sem_acento(re.sub(r"^[★☆]+\s*", "", t or "")).lower()).strip()
 
 
 ESTADO_SEGUINDO = {}

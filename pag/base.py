@@ -223,7 +223,7 @@ def cabecalho(raiz, ativa, contagem, atualizado):
     inicio = raiz or "./"        # v144: a pagina inicial e a pasta (sem /index.html no endereco)
     links = []
     for aba, nome in ABAS:
-        if aba in ("oportunidades", "artigos"):       # v136: secoes da aba Fisica (links antigos continuam valendo)
+        if aba in ("oportunidades", "artigos", "feeds"):   # v136: secoes da aba Fisica; v151: Feeds vira o botao Feed RSS do topo
             continue
         n = contagem.get(aba)
         if aba == "concursos":
@@ -236,7 +236,8 @@ def cabecalho(raiz, ativa, contagem, atualizado):
     return (f"<a class='pular' href='#conteudo'>Pular para o conteúdo</a><header class='topo'><div class='topo-in'>"
             f"<a class='marca' href='{inicio}'><img class='logo' src='{raiz}favicon.svg' alt='' width='34' height='34'>"
             "<span><b class='serif'>Meus feeds</b><small>Concursos, editais, pós-docs e artigos, "
-            "em ordem de afinidade</small></span></a>"
+            "em ordem de afinidade</small>"
+            f"<small class='q-cel'><span class='pulso'></span>atualizado {esc(_hora_atualizado(atualizado))}</small></span></a>"
             "<button type='button' class='abrir-busca' aria-label='Abrir a busca' aria-expanded='false'>"
             "<svg class='ic-lupa' viewBox='0 0 24 24' aria-hidden='true' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round'><circle cx='11' cy='11' r='6.5'/><path d='M16 16l4.5 4.5'/></svg>"
             "<svg class='ic-fechar' viewBox='0 0 24 24' aria-hidden='true' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round'><path d='M6 6l12 12M18 6L6 18'/></svg></button>"
@@ -244,7 +245,11 @@ def cabecalho(raiz, ativa, contagem, atualizado):
             "<input type='search' name='q' id='busca' placeholder='Buscar em tudo' "
             "autocomplete='off' enterkeyhint='search' aria-label='Buscar em todas as abas'></form>"
             f"<div class='quando' title='Atualizado em {esc(atualizado)}'><span class='pulso'></span>"
-            f"<b><span class='q-pal'>atualizado </span>{esc(_hora_atualizado(atualizado))}</b></div></div></header>"
+            f"<b><span class='q-pal'>atualizado </span>{esc(_hora_atualizado(atualizado))}</b></div>"
+            # v151: os feeds saem das abas e viram um botao em destaque no topo (computador e celular)
+            f"<a class='bt-rss{' ativa' if ativa == 'feeds' else ''}' href='{raiz}feeds/'"
+            f"{' aria-current=page' if ativa == 'feeds' else ''} title='Assinar os feeds RSS do site'>"
+            f"{_icone('feeds')}<span>Feed RSS</span></a></div></header>"
             f"<nav class='abas-faixa' aria-label='Abas do site'><div class='abas'>{''.join(links)}</div></nav>")
 
 
@@ -253,7 +258,7 @@ RODAPE = ("<footer class='rodape-site'><div><img src='{raiz}favicon.svg' alt='' 
           "confira sempre o edital oficial</div><div>"
           "<a href='{inicio}'>Hoje</a> · <a href='{raiz}seguindo/agenda/'>Agenda</a> · "
           "<a href='{raiz}arquivo.html'>Arquivo</a> · <a href='{raiz}saude.html'>Saúde das fontes</a> · "
-          "<a href='{raiz}feeds/'>Feeds RSS</a> · <a href='#' class='ao-topo'>topo ↑</a></div></footer>")
+          "<a href='{raiz}feeds/'>Feed RSS</a> · <a href='#' class='ao-topo'>topo ↑</a></div></footer>")
 
 
 # arquivos de site/ copiados para docs/ (o ?v= muda quando o conteudo muda)

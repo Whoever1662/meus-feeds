@@ -1287,7 +1287,7 @@ def reaproveitar(cfg, slug, estado):
 DIAS_SEM_PRAZO = 7      # item sem prazo conhecido sai do site 1 semana depois de aparecer (menos Acompanhando)
 FECHADO_NO_TITULO = re.compile(r"resultado (?:final|homologad)|homologacao do resultado|inscricoes encerradas|"
                                r"\bencerrad[oa]s?\b|\bfinalizad[oa]s?\b|\bcancelad[oa]\b")
-PRAZO_NO_TEXTO = re.compile(r"inscri\w*\s+(?:abertas?\s+)?(?:ate|encerra\w*(?:\s+em)?|vao ate|seguem ate)\s+"
+PRAZO_NO_TEXTO = re.compile(r"(?:inscri\w*|envio d[eo]s? \w+|submiss\w+(?: d[eo]s? \w+)?|candidaturas?|propostas?|prazo)\s+(?:abertas?\s+)?(?:ate|encerra\w*(?:\s+em)?|vao ate|seguem ate)\s+"
                             r"(?:o dia\s+)?(\d{1,2}/\d{1,2}(?:/\d{2,4})?|\d{1,2}(?:o)?\s+de\s+[a-z]+(?:\s+de\s+\d{4})?)")
 
 
@@ -1419,6 +1419,22 @@ def itens_do_pci(sub, estado=None):
     return itens
 
 
+_EDITAL_ANO = re.compile(r"\b(?:edital|chamada|concurso)[^/]{0,40}?\b\d{1,4}\s*/\s*(20\d\d)\b", re.I)
+
+
+def _edital_velho(titulo):
+    """v151: titulo com o ano do edital dois ou mais anos atras (ex.: "Edital 32/2024" em 2026)."""
+    m = _EDITAL_ANO.search(sem_acento(titulo or ""))
+    return bool(m) and int(m.group(1)) <= datetime.date.today().year - 2
+
+
+def _com_instituicao(titulo, inst):
+    """v151: "Edital nº 010/2026", vindo da pagina da UFS, vira "UFS: Edital nº 010/2026"."""
+    if not inst or re.search(r"\b" + re.escape(sem_acento(inst)) + r"\b", sem_acento(titulo)):
+        return titulo
+    return f"{inst}: {titulo}"
+
+
 def guardar_para_site(cfg, itens, estado):
     """Separa os itens pontuados para as abas do site (sem os encerrados)."""
     cache = estado.get("_resumos", {})
@@ -1453,6 +1469,8 @@ def guardar_para_site(cfg, itens, estado):
                 datetime.datetime.fromtimestamp(fim[0], datetime.timezone(datetime.timedelta(hours=-3))).date() < hoje_br:
             continue                 # no site, prazo vencido sai na hora (o feed da 1 dia de folga)
         aba, etiqueta = _aba_do_item(cfg, it)
+        if not novo_prev and _edital_velho(it.get("_titulo_base") or it["titulo"]):
+            continue                 # v151: "Edital 32/2024" em dezembro de 2026: documento de concurso antigo
         if aba == "concursos" and RESIDENCIA.search(titulo_n):
             continue                 # selecao de residentes nao e concurso de professor de Fisica
         if aba == "concursos" and not novo_prev and previstos.policial_ou_militar(titulo_n):
@@ -1460,7 +1478,8 @@ def guardar_para_site(cfg, itens, estado):
         SITE["entradas"].append({
             "aba": aba, "etiqueta": etiqueta, "feed": cfg["nome"], "guid": it["guid"],
             "titulo": (re.sub(r"^[★☆]{5}\s+", "", it["titulo"]) if novo_prev
-                       else re.sub(r"^\[[^\]]{1,60}\]\s*", "", it.get("_titulo_base") or it["titulo"])),
+                       else _com_instituicao(re.sub(r"^\[[^\]]{1,60}\]\s*", "", it.get("_titulo_base") or it["titulo"]),
+                                             it.get("_inst"))),
             "link": it["link"], "pontos": it["_pontos"], "estrelas": it["_estrelas"],
             "nivel": it["_nivel"], "motivos": it["_motivos"], "ranking_nome": it["_ranking_nome"],
             "fim": fim[0] if fim else None, "inicio": inicio, "registro": reg,
@@ -2273,6 +2292,10 @@ def main():
     if len(restantes) != len(SITE["entradas"]):
         print(f"[SEM PRAZO] {len(SITE['entradas']) - len(restantes)} itens sem prazo há mais tempo que o limite saíram do site")
     SITE["entradas"] = restantes
+    # v151: o que ja estava no site antes de juntar repetidos e tirar links quebrados, e o que o filtro de
+    # afinidade cortou, nao volta pela porta dos fundos como "em andamento"
+    ja_vistos = {x for e in SITE["entradas"] for x in (e.get("guid"), e.get("ficha"), e.get("link")) if x}
+    ja_vistos |= {c["link"] for c in CORTADOS if c.get("link")}
     SITE["entradas"] = links.checar(estado, SITE["entradas"], agora_br, CABECALHOS)   # v149
     SITE["entradas"] = repetidos.juntar(SITE["entradas"])   # v149: mesmo edital de fontes diferentes vira um item
     # guarda por 1 ano (se o item sair do site e continuar na fonte, nao volta como novo)
@@ -2291,7 +2314,7 @@ def main():
     fichas.atualizar(SITE["entradas"], estado, PCI["cliente"], seguindo=dados_ajustes.get("seguindo"),
                      em_andamento=(config.get("em_andamento") or []) + (dados_ajustes.get("em_andamento") or []))
     # v138: concurso com inscricoes encerradas e etapas por vir continua na aba, com Seguir, ate o resultado
-    andamento = fichas.entradas_em_andamento(estado, SITE["entradas"])
+    andamento = fichas.entradas_em_andamento(estado, SITE["entradas"], ignorar=ja_vistos)
     for e in andamento:
         e["visto"], e["novo"] = e.get("publicado") or time.time(), False
     SITE["entradas"] += andamento

@@ -106,7 +106,7 @@ def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="",
     # v139: Pos-docs e Oportunidades voltam a ser secoes proprias, cada uma com a sua subpagina de Temas
     def temas(chave, titulo, legenda):
         n = len({x[0] for x in (rec.get(chave) or [[]])[0]})
-        return (f"Temas <span class='n'>{n}</span>", "<div class='temas-duas'>"
+        return (f"Temas <span class='n'>{n}</span>", "<div class='temas-pag'>"
                 + _bloco_temas(titulo, rec.get(chave), legenda) + "</div>")
 
     def painel(aba):

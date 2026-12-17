@@ -9,12 +9,11 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:0095ca086631c182-20270806-insc@meus-feeds
-DTSTAMP:20261217T215505Z
+DTSTAMP:20261217T224037Z
 DTSTART;VALUE=DATE:20270806
 DTEND;VALUE=DATE:20270807
-SUMMARY:As inscrições permanecerão abertas até o dia \, com possibilida
- de de prorrogação até... · Fiotec: Processo Seletivo para Pesquisadore
- s com Graduação
+SUMMARY:Inscrições · Fiotec: Processo Seletivo para Pesquisadores com Gr
+ aduação
 DESCRIPTION:Concurso · https://whoever1662.github.io/meus-feeds/./#seguind
  o
 URL:https://whoever1662.github.io/meus-feeds/./#seguindo

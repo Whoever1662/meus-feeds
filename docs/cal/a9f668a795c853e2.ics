@@ -9,48 +9,45 @@ X-WR-TIMEZONE:America/Sao_Paulo
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:a9f668a795c853e2-20261126-isen@meus-feeds
-DTSTAMP:20261217T215505Z
+UID:a9f668a795c853e2-20261126-insc@meus-feeds
+DTSTAMP:20261217T224037Z
 DTSTART;VALUE=DATE:20261126
 DTEND;VALUE=DATE:20261127
-SUMMARY:A isenção poderá ser solicitada das do dia às do dia 30 · SEDU
- C-SP: Concurso Público para Professores de Ensino Fundamental e Médio
+SUMMARY:Início das inscrições · SEDUC-SP: Concurso Público para Profes
+ sores de Ensino Fundamental e Médio
 DESCRIPTION:Concurso · https://whoever1662.github.io/meus-feeds/./#seguind
  o
 URL:https://whoever1662.github.io/meus-feeds/./#seguindo
 END:VEVENT
 BEGIN:VEVENT
 UID:a9f668a795c853e2-20270215-insc@meus-feeds
-DTSTAMP:20261217T215505Z
+DTSTAMP:20261217T224037Z
 DTSTART;VALUE=DATE:20270215
 DTEND;VALUE=DATE:20270216
-SUMMARY:As inscrições estarão abertas a partir das do dia e seguem até 
- as do dia . Todo o... (fim) · SEDUC-SP: Concurso Público para Professore
+SUMMARY:Fim das inscrições · SEDUC-SP: Concurso Público para Professore
  s de Ensino Fundamental e Médio
 DESCRIPTION:Concurso · https://whoever1662.github.io/meus-feeds/./#seguind
  o
 URL:https://whoever1662.github.io/meus-feeds/./#seguindo
 END:VEVENT
 BEGIN:VEVENT
-UID:a9f668a795c853e2-20270216-insc@meus-feeds
-DTSTAMP:20261217T215505Z
+UID:a9f668a795c853e2-20270216-etapa@meus-feeds
+DTSTAMP:20261217T224037Z
 DTSTART;VALUE=DATE:20270216
 DTEND;VALUE=DATE:20270217
-SUMMARY:Integral da taxa de inscrição e efetuar o pagamento até \, nos t
- ermos do item · SEDUC-SP: Concurso Público para Professores de Ensino Fu
- ndamental e Médio
+SUMMARY:Etapa do edital · SEDUC-SP: Concurso Público para Professores de 
+ Ensino Fundamental e Médio
 DESCRIPTION:Concurso · https://whoever1662.github.io/meus-feeds/./#seguind
  o
 URL:https://whoever1662.github.io/meus-feeds/./#seguindo
 END:VEVENT
 BEGIN:VEVENT
 UID:a9f668a795c853e2-20270425-prova@meus-feeds
-DTSTAMP:20261217T215505Z
+DTSTAMP:20261217T224037Z
 DTSTART;VALUE=DATE:20270425
 DTEND;VALUE=DATE:20270426
-SUMMARY:A Prova Objetiva e a Prova Discursiva serão aplicadas na data prov
- ável · SEDUC-SP: Concurso Público para Professores de Ensino Fundamenta
- l e Médio
+SUMMARY:Prova · SEDUC-SP: Concurso Público para Professores de Ensino Fun
+ damental e Médio
 DESCRIPTION:Concurso · https://whoever1662.github.io/meus-feeds/./#seguind
  o
 URL:https://whoever1662.github.io/meus-feeds/./#seguindo

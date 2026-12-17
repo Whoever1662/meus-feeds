@@ -9,90 +9,78 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:seg-f03ac1d2f6-20261028-prova@meus-feeds
-DTSTAMP:20261217T215505Z
+DTSTAMP:20261217T224037Z
 DTSTART;VALUE=DATE:20261028
 DTEND;VALUE=DATE:20261029
-SUMMARY:C) Do resultado preliminar dos pedidos de condições especiais\, p
- ara realização das Provas · SEDUC-CE 2026: professor de Física (CEV/UE
- CE)
+SUMMARY:Prova · SEDUC-CE 2026: professor de Física (CEV/UECE)
 DESCRIPTION:CEV/UECE · https://whoever1662.github.io/meus-feeds/e/seg-f03a
  c1d2f6.html
 URL:https://whoever1662.github.io/meus-feeds/e/seg-f03ac1d2f6.html
 END:VEVENT
 BEGIN:VEVENT
 UID:seg-f03ac1d2f6-20261028-res@meus-feeds
-DTSTAMP:20261217T215505Z
+DTSTAMP:20261217T224037Z
 DTSTART;VALUE=DATE:20261028
 DTEND;VALUE=DATE:20261029
-SUMMARY:Comunicado Nº 305/2026-CEV/UECE\, de - Dispõe sobre o resultado p
- reliminar da análise dos... · SEDUC-CE 2026: professor de Física (CEV/U
- ECE)
+SUMMARY:Resultado · SEDUC-CE 2026: professor de Física (CEV/UECE)
 DESCRIPTION:CEV/UECE · https://whoever1662.github.io/meus-feeds/e/seg-f03a
  c1d2f6.html
 URL:https://whoever1662.github.io/meus-feeds/e/seg-f03ac1d2f6.html
 END:VEVENT
 BEGIN:VEVENT
 UID:seg-f03ac1d2f6-20261029-res@meus-feeds
-DTSTAMP:20261217T215505Z
+DTSTAMP:20261217T224037Z
 DTSTART;VALUE=DATE:20261029
 DTEND;VALUE=DATE:20261030
-SUMMARY:Período para interposição de recurso referente aos resultados pr
- eliminares descritos no... (início) · SEDUC-CE 2026: professor de Físic
- a (CEV/UECE)
+SUMMARY:Recursos (início) · SEDUC-CE 2026: professor de Física (CEV/UECE
+ )
 DESCRIPTION:CEV/UECE · https://whoever1662.github.io/meus-feeds/e/seg-f03a
  c1d2f6.html
 URL:https://whoever1662.github.io/meus-feeds/e/seg-f03ac1d2f6.html
 END:VEVENT
 BEGIN:VEVENT
 UID:seg-f03ac1d2f6-20261030-res@meus-feeds
-DTSTAMP:20261217T215505Z
+DTSTAMP:20261217T224037Z
 DTSTART;VALUE=DATE:20261030
 DTEND;VALUE=DATE:20261031
-SUMMARY:A interposição de recursos contra o resultado preliminar das insc
- rições ocorreu nos dias... · SEDUC-CE 2026: professor de Física (CEV/U
- ECE)
+SUMMARY:Recursos · SEDUC-CE 2026: professor de Física (CEV/UECE)
 DESCRIPTION:CEV/UECE · https://whoever1662.github.io/meus-feeds/e/seg-f03a
  c1d2f6.html
 URL:https://whoever1662.github.io/meus-feeds/e/seg-f03ac1d2f6.html
 END:VEVENT
 BEGIN:VEVENT
 UID:seg-f03ac1d2f6-20261107-res@meus-feeds
-DTSTAMP:20261217T215505Z
+DTSTAMP:20261217T224037Z
 DTSTART;VALUE=DATE:20261107
 DTEND;VALUE=DATE:20261108
-SUMMARY:Comunicado Nº 320/2026-CEV/UECE\, de - Dispõe sobre o resultado d
- efinitivo da análise dos... · SEDUC-CE 2026: professor de Física (CEV/U
- ECE)
+SUMMARY:Resultado · SEDUC-CE 2026: professor de Física (CEV/UECE)
 DESCRIPTION:CEV/UECE · https://whoever1662.github.io/meus-feeds/e/seg-f03a
  c1d2f6.html
 URL:https://whoever1662.github.io/meus-feeds/e/seg-f03ac1d2f6.html
 END:VEVENT
 BEGIN:VEVENT
 UID:seg-f03ac1d2f6-20261109-prova@meus-feeds
-DTSTAMP:20261217T215505Z
+DTSTAMP:20261217T224037Z
 DTSTART;VALUE=DATE:20261109
 DTEND;VALUE=DATE:20261110
-SUMMARY:C) Do resultado definitivo dos pedidos de condições especiais\, p
- ara realização das Provas · SEDUC-CE 2026: professor de Física (CEV/UE
- CE)
+SUMMARY:Prova · SEDUC-CE 2026: professor de Física (CEV/UECE)
 DESCRIPTION:CEV/UECE · https://whoever1662.github.io/meus-feeds/e/seg-f03a
  c1d2f6.html
 URL:https://whoever1662.github.io/meus-feeds/e/seg-f03ac1d2f6.html
 END:VEVENT
 BEGIN:VEVENT
 UID:seg-f03ac1d2f6-20261117-prova@meus-feeds
-DTSTAMP:20261217T215505Z
+DTSTAMP:20261217T224037Z
 DTSTART;VALUE=DATE:20261117
 DTEND;VALUE=DATE:20261118
-SUMMARY:Provas objetivas da 1ª Etapa\, no site do Concurso · SEDUC-CE 202
- 6: professor de Física (CEV/UECE)
+SUMMARY:Prova · SEDUC-CE 2026: professor de Física (CEV/UECE)
 DESCRIPTION:CEV/UECE · https://whoever1662.github.io/meus-feeds/e/seg-f03a
  c1d2f6.html
 URL:https://whoever1662.github.io/meus-feeds/e/seg-f03ac1d2f6.html
 END:VEVENT
 BEGIN:VEVENT
 UID:seg-f03ac1d2f6-20261122-prova@meus-feeds
-DTSTAMP:20261217T215505Z
+DTSTAMP:20261217T224037Z
 DTSTART;VALUE=DATE:20261122
 DTEND;VALUE=DATE:20261123
 SUMMARY:Aplicação das Provas Objetivas. Dom · SEDUC-CE 2026: professor d
@@ -103,35 +91,41 @@ URL:https://whoever1662.github.io/meus-feeds/e/seg-f03ac1d2f6.html
 END:VEVENT
 BEGIN:VEVENT
 UID:seg-f03ac1d2f6-20261123-res@meus-feeds
-DTSTAMP:20261217T215505Z
+DTSTAMP:20261217T224037Z
 DTSTART;VALUE=DATE:20261123
 DTEND;VALUE=DATE:20261124
-SUMMARY:Divulgação no site do Concurso\, após as 17 horas\, dos enunciad
- os das questões dos... · SEDUC-CE 2026: professor de Física (CEV/UECE)
+SUMMARY:Etapa do edital · SEDUC-CE 2026: professor de Física (CEV/UECE)
 DESCRIPTION:CEV/UECE · https://whoever1662.github.io/meus-feeds/e/seg-f03a
  c1d2f6.html
 URL:https://whoever1662.github.io/meus-feeds/e/seg-f03ac1d2f6.html
 END:VEVENT
 BEGIN:VEVENT
 UID:seg-f03ac1d2f6-20261127-res@meus-feeds
-DTSTAMP:20261217T215505Z
+DTSTAMP:20261217T224037Z
 DTSTART;VALUE=DATE:20261127
 DTEND;VALUE=DATE:20261128
-SUMMARY:Divulgação do Espelho da Folha de respostas do candidato\, para c
- onsulta individual\, no... · SEDUC-CE 2026: professor de Física (CEV/UEC
- E)
+SUMMARY:Etapa do edital · SEDUC-CE 2026: professor de Física (CEV/UECE)
 DESCRIPTION:CEV/UECE · https://whoever1662.github.io/meus-feeds/e/seg-f03a
  c1d2f6.html
 URL:https://whoever1662.github.io/meus-feeds/e/seg-f03ac1d2f6.html
 END:VEVENT
 BEGIN:VEVENT
 UID:seg-f03ac1d2f6-20261130-res@meus-feeds
-DTSTAMP:20261217T215505Z
+DTSTAMP:20261217T224037Z
 DTSTART;VALUE=DATE:20261130
 DTEND;VALUE=DATE:20261201
-SUMMARY:Recurso\, somente online\, no site do Concurso\, questionando a for
- mulação de questões e... (início) · SEDUC-CE 2026: professor de Físi
- ca (CEV/UECE)
+SUMMARY:Recursos (início) · SEDUC-CE 2026: professor de Física (CEV/UECE
+ )
+DESCRIPTION:CEV/UECE · https://whoever1662.github.io/meus-feeds/e/seg-f03a
+ c1d2f6.html
+URL:https://whoever1662.github.io/meus-feeds/e/seg-f03ac1d2f6.html
+END:VEVENT
+BEGIN:VEVENT
+UID:seg-f03ac1d2f6-20261201-res@meus-feeds
+DTSTAMP:20261217T224037Z
+DTSTART;VALUE=DATE:20261201
+DTEND;VALUE=DATE:20261202
+SUMMARY:Recursos (fim) · SEDUC-CE 2026: professor de Física (CEV/UECE)
 DESCRIPTION:CEV/UECE · https://whoever1662.github.io/meus-feeds/e/seg-f03a
  c1d2f6.html
 URL:https://whoever1662.github.io/meus-feeds/e/seg-f03ac1d2f6.html

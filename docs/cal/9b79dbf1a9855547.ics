@@ -10,36 +10,35 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:9b79dbf1a9855547-20270104-isen@meus-feeds
-DTSTAMP:20261217T215505Z
+DTSTAMP:20261217T224037Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 SUMMARY:Fim do pedido de isenção · UNIFAP: Concurso Público para Profes
  sores do Magistério Superior
-DESCRIPTION:Docentes · https://whoever1662.github.io/meus-feeds/e/9b79dbf1
- a9855547.html
-URL:https://whoever1662.github.io/meus-feeds/e/9b79dbf1a9855547.html
+DESCRIPTION:Concurso · https://whoever1662.github.io/meus-feeds/./#seguind
+ o
+URL:https://whoever1662.github.io/meus-feeds/./#seguindo
 END:VEVENT
 BEGIN:VEVENT
-UID:9b79dbf1a9855547-20270122-abre@meus-feeds
-DTSTAMP:20261217T215505Z
+UID:9b79dbf1a9855547-20270122-insc@meus-feeds
+DTSTAMP:20261217T224037Z
 DTSTART;VALUE=DATE:20270122
 DTEND;VALUE=DATE:20270123
 SUMMARY:Início das inscrições · UNIFAP: Concurso Público para Professo
  res do Magistério Superior
-DESCRIPTION:Docentes · https://whoever1662.github.io/meus-feeds/e/9b79dbf1
- a9855547.html
-URL:https://whoever1662.github.io/meus-feeds/e/9b79dbf1a9855547.html
+DESCRIPTION:Concurso · https://whoever1662.github.io/meus-feeds/./#seguind
+ o
+URL:https://whoever1662.github.io/meus-feeds/./#seguindo
 END:VEVENT
 BEGIN:VEVENT
 UID:9b79dbf1a9855547-20270125-insc@meus-feeds
-DTSTAMP:20261217T215505Z
+DTSTAMP:20261217T224037Z
 DTSTART;VALUE=DATE:20270125
 DTEND;VALUE=DATE:20270126
-SUMMARY:As inscrições via internet ocorrem de 4 a . A taxa de participaç
- ão custa R$ 200\,00 e pode... (fim) · UNIFAP: Concurso Público para Pro
- fessores do Magistério Superior
-DESCRIPTION:Docentes · https://whoever1662.github.io/meus-feeds/e/9b79dbf1
- a9855547.html
-URL:https://whoever1662.github.io/meus-feeds/e/9b79dbf1a9855547.html
+SUMMARY:Fim das inscrições · UNIFAP: Concurso Público para Professores 
+ do Magistério Superior
+DESCRIPTION:Concurso · https://whoever1662.github.io/meus-feeds/./#seguind
+ o
+URL:https://whoever1662.github.io/meus-feeds/./#seguindo
 END:VEVENT
 END:VCALENDAR

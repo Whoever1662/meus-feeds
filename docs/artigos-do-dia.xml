@@ -3,7 +3,14 @@
 <title>Artigos do dia</title>
 <link>http://feeds.aps.org/rss/recent/prl.xml</link>
 <description>Feed gerado de http://feeds.aps.org/rss/recent/prl.xml</description>
-<lastBuildDate>Thu, 17 Dec 2026 20:56:29 GMT</lastBuildDate>
+<lastBuildDate>Thu, 17 Dec 2026 22:40:36 GMT</lastBuildDate>
+<item>
+<title>[AVISO] Voltou a funcionar: INCT NeuroComp - Oportunidades</title>
+<link>https://inctneurocomp.substack.com/feed</link>
+<guid isPermaLink="false">aviso-06a9d51bf8733e7e</guid>
+<pubDate>Thu, 17 Dec 2026 22:40:19 GMT</pubDate>
+<description>INCT NeuroComp - Oportunidades voltou a trazer dados normalmente.</description>
+</item>
 <item>
 <title>[AVISO] Problema: INCT NeuroComp - Oportunidades</title>
 <link>https://inctneurocomp.substack.com/feed</link>
@@ -21,7 +28,7 @@
 &lt;p&gt;&lt;i&gt;arXiv cond-mat.mes-hall (preprint, sem revisão por pares)&lt;/i&gt;&lt;/p&gt;</description>
 </item>
 <item>
-<title>★★★★★ 2. [arXiv mes-hall] Terahertz-induced conversion of a $PT$-symmetric antiferromagnet into an oscillating altermagnet</title>
+<title>★★★★★ 2. [arXiv mes-hall] Terahertz-induced conversion of a PT-symmetric antiferromagnet into an oscillating altermagnet</title>
 <link>https://arxiv.org/abs/2612.23730</link>
 <guid isPermaLink="false">ccd96ed558ca5947</guid>
 <pubDate>Thu, 17 Dec 2026 03:58:24 GMT</pubDate>
@@ -30,7 +37,7 @@
 &lt;p&gt;&lt;i&gt;arXiv cond-mat.mes-hall (preprint, sem revisão por pares)&lt;/i&gt;&lt;/p&gt;</description>
 </item>
 <item>
-<title>★★★★★ 3. [arXiv mtrl-sci] Wide-field two-colour magneto-optical microscopy of altermagnetic domains in {\alpha}-MnTe</title>
+<title>★★★★★ 3. [arXiv mtrl-sci] Wide-field two-colour magneto-optical microscopy of altermagnetic domains in α-MnTe</title>
 <link>https://arxiv.org/abs/2612.23394</link>
 <guid isPermaLink="false">fc18595062999f54</guid>
 <pubDate>Thu, 17 Dec 2026 03:58:23 GMT</pubDate>
@@ -39,7 +46,7 @@
 &lt;p&gt;&lt;i&gt;arXiv cond-mat.mtrl-sci (preprint, sem revisão por pares)&lt;/i&gt;&lt;/p&gt;</description>
 </item>
 <item>
-<title>★★★★★ 4. [arXiv mtrl-sci] Lifetime thresholds for reversing the magnon spin Seebeck response in a model of MnPS$_3$</title>
+<title>★★★★★ 4. [arXiv mtrl-sci] Lifetime thresholds for reversing the magnon spin Seebeck response in a model of MnPS₃</title>
 <link>https://arxiv.org/abs/2612.08315</link>
 <guid isPermaLink="false">5aca69ebc017a7ab</guid>
 <pubDate>Thu, 17 Dec 2026 03:58:22 GMT</pubDate>
@@ -138,7 +145,7 @@
 &lt;p&gt;&lt;i&gt;Journal of Physics: Condensed Matter&lt;/i&gt;&lt;/p&gt;</description>
 </item>
 <item>
-<title>★★★★☆ 5. [PR Materials] Sliding ferroelectricity and altermagnetic spin splitting in multilayer ${\mathrm{VPSe}}_{3}$</title>
+<title>★★★★☆ 5. [PR Materials] Sliding ferroelectricity and altermagnetic spin splitting in multilayer VPSe₃</title>
 <link>http://link.aps.org/doi/10.1103/jj1t-mtwd</link>
 <guid isPermaLink="false">8f7ba9c3a57bde73</guid>
 <pubDate>Tue, 15 Dec 2026 04:59:56 GMT</pubDate>
@@ -156,7 +163,7 @@
 &lt;p&gt;&lt;i&gt;Journal of Physics: Condensed Matter&lt;/i&gt;&lt;/p&gt;</description>
 </item>
 <item>
-<title>★★★★☆ 2. [PR Materials] Realistic tight-binding model for ${\mathrm{V}}_{2}{\mathrm{Se}}_{2}\mathrm{O}$-family altermagnets</title>
+<title>★★★★☆ 2. [PR Materials] Realistic tight-binding model for V₂Se₂O-family altermagnets</title>
 <link>http://link.aps.org/doi/10.1103/8czs-74vv</link>
 <guid isPermaLink="false">ff05f2876f1dff55</guid>
 <pubDate>Mon, 14 Dec 2026 05:11:07 GMT</pubDate>
@@ -165,7 +172,7 @@
 &lt;p&gt;&lt;i&gt;Physical Review Materials&lt;/i&gt;&lt;/p&gt;</description>
 </item>
 <item>
-<title>★★★★☆ 3. [arXiv mtrl-sci] Surface $p$-wave magnetism in Mn$_5$Si$_3$</title>
+<title>★★★★☆ 3. [arXiv mtrl-sci] Surface p-wave magnetism in Mn₅Si₃</title>
 <link>https://arxiv.org/abs/2612.18929</link>
 <guid isPermaLink="false">40aee7c343ab5e12</guid>
 <pubDate>Mon, 14 Dec 2026 05:11:06 GMT</pubDate>
@@ -264,7 +271,7 @@
 &lt;p&gt;&lt;i&gt;arXiv cond-mat.mes-hall (preprint, sem revisão por pares)&lt;/i&gt;&lt;/p&gt;</description>
 </item>
 <item>
-<title>★★★★☆ 4. [PRB] Spin-resolved nodal line, spin-orbit-coupling-induced Weyl points, and associated intrinsic spin-Hall response in altermagnetic ${\mathrm{Mn}}_{2}({\mathrm{PO}}_{4})\mathrm{O}$</title>
+<title>★★★★☆ 4. [PRB] Spin-resolved nodal line, spin-orbit-coupling-induced Weyl points, and associated intrinsic spin-Hall response in altermagnetic Mn₂(PO₄)O</title>
 <link>http://link.aps.org/doi/10.1103/592n-zmb6</link>
 <guid isPermaLink="false">47dcef6d71919cb7</guid>
 <pubDate>Sat, 12 Dec 2026 04:51:48 GMT</pubDate>
@@ -318,7 +325,7 @@
 &lt;p&gt;&lt;i&gt;Physical Review X&lt;/i&gt;&lt;/p&gt;</description>
 </item>
 <item>
-<title>★★★★★ 5. [PRB] Roughness-robust surface altermagnetism in $\mathcal{PT}$ antiferromagnets</title>
+<title>★★★★★ 5. [PRB] Roughness-robust surface altermagnetism in PT antiferromagnets</title>
 <link>http://link.aps.org/doi/10.1103/smwc-qymx</link>
 <guid isPermaLink="false">f0d7b65ea32b1630</guid>
 <pubDate>Fri, 11 Dec 2026 18:55:46 GMT</pubDate>

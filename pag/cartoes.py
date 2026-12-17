@@ -449,9 +449,23 @@ def _ficha(fid, f):
             continue
         grupos.append((d, []))
     linhas = []
+    # v153: links sem data e sem item datado acima (servicos da pagina: consulta, reimpressao, senha...)
+    # saem da linha do tempo e vao para um bloco "Outros links", sem repetir nomes
+    soltos, vistos = [], set()
+    for d, subs in grupos:
+        if not d.get("d"):
+            for x in [d] + subs:
+                k = _limpo(x["t"]).lower()
+                if k not in vistos:
+                    vistos.add(k)
+                    soltos.append(x)
+    grupos = [g for g in grupos if g[0].get("d")]
+    outros = ("<div class='ficha-outros'><h4>Outros links da página oficial</h4><ul class='sub-docs'>" + "".join(
+        f"<li><a href='{esc(url_segura(x['l']))}'>{esc(_limpo(x['t']))}</a></li>" for x in soltos[:20])
+        + "</ul></div>") if soltos else ""
     for d, subs in grupos[:25]:
-        quando = data_br(d["d"]) if d.get("d") else "sem data"
-        dica = "data do documento" if d.get("d") else "o site ainda não achou a data deste documento"
+        quando = data_br(d["d"])
+        dica = "data do documento"
         sub = ("<ul class='sub-docs'>" + "".join(
             f"<li><a href='{esc(url_segura(x['l']))}'>{esc(_limpo(x['t']))}</a></li>" for x in subs) + "</ul>") if subs else ""
         linhas.append(f"<li><span class='quando' title='{dica}'>{quando}</span>"
@@ -489,7 +503,8 @@ def _ficha(fid, f):
             f"{'★ Seguindo (fixo)' if fixo else '★ Seguindo'}</button></div>"
             + (f"<dl class='ficha-resumo'>{resumo}</dl>" if resumo else "")
             + ("<ol class='linha-tempo'>" + "".join(linhas) + "</ol>" if linhas else
-               "<p class='vazio'>Nenhum documento lido da página oficial ainda.</p>")
+               "" if outros else "<p class='vazio'>Nenhum documento lido da página oficial ainda.</p>")
+            + outros
             + f"<div class='feed-concurso'><span class='fl-ico' aria-hidden='true'></span>"
             f"<span>Feed deste concurso para o seu leitor de RSS: documentos novos, avisos e próximas etapas.</span>"
             f"<a href='concurso/{esc(fid)}.xml'>abrir</a>"

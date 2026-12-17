@@ -24,7 +24,9 @@ def escrever_amostra(saida, entradas, artigos, previstos, contagem, atualizado):
                        "<button class='seguir' aria-pressed='false'>☆ Seguir</button>"
                        "<button class='seguir' aria-pressed='true'>★ Seguindo</button>"
                        "<button class='acao'>Salvar esta busca</button>"
-                       "<button class='modo' aria-pressed='false'>Lista</button></div>"))
+                       "<button class='modo' aria-pressed='false'>Lista</button></div>"
+                       "<div class='marcar-lidos'><button type='button'>✓ Marcar tudo como lido</button></div>",
+                       "O último é o botão que aparece logo abaixo das abas quando há itens não lidos."))
 
     partes.append(_sec("Selos e marcas", "<div class='amostra-linha'>"
                        + selo_prazo(agora + 3 * 86400) + selo_prazo(agora + 40 * 86400) + selo_prazo(agora - 86400)

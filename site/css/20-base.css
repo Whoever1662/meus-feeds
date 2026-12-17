@@ -233,6 +233,12 @@ body.busca-aberta .bt-rss{display:none}
 @keyframes pulso{70%{box-shadow:0 0 0 8px var(--pulso-fim)}
 100%{box-shadow:0 0 0 0 var(--pulso-fim)}}
 @keyframes brilho{50%{filter:brightness(1.35)}}
+.marcar-lidos{max-width:1040px;margin:12px auto 0;padding:0 18px;display:flex;justify-content:flex-end}
+.marcar-lidos button{font:inherit;font-size:.8rem;font-weight:600;line-height:1.2;color:var(--sub);background:var(--sup);border:1px solid var(--borda);border-radius:999px;padding:6px 12px;cursor:pointer}
+.marcar-lidos button:hover{color:var(--acento);border-color:var(--acento3)}
+@media (max-width:760px){
+.marcar-lidos{margin-top:10px;padding:0 12px}
+}
 @view-transition{navigation:auto}
 @keyframes entrar{from{opacity:0;transform:translateY(4px)}
 to{opacity:1;transform:none}}

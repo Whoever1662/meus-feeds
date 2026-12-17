@@ -1,7 +1,0 @@
-/* v144: sem !important. As regras ficam em tres camadas (cascade layers), nesta ordem:
-   base    = o estilo de sempre;
-   ajustes = o que antes levava !important (mesmos seletores, mesma ordem); por ser camada posterior,
-             vence a base sem precisar de !important, como antes;
-   v144    = o que entrou na v144.
-   Para mudar algo, edite a regra na camada onde ela esta, ou acrescente em v144. */
-@layer base, ajustes, v144, v146, v147, v148;

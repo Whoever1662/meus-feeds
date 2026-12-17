@@ -8,8 +8,8 @@ X-WR-TIMEZONE:America/Sao_Paulo
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:e5bec6b1f22867f4-20261130-insc@meus-feeds
-DTSTAMP:20261216T234956Z
+UID:e5bec6b1f22867f4-20261130-res@meus-feeds
+DTSTAMP:20261217T005219Z
 DTSTART;VALUE=DATE:20261130
 DTEND;VALUE=DATE:20261201
 SUMMARY:Início das inscrições · UFABC - SP abre concurso público para 
@@ -19,8 +19,8 @@ DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/e5bec6b1f
 URL:https://whoever1662.github.io/meus-feeds/e/e5bec6b1f22867f4.html
 END:VEVENT
 BEGIN:VEVENT
-UID:e5bec6b1f22867f4-20261229-isen@meus-feeds
-DTSTAMP:20261216T234956Z
+UID:e5bec6b1f22867f4-20261229-res@meus-feeds
+DTSTAMP:20261217T005219Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 SUMMARY:Fim do pedido de isenção · UFABC - SP abre concurso público par
@@ -30,8 +30,8 @@ DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/e5bec6b1f
 URL:https://whoever1662.github.io/meus-feeds/e/e5bec6b1f22867f4.html
 END:VEVENT
 BEGIN:VEVENT
-UID:e5bec6b1f22867f4-20270128-insc@meus-feeds
-DTSTAMP:20261216T234956Z
+UID:e5bec6b1f22867f4-20270128-res@meus-feeds
+DTSTAMP:20261217T005219Z
 DTSTART;VALUE=DATE:20270128
 DTEND;VALUE=DATE:20270129
 SUMMARY:Fim das inscrições · UFABC - SP abre concurso público para prof

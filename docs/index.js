@@ -34,8 +34,8 @@ function botao(cls,txt,href){var c=document.createElement(href?'a':'button');c.c
 function avisoFeed(id,tipo){var v=document.getElementById('aviso-feed');if(v)v.remove();v=document.createElement('div');
  v.id='aviso-feed';v.className='aviso-feed';v.setAttribute('role','status');
  var p=document.createElement('p'),b=document.createElement('b');b.textContent='Seguindo neste aparelho. ';p.appendChild(b);
- p.appendChild(document.createTextNode(tipo=='o'?'Ele entrou em Seguindo e no Calendário. Quer as datas no Google Agenda? '+
-  'Este item tem um calendário próprio.':'Ele entrou em Seguindo e no Calendário. Este concurso tem feed RSS e calendário próprios, '+
+ p.appendChild(document.createTextNode(tipo=='o'?'Ele entrou em Seguindo e na Agenda. Quer as datas no Google Agenda? '+
+  'Este item tem um calendário próprio.':'Ele entrou em Seguindo e na Agenda. Este concurso tem feed RSS e calendário próprios, '+
   'para o seu leitor e para o Google Agenda.'));v.appendChild(p);
  var bs=document.createElement('div');bs.className='aviso-botoes';
  if(tipo!='o'){var c=botao('copiar','Copiar feed');c.dataset.href='concurso/'+id+'.xml';bs.appendChild(c)}

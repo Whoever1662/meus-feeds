@@ -126,10 +126,10 @@ def _calendario(eventos):
         if h <= d < ate:
             por_dia.setdefault(d, []).append((nome, classe, e))
     # v140: o calendario mostra so o que voce segue (o navegador esconde o resto e conta os eventos)
-    topo = ("<div class='pg-topo'><div><h2>Calendário</h2>"
+    topo = ("<div class='pg-topo'><div><h2>Agenda</h2>"
             f"<p class='cal-resumo'>Prazos, provas e resultados dos próximos {DIAS_NO_CALENDARIO} dias, só do que "
             "você segue.</p></div></div>"
-            "<div class='cal-vazio' hidden><b>Seu calendário está vazio por enquanto.</b> Toque em <b>☆ Seguir</b> "
+            "<div class='cal-vazio' hidden><b>Sua agenda está vazia por enquanto.</b> Toque em <b>☆ Seguir</b> "
             "num <a href='fisica/'>edital</a>, numa <a href='fisica/oportunidades/'>oportunidade</a> ou num "
             "<a href='fisica/posdocs/'>pós-doc</a>: os prazos, provas e resultados dele aparecem aqui. Cada item seguido "
             "também tem um calendário próprio para assinar no Google Agenda.</div>")
@@ -154,18 +154,19 @@ def _calendario(eventos):
                       f"<div class='ag-evs'><div class='ag-quando'>{quando}</div>{itens}</div></div>")
     # v144 (L10): a agenda (todos os eventos, filtrados no navegador) so baixa quando ha algo seguido
     # v148: a agenda so aparece depois que o JavaScript separa o que voce segue; sem ele, um aviso curto
-    return (topo + "<noscript><p class='cal-sem-js'>O calendário mostra só o que você segue, e Seguir precisa de "
+    return (topo + "<noscript><p class='cal-sem-js'>A agenda mostra só o que você segue, e Seguir precisa de "
             "JavaScript ligado. Cada edital, pós-doc e oportunidade tem também o seu calendário próprio na página "
             "dele.</p></noscript>" + _adiado("calendario", "<div class='agenda' hidden>" + "".join(linhas) + "</div>"))
 
 
-def _redireciona_calendario():
-    """O calendario agora e uma aba da pagina principal (sem troca de pagina); o endereco antigo leva ate ela."""
+def _redireciona_calendario(destino="seguindo/agenda/"):
+    """v150: o Calendario virou a subaba Agenda de Seguindo; os enderecos antigos levam ate ela.
+    destino e relativo a pagina (calendario.html na raiz, calendario/index.html uma pasta abaixo)."""
     return ("<!DOCTYPE html><html lang='pt-BR'><head><meta charset='utf-8'>"
             "<meta name='robots' content='noindex,nofollow'>"
-            "<meta http-equiv='refresh' content='0;url=calendario/'>"
-            "<script>location.replace('calendario/')</script><title>Calendário</title></head>"
-            "<body><a href='calendario/'>Calendário</a></body></html>\n")
+            f"<meta http-equiv='refresh' content='0;url={destino}'>"
+            f"<script>location.replace('{destino}')</script><title>Agenda</title></head>"
+            f"<body><a href='{destino}'>Agenda</a></body></html>\n")
 
 
 def _ics_item(k, nome, eventos, base):

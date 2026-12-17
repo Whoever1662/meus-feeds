@@ -21,7 +21,7 @@ ABAS = [("hoje", "Hoje"), ("acompanhando", "Seguindo"), ("concursos", "Física")
 SECOES = ("acompanhando", "concursos", "farmacia", "oportunidades")     # abas com itens (e secoes do Hoje)
 INTRO = {
     "acompanhando": "O que você segue. Toque em ☆ Seguir num edital, numa oportunidade ou num pós-doc: ele aparece "
-                    "aqui e no Calendário. Os concursos vêm com o calendário lido do edital, os documentos da página "
+                    "aqui e na Agenda. Os concursos vêm com o calendário lido do edital, os documentos da página "
                     "oficial, o programa e as provas anteriores, tudo já reunido pelo site.",
     "concursos": "Editais de concursos para professor de Física abertos agora. Os filtros separam por instituição.",
     "posdocs": "Vagas de pós-doutorado no Brasil e no exterior.",
@@ -186,7 +186,7 @@ ROTAS = {("hoje", 0): "", ("acompanhando", 0): "seguindo/",
          ("oportunidades", 0): "fisica/oportunidades/", ("oportunidades", 1): "fisica/oportunidades/temas/",
          ("artigos", 0): "fisica/artigos/", ("artigos", 1): "fisica/artigos/temas/",
          ("farmacia", 0): "farmacia/", ("farmacia", 1): "farmacia/previstos/",
-         ("calendario", 0): "calendario/", ("feeds", 0): "feeds/", ("busca", 0): "busca/"}
+         ("acompanhando", 1): "seguindo/agenda/", ("feeds", 0): "feeds/", ("busca", 0): "busca/"}
 _GRUPO_ABA = {"oportunidades": "concursos", "posdocs": "concursos", "artigos": "concursos"}
 # pagina sendo gravada agora (escrever_site muda): a subpagina aberta e a secao marcada saem prontas no HTML
 _GER = {"aba": None, "pag": None}
@@ -233,8 +233,6 @@ def cabecalho(raiz, ativa, contagem, atualizado):
                      f"<span class='n'>{n or ''}</span>"
                      + (f"<span class='n nv'>+{_novos_menu(contagem, aba)}</span>" if _novos_menu(contagem, aba) else "")
                      + "</a>")
-    links.insert(len(links) - 1, f"<a href='{raiz}calendario/' data-aba='calendario'"
-                    f"{' class=ativa aria-current=page' if ativa == 'calendario' else ''}>{_icone('calendario')}<span class='rot'>Calendário</span></a>")
     return (f"<a class='pular' href='#conteudo'>Pular para o conteúdo</a><header class='topo'><div class='topo-in'>"
             f"<a class='marca' href='{inicio}'><img class='logo' src='{raiz}favicon.svg' alt='' width='34' height='34'>"
             "<span><b class='serif'>Meus feeds</b><small>Concursos, editais, pós-docs e artigos, "
@@ -253,7 +251,7 @@ def cabecalho(raiz, ativa, contagem, atualizado):
 RODAPE = ("<footer class='rodape-site'><div><img src='{raiz}favicon.svg' alt='' width='22' height='22'>"
           "<b>Meus feeds</b> · gerado automaticamente a partir de páginas públicas · "
           "confira sempre o edital oficial</div><div>"
-          "<a href='{inicio}'>Hoje</a> · <a href='{raiz}calendario/'>Calendário</a> · "
+          "<a href='{inicio}'>Hoje</a> · <a href='{raiz}seguindo/agenda/'>Agenda</a> · "
           "<a href='{raiz}arquivo.html'>Arquivo</a> · <a href='{raiz}saude.html'>Saúde das fontes</a> · "
           "<a href='{raiz}feeds/'>Feeds RSS</a> · <a href='#' class='ao-topo'>topo ↑</a></div></footer>")
 

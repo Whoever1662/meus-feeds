@@ -67,7 +67,7 @@ window.MF=(function(){
   return mudou?ws.join(' '):null}
  /* destaca as palavras achadas no titulo e nos motivos (sem mexer no resto do cartao) */
  function realce(el,P){var ws=P.w.concat(P.fr);if(!ws.length)return;
-  el.querySelectorAll('h3 a, h3, .motivos, .card-org').forEach(function(box){
+  el.querySelectorAll('h3 a, h3, .motivos, .resumo, .card-org').forEach(function(box){
    if(box.querySelector('mark'))return;var tw=document.createTreeWalker(box,NodeFilter.SHOW_TEXT),ns=[],n;while((n=tw.nextNode()))ns.push(n);
    ns.forEach(function(no){var s=no.nodeValue,mapa=[],t='';
     for(var i=0;i<s.length;i++){var c=norm(s[i])||' ';for(var j=0;j<c.length;j++){t+=c[j];mapa.push(i)}}
@@ -112,12 +112,12 @@ document.addEventListener('keydown',function(e){if(e.key!='/'||e.ctrlKey||e.meta
   'fisica/posdocs':'fisica/posdocs/',posdocs:'fisica/posdocs/','pos-docs':'fisica/posdocs/','fisica/posdocs/temas':'fisica/posdocs/temas/',
   'fisica/oportunidades':'fisica/oportunidades/',oportunidades:'fisica/oportunidades/','fisica/oportunidades/temas':'fisica/oportunidades/temas/',
   'fisica/artigos':'fisica/artigos/',artigos:'fisica/artigos/','fisica/artigos/temas':'fisica/artigos/temas/',
-  farmacia:'farmacia/','farmacia/editais':'farmacia/','farmacia/previstos':'farmacia/previstos/',calendario:'calendario/',feeds:'feeds/',
+  farmacia:'farmacia/','farmacia/editais':'farmacia/','farmacia/previstos':'farmacia/previstos/',calendario:'seguindo/agenda/',feeds:'feeds/',
   'hoje/novidades':'?ir=hoje-novidades','hoje-novidades':'?ir=hoje-novidades','hoje/semana':'?ir=hoje-semana','hoje-semana':'?ir=hoje-semana'},
  ROTA={'hoje:0':'./','acompanhando:0':'seguindo/','concursos:0':'fisica/','concursos:1':'fisica/previstos/','posdocs:0':'fisica/posdocs/',
   'posdocs:1':'fisica/posdocs/temas/','oportunidades:0':'fisica/oportunidades/','oportunidades:1':'fisica/oportunidades/temas/',
   'artigos:0':'fisica/artigos/','artigos:1':'fisica/artigos/temas/','farmacia:0':'farmacia/','farmacia:1':'farmacia/previstos/',
-  'calendario:0':'calendario/','feeds:0':'feeds/'};
+  'calendario:0':'seguindo/agenda/','feeds:0':'feeds/'};
  var man=document.querySelector('link[rel=manifest]'),raiz=man?new URL('.',man.href).href:new URL('.',location.href).href;
  MF.raiz=raiz;
  MF.rota=function(aba,pag){return ROTA[aba+':'+(pag||0)]||ROTA[aba+':0']||'./'};

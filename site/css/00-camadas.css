@@ -1,0 +1,11 @@
+/* Estilo do site (v149). O site junta estes arquivos, em ordem de nome, num estilo.css so.
+   Arquivos por assunto:
+     10-paleta   cores do modo claro e do escuro (mude uma cor aqui e ela muda no site todo)
+     20-base     pagina, topo, abas, busca, botoes, rodape
+     30-cartoes  cartoes e listas de itens (selos, prazos, afinidade, Seguir)
+     40-paginas  o que e de uma pagina so: Hoje, Artigos e Temas, Previstos, Calendario, Feeds, Saude, Arquivo, fichas
+     60-navegador-antigo  versao simples para navegadores sem camadas
+   As regras de celular (@media max-width) ficam junto do assunto delas.
+   Camadas (cascade layers): uma camada posterior vence a anterior, sem !important.
+   A ordem esta abaixo; para uma mudanca nova, escreva na camada v148 do arquivo do assunto. */
+@layer base, ajustes, v144, v146, v147, v148;

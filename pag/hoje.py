@@ -81,7 +81,7 @@ def _painel_hoje(por_aba, artigos, eventos, contagem, previstos=None):
     partes.append(_area_hoje("semana", "Esta semana",
         "<div class='bloco bq bq-prazo hoje-semana' id='hoje-semana'>"
         + _cab_bloco("Fecham nos próximos 7 dias", 0, "inscrições do que você segue que terminam nesta semana",
-                     "<a href='calendario/'>calendário →</a>")
+                     "<a href='seguindo/agenda/'>agenda →</a>")
         + "<div class='linhas' hidden>" + linhas + "</div>"
         "<div class='nada semana-vazia'>Nada do que você segue termina nos próximos 7 dias.</div></div>"))
 

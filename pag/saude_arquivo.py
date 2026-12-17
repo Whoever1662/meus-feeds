@@ -36,7 +36,7 @@ def _erro_curto(txt):
     return (f"{host}: " if host else "") + curto
 
 
-def _pagina_saude(det, contagem, atualizado, oficiais=None, rodada=None):
+def _pagina_saude(det, contagem, atualizado, oficiais=None, rodada=None, cortados=None):
     """saude.html: cada fonte, a ultima leitura boa, quantos itens trouxe e o ultimo erro.
     v137: tambem as paginas oficiais dos concursos (fichas) que falham revisao apos revisao, e uma
     linha sobre a rodada (paginas que responderam 304, PDFs lidos por OCR).
@@ -92,6 +92,7 @@ def _pagina_saude(det, contagem, atualizado, oficiais=None, rodada=None):
              "<a class='voltar' href='./'>← Início</a><h1>Saúde das fontes</h1>"
              f"{resumo}</div><div class='sd-lista'>" + "".join(cartoes) + "</div>"
              + _saude_oficiais(oficiais or [], quando)
+             + _link_cortados(cortados)
              + "".join(f"<p class='legenda'>{esc(x)}</p>" for x in (rodada or []) if x) + "</main>")
     return pagina("Saúde das fontes · Meus feeds", corpo)
 
@@ -117,6 +118,41 @@ def _saude_oficiais(oficiais, quando):
             "fichas da aba Seguindo. Uma página que falha várias vezes seguidas deixa a ficha sem documentos novos; "
             "vale abrir o link e ver se o concurso mudou de endereço.</p><div class='sd-lista'>"
             + "".join(cartoes) + "</div>")
+
+
+def _link_cortados(cortados):
+    n = sum(len(v) for v in (cortados or {}).values())
+    return (f"<p class='legenda'><a href='cortados.html'>O que o filtro de afinidade tirou</a>: "
+            f"{n} {'item' if n == 1 else 'itens'} nos últimos {DIAS_CORTADOS_SITE} dias, para conferir se não sumiu nada bom.</p>")
+
+
+DIAS_CORTADOS_SITE = 14
+
+
+def _pagina_cortados(cortados, contagem, atualizado):
+    """v149: cortados.html, o que o filtro de afinidade (estrelas_minimas e link_mais_antigo_dias em
+    criterios.yml) tirou de cada feed, dia a dia. Serve para conferir se o filtro nao esta comendo coisa boa."""
+    blocos = []
+    for dia in sorted(cortados, reverse=True):
+        itens = cortados[dia]
+        if not itens:
+            continue
+        cartoes = "".join(
+            f"<div class='sd-card'><div class='sd-topo'><b class='sd-nome'>"
+            + (f"<a href='{esc(c['link'])}'>{esc(c['titulo'])}</a>" if url_segura(c.get("link")) else esc(c["titulo"]))
+            + f"</b><span class='sd-selo aviso'><span class='bola'></span>{esc(c.get('motivo', ''))}</span></div>"
+            f"<div class='sd-meta'><span>{esc(c.get('feed', ''))}</span></div></div>"
+            for c in itens)
+        d = datetime.date.fromisoformat(dia)
+        blocos.append(f"<h2 class='sd-tit'>{d:%d/%m} <span class='qtd'>{len(itens)}</span></h2>"
+                      f"<div class='sd-lista'>{cartoes}</div>")
+    corpo = (cabecalho("", "", contagem, atualizado) + "<main id='conteudo'><div class='ficha-topo'>"
+             "<a class='voltar' href='saude.html'>← Saúde das fontes</a><h1>O que o filtro tirou</h1>"
+             "<p class='intro'>Itens que as fontes trouxeram mas não entraram no site nem nos feeds: "
+             "\"sem tema seu\" quando nenhum dos seus temas apareceu (afinidade 1), \"post antigo\" quando o endereço "
+             "mostra um mês velho. Se algo bom aparecer aqui, vale ajustar os termos daquela fonte em criterios.yml.</p></div>"
+             + ("".join(blocos) or "<p class='legenda'>Nada foi tirado nos últimos dias.</p>") + "</main>")
+    return pagina("O que o filtro tirou · Meus feeds", corpo)
 
 
 NOMES_ABA = {"concursos": "Física", "farmacia": "Farmácia", "oportunidades": "Oportunidades"}

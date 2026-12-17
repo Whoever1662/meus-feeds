@@ -4,6 +4,7 @@ Os nomes de uma parte ficam visiveis nas outras: o paginas.py os compartilha ao 
 import datetime
 import hashlib
 import html
+import legivel
 import re
 import time
 import unicodedata as _ud
@@ -26,7 +27,7 @@ def _card_artigo(a, novo):
     titulo = m2.group(2) if m2 else titulo
     m3 = re.match(r"^\[([^\]]{1,60})\]\s*(.*)$", titulo)
     revista = (m3.group(1) if m3 else "") or a.get("revista") or ""
-    titulo = m3.group(2) if m3 else titulo
+    titulo = legivel.texto(m3.group(2) if m3 else titulo)
     tipo = " · ".join(x for x in ((f"{pos}º do dia" if pos else ""), revista, quando) if x)
     selos = (("<span class='selo-novo'>NOVO HOJE</span>" if novo else "")
              + ("<span class='selo-grupo'>grupo seguido</span>" if a.get("_seguido") else ""))
@@ -39,7 +40,29 @@ def _card_artigo(a, novo):
             f"<h3><a href='{esc(url_segura(a.get('link')))}'>{esc(titulo)}</a></h3>"
             + (f"<div class='afin-linha'>{afinidade(n)}</div>" if n else "")
             + _autores_artigo(a)
-            + f"<div class='motivos' style='white-space:normal'>{esc((a.get('descricao') or '')[:280])}</div></div>")
+            + _resumo_artigo(a) + "</div>")
+
+
+def _resumo_artigo(a, corte=280):
+    """v149: resumo inteiro do artigo; mostra o começo e "Ler mais" abre o resto (sem JS, com <details>)."""
+    texto = ""
+    for p in re.findall(r"<p>(.*?)</p>", a.get("descricao_html") or "", re.S):
+        if not p.startswith(("<b>", "<i>")):
+            texto = html.unescape(re.sub(r"<[^>]+>", "", p)).strip()
+            break
+    texto = legivel.texto(texto or (a.get("descricao") or "").strip())
+    if not texto:
+        return ""
+    if len(texto) <= corte + 80:
+        return f"<p class='resumo'>{esc(texto)}</p>"
+    fim = max(texto.rfind(". ", 0, corte), texto.rfind("? ", 0, corte))
+    if fim >= 120:
+        ini, resto, reticencias = texto[:fim + 1], texto[fim + 2:], ""
+    else:
+        fim = texto.rfind(" ", 0, corte)
+        ini, resto, reticencias = texto[:fim], texto[fim + 1:], "…"
+    return (f"<details class='resumo'><summary><span class='res-ini'>{esc(ini)}{reticencias}</span> "
+            f"<span class='res-ler'>Ler mais</span></summary><p class='res-resto'>{esc(resto)}</p></details>")
 
 
 def _autores_artigo(a, mostrar=6):
@@ -101,20 +124,9 @@ def _grafico_grande(serie, un="artigo"):
             "<noscript>O gráfico precisa de JavaScript.</noscript></div>")
 
 
-_TEX = {"alpha": "α", "beta": "β", "gamma": "γ", "delta": "δ", "epsilon": "ε", "theta": "θ", "lambda": "λ",
-        "mu": "μ", "pi": "π", "sigma": "σ", "tau": "τ", "phi": "φ", "chi": "χ", "psi": "ψ", "omega": "ω",
-        "Delta": "Δ", "Gamma": "Γ", "Omega": "Ω", "times": "×", "pm": "±", "sim": "~", "approx": "≈"}
-
-
 def _sem_tex(t):
-    """Titulo com TeX das revistas ($\\alpha\\text{-}\\mathrm{MnTe}$) em texto legivel (α-MnTe)."""
-    if "$" not in t and "\\" not in t:
-        return t
-    t = re.sub(r"\\(?:text|mathrm|mathbf|mathit|rm|bf|it)\s*\{([^{}]*)\}", r"\1", t)
-    t = re.sub(r"\\([A-Za-z]+)", lambda m: _TEX.get(m.group(1), m.group(1)), t)
-    t = re.sub(r"_\{([^{}]*)\}|_(\w)", lambda m: m.group(1) or m.group(2), t)
-    t = re.sub(r"\^\{([^{}]*)\}|\^(\w)", lambda m: m.group(1) or m.group(2), t)
-    return re.sub(r"\s+", " ", t.replace("$", "").replace("{", "").replace("}", "")).strip()
+    """Titulo com TeX das revistas em texto legivel (v149: usa legivel.texto, o mesmo do resto do site)."""
+    return re.sub(r"\s+", " ", legivel.texto(t)).strip()
 
 
 def _semana_html(artigos, serie=None, c2a=0, c30=0, seta="", un="artigo", c7=0):

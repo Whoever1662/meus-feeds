@@ -282,17 +282,28 @@ def _orgao_local(e):
     return (org if isinstance(org, str) else ""), (loc if isinstance(loc, str) else "")
 
 
+def _tambem_em(e):
+    """v149: o mesmo edital achado em outras fontes (ver repetidos.py)."""
+    outras = [(f, l) for f, l in (e.get("outras_fontes") or []) if url_segura(l)]
+    if not outras:
+        return ""
+    return ("<p class='tambem'>Também em: " + ", ".join(
+        f"<a href='{esc(l)}'>{esc(f or 'outra fonte')}</a>" for f, l in outras[:4]) + "</p>")
+
+
 def _card(e, sem_estrelas=False):
     """v143: cartao com hierarquia: titulo; orgao e local com o prazo a direita; afinidade pequena e no maximo
     dois selos; motivos numa linha que abre ao tocar; Seguir e Ocultar numa linha de acoes no pe."""
     fim = e.get("fim") or 0
     selos = ("<span class='destaque'>DESTAQUE</span>" if not sem_estrelas and e["estrelas"] == 5 else "")
     selos += "<span class='selo-novo'>NOVO HOJE</span>" if e.get("novo") else ""
+    selos += ("<span class='selo-quebrado' title='O link não abre há 2 dias ou mais; o edital pode ter mudado de endereço'>"
+              "link fora do ar</span>" if e.get("link_quebrado") else "")   # v149
     sid = id_seguir(e)
     seguir = ""
     if sid:
         seguir = (f"<button class='seguir' data-f='{esc(sid)}'" + ("" if e.get("ficha") else " data-t='o'")
-                  + " aria-pressed='false' title='Seguir: o item aparece na aba Seguindo e no Calendário'>☆ Seguir</button>")
+                  + " aria-pressed='false' title='Seguir: o item aparece em Seguindo e na Agenda'>☆ Seguir</button>")
     org, loc = _orgao_local(e)
     ufs = ufs_de(" ".join((e.get("titulo") or "", org, loc)))
     onde = loc or (", ".join(ufs) if ufs else "")
@@ -322,7 +333,8 @@ def _card(e, sem_estrelas=False):
                + "</div>" if cargos else "")
             + (f"<p class='motivos' tabindex='0' title='Toque para ver todos os motivos'>{esc(' · '.join(e['motivos']))}</p>"
                if e.get("motivos") else "")
-            + f"<div class='card-acoes'>{seguir}<a class='acao abrir' href='e/{e['guid']}.html'>Abrir</a>"
+            + _tambem_em(e)
+            + f"<div class='card-acoes'><a class='acao abrir' href='e/{e['guid']}.html'>Abrir</a>{seguir}"
               "<button class='ocultar' aria-label='Ocultar este item neste navegador' "
               "title='Tirar este item do site (neste navegador)'>✕ Ocultar</button></div>"
             + "</div>")

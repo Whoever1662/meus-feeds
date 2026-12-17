@@ -46,8 +46,16 @@ def _compartilhar(*extras):
 globals().update({k: v for k, v in _compartilhar().items() if k not in globals()})
 
 
+def _abas_seguindo(atual):
+    """v150: abas Lista | Agenda no topo de Seguindo (no mesmo desenho de Artigos | Temas)."""
+    return ("<nav class='paginas-abas' aria-label='Subpáginas de Seguindo'>" + "".join(
+        f"<a class='pag{' ativa' if i == atual else ''}' href='{rota('acompanhando', i)}'"
+        f"{' aria-current=page' if i == atual else ''}>{nome}</a>"
+        for i, nome in enumerate(("Lista", "Agenda"))) + "</nav>")
+
+
 def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="", recorrentes=None, preparo=None,
-                  saude=None, arquivo=None, previstos=None, fichas=None, saude_oficiais=None, rodada=None):
+                  saude=None, arquivo=None, previstos=None, fichas=None, saude_oficiais=None, rodada=None, cortados=None):
     """Grava index.html, calendario.html/.ics e as fichas; apaga fichas de itens que sairam."""
     por_aba = {aba: [e for e in entradas if e["aba"] == aba] for aba, _ in ABAS}
     contagem = {aba: len(v) for aba, v in por_aba.items() if v}
@@ -78,8 +86,11 @@ def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="",
         (saida / "temas.html").unlink()
     eventos = eventos_calendario(entradas, fichas)
     (saida / "calendario.html").write_text(_redireciona_calendario(), encoding="utf-8")
+    (saida / "calendario").mkdir(exist_ok=True)       # v150: o Calendario virou Seguindo > Agenda
+    (saida / "calendario" / "index.html").write_text(_redireciona_calendario("../seguindo/agenda/"), encoding="utf-8")
     (saida / "saude.html").write_text(_pagina_saude(saude or {}, contagem, atualizado,
-                                                         saude_oficiais, rodada), encoding="utf-8")
+                                                         saude_oficiais, rodada, cortados), encoding="utf-8")
+    (saida / "cortados.html").write_text(_pagina_cortados(cortados or {}, contagem, atualizado), encoding="utf-8")
     (saida / "arquivo.html").write_text(_pagina_arquivo(arquivo or [], contagem, atualizado), encoding="utf-8")
     escrever_calendarios(saida, entradas, fichas, eventos, base)
 
@@ -90,7 +101,7 @@ def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="",
     stats = (f"<nav class='stats stats3' aria-label='Resumo do dia'>"
              f"<a class='stat novo' href='#hoje-novidades'><b>{novos}</b><span>novos</span></a>"
              f"<a class='stat urg' href='#hoje-semana'><b class='n-semana'>0</b><span>seguidos fecham em 7 dias</span></a>"
-             f"<a class='stat seg' href='calendario/'><b class='n-seg'>0</b><span>datas do que você segue</span></a></nav>")
+             f"<a class='stat seg' href='seguindo/agenda/'><b class='n-seg'>0</b><span>datas do que você segue</span></a></nav>")
     rec = recorrentes or {}
     # v139: Pos-docs e Oportunidades voltam a ser secoes proprias, cada uma com a sua subpagina de Temas
     def temas(chave, titulo, legenda):
@@ -103,7 +114,12 @@ def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="",
         if aba == "hoje":
             return _painel_hoje(por_aba, artigos, eventos, contagem, previstos).replace("</div>", "</div>" + stats, 1)
         if aba == "acompanhando":
-            return _painel_acompanhando(por_aba[aba], preparo, fichas)
+            # v150: Seguindo tem duas subpaginas: a lista e a Agenda (o antigo Calendario)
+            if _GER["pag"] == 1:
+                return ("<section class='painel' id='p-calendario'>" + _abas_seguindo(1)
+                        + _calendario(eventos) + "</section>")
+            return _painel_acompanhando(por_aba[aba], preparo, fichas).replace(
+                "id='p-acompanhando'>", "id='p-acompanhando'>" + _abas_seguindo(0), 1)
         if aba == "posdocs":
             return _painel_itens("posdocs", por_aba["posdocs"], temas(
                 "posdoc", "Temas dos pós-docs", "Assuntos das vagas de pós-doutorado (Brasil e exterior) que passaram "
@@ -116,8 +132,6 @@ def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="",
             return _painel_itens(aba, por_aba[aba], _previstos_adiados(previstos, aba))
         if aba == "artigos":
             return _painel_artigos(artigos, recorrentes)
-        if aba == "calendario":
-            return "<section class='painel' id='p-calendario'>" + _calendario(eventos) + "</section>"
         if aba == "feeds":
             return _painel_feeds(grupos, sufixo)
         return ""
@@ -139,9 +153,8 @@ def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="",
     dados = (f"<template id='t-itens'>{t_itens}</template><template id='t-ev'>{t_ev}</template>")
     t_fichas = f"<template id='t-fichas' data-src='fichas.html' data-fixos='{esc(','.join(fixos))}'></template>"
     titulos = {"hoje": "Meus feeds", "acompanhando": "Seguindo", "concursos": "Física", "posdocs": "Pós-docs · Física",
-               "oportunidades": "Oportunidades · Física", "artigos": "Artigos · Física", "farmacia": "Farmácia",
-               "calendario": "Calendário", "feeds": "Feeds RSS"}
-    sub = {("concursos", 1): "Previstos", ("farmacia", 1): "Previstos", ("posdocs", 1): "Temas",
+               "oportunidades": "Oportunidades · Física", "artigos": "Artigos · Física", "farmacia": "Farmácia", "feeds": "Feeds RSS"}
+    sub = {("acompanhando", 1): "Agenda", ("concursos", 1): "Previstos", ("farmacia", 1): "Previstos", ("posdocs", 1): "Temas",
            ("oportunidades", 1): "Temas", ("artigos", 1): "Temas"}
     gravadas = set()
     for (aba, pag), caminho in ROTAS.items():
@@ -152,10 +165,10 @@ def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="",
         extra = dados + (t_fichas if aba == "hoje" else "")
         if aba == "acompanhando":
             corpo = corpo.replace("<p class='vazio seguidos-vazio'>", "<noscript><p class='vazio'>Seguir guarda a sua lista neste "
-                                  "navegador e precisa de JavaScript ligado. Sem ele, as seções Física e Farmácia e o Calendário "
+                                  "navegador e precisa de JavaScript ligado. Sem ele, as seções Física e Farmácia "
                                   "funcionam normalmente.</p></noscript><p class='vazio seguidos-vazio so-js'>", 1)
         html_ = (cabecalho("", _GRUPO_ABA.get(aba, aba), contagem, atualizado) + "<main id='conteudo'>" + corpo
-                 + (legenda if aba not in ("calendario", "feeds") else "") + extra + "</main>")
+                 + (legenda if aba != "feeds" and (aba, pag) != ("acompanhando", 1) else "") + extra + "</main>")
         titulo = " · ".join(x for x in (sub.get((aba, pag)), titulos.get(aba)) if x)
         titulo = titulo if aba == "hoje" else titulo + " · Meus feeds"
         destino = saida / caminho if caminho else saida

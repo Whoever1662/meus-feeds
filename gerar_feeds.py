@@ -36,6 +36,9 @@ import paginas
 import preparo
 import previstos
 import ajustes
+import legivel
+import links
+import repetidos
 import recorrentes
 import resumir
 
@@ -993,6 +996,44 @@ def _data_rss(el):
     return None
 
 
+SECAO_OPORT = re.compile(r"oportunidade|bolsa|edita|chamada|vaga", re.I)
+TIPO_OPORT = [("pós-doc", r"pos-?doc|pos doutorado|pos-doutorado"), ("escola", r"\b(escola|school|curso de verao|summer)\b"),
+              ("bolsa", r"\bbolsas?\b"), ("concurso", r"\bconcurso"),
+              ("chamada", r"\b(chamada|edital|call)\b"), ("evento", r"\b(workshop|congresso|simposio|conferencia|evento)\b")]
+
+
+def oportunidades_do_post(html, link_post, data):
+    """Acha no post a secao de oportunidades (titulo h2/h3/h4 com "oportunidade",
+    "bolsa"...) e devolve um item por <li> dela: titulo (tipo + 1a frase), link do
+    proprio item (ou do post) e o texto todo como descricao (de onde sai o prazo)."""
+    sopa = BeautifulSoup(html or "", "html.parser")
+    itens = []
+    for cab in sopa.find_all(["h1", "h2", "h3", "h4"]):
+        if not SECAO_OPORT.search(sem_acento(cab.get_text(" "))):
+            continue
+        for irmao in cab.find_next_siblings():
+            if irmao.name in ("h1", "h2", "h3", "h4"):
+                break
+            if irmao.name not in ("ul", "ol"):
+                continue
+            for n, li in enumerate(irmao.find_all("li", recursive=False)):
+                texto = legivel.texto(limpar(li.get_text(" ")))
+                if len(texto) < 15:
+                    continue
+                a = li.find("a", href=True)
+                href = (a["href"] if a and a["href"].startswith("http") else "") or link_post
+                frase = re.split(r"(?<=[.!?;:])\s", texto, maxsplit=1)[0]
+                if len(frase) > 160:
+                    frase = frase[:160].rsplit(" ", 1)[0] + "…"
+                tipo = next((t for t, rx in TIPO_OPORT if re.search(rx, sem_acento(texto), re.I)), "")
+                titulo = f"{tipo.capitalize()}: {frase}" if tipo and not sem_acento(frase).lower().startswith(sem_acento(tipo).lower()) else frase
+                if href == link_post:
+                    href = f"{link_post}#oportunidade-{len(itens) + 1}"
+                itens.append({"titulo": titulo, "link": href, "descricao": texto[:600], "data": data,
+                              "_tipo_oport": tipo})
+    return itens
+
+
 def itens_de_rss(conteudo, cfg):
     """Le um feed RSS 2.0, RSS 1.0 (RDF: Nature, APS, arXiv) ou Atom e aplica os
     filtros. Com "artigos: true", monta titulo, autores e abstract."""
@@ -1009,7 +1050,7 @@ def itens_de_rss(conteudo, cfg):
     for el in raiz.iter():
         if _local(el.tag) not in ("item", "entry"):
             continue
-        titulo = limpar(BeautifulSoup(_texto_filho(el, "title"), "html.parser").get_text(" "))
+        titulo = legivel.texto(limpar(BeautifulSoup(_texto_filho(el, "title"), "html.parser").get_text(" ")))
         link = _texto_filho(el, "link")
         if not link:
             for f in _filhos(el, "link"):
@@ -1021,6 +1062,14 @@ def itens_de_rss(conteudo, cfg):
         bruto = _texto_filho(el, "description", "summary", "encoded", "content")
         descricao = limpar(BeautifulSoup(bruto, "html.parser").get_text(" "))
         if not titulo or not link:
+            continue
+        if cfg.get("secao_oportunidades"):
+            # v149: boletim (ex.: Substack do INCT NeuroComp): cada item da secao
+            # "Bolsas e oportunidades" do post vira um item proprio
+            for item in oportunidades_do_post(_texto_filho(el, "encoded", "content", "description"),
+                                               link.strip(), _data_rss(el)):
+                if passa_filtros(f"{item['titulo']} {item['descricao']}", cfg):
+                    itens.append(item)
             continue
         if cfg.get("artigos"):
             item = artigo_de_rss(el, titulo, link.strip(), bruto, cfg)
@@ -1111,6 +1160,7 @@ def _montar_artigo(titulo, link, autores, abstract, data, cfg):
     Pontos: tema central ("temas_fortes") 10, combinacao ("temas_juntos") 8,
     tema geral ("temas") 3; cada termo conta uma vez e vale o dobro se estiver
     no titulo. Revistas de maior alcance ganham um pouco ("revista_bonus")."""
+    titulo, abstract = legivel.texto(titulo), legivel.texto(abstract)   # v149: sem &deg; nem LaTeX cru
     ARTIGOS_PUXADOS.append({"link": link, "titulo": titulo, "descricao": (abstract or "")[:1500],
                             "palavras": PALAVRAS_DO_FEED.pop(link, []),
                             "revista": cfg.get("rotulo") or cfg.get("revista") or "", "estrelas": 1, "pontos": 0})
@@ -1141,7 +1191,7 @@ def _montar_artigo(titulo, link, autores, abstract, data, cfg):
     if lista_aut:
         partes.append(f"<p><b>Autores:</b> {escape(lista_aut)}</p>")
     if abstract:
-        partes.append(f"<p>{escape(cortar_texto(abstract, 2500))}</p>")
+        partes.append(f"<p>{escape(cortar_texto(abstract, 8000))}</p>")   # v149: resumo inteiro
     else:
         partes.append("<p><i>A revista não divulga o abstract fora do site; abra o link.</i></p>")
     revista = cfg.get("revista") or ""
@@ -1462,6 +1512,31 @@ def pontuar_itens(itens, criterios, nome="Afinidade"):
 _DATA_NO_LINK = re.compile(r"/(20\d\d)/(0[1-9]|1[0-2])/")
 
 
+CORTADOS = []   # v149: o que o filtro de afinidade tirou nesta rodada (vai para cortados.html)
+DIAS_CORTADOS = 14
+
+
+def registrar_cortados(estado, hoje_iso):
+    """Guarda no estado, por dia, o que o filtro tirou (sem repetir link); some depois de DIAS_CORTADOS dias."""
+    todos = estado.setdefault("_cortados", {})
+    dia = todos.setdefault(hoje_iso, [])
+    vistos = {c["link"] for d in todos.values() for c in d}
+    for c in CORTADOS:
+        if c["link"] and c["link"] not in vistos:
+            vistos.add(c["link"])
+            dia.append(c)
+    del dia[300:]
+    limite = (datetime.date.fromisoformat(hoje_iso) - datetime.timedelta(days=DIAS_CORTADOS)).isoformat()
+    for d in [d for d in todos if d < limite or not todos[d]]:
+        del todos[d]
+    return todos
+
+
+def _anotar_corte(cfg, it, motivo):
+    CORTADOS.append({"feed": cfg.get("nome", ""), "titulo": re.sub(r"^[★☆]+\s*", "", it.get("titulo") or "")[:200],
+                     "link": it.get("link") or "", "motivo": motivo})
+
+
 def cortar_afinidade(cfg, itens):
     """v148: menos falsos positivos. Dois cortes opcionais por feed (em criterios.yml):
       estrelas_minimas: 2       tira os itens de afinidade 1 (nenhum tema seu apareceu)
@@ -1473,9 +1548,11 @@ def cortar_afinidade(cfg, itens):
     fica = []
     for it in itens:
         if it.get("_estrelas", 5) < minimo:
+            _anotar_corte(cfg, it, "sem tema seu")
             continue
         m = _DATA_NO_LINK.search(it.get("link") or "") if dias else None
         if m and (hoje_ - datetime.date(int(m.group(1)), int(m.group(2)), 28)).days > int(dias):
+            _anotar_corte(cfg, it, "post antigo")
             continue
         fica.append(it)
     if len(fica) != len(itens):
@@ -1919,6 +1996,8 @@ def resumo_da_rodada():
     """v137: linhas da pagina de saude sobre a rodada (pedidos condicionais, OCR, lista seguindo)."""
     import ocr
     linhas = [f"Pedidos condicionais: {condicional.resumo()}.", ocr.resumo() + "."]
+    if links.RESUMO["linha"]:
+        linhas.append(links.RESUMO["linha"])
     seg = fichas.ESTADO_SEGUINDO
     if seg.get("regras"):
         linhas.append(f"Lista seguindo fixa: {seg['regras']} entrada(s), {seg['fixos']} concurso(s) seguidos sempre"
@@ -2194,6 +2273,8 @@ def main():
     if len(restantes) != len(SITE["entradas"]):
         print(f"[SEM PRAZO] {len(SITE['entradas']) - len(restantes)} itens sem prazo há mais tempo que o limite saíram do site")
     SITE["entradas"] = restantes
+    SITE["entradas"] = links.checar(estado, SITE["entradas"], agora_br, CABECALHOS)   # v149
+    SITE["entradas"] = repetidos.juntar(SITE["entradas"])   # v149: mesmo edital de fontes diferentes vira um item
     # guarda por 1 ano (se o item sair do site e continuar na fonte, nao volta como novo)
     estado["_visto_site"] = {k: v for k, v in visto.items() if agora_ts - v < 365 * 86400}
     # v142: so 3 feeds para assinar: Fisica, Farmacia e Artigos do dia (com os avisos do sistema)
@@ -2232,6 +2313,7 @@ def main():
     except Exception as exc:              # feed por concurso nunca derruba a rodada
         print(f"[FICHAS] feeds por concurso falharam: {exc}")
     escrever_opml(principais + artigos_feed, base)
+    cortados = registrar_cortados(estado, agora_br.date().isoformat())
     ARQ_ESTADO.write_text(json.dumps(estado, indent=1, sort_keys=True))
     atualizado = agora_br.strftime("%d/%m/%Y às %Hh%M")
     paginas.escrever_site(SAIDA, SITE["entradas"], artigos,
@@ -2241,7 +2323,8 @@ def main():
                           preparo=preparo.montar(config, estado, SITE["entradas"], PCI["cliente"], leitura=LEITURA_ORIGEM),
                           saude=dict(SAUDE_DET), arquivo=arquivo.atualizar(estado, SITE["entradas"]),
                           previstos=PREVISTOS["lista"], fichas=fichas.para_site(estado),
-                          saude_oficiais=fichas.saude(estado), rodada=resumo_da_rodada())
+                          saude_oficiais=fichas.saude(estado), rodada=resumo_da_rodada(),
+                          cortados=cortados)
     marcar_presentes(ARTIGOS_PUXADOS)
     limpeza.faxina(estado, PRESENTES["links"], PRESENTES["guids"])
     condicional.salvar(estado)

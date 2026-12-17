@@ -238,12 +238,22 @@ feeds:
     oculto: true          # só alimenta "Editais e chamadas"
     arquivo: "serrapilheira"
 
+  # v149: boletim do INCT NeuroComp no Substack. Cada item da seção
+  # "Bolsas e oportunidades" de cada post vira um item próprio (tipo, prazo, link).
+  - nome: "INCT NeuroComp - Oportunidades"
+    grupo: "Oportunidades"
+    urls:
+      - {url: "https://inctneurocomp.substack.com/feed", rss: true}
+    secao_oportunidades: true
+    oculto: true          # só alimenta "Editais e chamadas"
+    arquivo: "inct-neurocomp"
+
   # ==================== Editais CAPES e CNPq (feed juntado) ====================
   # Junta os dois feeds acima, depois de cada um passar pelas próprias regras.
   - nome: "Editais e chamadas (CAPES, CNPq, Serrapilheira)"
     grupo: "Oportunidades"
     url: "https://www.gov.br/cnpq/pt-br/chamadas/abertas-para-submissao"
-    juntar: ["capes-editais", "cnpq-editais", "serrapilheira"]
+    juntar: ["capes-editais", "cnpq-editais", "serrapilheira", "inct-neurocomp"]
     aba: oportunidades
     etiqueta: "Editais e bolsas"
     max_no_feed: 200

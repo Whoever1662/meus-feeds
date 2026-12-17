@@ -1,7 +1,8 @@
 var OCULTOS={};try{OCULTOS=JSON.parse(localStorage.getItem('ocultos')||'{}')}catch(e){}
 function salvarOcultos(){try{localStorage.setItem('ocultos',JSON.stringify(OCULTOS))}catch(e){}}
 window.aplicarOcultos=aplicarOcultos;
-function aplicarOcultos(){document.querySelectorAll('.card[data-id]').forEach(function(c){c.classList.toggle('oculto',!!OCULTOS[c.dataset.id])});
+function aplicarOcultos(){var co=document.getElementById('cedo-ocultos');if(co)co.parentNode.removeChild(co);/* v154 */
+ document.querySelectorAll('.card[data-id]').forEach(function(c){c.classList.toggle('oculto',!!OCULTOS[c.dataset.id])});
  document.querySelectorAll('.painel').forEach(function(p){var n=p.querySelectorAll('.card.oculto').length,m=p.querySelector('.mostrar-ocultos');
   if(!m){m=document.createElement('p');m.className='mostrar-ocultos';p.appendChild(m)}
   m.innerHTML=n?(n+' item(ns) ocultado(s) por você nesta aba · <button>mostrar de novo</button>'):'';
@@ -185,7 +186,7 @@ ligarTopicos(document);carregarFichas(montarSeguidos);
    tudo vai para o endereco (?b= e ?f=), e o Voltar desfaz. */
 function lerSeguidos(){try{return JSON.parse(localStorage.getItem('seguidos')||'[]')}catch(e){return []}}
 (function(){var modo='';try{modo=localStorage.getItem('modo')||''}catch(e){}
- function poe(m){modo=m;document.body.classList.toggle('modo-lista',m=='lista');
+ function poe(m){modo=m;document.documentElement.classList.toggle('modo-lista',m=='lista');
   document.querySelectorAll('button.modo').forEach(function(b){b.setAttribute('aria-pressed',m=='lista');b.textContent=m=='lista'?'Cartões':'Lista'})}
  poe(modo);document.addEventListener('click',function(e){var b=e.target.closest('button.modo');if(!b)return;
   var m=modo=='lista'?'':'lista';try{localStorage.setItem('modo',m)}catch(x){}poe(m)})})();

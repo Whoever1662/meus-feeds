@@ -1,0 +1,40 @@
+name: Testar site
+
+# v149: depois de cada "Atualizar feeds", abre as paginas publicadas (docs/)
+# no Chromium e no Firefox, em 1280, 390 e 360 px. Fica vermelho (e o GitHub
+# avisa por e-mail) se alguma pagina passar da largura da tela ou der erro
+# de JavaScript. O resumo aparece na propria execucao, em "Summary".
+# Nao muda nada no site: so le.
+
+on:
+  workflow_run:
+    workflows: ["Atualizar feeds"]
+    types: [completed]
+  workflow_dispatch:          # botao "Run workflow" para testar na hora
+
+permissions:
+  contents: read
+
+concurrency:
+  group: testar-site
+  cancel-in-progress: true
+
+jobs:
+  telas:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Instalar Playwright com Chromium e Firefox
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium firefox
+
+      - name: Abrir as paginas nos dois navegadores
+        run: python testes/telas.py docs chromium,firefox

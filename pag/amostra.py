@@ -1,0 +1,72 @@
+"""v154: pagina de amostra (docs/amostra/), com um exemplo de cada componente do site, montada pelas mesmas
+funcoes das paginas de verdade. Serve para conferir o visual de uma vez so. Nao aparece no menu.
+
+Os nomes de uma parte ficam visiveis nas outras: o paginas.py os compartilha ao importar."""
+import copy
+import re
+import time
+
+
+def _sec(titulo, conteudo, nota=""):
+    return (f"<section class='secao amostra-sec'><h2>{titulo}</h2>"
+            + (f"<p class='legenda'>{nota}</p>" if nota else "") + conteudo + "</section>")
+
+
+def escrever_amostra(saida, entradas, artigos, previstos, contagem, atualizado):
+    agora = time.time()
+    edital = next((e for e in entradas if e["aba"] == "concursos"), None) or (entradas[0] if entradas else None)
+    outro = next((e for e in entradas if e["aba"] in ("oportunidades", "farmacia") and e is not edital), None)
+    partes = []
+
+    partes.append(_sec("Botões", "<div class='amostra-linha'>"
+                       "<a class='botao' href='#'>Abrir página do edital</a>"
+                       "<a class='botao sec' href='#'>Pôr o prazo no Google Agenda</a>"
+                       "<button class='seguir' aria-pressed='false'>☆ Seguir</button>"
+                       "<button class='seguir' aria-pressed='true'>★ Seguindo</button>"
+                       "<button class='acao'>Salvar esta busca</button>"
+                       "<button class='modo' aria-pressed='false'>Lista</button></div>"))
+
+    partes.append(_sec("Selos e marcas", "<div class='amostra-linha'>"
+                       + selo_prazo(agora + 3 * 86400) + selo_prazo(agora + 40 * 86400) + selo_prazo(agora - 86400)
+                       + "<span class='selo-grupo'>grupo seguido</span><span class='selo-novo'>NOVO HOJE</span>"
+                       + "<span class='tag'>etiqueta</span>"
+                       + "".join(afinidade(n) for n in (1, 3, 5)) + "</div>"))
+
+    partes.append(_sec("Chips", "<div class='chips-rapidos'>"
+                       "<button class='chip ativo'>Todos <span class='n'>12</span></button>"
+                       "<button class='chip'>Novos hoje <span class='n'>2</span></button>"
+                       "<button class='chip'>Seguidos <span class='n'>1</span></button></div>"))
+
+    cartoes = []
+    if edital:
+        e = copy.deepcopy(edital); e["novo"] = True
+        cartoes.append(_card(e))
+    if outro:
+        cartoes.append(_card(copy.deepcopy(outro)))
+    if artigos:
+        a = dict(artigos[0]); a["_seguido"] = True
+        cartoes.append(_card_artigo(a, True))     # "grupo seguido" antes de "NOVO HOJE"
+    partes.append(_sec("Cartões", "<div class='lista lista-grade'>" + "".join(cartoes) + "</div>",
+                       "Edital novo, outro item e artigo de grupo seguido."))
+    if edital:
+        partes.append(_sec("Cartão compacto", "<div class='lista'>" + _card_compacto(copy.deepcopy(edital)) + "</div>"))
+    if previstos:
+        try:
+            partes.append(_sec("Previsto", "<div class='prev-lista'>" + _cartao_previsto(previstos[0]) + "</div>"))
+        except Exception:
+            pass
+
+    if edital:
+        f = ficha(edital, contagem, atualizado)
+        m = re.search(r"<main id='conteudo'>(.*)</main>", f, re.S)
+        if m:
+            partes.append(_sec("Ficha", "<div class='amostra-ficha'>" + m.group(1) + "</div>",
+                               "A ficha de um edital, como em docs/e/."))
+
+    corpo = (cabecalho("../", "hoje", contagem, atualizado) + "<main id='conteudo'><div class='painel ativo'>"
+             "<h1 class='amostra-tit'>Amostra dos componentes</h1>"
+             "<p class='legenda'>Página de conferência do visual. O topo e a barra de abas acima também fazem parte.</p>"
+             + "".join(partes) + "</div></main>")
+    (saida / "amostra").mkdir(exist_ok=True)
+    (saida / "amostra" / "index.html").write_text(
+        pagina("Amostra · Meus feeds", corpo, raiz="../", aqui="amostra/"), encoding="utf-8")

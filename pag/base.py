@@ -165,6 +165,8 @@ def proxima_atualizacao():
 
 
 def _novos_menu(contagem, aba):
+    if aba in (contagem.get("_ids") or {}):      # v154: conta pelos mesmos itens do numero da aba
+        return len(contagem["_ids"][aba][1])
     n = contagem.get(aba + "_novos") or 0
     return n + (contagem.get("oportunidades_novos") or 0) if aba == "concursos" else n
 
@@ -228,7 +230,12 @@ def cabecalho(raiz, ativa, contagem, atualizado):
         n = contagem.get(aba)
         if aba == "concursos":
             n = (n or 0) + (contagem.get("oportunidades") or 0) or None
-        links.append(f"<a href='{raiz}{rota_area(aba)}' data-aba='{aba}'"
+        # v154: ids dos itens contados (e dos novos), para o cedo.js descontar os ja lidos
+        ids, novos = (contagem.get("_ids") or {}).get(aba, (None, None))
+        if ids is not None:
+            n = len(ids) or None
+        dados = (f" data-ids='{' '.join(ids)}' data-novos='{' '.join(novos)}'" if ids is not None else "")
+        links.append(f"<a href='{raiz}{rota_area(aba)}' data-aba='{aba}'{dados}"
                      f"{' class=ativa aria-current=page' if aba == ativa else ''}>{_icone(aba)}<span class='rot'>{nome}</span>"
                      f"<span class='n'>{n or ''}</span>"
                      + (f"<span class='n nv'>+{_novos_menu(contagem, aba)}</span>" if _novos_menu(contagem, aba) else "")
@@ -262,7 +269,7 @@ RODAPE = ("<footer class='rodape-site'><div><img src='{raiz}favicon.svg' alt='' 
 
 
 # arquivos de site/ copiados para docs/ (o ?v= muda quando o conteudo muda)
-ARQUIVOS_SITE = ("estilo.css", "comum.js", "index.js", "busca.js", "arquivo.js", "limpar.js", "sw.js", "icone-512.png")
+ARQUIVOS_SITE = ("estilo.css", "cedo.js", "comum.js", "index.js", "busca.js", "arquivo.js", "limpar.js", "sw.js", "icone-512.png")
 
 
 def _versao(nome):
@@ -288,6 +295,10 @@ def pagina(titulo, corpo, scripts=(), raiz="", aqui=""):
     # v146: pagina numa pasta (fisica/previstos/...): <base> faz todo link relativo partir da raiz do site;
     # os links de rolagem (#conteudo, topo) continuam na propria pagina.
     base = f"<base href='{'../' * aqui.count('/')}'>" if aqui else ""
+    # v154: cedo.js logo depois da barra de abas: conta so o que nao foi lido e acerta lista/ocultos antes de pintar
+    cedo = (f"<script src='{raiz}cedo.js?v={_versao('cedo.js')}" + ("&amp;o=1" if "index.js" in scripts else "") + "'></script>")
+    if "</nav>" in corpo:
+        corpo = corpo.replace("</nav>", "</nav>" + cedo, 1)
     html_ = ("<!DOCTYPE html><html lang='pt-BR'><head><meta charset='utf-8'>" + base +
             # pintado antes de tudo: no Firefox o instante entre uma pagina e outra fica com as cores do site
             "<style>html{background:#f4f5f8}@media (prefers-color-scheme:dark){html{background:#14161c}}</style>"

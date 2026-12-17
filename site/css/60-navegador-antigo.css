@@ -1,4 +1,4 @@
-/* Navegadores antigos (sem aspect-ratio, logo sem camadas): versao simples e legivel. */
+/* Navegadores antigos (sem aspect-ratio): versao simples, com cores fixas de proposito. */
 @supports not (aspect-ratio:1/1){
 body{margin:0;background:#f4f5f8;color:#232838;font:16px/1.5 Arial,Helvetica,sans-serif}
 a{color:#3d4bb8}
@@ -15,5 +15,4 @@ nav.abas-faixa a.ativa,.area-nav a.ativa,.paginas-abas a.ativa{background:#4c56c
 .card.s4{border-left-color:#f0a92e}
 .subpagina{display:none}
 .subpagina.ativa{display:block}
-[hidden]{display:none}
 }

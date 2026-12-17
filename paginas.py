@@ -27,7 +27,7 @@ import resumir
 import importlib as _imp
 
 _PARTES = tuple(_imp.import_module("pag." + _n) for _n in
-                ("base", "cartoes", "hoje", "artigos", "previstos", "feeds_calendario", "saude_arquivo"))
+                ("base", "cartoes", "hoje", "artigos", "previstos", "feeds_calendario", "saude_arquivo", "amostra"))
 
 
 def _compartilhar(*extras):
@@ -66,6 +66,19 @@ def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="",
     # Acompanhando: quantos concursos (nao documentos); Artigos: os do dia mais recente (5 por dia)
     contagem["acompanhando"] = len({e["etiqueta"] for e in por_aba["acompanhando"]} | set(preparo or {})) or None
     contagem["artigos"] = None        # a aba Artigos fica sem numero
+    # v154: os itens de cada numero do menu (Fisica = editais + oportunidades + pos-docs; Farmacia), para o
+    # navegador descontar os que ja foram lidos. Os novos sao os do selo +N.
+    def _ids(lst):
+        vistos, ids, novos = set(), [], []
+        for e in lst:
+            g = str(e.get("guid") or "")
+            if g and re.fullmatch(r"[\w-]+", g) and g not in vistos:
+                vistos.add(g); ids.append(g)
+                if e.get("novo"):
+                    novos.append(g)
+        return ids, novos
+    contagem["_ids"] = {"concursos": _ids(por_aba["concursos"] + por_aba["oportunidades"] + por_aba["posdocs"]),
+                        "farmacia": _ids(por_aba.get("farmacia") or [])}
 
     PARTES.clear()
     escrever_icones(saida)
@@ -206,6 +219,8 @@ def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="",
             pass
     # v136: fichas dos concursos (Acompanhando), num arquivo a parte
     (saida / "fichas.html").write_text("".join(_ficha(k, f) for k, f in (fichas or {}).items()), encoding="utf-8")
+    # v154: amostra de todos os componentes (fora do menu), para conferir o visual
+    escrever_amostra(saida, entradas, artigos, previstos or [], contagem, atualizado)
 
 
 _compartilhar({"escrever_site": escrever_site})

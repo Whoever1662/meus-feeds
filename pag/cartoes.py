@@ -142,7 +142,7 @@ def _card_compacto(e):
             + ">"
             "<button class='ocultar' aria-label='Ocultar este item neste navegador' "
             "title='Tirar este item do site (neste navegador)'>✕</button>"
-            + afinidade(e["estrelas"], dica=f"afinidade {e['estrelas']} de 5 · {e['pontos']} pontos", mini=True)
+            + afinidade(e["estrelas"], dica=f"afinidade {e['estrelas']} de 5" + (f" · {e['pontos']} pontos" if e.get("pontos") else ""), mini=True)
             + f"<h3><a href='e/{e['guid']}.html'>{esc(e['titulo'])}</a></h3>"
             f"<div class='meta'><span class='tag'>{esc(e['etiqueta'])}</span>"
             + selo_item(e) + "</div>"
@@ -203,7 +203,7 @@ def norm(txt):
 
 # nomes mais longos primeiro ("mato grosso do sul" antes de "mato grosso")
 _UF_NOMES = sorted(((norm(n), uf) for uf, (n, _) in _UFS.items()), key=lambda x: -len(x[0]))
-_UF_SIGLA = re.compile(r"(?:[-/(,]\s*|\b(?:UF|IF|UFR|UE|UNI)\s?)(" + "|".join(_UFS) + r")\b|\b(" + "|".join(_UFS) + r")\)?$")
+_UF_SIGLA = re.compile(r"(?:[-/(,]\s*|\b(?:UF|IF|UFR|UE|UNI)\s?|\b(?:SEEC|SEDUC|SEDU|SEE|SES|SESA|SEC|SESAU)\s)(" + "|".join(_UFS) + r")\b|\b(" + "|".join(_UFS) + r")\)?$")
 _PAISES = re.compile(r"\b(france|germany|spain|italy|portugal|usa|united states|uk|united kingdom|england|netherlands|"
                      r"switzerland|belgium|sweden|denmark|norway|finland|austria|poland|czech|japan|china|canada|"
                      r"australia|singapore|korea|ireland|israel|chile|argentina|mexico|exterior)\b")
@@ -213,7 +213,11 @@ def ufs_de(texto):
     """Estados citados no texto (nome do estado ou sigla: 'UFPE', '- PE', '/PE')."""
     achou = []
     n = " " + norm(texto) + " "
+    bruto = str(texto or "").lower()
     for nome, uf in _UF_NOMES:
+        # v156: "para" e quase sempre a preposicao; o Para so conta com acento ou como "do/no Para"
+        if uf == "PA" and "pará" not in bruto and not re.search(r" (?:do|no|ao) para ", n):
+            continue
         if f" {nome} " in n and uf not in achou:
             achou.append(uf)
             n = n.replace(f" {nome} ", " ")
@@ -279,7 +283,17 @@ def _orgao_local(e):
     campos = dict(resumir.campos_do_registro(e.get("registro") or {}))
     org = campos.get("Instituição") or campos.get("Órgão") or e.get("_inst") or ""
     loc = campos.get("Local") or ""
-    return (org if isinstance(org, str) else ""), (loc if isinstance(loc, str) else "")
+    return (_org_curto(org) if isinstance(org, str) else ""), (loc if isinstance(loc, str) else "")
+
+
+def _org_curto(org):
+    """v156: so o nome da instituicao ('Universidade Federal de Sergipe, através da Pró-Reitoria..., motivada pe'
+    -> 'Universidade Federal de Sergipe'); se ainda ficar longo, corta numa palavra inteira com reticencias."""
+    org = re.split(r",\s+(?:atrav[eé]s|por meio|por interm[eé]dio|representad|neste ato|no uso|motivad|torna|com sede|"
+                   r"situad|inscrit|CNPJ)\b|\s+[-–]\s+(?:CNPJ|torna)\b", org.strip(), maxsplit=1, flags=re.I)[0].strip(" ,;")
+    if len(org) > 90:
+        org = org[:89].rsplit(" ", 1)[0].rstrip(" ,;") + "…"
+    return org
 
 
 def _tambem_em(e):
@@ -307,13 +321,13 @@ def _card(e, sem_estrelas=False):
     org, loc = _orgao_local(e)
     ufs = ufs_de(" ".join((e.get("titulo") or "", org, loc)))
     onde = loc or (", ".join(ufs) if ufs else "")
-    linha_org = " · ".join(x for x in (org[:90], onde[:60]) if x)
+    linha_org = " · ".join(x for x in (org, onde[:60]) if x)
     cargos = e.get("cargos") or []
     attrs = attrs_busca(e.get("titulo") or "", org, loc,
                         " ".join([e.get("etiqueta") or "", " ".join(cargos), e.get("pci_vagas") or "",
                                   e.get("pci_formacao") or ""]), " ".join(e.get("motivos") or []),
                         " ".join([e.get("titulo") or "", e.get("etiqueta") or "", " ".join(cargos)]))
-    afin = ("" if sem_estrelas else afinidade(e["estrelas"], e["pontos"], f"{e['ranking_nome']} {e['nivel']}"))
+    afin = ("" if sem_estrelas else afinidade(e["estrelas"], e["pontos"] or None, f"{e['ranking_nome']} {e['nivel']}"))
     classe = "doc" if sem_estrelas else f"s{e['estrelas']}"
     sub = (afin + f"<span class='tag tag-et'>{esc(e['etiqueta'])}</span>"
            + (f"<span class='card-selos'>{selos}</span>" if selos else "")

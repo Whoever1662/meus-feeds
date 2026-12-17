@@ -22,6 +22,8 @@ GUARDAR_DIAS = 21
 LIMITE_BYTES = 1_200_000
 
 _V = {}            # url -> {"e": etag, "m": last-modified, "q": ultimo download inteiro, "u": ultimo uso, "it": {...}}
+_B = {}            # v156: url -> {"q": quando, "it": {assinatura: {"i": itens, "b": brutos}}} (sites instaveis)
+BOA_DIAS = 30
 ELEGIVEIS = set()  # urls que podem ser pedidas com condicional nesta rodada
 CONTA = {"304": 0, "200": 0}
 
@@ -29,6 +31,8 @@ CONTA = {"304": 0, "200": 0}
 def carregar(estado):
     _V.clear()
     _V.update(estado.get("_http") or {})
+    _B.clear()
+    _B.update(estado.get("_boa") or {})
     ELEGIVEIS.clear()
     CONTA.update({"304": 0, "200": 0})
 
@@ -110,6 +114,31 @@ def itens_guardados(url, assinatura):
     return copy.deepcopy(g["i"]), g.get("b", len(g["i"]))
 
 
+def guardar_boa(url, assinatura, itens, brutos, agora=None):
+    """v156: ultima leitura boa de uma pagina de site instavel (vale mesmo sem ETag)."""
+    try:
+        guardados = json.loads(json.dumps(itens[:60], ensure_ascii=False))
+    except (TypeError, ValueError):
+        return
+    b = _B.setdefault(url, {})
+    b["q"] = round(agora or time.time())
+    b.setdefault("it", {})[assinatura] = {"i": guardados, "b": brutos}
+
+
+def itens_recentes(url, assinatura, dias=3, agora=None):
+    """v156: itens da ultima leitura boa, se tiver no maximo `dias` (pagina que falhou nesta rodada).
+    Site instavel: a copia propria (_B), que dura BOA_DIAS; os outros: a do pedido condicional."""
+    agora = agora or time.time()
+    b = _B.get(url) or {}
+    g = (b.get("it") or {}).get(assinatura)
+    if g and agora - b.get("q", 0) <= BOA_DIAS * 86400:
+        return copy.deepcopy(g["i"]), g.get("b", len(g["i"]))
+    v = _V.get(url) or {}
+    if agora - (v.get("u") or v.get("q") or 0) > dias * 86400:
+        return None
+    return itens_guardados(url, assinatura)
+
+
 def validadores(link):
     """(etag, last-modified) guardados para um link (fichas e editais usam o mesmo cofre)."""
     v = _V.get(link) or {}
@@ -130,6 +159,9 @@ def salvar(estado, agora=None):
             tamanho -= len(json.dumps(it, ensure_ascii=False, separators=(",", ":")))
             _V[url]["q"] = 0       # sem itens, a proxima leitura e inteira
     estado["_http"] = dict(_V)
+    for url in [u for u, b in _B.items() if agora - b.get("q", 0) > BOA_DIAS * 86400]:
+        del _B[url]
+    estado["_boa"] = dict(_B)
 
 
 def resumo():

@@ -1,6 +1,7 @@
 /* Paginas: Hoje, Seguindo, Fisica/Farmacia, Previstos, Temas, fichas, Saude, Feeds, arquivo, busca e amostra. */
 .stat.novo b{color:var(--novo)}
 .stat.urg b{color:var(--verm)}
+.stat.urg b.zero{color:var(--sub)}
 .salario-brl{color:var(--salario)}
 .docs{margin:0;padding-left:18px}
 .hoje-topo p{color:var(--sub);margin:0 0 16px}
@@ -95,9 +96,6 @@
 .provas-ficha{margin:0;padding-left:18px}
 .provas-ficha li{margin:5px 0;font-size:.9rem}
 .provas-ficha .pts{display:block;font-size:.78rem;color:var(--sub)}
-@media (prefers-color-scheme:dark){
-.tag.provas{color:var(--s5)}
-}
 .concurso.ativo{display:block;animation:entrar .18s ease-out}
 @media (prefers-reduced-motion:reduce){
 .concurso.ativo{animation:none}
@@ -176,15 +174,12 @@
 .hoje-seguindo h2{font-size:.95rem;margin:0}
 .hoje-seguindo li{display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:space-between;border-top:1px solid var(--borda)}
 .hoje-seguindo .hoje-alerta{flex-basis:100%;font-size:.8rem;color:var(--c-alerta,var(--alerta))}
-.ficha-alertas{border:1px solid var(--abre-borda);background:var(--alertas-fundo);color:var(--alertas-tinta);border-radius:12px;padding:10px 14px;margin:6px 0 12px}
+.ficha-alertas{border:1px solid var(--alertas-borda);background:var(--alertas-fundo);color:var(--alertas-tinta);border-radius:12px;padding:10px 14px;margin:6px 0 12px}
 .ficha-alertas ul{margin:6px 0 0;padding-left:18px}
 .ficha-alertas li{margin:3px 0;font-size:.9rem}
 .ficha-alertas .q{font-weight:700;font-variant-numeric:tabular-nums}
 .ficha-alertas a{color:inherit;text-decoration:underline}
 .ficha-alertas .legenda{margin:6px 0 0;color:inherit;opacity:.85}
-@media (prefers-color-scheme:dark){
-.ficha-alertas{background:var(--alertas-fundo-esc);border-color:var(--provas-tinta);color:var(--marca-fundo)}
-}
 .hoje-seguindo .pts{color:var(--sub);font-size:.82rem}
 .stat{flex:1 1 120px}
 .hoje-topo h1{margin:4px 0 2px;font-family:inherit;font-weight:700;letter-spacing:-.02em;font-size:1.6rem}
@@ -232,9 +227,6 @@
 .ag-tipo{min-width:0}
 .ag-tit{flex-basis:100%;order:3}
 }
-@media (prefers-color-scheme:dark){
-.ag-tipo.t-abre{background:var(--abre-fundo-esc);color:var(--abre-tinta-esc)}
-}
 .feeds-lista{list-style:none;margin:0;padding:0;overflow:hidden}
 .feeds-lista li:last-child{border-bottom:0}
 .feeds-lista a{flex:1;min-width:0;color:var(--tinta);font-weight:500}
@@ -245,8 +237,8 @@
 .feed-concurso span:nth-child(2){flex:1 1 16rem}
 .feed-concurso .copiar{flex:0 0 auto;width:auto;display:inline-block;line-height:1.4;font-size:.8rem;border:1px solid var(--linha);border-radius:8px;padding:4px 10px;color:var(--tinta);background:var(--sup)}
 .aviso-feed p{margin:0;flex:1 1 100%}
-.aviso-feed .acao{flex:0 0 auto;width:auto;display:inline-block;line-height:1.4;font-size:.8rem;border:1px solid var(--linha);border-radius:8px;padding:4px 10px;background:transparent;color:var(--aviso-feed-tinta);border-color:var(--aviso-feed-borda)}
-.aviso-feed .copiar{background:var(--acento);border-color:var(--acento);color:var(--branco)}
+.aviso-feed .acao{flex:0 0 auto;width:auto;display:inline-block;line-height:1.4;font-size:.8rem;border:1px solid var(--linha);border-radius:8px;padding:4px 10px;background:transparent;color:var(--tinta);border-color:var(--borda)}
+.aviso-feed .copiar{background:var(--acento);border-color:var(--acento);color:var(--sobre-acento)}
 .prev:hover{border-color:var(--acento3)}
 .area-nav{display:flex;margin:0 0 6px;overflow-x:auto;gap:6px;padding:4px 0 12px;margin-bottom:10px;border-bottom:1px solid var(--borda)}
 .copiar{border-radius:8px}
@@ -271,7 +263,7 @@
 .seg-nav{margin-top:6px}
 .seg-nav a .n{font-size:.75rem;opacity:.8;margin-left:2px}
 a.acao.gcal{border:1px solid var(--acento);color:var(--acento);border-radius:8px;padding:4px 10px;font-size:.8rem;font-weight:600;text-decoration:none}
-a.acao.gcal:hover{background:var(--acento);color:var(--branco)}
+a.acao.gcal:hover{background:var(--acento);color:var(--sobre-acento)}
 .cal-concurso{margin-top:8px}
 @media (max-width:560px){
 .atalhos{grid-template-columns:repeat(2,1fr)}
@@ -311,7 +303,7 @@ html.modo-lista .lista-grade>.card.v143 .cargos{display:none}
 .stat b{display:block;line-height:1.1;letter-spacing:-.01em;font-weight:700;font-variant-numeric:tabular-nums;font-size:1.35rem}
 .stat span{color:var(--sub);font-size:.76rem}
 .bloco.bq{border-radius:0;padding:0;margin:26px 0 10px;background:none;border:0}
-.bq .funil-passo{width:auto;padding:0 6px;border-radius:999px;min-width:22px;height:22px;font-size:.75rem;font-weight:700;box-shadow:none;background:var(--bq,var(--cinza2));color:var(--branco)}
+.bq .funil-passo{width:auto;padding:0 6px;border-radius:999px;min-width:22px;height:22px;font-size:.75rem;font-weight:700;box-shadow:none;background:var(--bq,var(--sub));color:var(--sobre-acento)}
 @media (max-width:760px){
 .stat{border-bottom:1px solid var(--linha)}
 .stat:nth-child(2n){border-right:0}
@@ -350,7 +342,7 @@ html.modo-lista .lista-grade>.card.v143 .cargos{display:none}
 .dia-marca span{font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--fisica);font-weight:700}
 .dia-marca small{font-size:.68rem;color:var(--sub)}
 .dia-artigos.destaque .dia-marca{background:var(--fisica);border-color:var(--fisica)}
-.dia-artigos.destaque .dia-marca b,.dia-artigos.destaque .dia-marca span,.dia-artigos.destaque .dia-marca small{color:var(--branco)}
+.dia-artigos.destaque .dia-marca b,.dia-artigos.destaque .dia-marca span,.dia-artigos.destaque .dia-marca small{color:var(--sobre-acento)}
 .dia-corpo{min-width:0}
 .dia-topo{display:flex;align-items:baseline;gap:8px;margin:4px 0 8px}
 .dia-topo .qtd{font-size:.8rem;color:var(--sub)}
@@ -361,8 +353,8 @@ html.modo-lista .lista-grade>.card.v143 .cargos{display:none}
 .dia-marca{width:44px;top:10px;border-radius:10px}
 .dia-marca b{font-size:1.05rem}
 }
-.area-nav a.ativa,.area-fisica .area-nav a.ativa,#p-concursos .area-nav a.ativa{background:var(--fisica);border-color:var(--fisica);color:var(--branco);box-shadow:none}
-#p-farmacia .area-nav a.ativa{box-shadow:inset 0 -2px 0 var(--farmacia);background:var(--farmacia);border-color:var(--farmacia);color:var(--branco)}
+.area-nav a.ativa,.area-fisica .area-nav a.ativa,#p-concursos .area-nav a.ativa{background:var(--fisica);border-color:var(--fisica);color:var(--sobre-acento);box-shadow:none}
+#p-farmacia .area-nav a.ativa{box-shadow:inset 0 -2px 0 var(--farmacia);background:var(--farmacia);border-color:var(--farmacia);color:var(--sobre-acento)}
 @media (max-width:760px){
 .ferramentas.fixa .campo-busca{flex:1 1 100%}
 }

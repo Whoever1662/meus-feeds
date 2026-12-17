@@ -137,7 +137,7 @@ def selo_item(e):
     if e.get("expira"):
         dias = max(0, (dia_de(e["expira"]) - hoje()).days)
         return (f'<span class="prazo nd" title="Sem data de inscrição conhecida: o item sai do site sozinho">'
-                f'prazo não identificado · sai em {dias} dia{"s" if dias != 1 else ""}</span>')
+                f'prazo não identificado · sai {"hoje" if dias == 0 else "amanhã" if dias == 1 else f"em {dias} dias"}</span>')
     return ""
 
 
@@ -235,6 +235,10 @@ def cabecalho(raiz, ativa, contagem, atualizado):
         if ids is not None:
             n = len(ids) or None
         dados = (f" data-ids='{' '.join(ids)}' data-novos='{' '.join(novos)}'" if ids is not None else "")
+        if aba == "acompanhando" and contagem.get("_seg") is not None:
+            # v156: novidades de cada concurso (id:ids), para o cedo.js acender o +N com o que voce segue
+            seg = ";".join(f"{k}:{','.join(v)}" for k, v in contagem["_seg"].items() if v)
+            dados += f" data-seg='{esc(seg)}' data-segfixos='{esc(','.join(contagem.get('_segfixos') or []))}'"
         links.append(f"<a href='{raiz}{rota_area(aba)}' data-aba='{aba}'{dados}"
                      f"{' class=ativa aria-current=page' if aba == ativa else ''}>{_icone(aba)}<span class='rot'>{nome}</span>"
                      f"<span class='n'>{n or ''}</span>"

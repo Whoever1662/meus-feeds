@@ -7,6 +7,7 @@
 """
 import html
 import re
+import unicodedata
 
 _GREGO = {"alpha": "α", "beta": "β", "gamma": "γ", "delta": "δ", "epsilon": "ε", "varepsilon": "ε",
           "zeta": "ζ", "eta": "η", "theta": "θ", "vartheta": "ϑ", "iota": "ι", "kappa": "κ",
@@ -101,6 +102,33 @@ def _troca(m):
     return _formula(corpo)
 
 
+_ACENTOS = {"'": "\u0301", "`": "\u0300", "^": "\u0302", "~": "\u0303", '"': "\u0308", "=": "\u0304",
+            ".": "\u0307", "v": "\u030c", "c": "\u0327", "H": "\u030b", "k": "\u0328", "u": "\u0306",
+            "r": "\u030a"}
+_LETRAS = {"l": "ł", "L": "Ł", "o": "ø", "O": "Ø", "ss": "ß", "aa": "å", "AA": "Å", "ae": "æ", "AE": "Æ",
+           "oe": "œ", "OE": "Œ", "i": "ı", "j": "ȷ"}
+# \'n  \'{n}  {\'n}  \v{S}  \c c  \"{a}  (acentos do LaTeX nos nomes de autores e titulos)
+_ACENTO_RX = re.compile(r"\{?\\([`'^~\"=.]|[vcHkur](?=[{\s]))\s*(?:\{\s*([A-Za-z]|\\[ij])\s*\}|([A-Za-z]))\}?")
+_LETRA_RX = re.compile(r"\{?\\(ss|aa|AA|ae|AE|oe|OE|[lLoO])(?![A-Za-z])\}?(?:\{\})?")
+
+
+def _acento(m):
+    letra = m.group(2) or m.group(3)
+    letra = {"\\i": "i", "\\j": "j"}.get(letra, letra)
+    return unicodedata.normalize("NFC", letra + _ACENTOS[m.group(1)])
+
+
+def acentos_latex(t):
+    """v156: 'Rudzi\\'nski' -> 'Rudziński', '\\v{S}mejkal' -> 'Šmejkal', 'Sch\\"afer' -> 'Schäfer';
+    tira as chaves que so protegem letras ('{α}-MnTe' -> 'α-MnTe', '{G}raphene' -> 'Graphene')."""
+    if "\\" in t:
+        t = _ACENTO_RX.sub(_acento, t)
+        t = _LETRA_RX.sub(lambda m: _LETRAS[m.group(1)], t)
+    if "{" in t and "$" not in t:
+        t = re.sub(r"\{([^{}\\$]{1,40})\}", r"\1", t)
+    return t
+
+
 def texto(t):
     if not t:
         return t or ""
@@ -111,7 +139,10 @@ def texto(t):
         t = novo
     if "$" in t:
         t = _DOLAR.sub(_troca, t)
+    t = acentos_latex(t)
     if "\\" in t:                          # comandos soltos fora de $...$ (alguns feeds tiram os $)
         t = re.sub(r"\\(" + "|".join(sorted(_GREGO, key=len, reverse=True)) + r")(?![A-Za-z])",
                    lambda m: _GREGO[m.group(1)], t)
+    if "{" in t and "$" not in t and "\\" not in t:   # v156: "{α}-MnTe" (chave que sobrou do LaTeX)
+        t = re.sub(r"\{([^{}\s,;]{1,8})\}", r"\1", t)
     return t

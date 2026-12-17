@@ -98,7 +98,7 @@ feeds:
         pci:
           cargo: "física"
           cargo_sim: "\\bf[ií]sic[ao]\\b"
-          cargo_nao: "educa[cç][aã]o f[ií]sica|\\bed\\.? ?f[ií]sica|atividade f[ií]sica|exerc[ií]cio f[ií]sico|educador f[ií]sico|preparador f[ií]sico|condicionamento f[ií]sico|aptid[aã]o f[ií]sica|avalia[cç][aã]o f[ií]sica|terapia|fisioterap|disfun|f[ií]sico-?qu[ií]mic|espa[cç]o f[ií]sico|defici[eê]n|deficiente f[ií]sico|propriedades f[ií]sicas|reabilita"
+          cargo_nao: "educa[cç][aã]o f[ií]sica|\\bed\\.? ?f[ií]sica|atividade f[ií]sica|exerc[ií]cio f[ií]sico|educador f[ií]sico|preparador f[ií]sico|condicionamento f[ií]sico|aptid[aã]o f[ií]sica|avalia[cç][aã]o f[ií]sica|terapia|fisioterap|disfun|f[ií]sico-?qu[ií]mic|espa[cç]o f[ií]sico|defici[eê]n|deficiente f[ií]sico|propriedades f[ií]sicas|reabilita|geografia f[ií]sica"
           orgao_nao: "prefeitura|c[aâ]mara (?:municipal|de vereadores)|munic[ií]p|municipal|cons[oó]rcio|semed|seduce|samae|saae|secretaria municipal|vereadores"
         url: "https://www.pciconcursos.com.br/vagas/fisica"
         item: "a[href*='/noticias/']"

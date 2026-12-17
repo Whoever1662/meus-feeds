@@ -32,7 +32,7 @@ def _card_artigo(a, novo):
     selos = (("<span class='selo-grupo'>grupo seguido</span>" if a.get("_seguido") else "")
              + ("<span class='selo-novo'>NOVO HOJE</span>" if novo else ""))
     m_aut = re.search(r"<b>Autores:</b>\s*([^<]+)", a.get("descricao_html") or "")
-    autores = html.unescape(m_aut.group(1)) if m_aut else ""
+    autores = legivel.texto(html.unescape(m_aut.group(1))) if m_aut else ""
     return (f"<div class='card v136 artigo s{n}{' novo' if novo else ''}' data-id='{esc(chave)}' data-s='{n}'"
             + attrs_busca(titulo, revista, "", autores, a.get("descricao") or "", "-") + ">"
             f"<div class='linha1 card-topo'><span class='card-tipo'>{esc(tipo)}</span>"
@@ -70,7 +70,7 @@ def _autores_artigo(a, mostrar=6):
     m = re.search(r"<b>Autores:</b>\s*([^<]+)", a.get("descricao_html") or "")
     if not m:
         return ""
-    texto = html.unescape(m.group(1)).strip()
+    texto = legivel.texto(html.unescape(m.group(1))).strip()    # v156: sem acento do LaTeX (Rudzi\'nski)
     extra = 0
     mais = re.search(r"\s+e mais (\d+)$", texto)
     if mais:

@@ -100,6 +100,59 @@ def data_do_documento(texto):
     return achadas[-1] if achadas else None
 
 
+_BURACO_DATA = re.compile(r"(?i)\s*\b(?:(?:até|ate|em|desde|a partir|de)\s+)?(?:o\s+dia|os\s+dias)\s*(?=[,;:.)]|$)")
+
+
+def limpar_nome_etapa(s):
+    """v156: nome curto e legivel da etapa. Tira o resto que fica quando a data sai do meio da frase
+    ("abertas até o dia , com..."); frase longa ou cheia de buracos ("abertas a partir das do dia e
+    seguem até as do") vira o nome da etapa ("Início das inscrições"). Vazio se nao sobrar nome."""
+    s = re.sub(r"\s+", " ", str(s or "")).strip()
+    m = re.search(r"\s*\((início|inicio|fim)\)$", s)
+    ponta = ""
+    if m:
+        ponta = "início" if m.group(1).startswith("in") else "fim"
+        s = s[:m.start()]
+    s = re.sub(r"\s*(?:\.\.\.|…)$", "", s)
+    s = _BURACO_DATA.sub("", s)
+    s = re.sub(r"\s+([,;:.])", r"\1", s)
+    s = re.sub(r"([,;:])\1+", r"\1", s)
+    s = re.sub(r"^(?:A|O|As|Os)\s+(?=[A-ZÁÉÍÓÚÂÊÔ])", "", s)
+    antes = None
+    while antes != s:
+        antes = s
+        s = re.sub(r"(?i)\s+(?:no|na|em|o|os|até|ate)\s+dias?$", "", s)
+        s = re.sub(r"(?i)(?:^|\s+)(?:das|de|do|dos|a|à|as|às|o|os|até|ate|e|no|na|em|entre)\s*$", "", s).strip(" -–:;|,(")
+    n = resumir.sem_acento(s).lower()
+    buracos = re.search(r"\b(?:de|das|do|dos|entre os dias|a partir das?|as)\s+(?:a|e|do|da|dia|ate|e seguem)\b|\(ate as\s*\)|"
+                        r"\bate as do\b", n)
+    if buracos or len(s) > 48:
+        if "isencao" in n:
+            base = ("Resultado do recurso da isenção" if "recurso" in n and "resultado" in n else
+                    "Recurso da isenção" if "recurso" in n else
+                    "Resultado da isenção" if "resultado" in n else "Pedido de isenção")
+        elif "homolog" in n:
+            base = "Homologação das inscrições"
+        elif "recurso" in n:
+            base = "Recursos"
+        elif "inscri" in n:
+            base = "Inscrições"
+        elif "prova" in n:
+            base = "Prova"
+        elif "resultado" in n:
+            base = "Resultado"
+        elif "posse" in n or "nomea" in n:
+            base = "Nomeação e posse"
+        else:
+            base = "Etapa do edital"
+        if base == "Inscrições" and ponta:
+            return "Início das inscrições" if ponta == "início" else "Fim das inscrições"
+        if base == "Pedido de isenção" and ponta:
+            return "Início do pedido de isenção" if ponta == "início" else "Fim do pedido de isenção"
+        s = base
+    return f"{s} ({ponta})" if s and ponta else s
+
+
 def _nome_evento(linha):
     """Texto da linha sem as datas, horas e conectivos; vazio se sobrar pouco."""
     s = _DATA_NUM.sub(" ", linha)
@@ -110,7 +163,7 @@ def _nome_evento(linha):
     s = re.sub(r"(?i)^(?:\d+(?:\.\d+)*\s*[-–.)]?\s*)", "", s.strip())
     s = re.sub(r"\s+", " ", s).strip(" -–:;|.,()")
     s = re.sub(r"(?i)\s+(?:das|de|a|à|as|às|até|ate|e|no|na)$", "", s)
-    return s
+    return limpar_nome_etapa(s)
 
 
 def _datas_da_linha(linha, ano_ref):

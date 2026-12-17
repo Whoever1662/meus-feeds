@@ -428,7 +428,7 @@ def montar_rss(cfg, itens, estado_feed):
     for quando, guid, it in entradas:
         partes += [
             "<item>",
-            f"<title>{escape(it['titulo'])}</title>",
+            f"<title>{escape(legivel.texto(it['titulo']))}</title>",   # v156: sem LaTeX cru no leitor
             # v142: so link http(s) vai para o leitor (nada de javascript: vindo de pagina raspada)
             f"<link>{escape(it['link'] if re.match(r'https?://', it.get('link') or '') else endereco_principal(cfg))}</link>",
             f'<guid isPermaLink="false">{guid}</guid>',
@@ -850,6 +850,59 @@ def esperar_vez(url):
 _RESPOSTAS = {}   # paginas de listagem ja baixadas nesta execucao (feeds que dividem fontes)
 
 
+SITES_SO_LEITOR_RSS = ("substack.com",)   # v156: so respondem a leitor de RSS (nao a "navegador" falso)
+# v156: sites que falham muito a partir do GitHub (bloqueio de servidor de fora do Brasil, Cloudflare,
+# limite de pedidos). Nesses, uma segunda tentativa com mais paciencia e, se tudo falhar, a ultima
+# leitura boa (ate 30 dias) segue no site.
+SITES_INSTAVEIS = ("substack.com", "uema.br", "uepb.edu.br", "sbfisica.org.br", "fade.org.br",
+                   "serrapilheira.org", "ufape.edu.br", "upe.br", "urca.br", "uern.br", "uespi.br", "uece.br")
+
+
+class _RespostaFeita:
+    """Resposta montada aqui (RSS refeito a partir do espelho rss2json), com o que o resto do codigo usa."""
+    def __init__(self, url, conteudo):
+        self.url, self.content, self.status_code, self.headers = url, conteudo, 200, {}
+        self.text, self.encoding, self.apparent_encoding = conteudo.decode("utf-8"), "utf-8", "utf-8"
+
+    def raise_for_status(self):
+        return None
+
+    def json(self):
+        return json.loads(self.text)
+
+
+def _espelho_rss2json(url):
+    """v156: o feed do Substack lido pelo servico gratuito rss2json (sem conta), quando o Substack
+    recusa o servidor do GitHub. Devolve um RSS simples com os mesmos titulos, links, datas e textos."""
+    from urllib.parse import quote
+    from xml.sax.saxutils import escape as esc_xml
+    r = resumir.baixar("https://api.rss2json.com/v1/api.json?rss_url=" + quote(url, safe=""),
+                       headers={"User-Agent": CABECALHOS["User-Agent"]}, timeout=(10, 40))
+    r.raise_for_status()
+    dados = r.json()
+    if dados.get("status") != "ok":
+        raise RuntimeError(f"espelho rss2json: {str(dados.get('message') or dados.get('status'))[:80]}")
+    partes = ["<?xml version='1.0' encoding='UTF-8'?><rss version='2.0'><channel>",
+              f"<title>{esc_xml((dados.get('feed') or {}).get('title') or '')}</title><link>{esc_xml(url)}</link>"]
+    for it in dados.get("items") or []:
+        try:
+            quando = email.utils.format_datetime(datetime.datetime.strptime(
+                it.get("pubDate") or "", "%Y-%m-%d %H:%M:%S").replace(tzinfo=datetime.timezone.utc))
+        except ValueError:
+            quando = ""
+        partes.append(f"<item><title>{esc_xml(it.get('title') or '')}</title><link>{esc_xml(it.get('link') or '')}</link>"
+                      f"<guid>{esc_xml(it.get('guid') or it.get('link') or '')}</guid><pubDate>{quando}</pubDate>"
+                      f"<description>{esc_xml(it.get('description') or it.get('content') or '')}</description></item>")
+    partes.append("</channel></rss>")
+    print(f"[AVISO] {url[:60]}: o site recusou; li pelo espelho rss2json ({len(dados.get('items') or [])} itens)")
+    return _RespostaFeita(url, "".join(partes).encode("utf-8"))
+
+
+def _host_de(url):
+    from urllib.parse import urlsplit
+    return (urlsplit(url).hostname or "").lower()
+
+
 SITES_LENTOS = {"fade.org.br": 6.0}   # respondem 429 a pedidos seguidos: mais calma
 _ERROS_DOWNLOAD = {}   # falha de rede ja vista nesta execucao (nao tenta de novo)
 SITES_AO_MESMO_TEMPO = 10
@@ -946,7 +999,28 @@ def baixar_listagem(url, condicional_ok=True):
       e tenta uma segunda vez;
     - v137: se a pagina mandou ETag/Last-Modified da ultima vez, pergunta se mudou (304 = nao mudou)."""
     cab = condicional.cabecalhos(url, CABECALHOS) if condicional_ok else dict(CABECALHOS)
-    resp = resumir.baixar(url, headers=cab, timeout=(10, 40))
+    if _host_de(url).endswith(SITES_SO_LEITOR_RSS):
+        # v156: o Substack devolve 403 a quem diz ser o Chrome sem ser (servidor do GitHub); a leitores
+        # de RSS ele responde. Tentativa: se der 403 de novo, o aviso continua na pagina Saude.
+        cab.update({"User-Agent": "Mozilla/5.0 (compatible; meus-feeds RSS reader; +https://github.com/)",
+                    "Accept": "application/rss+xml, application/xml;q=0.9, */*;q=0.5"})
+    instavel = _host_de(url).endswith(SITES_INSTAVEIS)
+    try:
+        resp = resumir.baixar(url, headers=cab, timeout=(10, 40))
+    except requests.exceptions.RequestException:
+        if not instavel:
+            raise
+        # v156: site instavel que nao respondeu: espera e tenta de novo, com mais paciencia
+        print(f"[AVISO] {url[:70]}... não respondeu; nova tentativa em 20 s")
+        time.sleep(20)
+        try:
+            resp = resumir.baixar(url, headers=cab, timeout=(30, 60))
+        except requests.exceptions.RequestException:
+            if _host_de(url).endswith(SITES_SO_LEITOR_RSS):
+                return _espelho_rss2json(url)
+            raise
+    if resp.status_code in (403, 429, 503) and _host_de(url).endswith(SITES_SO_LEITOR_RSS):
+        return _espelho_rss2json(url)        # v156: Substack recusou o servidor do GitHub
     if resp.status_code == 429:
         print(f"[AVISO] {url[:70]}... pediu para esperar (429); nova tentativa em 30 s")
         time.sleep(30)
@@ -1186,7 +1260,7 @@ def _montar_artigo(titulo, link, autores, abstract, data, cfg):
     pontos += cfg.get("revista_bonus", 0)
     ARTIGOS_PUXADOS[-1].update(pontos=pontos,     # estrelas tambem para as listas "da semana" de cada tema
                                estrelas=next(n for limite, n, _ in FAIXAS_ARTIGOS if pontos >= limite))
-    lista_aut = ", ".join(autores[:12]) + (f" e mais {len(autores) - 12}" if len(autores) > 12 else "")
+    lista_aut = legivel.texto(", ".join(autores[:12])) + (f" e mais {len(autores) - 12}" if len(autores) > 12 else "")
     partes = []
     if lista_aut:
         partes.append(f"<p><b>Autores:</b> {escape(lista_aut)}</p>")
@@ -1362,11 +1436,49 @@ def datas_oficiais_pci(link, titulo, estado):
     return None
 
 
+_RABICHO_SITUACAO = re.compile(r"\s+(?:inscri[cç][oõ]es (?:abertas|encerradas|em breve)|em andamento|encerrad[oa]|"
+                               r"previsto|aberto|suspenso)\s*$", re.I)
+_RABICHO_EDITAL = re.compile(r"^(.*?\bedital(?: n[ºo°.]*)? ?\d+/\d{4})\s+(?:\d[\d.]*\s+vagas?\b|cadastro de reserva\b|"
+                             r"at[eé] R\$|n[ií]vel\b|inscri[cç][oõ]es\b).*$", re.I)
+
+
+def titulo_sem_rabicho(t):
+    """v156: tira do titulo o que o site de origem pos junto no mesmo link: a situacao no fim
+    ("... Inscrições abertas") e os detalhes depois do numero do edital ("edital 50/2026 1.330 vagas · ...")."""
+    t0 = t or ""
+    t = _RABICHO_SITUACAO.sub("", t0).strip()
+    t = _RABICHO_EDITAL.sub(r"\1", t).strip()
+    return t if len(t) >= 12 else t0
+
+
 def _data_br_iso(txt):
     try:
         return time.strftime("%d/%m/%Y", time.strptime(txt, "%Y-%m-%d"))
     except (TypeError, ValueError):
         return ""
+
+
+def _cargos_do_cache(cfg, pci_info):
+    """v156: cargos guardados do PCI que valem para este feed (a busca de cargo do proprio feed)."""
+    if not pci_info:
+        return []
+    buscas = [e["pci"]["cargo"] for e in como_lista(cfg.get("urls")) if isinstance(e, dict) and (e.get("pci") or {}).get("cargo")]
+    cc = pci_info.get("cc")
+    if cc is not None:
+        return [x for b in buscas for x in cc.get(b) or []]
+    # registro antigo (sem "cc"): so serve se o cargo casar com o filtro de cargo do proprio feed
+    filtros = [e["pci"] for e in como_lista(cfg.get("urls")) if isinstance(e, dict) and e.get("pci")]
+    if not filtros:
+        return []
+    out = []
+    for x in pci_info.get("c") or []:
+        for f in filtros:
+            sim = re.compile(f.get("cargo_sim") or ".", re.I)
+            nao = re.compile(f["cargo_nao"], re.I) if f.get("cargo_nao") else None
+            if sim.search(x) and not (nao and nao.search(x)):
+                out.append(x)
+                break
+    return out
 
 
 def itens_do_pci(sub, estado=None):
@@ -1402,7 +1514,11 @@ def itens_do_pci(sub, estado=None):
         d = c.get("datas") or {}
         inicio, fim = pci_mcp._data(d.get("inicio")), pci_mcp._data(d.get("fim"))
         # guardado junto com as datas: o feed juntado (que relê o .xml) também mostra o cargo
-        cache[link] = {"i": inicio, "f": fim, "q": round(time.time()), "c": cargos[:12],
+        # v156: os cargos ficam guardados por busca ("física", "farmac"): a mesma noticia do PCI pode estar
+        # nas duas e um item de Fisica nao pode mostrar o cargo de Farmacia (e vice-versa)
+        por_busca = dict((cache.get(link) or {}).get("cc") or {})
+        por_busca[p["cargo"]] = cargos[:12]
+        cache[link] = {"i": inicio, "f": fim, "q": round(time.time()), "c": cargos[:12], "cc": por_busca,
                        "v": c.get("vagas_salario") or "", "fo": c.get("formacao") or "",
                        "uf": c.get("uf") or ""}
         situacao = ("abre em " + _data_br_iso(d.get("inicio"))) if d.get("em_breve") else (
@@ -1426,6 +1542,12 @@ def _edital_velho(titulo):
     """v151: titulo com o ano do edital dois ou mais anos atras (ex.: "Edital 32/2024" em 2026)."""
     m = _EDITAL_ANO.search(sem_acento(titulo or ""))
     return bool(m) and int(m.group(1)) <= datetime.date.today().year - 2
+
+
+def _rotulo_inst(titulo):
+    """'[UFS] Edital nº 010/2026' -> 'UFS', se UFS for rotulo de pagina oficial de instituicao."""
+    m = re.match(r"^\[([^\]]{1,60})\]", titulo or "")
+    return m.group(1) if m and m.group(1) in (SITE.get("rotulos_inst") or ()) else ""
 
 
 def _com_instituicao(titulo, inst):
@@ -1479,11 +1601,11 @@ def guardar_para_site(cfg, itens, estado):
             "aba": aba, "etiqueta": etiqueta, "feed": cfg["nome"], "guid": it["guid"],
             "titulo": (re.sub(r"^[★☆]{5}\s+", "", it["titulo"]) if novo_prev
                        else _com_instituicao(re.sub(r"^\[[^\]]{1,60}\]\s*", "", it.get("_titulo_base") or it["titulo"]),
-                                             it.get("_inst"))),
+                                             it.get("_inst") or _rotulo_inst(it.get("_titulo_base") or it["titulo"]))),
             "link": it["link"], "pontos": it["_pontos"], "estrelas": it["_estrelas"],
             "nivel": it["_nivel"], "motivos": it["_motivos"], "ranking_nome": it["_ranking_nome"],
             "fim": fim[0] if fim else None, "inicio": inicio, "registro": reg,
-            "cargos": it.get("_cargos_pci") or (pci_info or {}).get("c") or [],
+            "cargos": it.get("_cargos_pci") or _cargos_do_cache(cfg, pci_info),
             "pci_vagas": (pci_info or {}).get("v") or "",
             "pci_formacao": (pci_info or {}).get("fo") or "",
             "salario_brl": (cambio.salario_em_reais(dict(resumir.campos_do_registro(reg)).get("Remuneração"),
@@ -1516,6 +1638,7 @@ def pontuar_itens(itens, criterios, nome="Afinidade"):
         estrelas = "★" * n + "☆" * (5 - n)
         it["_pontos"], it["_motivos"], it["_nivel"], it["_estrelas"] = pontos, motivos, nivel, n
         it["_ranking_nome"] = nome
+        it["titulo"] = titulo_sem_rabicho(it["titulo"])
         it["_titulo_base"] = it["titulo"]
         it["titulo"] = f"{estrelas} {it['titulo']}"
         ficha = (f' · <a href="{escape(SITE["base"])}e/{it["guid"]}.html">ficha completa</a>'
@@ -1847,6 +1970,8 @@ def ler_paginas(cfg):
                 n_brutos = (len(achados) or 1) if (sub.get("rss") or sub.get("crossref")) else \
                     len(selecionar(BeautifulSoup(resp.text, "html.parser"), sub))
                 condicional.guardar_itens(url, assin, achados, n_brutos)
+                if _host_de(url).endswith(SITES_INSTAVEIS) and achados:
+                    condicional.guardar_boa(url, assin, achados, n_brutos)   # v156: reserva de 30 dias
             for it in achados:
                 it["_origem"] = rotulo or ""
                 # rotulo que e o nome da instituicao (ex.: UFC); "PCI" ou "AC" nao sao
@@ -1862,10 +1987,29 @@ def ler_paginas(cfg):
             brutos += (len(achados) or 1) if do_pci is not None else n_brutos
         except Exception as exc:
             falhas.append(f"{url}: {exc}")
+            # v156: falha passageira (429, site fora do ar, tempo esgotado): os itens da ultima leitura boa
+            # (ate 3 dias) seguem no site, em vez de sumirem nesta rodada e voltarem como novos na outra
+            guardado = None if sub.get("pci") else condicional.itens_recentes(url, assin)
+            if guardado and guardado[0]:
+                achados = guardado[0]
+                for it in achados:
+                    it["_origem"] = rotulo or ""
+                    it["_inst"] = (rotulo or "") if sub.get("rotulo_e_instituicao") else ""
+                    it["_exigir"] = sub.get("exigir")
+                    it["_sem_checagem"] = it.get("_sem_checagem") or sub.get("checar") is False
+                    it["_sem_resumo"] = bool(sub.get("rss")) and not sub.get("resumir_links")
+                    if rotulo:
+                        it["titulo"] = f"[{rotulo}] {it['titulo']}"
+                listas.append(achados)
+                brutos += guardado[1] or len(achados)
+                LEITURA_ORIGEM[rotulo or url] = (len(achados), ("falhou, usei a última leitura: " + str(exc))[:140])
+                print(f"[AVISO] {cfg['nome']} ({url}): {exc}; usando {len(achados)} itens da última leitura",
+                      file=sys.stderr)
+                continue
             LEITURA_ORIGEM[rotulo or url] = (0, str(exc)[:140])
             print(f"[ERRO] {cfg['nome']} ({url}): {exc}", file=sys.stderr)
     SAUDE_PARCIAL[cfg.get("arquivo") or slugify(cfg["nome"])] = falhas[:6]
-    if len(falhas) == len(urls):
+    if len(falhas) == len(urls) and not any(listas):
         raise RuntimeError("; ".join(falhas)[:300])
     itens, vistos = [], set()
     for posicao in range(max((len(l) for l in listas), default=0)):
@@ -2027,6 +2171,7 @@ def resumo_da_rodada():
 def apagar_feeds_antigos(config):
     """Apaga de docs/ os .xml de feeds que sairam do feeds.yml."""
     ativos = {cfg.get("arquivo") or slugify(cfg["nome"]) for cfg in config["feeds"]} | {"avisos"}
+    ativos |= set(config.get("feeds_juntos") or FEEDS_JUNTOS_PADRAO)   # v156: vagas-*.xml nao e feed velho
     for arq_xml in SAIDA.glob("*.xml"):
         if arq_xml.stem not in ativos and not arq_xml.stem.startswith("aba-"):
             arq_xml.unlink()
@@ -2056,6 +2201,10 @@ def main():
     SAIDA.mkdir(exist_ok=True)
     gerados, erros = [], 0
     SITE["base"], SITE["entradas"] = endereco_do_site(config), []
+    # v156: rotulos que sao o nome da instituicao (ex.: [UFS]); o titulo do site os usa quando o item
+    # foi reaproveitado da rodada anterior e perdeu a marca _inst
+    SITE["rotulos_inst"] = {str(e.get("rotulo")) for c in config.get("feeds") or [] for e in como_lista(c.get("urls"))
+                            if isinstance(e, dict) and e.get("rotulo_e_instituicao") and e.get("rotulo")}
     SITE["ocultar"] = [str(t) for t in config.get("ocultar") or []]
 
     saude = estado.setdefault("_saude", {})

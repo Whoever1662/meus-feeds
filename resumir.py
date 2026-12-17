@@ -1466,6 +1466,9 @@ def fim_das_inscricoes(valor, referencia=None):
         quando = datetime.datetime(ano, mes, d, 23, 59).timestamp()
     except ValueError:
         return None
+    # v156: data de uma lei ou resolucao citada no texto ("Resolucao de 28/12/2012") nao e prazo
+    if quando < (referencia or time.time()) - 2 * 365 * 86400:
+        return None
     return quando, len(datas) >= 2 or bool(re.search(r"\bate\b", v))
 
 
@@ -1496,6 +1499,8 @@ def data_do_campo(registro, rotulo):
 def prazo(registro):
     """Fim das inscricoes: o guardado ou, em resumo antigo, lido do HTML."""
     fim = (registro or {}).get("fim_inscricao")
+    if fim and fim[0] and fim[0] < time.time() - 2 * 365 * 86400:
+        fim = None                      # v156: resumo antigo guardou data de lei citada (ex.: 2012)
     return tuple(fim) if fim else data_do_campo(registro, "Inscrições")
 
 

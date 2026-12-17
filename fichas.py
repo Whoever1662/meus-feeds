@@ -146,7 +146,8 @@ def _datas_do_item(e):
         d = resumir.data_do_campo(reg, campo)
         if d:
             saida.append((d[0], nome, "resumo"))
-    return saida
+    # v156: data de anos atras (lei ou resolucao citada no edital) nao e etapa do concurso
+    return [x for x in saida if x[0] and x[0] > time.time() - 2 * 365 * 86400]
 
 
 def _resumo(e):
@@ -188,6 +189,7 @@ def _juntar_etapas(listas):
     listas = [x for i, x in enumerate(listas)
               if ultima.get(re.sub(r"\W", "", resumir.sem_acento(x[1]).lower()), i) <= i]
     for ts, nome, fonte in listas:
+        nome = documentos.limpar_nome_etapa(nome) or "Etapa"
         if not ts:
             continue
         dia = datetime.datetime.fromtimestamp(ts, documentos.FUSO).date()
@@ -533,8 +535,22 @@ def para_site(estado, agora=None):
                     "docs": f.get("docs") or [], "resumo": f.get("resumo") or [],
                     "conferida": f.get("q"), "listado": agora - f.get("visto", 0) < 2 * 86400,
                     "erro": f.get("erro") or "", "fixo": bool(f.get("fixo")),
-                    "alertas": [a for a in f.get("alertas") or [] if agora - a.get("t", 0) < ALERTAS_DIAS * 86400]}
+                    "alertas": [a for a in f.get("alertas") or [] if agora - a.get("t", 0) < ALERTAS_DIAS * 86400],
+                    "novidades": _novidades(k, f, agora)}
     return saida
+
+
+SEG_NOVO_DIAS = 14                # v156: aviso ou documento novo de um concurso seguido acende o +N da aba Seguindo
+
+
+def _novidades(k, f, agora):
+    """v156: ids curtos das novidades recentes de um concurso (avisos e documentos novos na pagina oficial),
+    para o navegador acender o +N da aba Seguindo ate a ficha ser vista."""
+    chaves = [f"a|{k}|{a.get('t')}|{a.get('n')}" for a in f.get("alertas") or []
+              if agora - (a.get("t") or 0) < SEG_NOVO_DIAS * 86400]
+    chaves += [f"d|{k}|{d.get('l')}" for d in f.get("docs") or []
+               if agora - (d.get("v") or 0) < SEG_NOVO_DIAS * 86400 and (d.get("v") or 0) > (f.get("criada") or 0) + 3600]
+    return ["s" + hashlib.sha1(c.encode("utf-8")).hexdigest()[:12] for c in chaves][:30]
 
 
 def entradas_em_andamento(estado, entradas, agora=None, ignorar=()):

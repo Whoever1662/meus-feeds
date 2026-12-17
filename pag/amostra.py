@@ -25,14 +25,16 @@ def escrever_amostra(saida, entradas, artigos, previstos, contagem, atualizado):
                        "<button class='seguir' aria-pressed='true'>★ Seguindo</button>"
                        "<button class='acao'>Salvar esta busca</button>"
                        "<button class='modo' aria-pressed='false'>Lista</button></div>"
-                       "<div class='marcar-lidos'><button type='button'>✓ Marcar tudo como lido</button></div>",
-                       "O último é o botão que aparece logo abaixo das abas quando há itens não lidos."))
+                       "<div class='marcar-lidos'><button type='button'>✓ Marcar tudo como lido</button></div>"
+                       "<div class='marcar-lidos'><button type='button' disabled>✓ Tudo lido nesta página</button></div>",
+                       "Os dois últimos são o botão de baixo das abas em Hoje, Física e Farmácia: marca só os itens da "
+                       "página aberta e fica apagado quando ela já está toda lida."))
 
     partes.append(_sec("Selos e marcas", "<div class='amostra-linha'>"
                        + selo_prazo(agora + 3 * 86400) + selo_prazo(agora + 40 * 86400) + selo_prazo(agora - 86400)
                        + "<span class='selo-grupo'>grupo seguido</span><span class='selo-novo'>NOVO HOJE</span>"
                        + "<span class='tag'>etiqueta</span>"
-                       + "".join(afinidade(n) for n in (1, 3, 5)) + "</div>"))
+                       + "".join(afinidade(n) for n in (1, 2, 3, 4, 5)) + "</div>"))
 
     partes.append(_sec("Chips", "<div class='chips-rapidos'>"
                        "<button class='chip ativo'>Todos <span class='n'>12</span></button>"
@@ -48,8 +50,11 @@ def escrever_amostra(saida, entradas, artigos, previstos, contagem, atualizado):
     if artigos:
         a = dict(artigos[0]); a["_seguido"] = True
         cartoes.append(_card_artigo(a, True))     # "grupo seguido" antes de "NOVO HOJE"
+    if edital:
+        lido = _card(copy.deepcopy(edital)).replace("class='card ", "class='card lido ", 1)
+        cartoes.append(lido.replace("data-id='" + str(edital["guid"]) + "'", "data-id='amostra-lido'", 1))
     partes.append(_sec("Cartões", "<div class='lista lista-grade'>" + "".join(cartoes) + "</div>",
-                       "Edital novo, outro item e artigo de grupo seguido."))
+                       "Edital novo, outro item, artigo de grupo seguido e, por último, um item já lido (cor apagada)."))
     if edital:
         partes.append(_sec("Cartão compacto", "<div class='lista'>" + _card_compacto(copy.deepcopy(edital)) + "</div>"))
     if previstos:

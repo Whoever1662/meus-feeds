@@ -79,6 +79,13 @@ def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="",
         return ids, novos
     contagem["_ids"] = {"concursos": _ids(por_aba["concursos"] + por_aba["oportunidades"] + por_aba["posdocs"]),
                         "farmacia": _ids(por_aba.get("farmacia") or [])}
+    # v156: o numero da aba Hoje (itens novos) tambem desconta os ja lidos
+    _nov = [e for aba in por_aba for e in por_aba[aba] if e.get("novo")]
+    contagem["_ids"]["hoje"] = (_ids(_nov)[0], [])
+    # v156: novidades dos concursos (avisos e documentos novos), por ficha; o navegador soma so as dos que voce segue
+    contagem["_seg"] = {k: f.get("novidades") or [] for k, f in (fichas or {}).items()
+                        if re.fullmatch(r"[A-Za-z0-9_-]{1,64}", str(k))}
+    contagem["_segfixos"] = [k for k, f in (fichas or {}).items() if f.get("fixo")]
 
     PARTES.clear()
     escrever_icones(saida)
@@ -113,7 +120,7 @@ def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="",
     # v143 (L8): tres numeros que levam ao bloco certo; o terceiro e contado no navegador (o que voce segue)
     stats = (f"<nav class='stats stats3' aria-label='Resumo do dia'>"
              f"<a class='stat novo' href='#hoje-novidades'><b>{novos}</b><span>novos</span></a>"
-             f"<a class='stat urg' href='#hoje-semana'><b class='n-semana'>0</b><span>seguidos fecham em 7 dias</span></a>"
+             f"<a class='stat urg' href='#hoje-semana'><b class='n-semana zero'>0</b><span>seguidos fecham em 7 dias</span></a>"
              f"<a class='stat seg' href='seguindo/agenda/'><b class='n-seg'>0</b><span>datas do que você segue</span></a></nav>")
     rec = recorrentes or {}
     # v139: Pos-docs e Oportunidades voltam a ser secoes proprias, cada uma com a sua subpagina de Temas

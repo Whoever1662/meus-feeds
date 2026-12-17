@@ -48,7 +48,7 @@ function avisoFeed(id,tipo){var v=document.getElementById('aviso-feed');if(v)v.r
  var fixos=((t&&t.dataset.fixos)||'').split(',').filter(Boolean);
  function lerL(){try{return JSON.parse(localStorage.getItem('seguidos')||'[]')}catch(e){return []}}
  function lerS(){var l=lerL();fixos.forEach(function(x){if(l.indexOf(x)<0)l.push(x)});return l}
- function gravar(l){try{localStorage.setItem('seguidos',JSON.stringify(l))}catch(e){}}
+ function gravar(l){try{localStorage.setItem('seguidos',JSON.stringify(l))}catch(e){}if(window.contarSeguindo)contarSeguindo()}
  var m=(location.hash||'').match(/^#seguir=([A-Za-z0-9_,-]+)/)||(location.search||'').match(/[?&]seguir=([A-Za-z0-9_,-]+)/);
  if(m){var l=lerL();m[1].split(',').forEach(function(x){if(x&&l.indexOf(x)<0)l.push(x)});gravar(l);
   location.replace(MF.raiz+'seguindo/');return}
@@ -58,7 +58,7 @@ function avisoFeed(id,tipo){var v=document.getElementById('aviso-feed');if(v)v.r
    b.textContent=on?(fx?'★ Seguindo (fixo)':'★ Seguindo'):'☆ Seguir';
    b.setAttribute('aria-label',on?'Deixar de seguir este item':'Seguir este item')});cal();semana()}
  window.botoesSeguir=botoes;
- function verC(id){if(!pa)return;pa.querySelectorAll('.subaba').forEach(function(b){b.classList.toggle('ativa',b.dataset.c==id)});
+ function verC(id){if(!pa)return;if(window.lerSeguido&&id){lerSeguido(String(id).replace(/^f/,''));pa.querySelectorAll('.subaba[data-c="'+id+'"] .nv').forEach(function(x){x.remove()})}pa.querySelectorAll('.subaba').forEach(function(b){b.classList.toggle('ativa',b.dataset.c==id)});
   pa.querySelectorAll('.concurso').forEach(function(c){c.classList.toggle('ativo',c.dataset.c==id)})}
  window.verConcurso=verC;
  function hojeLista(){var h=document.querySelector('.hoje-seguindo');if(!h)return;var ul=h.querySelector('ul'),l=lerS(),
@@ -130,12 +130,13 @@ function avisoFeed(id,tipo){var v=document.getElementById('aviso-feed');if(v)v.r
  function semana(){var b=document.querySelector('#p-hoje .hoje-semana');if(!b)return;var l=lerS(),n=0;
   b.querySelectorAll('.linha[data-f]').forEach(function(x){var on=l.indexOf(x.dataset.f)>=0;x.hidden=!on;if(on)n++});
   var ls=b.querySelector('.linhas');if(ls)ls.hidden=!n;var vz=b.querySelector('.semana-vazia');if(vz)vz.hidden=!!n;
-  var c=b.querySelector('.funil-passo');if(c)c.textContent=n;var st=document.querySelector('.n-semana');if(st)st.textContent=n}
+  var c=b.querySelector('.funil-passo');if(c)c.textContent=n;var st=document.querySelector('.n-semana');if(st){st.textContent=n;st.classList.toggle('zero',!n)}}
  document.addEventListener('parte-carregada',function(e){if(e.detail&&e.detail.closest&&e.detail.closest('#p-calendario'))cal()});
  function montar(){if(!pa||!t){botoes();hojeLista();return}var l=lerS(),barra=pa.querySelector('.subabas');
   pa.querySelectorAll('.subaba.dyn,.concurso.ficha').forEach(function(x){x.remove()});var n=0,primeiro=null;
   l.forEach(function(id){var f=ficha(id);if(!f)return;n++;var c=f.cloneNode(true),b=document.createElement('button');
    b.className='subaba dyn';b.dataset.c='f'+id;b.dataset.aba=f.dataset.aba||'concursos';b.setAttribute('role','tab');b.textContent=f.dataset.nome.slice(0,48);
+   var kn=window.novSeguido?novSeguido(id):0;if(kn){var sk=document.createElement('span');sk.className='mais nv';sk.textContent='+'+kn;sk.title='novidade'+(kn>1?'s':'')+' desde a última visita';b.appendChild(sk)}
    b.onclick=function(){verC(b.dataset.c)};barra.appendChild(b);pa.appendChild(c);if(window.ligarTopicos)ligarTopicos(c);
    if(!primeiro)primeiro=b.dataset.c});
   var ni=montarItens();n+=ni;

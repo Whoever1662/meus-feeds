@@ -1303,18 +1303,6 @@
     "link": "https://doi.org/10.1088/1361-648x/aebd32",
     "titulo": "[JPCM] Skew scattering induced contribution to orbital Hall response"
    },
-   "https://doi.org/10.1088/1361-648x/aebfe1": {
-    "_pontos": 3,
-    "_seguido": false,
-    "_temas": [
-     "antiferromagnet"
-    ],
-    "chegou": 1797015351.300312,
-    "descricao": "In the two-dimensional (2D) limit, the intrinsic magnetic topological insulator MnBi 2 Te 4 offers an exceptional platform for probing novel quantum states and their response to external perturbations. Using first-principles calculations and classical Heisenberg Monte Carlo simulations, we...",
-    "descricao_html": "<p><b>Autores:</b> Basavaraja G, Mukul Kabir</p>\n<p>In the two-dimensional (2D) limit, the intrinsic magnetic topological insulator MnBi 2 Te 4 offers an exceptional platform for probing novel quantum states and their response to external perturbations. Using first-principles calculations and classical Heisenberg Monte Carlo simulations, we demonstrate that electrostatic gating and surface chemical functionalization trigger a remarkable crossover from the topological to the conventional anomalous Hall regime. This transition is governed by the simultaneous shift of the Fermi level and an antiferromagnetic-to-ferromagnetic reversal of interlayer coupling. Notably, hole doping drives the Fermi level deep into the valence bands, unlocking Berry curvature hot spots that generate an exceptionally high anomalous Hall conductivity of 1380 S cm \u2212 1 . Conversely, surface chemical functionalization preserves a Chern band manifold coexisting with metallic states, where intrinsic \u03c3 x y is reduced from e 2 / h to \u223c 0.86 e 2 / h due to the spectral coexistence of a chiral edge mode with the metallic bulk states of the 2D film. Critically, both tuning strategies significantly strengthen in-plane exchange interactions, driving a substantial increase in the magnetic ordering temperature compared to the pristine bilayer. These findings establish a powerful, versatile strategy to concurrently tailor the topological, magnetic, and transport properties of ultrathin MnBi 2 Te 4 , advancing the design of reconfigurable quantum devices.</p>\n<p><i>Journal of Physics: Condensed Matter</i></p>",
-    "link": "https://doi.org/10.1088/1361-648x/aebfe1",
-    "titulo": "[JPCM] Tunable giant anomalous Hall effect in bilayer magnetic topological insulator"
-   },
    "https://doi.org/10.1088/1361-648x/aec349": {
     "_pontos": 6,
     "_seguido": false,
@@ -3569,7 +3557,14 @@
    "https://nature.com/articles/s44306-026-00166-8": 1797051112.04994
   }
  },
- "_avisos": [],
+ "_avisos": [
+  {
+   "descricao": "INCT NeuroComp - Oportunidades: 6 execu\u00e7\u00f5es seguidas sem dados; erro ao acessar a p\u00e1gina (https://inctneurocomp.substack.com/feed: 403 Client Error: Forbidden for url: https://inctneurocomp.substack.com/feed). P\u00e1gina: https://inctneurocomp.substack.com/feed",
+   "link": "https://inctneurocomp.substack.com/feed",
+   "quando": 1797544477.93653,
+   "titulo": "Problema: INCT NeuroComp - Oportunidades"
+  }
+ ],
  "_cambio": {
   "data": "16/12/2026",
   "eur": {
@@ -4568,6 +4563,7 @@
    "q": 1797272693
   },
   "http://www.ufs.br/uploads/page_attach/path/12061/RESOLUC__807_A__771_O_N__26-2020_CONEPE__1_.pdf": {
+   "c": 1797544490,
    "cron": [
     [
      1779116400,
@@ -4777,6 +4773,18 @@
    "h": "6c92174d588efb3a",
    "pdf": true,
    "q": 1797273977
+  },
+  "https://cmop.ufs.br/uploads/content_attach/path/44900/Edital_009_2026_Rela__o_de_isentos.pdf": {
+   "cron": [
+    [
+     1798038000,
+     "Dever\u00e1 proceder ao pagamento da GRU, at\u00e9 o dia . Caso o candidato n\u00e3o efetue o pagamento"
+    ]
+   ],
+   "d": 1796655600.0,
+   "h": "981987a4a680e61d",
+   "pdf": true,
+   "q": 1797544489
   },
   "https://concursopublico.ufra.edu.br/images/DIVIS%C3%83O_DE_CONCURSOS_E_ADMISS%C3%83O_-_DCON/DCON/EDITAL_10.2026_PROFESSOR_EFETIVO/EDITAL_10.2026_-_REITORIA.pdf": {
    "cron": [],
@@ -5298,7 +5306,100 @@
    "pdf": false,
    "q": 1797272681
   },
+  "https://www.cev.uece.br/wp-content/uploads/2026/08/cronogramaseduc2026.pdf": {
+   "cron": [
+    [
+     1789570800,
+     "Inscri\u00e7\u00e3o no Concurso A inscri\u00e7\u00e3o ser\u00e1 efetuada somente pela internet no site do... (in\u00edcio)"
+    ],
+    [
+     1791212400,
+     "Divulga\u00e7\u00e3o do Resultado Preliminar da Solicita\u00e7\u00e3o de Isen\u00e7\u00e3o do Pagamento da Taxa de..."
+    ],
+    [
+     1791298800,
+     "Per\u00edodo para interposi\u00e7\u00e3o de recurso referente ao indeferimento de pedido de Isen\u00e7\u00e3o do... (in\u00edcio)"
+    ],
+    [
+     1791385200,
+     "Per\u00edodo para interposi\u00e7\u00e3o de recurso referente ao indeferimento de pedido de Isen\u00e7\u00e3o do... (fim)"
+    ],
+    [
+     1791903600,
+     "Resultado Definitivo (ap\u00f3s recurso administrativo) dos pedidos de Isen\u00e7\u00e3o do Pagamento da..."
+    ],
+    [
+     1791990000,
+     "Per\u00edodo para o candidato considerado n\u00e3o isento (ap\u00f3s recurso) realizar inscri\u00e7\u00e3o como... (in\u00edcio)"
+    ],
+    [
+     1792076400,
+     "Inscri\u00e7\u00e3o no Concurso A inscri\u00e7\u00e3o ser\u00e1 efetuada somente pela internet no site do... (fim)"
+    ],
+    [
+     1792076400,
+     "Per\u00edodo para o candidato considerado n\u00e3o isento (ap\u00f3s recurso) realizar inscri\u00e7\u00e3o como... (fim)"
+    ],
+    [
+     1792162800,
+     "\u00daltimo dia para o candidato providenciar o pagamento da taxa de inscri\u00e7\u00e3o. 6\u00aa"
+    ],
+    [
+     1793199600,
+     "C) Do resultado preliminar dos pedidos de condi\u00e7\u00f5es especiais, para realiza\u00e7\u00e3o das Provas"
+    ],
+    [
+     1793286000,
+     "Per\u00edodo para interposi\u00e7\u00e3o de recurso referente aos resultados preliminares descritos no... (in\u00edcio)"
+    ],
+    [
+     1793372400,
+     "Per\u00edodo para interposi\u00e7\u00e3o de recurso referente aos resultados preliminares descritos no... (fim)"
+    ],
+    [
+     1794236400,
+     "C) Do resultado definitivo dos pedidos de condi\u00e7\u00f5es especiais, para realiza\u00e7\u00e3o das Provas"
+    ],
+    [
+     1794927600,
+     "Provas objetivas da 1\u00aa Etapa, no site do Concurso"
+    ],
+    [
+     1795359600,
+     "Aplica\u00e7\u00e3o das Provas Objetivas. Dom"
+    ],
+    [
+     1795446000,
+     "Divulga\u00e7\u00e3o no site do Concurso, ap\u00f3s as 17 horas, dos enunciados das quest\u00f5es dos..."
+    ],
+    [
+     1795791600,
+     "Divulga\u00e7\u00e3o do Espelho da Folha de respostas do candidato, para consulta individual, no..."
+    ],
+    [
+     1796050800,
+     "Recurso, somente online, no site do Concurso, questionando a formula\u00e7\u00e3o de quest\u00f5es e... (in\u00edcio)"
+    ],
+    [
+     1796137200,
+     "Recurso, somente online, no site do Concurso, questionando a formula\u00e7\u00e3o de quest\u00f5es e... (fim)"
+    ],
+    [
+     1797606000,
+     "C) Grade definitiva de respostas do candidato, em compara\u00e7\u00e3o ao gabarito oficial..."
+    ],
+    [
+     1797951600,
+     "Resultado da Prova Objetiva do Concurso com a situa\u00e7\u00e3o de cada candidato. 3\u00aa"
+    ]
+   ],
+   "d": null,
+   "h": "b80f326450c4bed6",
+   "pdf": true,
+   "q": 1797544502
+  },
   "https://www.cev.uece.br/wp-content/uploads/2026/08/do20260814p01.pdf": {
+   "c": 1797544504,
    "cron": [
     [
      1753282800,
@@ -5445,6 +5546,18 @@
    "h": "2751a076aa91496d",
    "pdf": true,
    "q": 1797272637
+  },
+  "https://www.cev.uece.br/wp-content/uploads/2026/12/comunicado3542026cev.pdf": {
+   "cron": [
+    [
+     1786719600,
+     "Estado do Cear\u00e1 de , que regulamenta o Concurso P\u00fablico de Provas e T\u00edtulos para..."
+    ]
+   ],
+   "d": 1797433200.0,
+   "h": "c50cc5a68177160a",
+   "pdf": true,
+   "q": 1797544501
   },
   "https://www.progep.ufpb.br/cronograma-de-atividades/": {
    "cron": [],
@@ -5666,8 +5779,11 @@
    "q": 1797271441
   },
   "https://www.ufrgs.br/progesp/wp-content/uploads/ConcursosProcessosSeletivos/Magist%C3%A9rioEduca%C3%A7%C3%A3oSuperior/Concursos/2026/11-2026/1.Ed.AI-Cont.Prog/Edital-11-2026-%E2%80%94-Versao-consolidada-1.pdf": {
-   "erro": "HTTPSConnectionPool(host='www.ufrgs.br', port=443): Max retries exceeded with url: /progesp/wp-content/uploads/Concursos",
-   "q": 1797273988
+   "cron": [],
+   "d": null,
+   "h": "b4dd6e9043648e8c",
+   "pdf": true,
+   "q": 1797544495
   },
   "https://www2.cev.uece.br/concs/2026/seduc/concurso/consulta_cartao_informacao": {
    "cron": [],
@@ -5856,6 +5972,7 @@
     "pci_formacao": "",
     "pci_vagas": "",
     "pontos": 10,
+    "publicado": 1797015292.0,
     "ranking_nome": "Afinidade"
    },
    "link": "https://vejahistoria1.blogspot.com/2026/12/ifg-concurso-publico-para-professor-do.html",
@@ -5937,7 +6054,7 @@
     "Edital",
     "respectivos editais de convoca\u00e7\u00e3o e dos Cart\u00f5es de Informa\u00e7\u00e3o do Candidato, observadas as disposi\u00e7\u00f5es deste Edital e de seu Anexo I"
    ],
-   "visto": 1797540989
+   "visto": 1797544478
   },
   "08f474f301b80850": {
    "aba": "concursos",
@@ -5993,6 +6110,7 @@
     "pci_formacao": "",
     "pci_vagas": "",
     "pontos": 8,
+    "publicado": 1797015288.0,
     "ranking_nome": "Afinidade"
    },
    "link": "https://vejahistoria1.blogspot.com/2026/11/ufra-concurso-publico-para-professor-do.html",
@@ -6019,7 +6137,7 @@
      "prova escrita, prova did\u00e1tica, t\u00edtulos"
     ]
    ],
-   "visto": 1797540989
+   "visto": 1797544478
   },
   "0c7cdf610d55d2f1": {
    "aba": "concursos",
@@ -6301,7 +6419,7 @@
      "Vagas at\u00e9 R$ 8.340,33"
     ]
    ],
-   "visto": 1797540989
+   "visto": 1797544478
   },
   "21e7566c7e407623": {
    "aba": "concursos",
@@ -6369,7 +6487,7 @@
      "1 vaga at\u00e9 R$ 8.058,29"
     ]
    ],
-   "visto": 1797540989
+   "visto": 1797544478
   },
   "2d65922790cea61a": {
    "aba": "concursos",
@@ -6451,7 +6569,7 @@
      "Vagas at\u00e9 R$ 8.992,93"
     ]
    ],
-   "visto": 1797540989
+   "visto": 1797544478
   },
   "379bbdb97f39ef36": {
    "aba": "concursos",
@@ -6525,6 +6643,7 @@
     "pci_formacao": "",
     "pci_vagas": "",
     "pontos": 9,
+    "publicado": 1797015293.0,
     "ranking_nome": "Afinidade"
    },
    "link": "https://vejahistoria1.blogspot.com/2026/12/ufdpar-concurso-publico-para-professor.html",
@@ -6551,7 +6670,7 @@
      "prova escrita, prova did\u00e1tica, t\u00edtulos"
     ]
    ],
-   "visto": 1797540989
+   "visto": 1797544478
   },
   "48b4980c5e9484af": {
    "aba": "concursos",
@@ -6682,9 +6801,7 @@
    ],
    "docs": [],
    "item": {
-    "cargos": [
-     "PROFESSOR SUBSTITUTO - F\u00cdSICA/F\u00cdSICA GERAL"
-    ],
+    "cargos": [],
     "estrelas": 1,
     "etiqueta": "F\u00edsica",
     "feed": "Oportunidades em F\u00edsica",
@@ -6694,8 +6811,8 @@
      "substituto / tempor\u00e1rio (-4)"
     ],
     "nivel": "muito baixa",
-    "pci_formacao": "Superior",
-    "pci_vagas": "Vagas at\u00e9 R$ 8.058,29",
+    "pci_formacao": "",
+    "pci_vagas": "",
     "pontos": 3,
     "publicado": 1797540984.0,
     "ranking_nome": "Afinidade"
@@ -6757,13 +6874,9 @@
     [
      "Etapas",
      "prova did\u00e1tica, t\u00edtulos"
-    ],
-    [
-     "Vagas (PCI)",
-     "Vagas at\u00e9 R$ 8.058,29"
     ]
    ],
-   "visto": 1797540989
+   "visto": 1797544478
   },
   "577d7b0b2d1a7774": {
    "aba": "concursos",
@@ -7398,7 +7511,7 @@
      "Guarde o comprovante e acompanhe as publica\u00e7\u00f5es seguintes: homologa\u00e7\u00e3o das inscri\u00e7\u00f5es, locais de prova e resultado saem no mesmo Di\u00e1rio Oficial, e aparecem na linha do tempo desta p\u00e1gina."
     ]
    ],
-   "visto": 1797540989
+   "visto": 1797544478
   },
   "615d8d36186a7d32": {
    "aba": "concursos",
@@ -7522,16 +7635,14 @@
    ],
    "docs": [],
    "item": {
-    "cargos": [
-     "PROFESSOR VISITANTE - F\u00cdSICA"
-    ],
+    "cargos": [],
     "estrelas": 1,
     "etiqueta": "F\u00edsica",
     "feed": "Oportunidades em F\u00edsica",
     "motivos": [],
     "nivel": "muito baixa",
-    "pci_formacao": "Superior",
-    "pci_vagas": "3 vagas at\u00e9 R$ 8.340,33",
+    "pci_formacao": "",
+    "pci_vagas": "",
     "pontos": 0,
     "publicado": 1796083140.0,
     "ranking_nome": "Afinidade"
@@ -7556,13 +7667,9 @@
     [
      "Etapas",
      "t\u00edtulos, an\u00e1lise de curr\u00edculo"
-    ],
-    [
-     "Vagas (PCI)",
-     "3 vagas at\u00e9 R$ 8.340,33"
     ]
    ],
-   "visto": 1797540989
+   "visto": 1797544478
   },
   "634393f4a755c33b": {
    "aba": "concursos",
@@ -7660,16 +7767,14 @@
    ],
    "docs": [],
    "item": {
-    "cargos": [
-     "PROFESSOR - F\u00cdSICA"
-    ],
+    "cargos": [],
     "estrelas": 1,
     "etiqueta": "F\u00edsica",
     "feed": "Oportunidades em F\u00edsica",
     "motivos": [],
     "nivel": "muito baixa",
-    "pci_formacao": "Superior",
-    "pci_vagas": "40 vagas at\u00e9 R$ 13.753,96",
+    "pci_formacao": "",
+    "pci_vagas": "",
     "pontos": 0,
     "publicado": 1797379140.0,
     "ranking_nome": "Afinidade"
@@ -7698,13 +7803,9 @@
     [
      "Banca",
      "OBJETIVA"
-    ],
-    [
-     "Vagas (PCI)",
-     "40 vagas at\u00e9 R$ 13.753,96"
     ]
    ],
-   "visto": 1797540989
+   "visto": 1797544478
   },
   "6c466c17f5f58b81": {
    "aba": "concursos",
@@ -7829,6 +7930,7 @@
     "pci_formacao": "",
     "pci_vagas": "",
     "pontos": 6,
+    "publicado": 1797015291.0,
     "ranking_nome": "Afinidade"
    },
    "link": "https://vejahistoria1.blogspot.com/2026/12/ufla-concurso-publico-para-professores.html",
@@ -7859,7 +7961,7 @@
      "As avalia\u00e7\u00f5es ocorrer\u00e3o a partir de 25 de janeiro de 2027 na cidade do campus de lota\u00e7\u00e3o da vaga escolhida, ou seja, em Lavras (MG) ou em S\u00e3o Sebasti\u00e3o do Para\u00edso (MG)."
     ]
    ],
-   "visto": 1797540989
+   "visto": 1797544478
   },
   "6f740c477a5b42fd": {
    "aba": "concursos",
@@ -7883,11 +7985,7 @@
    ],
    "docs": [],
    "item": {
-    "cargos": [
-     "PROFESSOR SUBSTITUTO - C\u00c1LCULO E F\u00cdSICA",
-     "PROFESSOR SUBSTITUTO - F\u00cdSICA E MATEM\u00c1TICA APLICADAS \u00c0 ENGENHARIA",
-     "PROFESSOR SUBSTITUTO - F\u00cdSICA GERAL"
-    ],
+    "cargos": [],
     "estrelas": 1,
     "etiqueta": "F\u00edsica",
     "feed": "Oportunidades em F\u00edsica",
@@ -7896,8 +7994,8 @@
      "substituto / tempor\u00e1rio (-4)"
     ],
     "nivel": "muito baixa",
-    "pci_formacao": "Superior",
-    "pci_vagas": "23 vagas at\u00e9 R$ 8.340,33",
+    "pci_formacao": "",
+    "pci_vagas": "",
     "pontos": 1,
     "publicado": 1797540984.0,
     "ranking_nome": "Afinidade"
@@ -7922,13 +8020,9 @@
     [
      "Etapas",
      "prova did\u00e1tica"
-    ],
-    [
-     "Vagas (PCI)",
-     "23 vagas at\u00e9 R$ 8.340,33"
     ]
    ],
-   "visto": 1797540989
+   "visto": 1797544478
   },
   "77936c9cbe98275f": {
    "aba": "concursos",
@@ -7957,9 +8051,7 @@
    ],
    "docs": [],
    "item": {
-    "cargos": [
-     "PROFESSOR - F\u00cdSICA DA MAT\u00c9RIA CONDENSADA EXPERIMENTAL"
-    ],
+    "cargos": [],
     "estrelas": 4,
     "etiqueta": "F\u00edsica",
     "feed": "Oportunidades em F\u00edsica",
@@ -7969,8 +8061,8 @@
      "regi\u00e3o preferida (+3)"
     ],
     "nivel": "boa",
-    "pci_formacao": "Superior",
-    "pci_vagas": "40 vagas at\u00e9 R$ 13.753,96",
+    "pci_formacao": "",
+    "pci_vagas": "",
     "pontos": 19,
     "publicado": 1797033540.0,
     "ranking_nome": "Afinidade"
@@ -7995,13 +8087,9 @@
     [
      "Etapas",
      "prova escrita, prova did\u00e1tica, prova pr\u00e1tica, defesa de projeto/memorial"
-    ],
-    [
-     "Vagas (PCI)",
-     "40 vagas at\u00e9 R$ 13.753,96"
     ]
    ],
-   "visto": 1797540989
+   "visto": 1797544478
   },
   "7c65b530ad7cfce3": {
    "aba": "concursos",
@@ -8407,7 +8495,7 @@
      "prova did\u00e1tica, t\u00edtulos, an\u00e1lise de curr\u00edculo"
     ]
    ],
-   "visto": 1797540989
+   "visto": 1797544478
   },
   "8b4b23e81165ef3b": {
    "aba": "concursos",
@@ -8567,7 +8655,7 @@
      "De acordo com levantamento realizado pela PROGRAD, em rela\u00e7\u00e3o a 2019, no campus de S\u00e3o Crist\u00f3v\u00e3o, as disciplinas que apresentaram maior \u00edndice de reten\u00e7\u00e3o por Centro foram: Ci\u00eancia do Solo II (51%),..."
     ]
    ],
-   "visto": 1797540989
+   "visto": 1797544478
   },
   "8b51e3a2e81dfeac": {
    "aba": "concursos",
@@ -8600,12 +8688,13 @@
     "pci_formacao": "",
     "pci_vagas": "",
     "pontos": 6,
+    "publicado": 1797015290.0,
     "ranking_nome": "Afinidade"
    },
    "link": "https://vejahistoria1.blogspot.com/2026/12/ufopa-concurso-publico-para-professores.html",
    "nome": "UFOPA: Concurso P\u00fablico para Professores do Magist\u00e9rio Superior",
    "pdfs": [],
-   "q": 1797273847,
+   "q": 1797544478,
    "resumo": [
     [
      "Institui\u00e7\u00e3o",
@@ -8616,7 +8705,7 @@
      "prova escrita, prova did\u00e1tica, memorial"
     ]
    ],
-   "visto": 1797540989
+   "visto": 1797544478
   },
   "9095f0771af8ad27": {
    "aba": "concursos",
@@ -8645,9 +8734,7 @@
    ],
    "docs": [],
    "item": {
-    "cargos": [
-     "PROFESSOR SUBSTITUTO - F\u00cdSICA GERAL"
-    ],
+    "cargos": [],
     "estrelas": 1,
     "etiqueta": "F\u00edsica",
     "feed": "Oportunidades em F\u00edsica",
@@ -8656,8 +8743,8 @@
      "substituto / tempor\u00e1rio (-4)"
     ],
     "nivel": "muito baixa",
-    "pci_formacao": "Superior",
-    "pci_vagas": "7 vagas at\u00e9 R$ 8.340,33",
+    "pci_formacao": "",
+    "pci_vagas": "",
     "pontos": 1,
     "publicado": 1797540984.0,
     "ranking_nome": "Afinidade"
@@ -8665,7 +8752,7 @@
    "link": "https://www.pciconcursos.com.br/noticias/unifap-ap-abre-processo-seletivo-para-7-vagas-de-professor-substituto-em-diversas-areas-do-conhecimento",
    "nome": "UNIFAP - AP abre processo seletivo para 7 vagas de professor substituto em diversas \u00e1reas do conhecimento",
    "pdfs": [],
-   "q": 1797273848,
+   "q": 1797544479,
    "resumo": [
     [
      "Institui\u00e7\u00e3o",
@@ -8686,13 +8773,9 @@
     [
      "Local da prova",
      "A prova did\u00e1tica est\u00e1 prevista para 27 e 28 de fevereiro de 2027, no Campus Marco Zero do Equador da UNIFAP, em Macap\u00e1."
-    ],
-    [
-     "Vagas (PCI)",
-     "7 vagas at\u00e9 R$ 8.340,33"
     ]
    ],
-   "visto": 1797540989
+   "visto": 1797544478
   },
   "98cd0abdf44271b0": {
    "aba": "concursos",
@@ -8774,6 +8857,7 @@
     "pci_formacao": "",
     "pci_vagas": "",
     "pontos": 8,
+    "publicado": 1797015294.0,
     "ranking_nome": "Afinidade"
    },
    "link": "https://vejahistoria1.blogspot.com/2026/12/unifap-concurso-publico-para.html",
@@ -8802,7 +8886,7 @@
      "Todas as etapas presenciais do certame - incluindo a prova escrita e a prova did\u00e1tica - ser\u00e3o realizadas no munic\u00edpio de Macap\u00e1 (AP), no Campus Marco Zero do Equador da Universidade Federal do Amap\u00e1."
     ]
    ],
-   "visto": 1797540989
+   "visto": 1797544478
   },
   "a9f668a795c853e2": {
    "aba": "concursos",
@@ -8995,6 +9079,11 @@
    ],
    "datas": [
     [
+     1796083140,
+     "In\u00edcio das inscri\u00e7\u00f5es",
+     "resumo"
+    ],
+    [
      1801180740,
      "Fim das inscri\u00e7\u00f5es",
      "resumo"
@@ -9024,6 +9113,7 @@
     "pci_formacao": "",
     "pci_vagas": "",
     "pontos": 6,
+    "publicado": 1797015285.0,
     "ranking_nome": "Afinidade"
    },
    "link": "https://vejahistoria1.blogspot.com/2026/11/ufabc-concurso-publico-para-professor.html",
@@ -9032,7 +9122,7 @@
     "https://arq.pciconcursos.com.br/ufabc-sp-abre-concurso-publico-para-professores/1707210/cec8dbdac0/edital_n_53_2026_1707210.pdf"
    ],
    "programa": "https://vejahistoria1.blogspot.com/2026/11/ufabc-concurso-publico-para-professor.html",
-   "q": 1797273857,
+   "q": 1797544479,
    "resumo": [
     [
      "Institui\u00e7\u00e3o",
@@ -9075,7 +9165,7 @@
     "edital",
     "Confira outros editais dispon\u00edveis"
    ],
-   "visto": 1797540989
+   "visto": 1797544478
   },
   "b2391b4c7f13512c": {
    "aba": "concursos",
@@ -9100,9 +9190,7 @@
    ],
    "docs": [],
    "item": {
-    "cargos": [
-     "PROFESSOR SUBSTITUTO - F\u00cdSICA"
-    ],
+    "cargos": [],
     "estrelas": 1,
     "etiqueta": "F\u00edsica",
     "feed": "Oportunidades em F\u00edsica",
@@ -9110,8 +9198,8 @@
      "substituto / tempor\u00e1rio (-4)"
     ],
     "nivel": "muito baixa",
-    "pci_formacao": "Superior",
-    "pci_vagas": "15 vagas at\u00e9 R$ 8.340,33",
+    "pci_formacao": "",
+    "pci_vagas": "",
     "pontos": -4,
     "publicado": 1797379140.0,
     "ranking_nome": "Afinidade"
@@ -9152,13 +9240,9 @@
     [
      "Etapas",
      "prova did\u00e1tica, t\u00edtulos"
-    ],
-    [
-     "Vagas (PCI)",
-     "15 vagas at\u00e9 R$ 8.340,33"
     ]
    ],
-   "visto": 1797540989
+   "visto": 1797544478
   },
   "c0fd7ffa94fbf68f": {
    "aba": "concursos",
@@ -9688,7 +9772,7 @@
      "https://www.pciconcursos.com.br/provas/download/fisico-fisica-medica-radidiagnostico-ebserh-hujm-ufmt-aocp-2014"
     ]
    ],
-   "q": 1797273867,
+   "q": 1797544483,
    "resumo": [
     [
      "Institui\u00e7\u00e3o",
@@ -9715,7 +9799,7 @@
      "86 vagas at\u00e9 R$ 14.288,85"
     ]
    ],
-   "visto": 1797540989
+   "visto": 1797544478
   },
   "cae93d577576fe16": {
    "aba": "concursos",
@@ -9884,7 +9968,7 @@
      "https://www.pciconcursos.com.br/provas/download/tecnico-de-laboratorio-fisica-ufrn-ufrn-comperve-2004"
     ]
    ],
-   "q": 1797273867,
+   "q": 1797544483,
    "resumo": [
     [
      "Institui\u00e7\u00e3o",
@@ -9907,7 +9991,7 @@
      "36 vagas at\u00e9 R$ 9.532,33"
     ]
    ],
-   "visto": 1797540989
+   "visto": 1797544478
   },
   "cdff735ede56bc78": {
    "aba": "concursos",
@@ -9952,7 +10036,9 @@
    "criada": 1797271426,
    "datas": [],
    "docs": [],
-   "falhas": 0,
+   "erro": "429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://vejahistoria1.blogspot.",
+   "erro_q": 1797544483,
+   "falhas": 1,
    "item": {
     "cargos": [],
     "estrelas": 2,
@@ -9965,12 +10051,13 @@
     "pci_formacao": "",
     "pci_vagas": "",
     "pontos": 6,
+    "publicado": 1797015279.0,
     "ranking_nome": "Afinidade"
    },
    "link": "https://vejahistoria1.blogspot.com/p/uerj-concurso-publico-para-o-magisterio.html",
    "nome": "UERJ: Concurso P\u00fablico para o Magist\u00e9rio Superior",
    "pdfs": [],
-   "q": 1797273867,
+   "q": 1797544483,
    "resumo": [
     [
      "Institui\u00e7\u00e3o",
@@ -9985,7 +10072,7 @@
      "prova escrita, prova pr\u00e1tica"
     ]
    ],
-   "visto": 1797540989
+   "visto": 1797544478
   },
   "d9aa05162490ba51": {
    "aba": "concursos",
@@ -10125,6 +10212,41 @@
      1800111600,
      "Vagas \u00b7 n\u00edvel superior e ensino m\u00e9dio \u00b7 inscri\u00e7\u00f5es",
      "cronograma"
+    ],
+    [
+     1781017200,
+     "Vagas \u00b7 inscri\u00e7\u00f5es",
+     "documento"
+    ],
+    [
+     1792508400,
+     "Vagas e cadastro de reserva \u00b7 at\u00e9 R$ 5.215 \u00b7 ensino m\u00e9dio e n\u00edvel t\u00e9cnico e n\u00edvel...",
+     "documento"
+    ],
+    [
+     1793718000,
+     "O Instituto Federal de Educa\u00e7\u00e3o, Ci\u00eancia e Tecnologia do Par\u00e1, Campus Marab\u00e1 Industrial,...",
+     "documento"
+    ],
+    [
+     1793804400,
+     "Cada publica\u00e7\u00e3o que o \u00f3rg\u00e3o fez no Di\u00e1rio Oficial sobre este certame, na ordem em que...",
+     "documento"
+    ],
+    [
+     1796914800,
+     "Resultado homologado - DOU",
+     "documento"
+    ],
+    [
+     1781017200,
+     "Vagas \u00b7 inscri\u00e7\u00f5es",
+     "documento"
+    ],
+    [
+     1792508400,
+     "Vagas e cadastro de reserva \u00b7 at\u00e9 R$ 5.215 \u00b7 ensino m\u00e9dio e n\u00edvel t\u00e9cnico e n\u00edvel...",
+     "documento"
     ],
     [
      1690297200,
@@ -10443,12 +10565,6 @@
     },
     {
      "d": null,
-     "l": "https://valorfinal.com.br/concursos/edital/instituto-federal-de-educacao-ciencia-e-tecnologia-do-para__13-2026",
-     "t": "Processo seletivo IFPA 2026 - Itaituba - edital 13/2026",
-     "v": 1797273871
-    },
-    {
-     "d": null,
      "l": "https://valorfinal.com.br/concursos/edital/instituto-federal-de-educacao-ciencia-e-tecnologia-do-para__2-2026",
      "t": "Processo seletivo IFPA 2026 - Marab\u00e1 Industrial - edital 2/2026 1 vaga \u00b7 at\u00e9 R$ 6.526 \u00b7 n\u00edvel superior",
      "v": 1797273871
@@ -10470,6 +10586,12 @@
      "l": "https://valorfinal.com.br/concursos/edital/universidade-federal-do-sul-e-sudeste-do-para__51-2026",
      "t": "Processo seletivo UNIFESSPA 2026 - edital 51/2026 2 vagas \u00b7 n\u00edvel superior e ensino m\u00e9dio \u00b7 inscri\u00e7\u00f5es at\u00e9 16/01/2027",
      "v": 1797273871
+    },
+    {
+     "d": 1795100400.0,
+     "l": "https://valorfinal.com.br/concursos/edital/instituto-federal-de-educacao-ciencia-e-tecnologia-do-para__13-2026",
+     "t": "Processo seletivo IFPA 2026 - Itaituba - edital 13/2026",
+     "v": 1797273871
     }
    ],
    "falhas": 0,
@@ -10489,7 +10611,7 @@
    "link": "https://valorfinal.com.br/concursos/edital/universidade-federal-do-sul-e-sudeste-do-para__50-2026",
    "nome": "Processo seletivo UNIFESSPA 2026 - edital 50/2026 1.330 vagas \u00b7 n\u00edvel superior e ensino m\u00e9dio \u00b7 inscri\u00e7\u00f5es at\u00e9 11/01/2027 Inscri\u00e7\u00f5es abertas",
    "pdfs": [],
-   "q": 1797273871,
+   "q": 1797544487,
    "resumo": [
     [
      "Institui\u00e7\u00e3o",
@@ -10512,7 +10634,7 @@
      "Guarde o comprovante e acompanhe as publica\u00e7\u00f5es seguintes: homologa\u00e7\u00e3o das inscri\u00e7\u00f5es, locais de prova e resultado saem no mesmo Di\u00e1rio Oficial, e aparecem na linha do tempo desta p\u00e1gina."
     ]
    ],
-   "visto": 1797540989
+   "visto": 1797544478
   },
   "e5bec6b1f22867f4": {
    "aba": "concursos",
@@ -10689,9 +10811,7 @@
    ],
    "docs": [],
    "item": {
-    "cargos": [
-     "PROFESSOR SUBSTITUTO - F\u00cdSICA"
-    ],
+    "cargos": [],
     "estrelas": 1,
     "etiqueta": "F\u00edsica",
     "feed": "Oportunidades em F\u00edsica",
@@ -10699,8 +10819,8 @@
      "substituto / tempor\u00e1rio (-4)"
     ],
     "nivel": "muito baixa",
-    "pci_formacao": "Superior",
-    "pci_vagas": "98 vagas at\u00e9 R$ 8.340,33",
+    "pci_formacao": "",
+    "pci_vagas": "",
     "pontos": -4,
     "publicado": 1797292740.0,
     "ranking_nome": "Afinidade"
@@ -10708,7 +10828,7 @@
    "link": "https://www.pciconcursos.com.br/noticias/ifrj-rj-abre-processo-seletivo-com-98-vagas-para-professor-substituto",
    "nome": "IFRJ - RJ abre processo seletivo com 98 vagas para professor substituto",
    "pdfs": [],
-   "q": 1797273971,
+   "q": 1797544488,
    "resumo": [
     [
      "Institui\u00e7\u00e3o",
@@ -10725,13 +10845,9 @@
     [
      "Etapas",
      "an\u00e1lise de curr\u00edculo, entrevista"
-    ],
-    [
-     "Vagas (PCI)",
-     "98 vagas at\u00e9 R$ 8.340,33"
     ]
    ],
-   "visto": 1797540989
+   "visto": 1797544478
   },
   "f43d443f0aaa4fa1": {
    "aba": "concursos",
@@ -10831,6 +10947,11 @@
      1799334000,
      "Divulga\u00e7\u00e3o definitiva das inscri\u00e7\u00f5es deferidas",
      "documento"
+    ],
+    [
+     1798038000,
+     "Dever\u00e1 proceder ao pagamento da GRU, at\u00e9 o dia . Caso o candidato n\u00e3o efetue o pagamento",
+     "documento"
     ]
    ],
    "datas": [
@@ -10902,7 +11023,7 @@
     "http://www.ufs.br/uploads/page_attach/path/12061/RESOLUC__807_A__771_O_N__26-2020_CONEPE__1_.pdf"
    ],
    "programa": "http://www.ufs.br/uploads/page_attach/path/12061/RESOLUC__807_A__771_O_N__26-2020_CONEPE__1_.pdf",
-   "q": 1797273971,
+   "q": 1797544488,
    "resumo": [
     [
      "Institui\u00e7\u00e3o",
@@ -10929,7 +11050,7 @@
     "Defesas de Trabalhos de Conclus\u00e3o de Curso (TCC) e Relat\u00f3rios de Est\u00e1gios Curriculares seguir\u00e3o o disposto na Portaria n\u00ba 242/2020/GR de 18 de mar\u00e7o de 2020. CAP\u00cdTULO V DOS PROGRAMAS INSTITUCIONAIS Ar",
     "As a\u00e7\u00f5es em torno do Enade 2020 devem continuar acontecendo, por via remota, com o objetivo de promover um debate em torno do exame, suas especificidades, etapas, atribui\u00e7\u00f5es e responsabilidades de ca"
    ],
-   "visto": 1797540989
+   "visto": 1797544478
   },
   "f9dd48fabebf32a9": {
    "aba": "concursos",
@@ -11047,7 +11168,7 @@
      "322 vagas at\u00e9 R$ 4.191,37"
     ]
    ],
-   "visto": 1797540989
+   "visto": 1797544478
   },
   "fb333bf807690c76": {
    "aba": "concursos",
@@ -11064,13 +11185,13 @@
     {
      "d": null,
      "l": "https://www.ufrgs.br/progesp/wp-content/uploads/ConcursosProcessosSeletivos/Magist%C3%A9rioEduca%C3%A7%C3%A3oSuperior/Concursos/2026/11-2026/1.Ed.AI-Cont.Prog/Edital-11-2026-%E2%80%94-Versao-consolidada-1.pdf",
-     "t": "Edital (PDF citado na p\u00e1gina)",
+     "t": "edital oficial completo",
      "v": 1797273988
     }
    ],
-   "erro": "429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://vejahistoria1.blogspot.",
+   "edital": "https://www.ufrgs.br/progesp/wp-content/uploads/ConcursosProcessosSeletivos/Magist%C3%A9rioEduca%C3%A7%C3%A3oSuperior/Concursos/2026/11-2026/1.Ed.AI-Cont.Prog/Edital-11-2026-%E2%80%94-Versao-consolidada-1.pdf",
    "erro_q": 1797273988,
-   "falhas": 1,
+   "falhas": 0,
    "item": {
     "cargos": [],
     "estrelas": 2,
@@ -11083,6 +11204,7 @@
     "pci_formacao": "",
     "pci_vagas": "",
     "pontos": 6,
+    "publicado": 1797015289.0,
     "ranking_nome": "Afinidade"
    },
    "link": "https://vejahistoria1.blogspot.com/2026/11/ufrgs-concurso-publico-para-professores.html",
@@ -11127,7 +11249,7 @@
      "https://www.pciconcursos.com.br/provas/download/tecnico-de-laboratorio-fisica-prorh-ufrgs-faurgs-2007"
     ]
    ],
-   "q": 1797273988,
+   "q": 1797544495,
    "resumo": [
     [
      "Institui\u00e7\u00e3o",
@@ -11142,7 +11264,7 @@
      "prova escrita, prova did\u00e1tica, prova pr\u00e1tica"
     ]
    ],
-   "visto": 1797540989
+   "visto": 1797544478
   },
   "seg-f03ac1d2f6": {
    "aba": "concursos",
@@ -11159,6 +11281,111 @@
      1785942000,
      "EDITAL N\u00ba014/2026 \u2013 SEDUC/SEPLAG, DE 05 DE AGOSTO DE 2026. CONCURSO P\u00daBLICO DE PROVAS E...",
      "cronograma"
+    ],
+    [
+     1789570800,
+     "Inscri\u00e7\u00e3o no Concurso A inscri\u00e7\u00e3o ser\u00e1 efetuada somente pela internet no site do... (in\u00edcio)",
+     "documento"
+    ],
+    [
+     1791212400,
+     "Divulga\u00e7\u00e3o do Resultado Preliminar da Solicita\u00e7\u00e3o de Isen\u00e7\u00e3o do Pagamento da Taxa de...",
+     "documento"
+    ],
+    [
+     1791298800,
+     "Per\u00edodo para interposi\u00e7\u00e3o de recurso referente ao indeferimento de pedido de Isen\u00e7\u00e3o do... (in\u00edcio)",
+     "documento"
+    ],
+    [
+     1791385200,
+     "Per\u00edodo para interposi\u00e7\u00e3o de recurso referente ao indeferimento de pedido de Isen\u00e7\u00e3o do... (fim)",
+     "documento"
+    ],
+    [
+     1791903600,
+     "Resultado Definitivo (ap\u00f3s recurso administrativo) dos pedidos de Isen\u00e7\u00e3o do Pagamento da...",
+     "documento"
+    ],
+    [
+     1791990000,
+     "Per\u00edodo para o candidato considerado n\u00e3o isento (ap\u00f3s recurso) realizar inscri\u00e7\u00e3o como... (in\u00edcio)",
+     "documento"
+    ],
+    [
+     1792076400,
+     "Inscri\u00e7\u00e3o no Concurso A inscri\u00e7\u00e3o ser\u00e1 efetuada somente pela internet no site do... (fim)",
+     "documento"
+    ],
+    [
+     1792076400,
+     "Per\u00edodo para o candidato considerado n\u00e3o isento (ap\u00f3s recurso) realizar inscri\u00e7\u00e3o como... (fim)",
+     "documento"
+    ],
+    [
+     1792162800,
+     "\u00daltimo dia para o candidato providenciar o pagamento da taxa de inscri\u00e7\u00e3o. 6\u00aa",
+     "documento"
+    ],
+    [
+     1793199600,
+     "C) Do resultado preliminar dos pedidos de condi\u00e7\u00f5es especiais, para realiza\u00e7\u00e3o das Provas",
+     "documento"
+    ],
+    [
+     1793286000,
+     "Per\u00edodo para interposi\u00e7\u00e3o de recurso referente aos resultados preliminares descritos no... (in\u00edcio)",
+     "documento"
+    ],
+    [
+     1793372400,
+     "Per\u00edodo para interposi\u00e7\u00e3o de recurso referente aos resultados preliminares descritos no... (fim)",
+     "documento"
+    ],
+    [
+     1794236400,
+     "C) Do resultado definitivo dos pedidos de condi\u00e7\u00f5es especiais, para realiza\u00e7\u00e3o das Provas",
+     "documento"
+    ],
+    [
+     1794927600,
+     "Provas objetivas da 1\u00aa Etapa, no site do Concurso",
+     "documento"
+    ],
+    [
+     1795359600,
+     "Aplica\u00e7\u00e3o das Provas Objetivas. Dom",
+     "documento"
+    ],
+    [
+     1795446000,
+     "Divulga\u00e7\u00e3o no site do Concurso, ap\u00f3s as 17 horas, dos enunciados das quest\u00f5es dos...",
+     "documento"
+    ],
+    [
+     1795791600,
+     "Divulga\u00e7\u00e3o do Espelho da Folha de respostas do candidato, para consulta individual, no...",
+     "documento"
+    ],
+    [
+     1796050800,
+     "Recurso, somente online, no site do Concurso, questionando a formula\u00e7\u00e3o de quest\u00f5es e... (in\u00edcio)",
+     "documento"
+    ],
+    [
+     1796137200,
+     "Recurso, somente online, no site do Concurso, questionando a formula\u00e7\u00e3o de quest\u00f5es e... (fim)",
+     "documento"
+    ],
+    [
+     1797606000,
+     "C) Grade definitiva de respostas do candidato, em compara\u00e7\u00e3o ao gabarito oficial...",
+     "documento"
+    ],
+    [
+     1797951600,
+     "Resultado da Prova Objetiva do Concurso com a situa\u00e7\u00e3o de cada candidato. 3\u00aa",
+     "documento"
     ],
     [
      1753282800,
@@ -11244,10 +11471,21 @@
      1795359600,
      "Coordena\u00e7\u00e3o local. A aplica\u00e7\u00e3o das provas do Concurso ocorrer\u00e1 no dia , com",
      "documento"
+    ],
+    [
+     1786719600,
+     "Estado do Cear\u00e1 de , que regulamenta o Concurso P\u00fablico de Provas e T\u00edtulos para...",
+     "documento"
     ]
    ],
    "datas": [],
    "docs": [
+    {
+     "d": 1797433200.0,
+     "l": "https://www.cev.uece.br/wp-content/uploads/2026/12/comunicado3542026cev.pdf",
+     "t": "16/12/2026 (16:42) \u2013 Comunicado N\u00ba354/2026-CEV/UECE",
+     "v": 1797544500
+    },
     {
      "d": null,
      "l": "https://www2.cev.uece.br/concs/2026/seduc/recursos",
@@ -11410,10 +11648,10 @@
    },
    "link": "https://www.cev.uece.br/concursoseduc2026/",
    "nome": "SEDUC-CE 2026: professor de F\u00edsica (CEV/UECE)",
-   "q": 1797274049,
+   "q": 1797544500,
    "resumo": [],
    "seletor": "a[href*='/wp-content/uploads/'], a[href*='/concs/']",
-   "visto": 1797540989
+   "visto": 1797544478
   }
  },
  "_guids": {
@@ -11575,7 +11813,6 @@
    "https://jobs.physicstoday.org/job/42060626/postdoctoral-appointee-experimental-quantum-sensing-onsite?TrackID=21": "f78aa1a851aea6f4",
    "https://magnetism.eu/Offre_emploi/2033/5-job-market.htm": "00158b723222ef51",
    "https://magnetism.eu/Offre_emploi/2038/5-job-market.htm": "0abe3db8f2061628",
-   "https://magnetism.eu/Offre_emploi/2046/5-job-market.htm": "4c1c1dba7f9f5b09",
    "https://magnetism.eu/Offre_emploi/2051/5-job-market.htm": "9043595f4d7d2bb0",
    "https://nature.com/naturecareers/job/12866662/postdoctoral-researcher-in-nanoscience-and-quantum-materials-stm-?TrackID=12": "cc964df33ea91361",
    "https://nature.com/naturecareers/job/12867507/postdoctoral-fellow-johns-hopkins-university?TrackID=12": "7d0ab9d1136d0296",
@@ -12897,6 +13134,12 @@
    "q": 1797540947,
    "u": 1797540947
   },
+  "http://www.ufs.br/uploads/page_attach/path/12061/RESOLUC__807_A__771_O_N__26-2020_CONEPE__1_.pdf": {
+   "e": "",
+   "m": "Wed, 10 Mar 2021 18:42:48 GMT",
+   "q": 1797544493,
+   "u": 1797544493
+  },
   "https://blog.grancursosonline.com.br/concurso-hemobras-cnu-descartado-edital-preparacao-2026/": {
    "e": "",
    "m": "Wed, 16 Dec 2026 11:05:56 GMT",
@@ -12969,6 +13212,12 @@
    "q": 1797541009,
    "u": 1797541009
   },
+  "https://cmop.ufs.br/conteudo/80481": {
+   "e": "W/\"a2953a211acca14f8d8b15ad14960216\"",
+   "m": "",
+   "q": 1797544489,
+   "u": 1797544489
+  },
   "https://cmop.ufs.br/uploads/content_attach/path/42716/Edital_n__002_2026_Substituto_-_site.pdf": {
    "e": "",
    "m": "Fri, 13 Feb 2026 10:49:25 GMT",
@@ -12992,6 +13241,12 @@
    "m": "Thu, 05 Mar 2026 17:48:10 GMT",
    "q": 1797541013,
    "u": 1797541013
+  },
+  "https://cmop.ufs.br/uploads/content_attach/path/44900/Edital_009_2026_Rela__o_de_isentos.pdf": {
+   "e": "",
+   "m": "Mon, 07 Dec 2026 17:29:17 GMT",
+   "q": 1797544490,
+   "u": 1797544490
   },
   "https://fade.org.br/feed/": {
    "e": "\"79aa49a820c93ad423269cccc9dfdd7e\"",
@@ -13915,11 +14170,23 @@
    "q": 1797440645,
    "u": 1797540944
   },
+  "https://vejahistoria1.blogspot.com/2026/11/ufabc-concurso-publico-para-professor.html": {
+   "e": "W/\"25328ebf38718e9d43a2a25e6c09ed0f5edb1a70a35805e9d7f4d4abdb05f082\"",
+   "m": "Thu, 17 Dec 2026 21:53:12 GMT",
+   "q": 1797544483,
+   "u": 1797544483
+  },
   "https://vejahistoria1.blogspot.com/2026/11/ufra-concurso-publico-para-professor-do.html": {
    "e": "W/\"6aef7aeaa101daa4c1258141f55588affdd40fa1d1a5e9fbd2589ba6b12ff810\"",
    "m": "Thu, 17 Dec 2026 12:28:28 GMT",
    "q": 1797541006,
    "u": 1797541006
+  },
+  "https://vejahistoria1.blogspot.com/2026/11/ufrgs-concurso-publico-para-professores.html": {
+   "e": "W/\"25328ebf38718e9d43a2a25e6c09ed0f5edb1a70a35805e9d7f4d4abdb05f082\"",
+   "m": "Thu, 17 Dec 2026 21:53:12 GMT",
+   "q": 1797544495,
+   "u": 1797544495
   },
   "https://vejahistoria1.blogspot.com/2026/12/fiotec-processo-seletivo-para.html": {
    "e": "W/\"2d10792d2864b37634149d250807e81892615d17774fe139a625b9787ed6b439\"",
@@ -13945,6 +14212,12 @@
    "q": 1797541002,
    "u": 1797541002
   },
+  "https://vejahistoria1.blogspot.com/2026/12/ufopa-concurso-publico-para-professores.html": {
+   "e": "W/\"25328ebf38718e9d43a2a25e6c09ed0f5edb1a70a35805e9d7f4d4abdb05f082\"",
+   "m": "Thu, 17 Dec 2026 21:53:12 GMT",
+   "q": 1797544479,
+   "u": 1797544479
+  },
   "https://vejahistoria1.blogspot.com/2026/12/unifap-concurso-publico-para.html": {
    "e": "W/\"6aef7aeaa101daa4c1258141f55588affdd40fa1d1a5e9fbd2589ba6b12ff810\"",
    "m": "Thu, 17 Dec 2026 12:28:28 GMT",
@@ -13962,6 +14235,24 @@
    "m": "Thu, 17 Dec 2026 20:31:04 GMT",
    "q": 1797540946,
    "u": 1797540946
+  },
+  "https://www.cev.uece.br/wp-content/uploads/2026/08/cronogramaseduc2026.pdf": {
+   "e": "",
+   "m": "Fri, 14 Aug 2026 23:27:44 GMT",
+   "q": 1797544504,
+   "u": 1797544504
+  },
+  "https://www.cev.uece.br/wp-content/uploads/2026/08/do20260814p01.pdf": {
+   "e": "",
+   "m": "Fri, 14 Aug 2026 22:54:35 GMT",
+   "q": 1797544505,
+   "u": 1797544505
+  },
+  "https://www.cev.uece.br/wp-content/uploads/2026/12/comunicado3542026cev.pdf": {
+   "e": "",
+   "m": "Wed, 16 Dec 2026 19:42:43 GMT",
+   "q": 1797544502,
+   "u": 1797544502
   },
   "https://www.gov.br/capes/pt-br/assuntos/editais-e-resultados-capes": {
    "e": "W/\"59392-+R7cIfOJZeFg4OZJ7VtBgCrkpoE:dtagent10351261123132658aslS:dtagent10351261123132658aslS\"",
@@ -14587,6 +14878,12 @@
    "m": "Thu, 17 Dec 2026 20:01:02 GMT",
    "q": 1797540942,
    "u": 1797540942
+  },
+  "https://www.ufrgs.br/progesp/wp-content/uploads/ConcursosProcessosSeletivos/Magist%C3%A9rioEduca%C3%A7%C3%A3oSuperior/Concursos/2026/11-2026/1.Ed.AI-Cont.Prog/Edital-11-2026-%E2%80%94-Versao-consolidada-1.pdf": {
+   "e": "",
+   "m": "Thu, 26 Nov 2026 03:18:44 GMT",
+   "q": 1797544497,
+   "u": 1797544497
   }
  },
  "_links": {},
@@ -14599,7 +14896,7 @@
    "i": "Institut Jean Lamour, IJL (CNRS / UL)",
    "l": "https://magnetism.eu/Offre_emploi/2033/5-job-market.htm",
    "loc": "Nancy, France",
-   "p": 1796939751.4602447,
+   "p": 1797015321.0,
    "s": 4,
    "t": "Nanofabrication of Magnetic Tunnel Junctions for Sustainable Spintronics \u00b7 Nancy, France"
   },
@@ -14610,7 +14907,7 @@
    "i": "SPINTEC",
    "l": "https://magnetism.eu/Offre_emploi/2038/5-job-market.htm",
    "loc": "Grenoble, France",
-   "p": 1796939751.4602447,
+   "p": 1797015323.0,
    "s": 4,
    "t": "Postdoctoral position in spintronics for neuromorphic computing \u00b7 Grenoble, France"
   },
@@ -14632,7 +14929,7 @@
    "i": "TU Wien",
    "l": "https://magnetism.eu/Offre_emploi/2051/5-job-market.htm",
    "loc": "Vienna, Austria",
-   "p": 1796939751.4602447,
+   "p": 1797015329.0,
    "s": 4,
    "t": "6-year postdoctoral position in 3D Nanomagnetism \u00b7 Vienna, Austria"
   },
@@ -14672,59 +14969,29 @@
    "v": "34 vagas at\u00e9 R$ 10.370,94"
   },
   "https://www.pciconcursos.com.br/noticias/iffluminense-rj-abre-concurso-com-40-vagas-para-professores-de-nivel-superior": {
-   "c": [
-    "PROFESSOR - F\u00cdSICA"
-   ],
    "f": 1800316740.0,
-   "fo": "Superior",
    "i": 1797379140.0,
-   "q": 1797540985,
-   "uf": "RJ",
-   "v": "40 vagas at\u00e9 R$ 13.753,96"
+   "q": 1797544478
   },
   "https://www.pciconcursos.com.br/noticias/ifg-go-abre-concurso-publico-com-63-vagas-para-professores-ebtt": {
-   "c": [
-    "PROFESSOR - F\u00cdSICA"
-   ],
    "f": 1799971140.0,
-   "fo": "Superior",
    "i": 1797551940.0,
-   "q": 1797540985,
-   "uf": "GO",
-   "v": "63 vagas at\u00e9 R$ 13.753,96"
+   "q": 1797544478
   },
   "https://www.pciconcursos.com.br/noticias/ifmg-mg-abre-vagas-para-professor-visitante-em-computacao-e-fisica": {
-   "c": [
-    "PROFESSOR VISITANTE - F\u00cdSICA"
-   ],
    "f": 1800662340.0,
-   "fo": "Superior",
    "i": 1796083140.0,
-   "q": 1797540985,
-   "uf": "MG",
-   "v": "3 vagas at\u00e9 R$ 8.340,33"
+   "q": 1797544478
   },
   "https://www.pciconcursos.com.br/noticias/ifrj-rj-abre-processo-seletivo-com-98-vagas-para-professor-substituto": {
-   "c": [
-    "PROFESSOR SUBSTITUTO - F\u00cdSICA"
-   ],
    "f": 1800057540.0,
-   "fo": "Superior",
    "i": 1797292740.0,
-   "q": 1797540985,
-   "uf": "RJ",
-   "v": "98 vagas at\u00e9 R$ 8.340,33"
+   "q": 1797544478
   },
   "https://www.pciconcursos.com.br/noticias/ifsp-sp-abre-processo-seletivo-para-professor-substituto-com-salarios-de-ate-8340": {
-   "c": [
-    "PROFESSOR SUBSTITUTO - F\u00cdSICA"
-   ],
    "f": 1799193540.0,
-   "fo": "Superior",
    "i": 1793145540.0,
-   "q": 1797540985,
-   "uf": "SP",
-   "v": "80 vagas at\u00e9 R$ 8.340,33"
+   "q": 1797544478
   },
   "https://www.pciconcursos.com.br/noticias/ifto-to-abre-processo-seletivo-para-professor-substituto-com-salario-de-ate-8992": {
    "c": [
@@ -14749,40 +15016,19 @@
    "v": "322 vagas at\u00e9 R$ 4.191,37"
   },
   "https://www.pciconcursos.com.br/noticias/ufabc-sp-abre-concurso-publico-para-professores": {
-   "c": [
-    "PROFESSOR ASSISTENTE - F\u00cdSICA",
-    "PROFESSOR ASSISTENTE - F\u00cdSICA DA MAT\u00c9RIA CONDENSADA",
-    "PROFESSOR ASSISTENTE - F\u00cdSICA DA MAT\u00c9RIA CONDENSADA EXPERIMENTAL",
-    "PROFESSOR ASSISTENTE - F\u00cdSICA EXPERIMENTAL"
-   ],
    "f": 1801180740.0,
-   "fo": "Superior",
    "i": 1796083140.0,
-   "q": 1797540985,
-   "uf": "SP",
-   "v": "79 vagas at\u00e9 R$ 13.753,96"
+   "q": 1797544478
   },
   "https://www.pciconcursos.com.br/noticias/ufgd-ms-abre-selecao-para-professor-substituto-com-salarios-de-ate-8-3-mil": {
-   "c": [
-    "PROFESSOR SUBSTITUTO - F\u00cdSICA"
-   ],
    "f": 1800057540.0,
-   "fo": "Superior",
    "i": 1797379140.0,
-   "q": 1797540985,
-   "uf": "MS",
-   "v": "15 vagas at\u00e9 R$ 8.340,33"
+   "q": 1797544478
   },
   "https://www.pciconcursos.com.br/noticias/ufma-ma-abre-concurso-publico-com-40-vagas-para-professores-do-magisterio-superior-na-classe-a": {
-   "c": [
-    "PROFESSOR - F\u00cdSICA DA MAT\u00c9RIA CONDENSADA EXPERIMENTAL"
-   ],
    "f": 1799279940.0,
-   "fo": "Superior",
    "i": 1797033540.0,
-   "q": 1797540985,
-   "uf": "MA",
-   "v": "40 vagas at\u00e9 R$ 13.753,96"
+   "q": 1797544478
   },
   "https://www.pciconcursos.com.br/noticias/ufmt-mt-abre-concurso-publico-com-86-vagas-para-professores-em-5-campi": {
    "c": [
@@ -14799,15 +15045,9 @@
    "v": "86 vagas at\u00e9 R$ 14.288,85"
   },
   "https://www.pciconcursos.com.br/noticias/ufmt-mt-abre-processo-seletivo-para-professor-substituto-de-fisica-em-sinop": {
-   "c": [
-    "PROFESSOR SUBSTITUTO - F\u00cdSICA/F\u00cdSICA GERAL"
-   ],
    "f": 1801785540.0,
-   "fo": "Superior",
    "i": 1801526340.0,
-   "q": 1797540985,
-   "uf": "MT",
-   "v": "Vagas at\u00e9 R$ 8.058,29"
+   "q": 1797544478
   },
   "https://www.pciconcursos.com.br/noticias/ufpi-pi-abre-vaga-para-professor-substituto-de-fisica-em-bom-jesus": {
    "c": [
@@ -14854,26 +15094,14 @@
    "v": "Vagas at\u00e9 R$ 8.340,33"
   },
   "https://www.pciconcursos.com.br/noticias/unesp-sp-abre-7-concursos-para-professor-substituto-no-instituto-de-geociencias-e-ciencias-exatas": {
-   "c": [
-    "PROFESSOR SUBSTITUTO - F\u00cdSICA"
-   ],
    "f": 1799193540.0,
-   "fo": "Superior",
    "i": 1796947140.0,
-   "q": 1797540985,
-   "uf": "SP",
-   "v": "7 vagas at\u00e9 R$ 3.511,90"
+   "q": 1797544478
   },
   "https://www.pciconcursos.com.br/noticias/unifap-ap-abre-processo-seletivo-para-7-vagas-de-professor-substituto-em-diversas-areas-do-conhecimento": {
-   "c": [
-    "PROFESSOR SUBSTITUTO - F\u00cdSICA GERAL"
-   ],
    "f": 1799107140.0,
-   "fo": "Superior",
    "i": 1797897540.0,
-   "q": 1797540985,
-   "uf": "AP",
-   "v": "7 vagas at\u00e9 R$ 8.340,33"
+   "q": 1797544478
   },
   "https://www.pciconcursos.com.br/noticias/unifesspa-pa-abre-selecao-com-20-vagas-para-professor-substituto-e-salarios-de-ate-8340": {
    "c": [
@@ -14889,24 +15117,16 @@
    "v": "20 vagas at\u00e9 R$ 8.340,33"
   },
   "https://www.pciconcursos.com.br/noticias/unifesspa-pa-adia-abertura-das-inscricoes-para-selecao-de-professores-substitutos": {
-   "c": [
-    "PROFESSOR SUBSTITUTO - C\u00c1LCULO E F\u00cdSICA",
-    "PROFESSOR SUBSTITUTO - F\u00cdSICA E MATEM\u00c1TICA APLICADAS \u00c0 ENGENHARIA",
-    "PROFESSOR SUBSTITUTO - F\u00cdSICA GERAL"
-   ],
    "f": 1799625540.0,
-   "fo": "Superior",
    "i": 1797897540.0,
-   "q": 1797540985,
-   "uf": "PA",
-   "v": "23 vagas at\u00e9 R$ 8.340,33"
+   "q": 1797544478
   }
  },
  "_preparo": {},
  "_presente": {
   "0001d4cc8a02": 1797349937,
   "000bd55ae2ba": 1797393569,
-  "00158b723222": 1797541018,
+  "00158b723222": 1797544506,
   "001955269454": 1797541018,
   "002798385097": 1797541018,
   "00622bbf3bca": 1797370264,
@@ -14922,7 +15142,7 @@
   "00d2c062fc17": 1797529960,
   "00e2a0a6bc33": 1797505220,
   "0108b2b0c715": 1797370264,
-  "0117988f3e9b": 1797541018,
+  "0117988f3e9b": 1797544506,
   "012c09f035b9": 1797310802,
   "01566a70f3a4": 1797541018,
   "0162e708afbe": 1797519722,
@@ -14942,7 +15162,7 @@
   "0217a1f9dbab": 1797541018,
   "02196f7b2f3a": 1797349937,
   "021bf76d2937": 1797310802,
-  "022fefb91bf7": 1797541018,
+  "022fefb91bf7": 1797544506,
   "02388b18699a": 1797505220,
   "023979671690": 1797541018,
   "023e27bc6f2d": 1797541018,
@@ -14970,7 +15190,7 @@
   "033d1077d0b4": 1797479908,
   "034152bb2967": 1797541018,
   "0345c39dee03": 1797529960,
-  "034db4bdf9e3": 1797541018,
+  "034db4bdf9e3": 1797544506,
   "035387be87f7": 1797519722,
   "035604817b41": 1797370264,
   "0356bc493779": 1797505220,
@@ -14978,7 +15198,7 @@
   "0364e8c4afba": 1797541018,
   "036c00611b42": 1797519722,
   "03822691a304": 1797541018,
-  "038912b92b97": 1797529960,
+  "038912b92b97": 1797544506,
   "03934bba1f81": 1797370264,
   "03a572a0cc63": 1797505220,
   "03a67e5e23eb": 1797419229,
@@ -14986,7 +15206,7 @@
   "03ade57a6381": 1797519722,
   "03aedb8b9bf8": 1797519722,
   "03b44ce6d5a7": 1797541018,
-  "03b79c163ffc": 1797541018,
+  "03b79c163ffc": 1797544506,
   "03c78ae35fe5": 1797443509,
   "03ca080c87db": 1797541018,
   "03d79cb398da": 1797541018,
@@ -15011,7 +15231,7 @@
   "046fd869ee6f": 1797541018,
   "046ff8808d98": 1797541018,
   "047c7e1a8ca2": 1797541018,
-  "047d730a351e": 1797541018,
+  "047d730a351e": 1797544506,
   "0483049758c9": 1797541018,
   "0485ce913ee0": 1797349937,
   "0494d393be01": 1797519722,
@@ -15026,11 +15246,11 @@
   "050ef1885c04": 1797419229,
   "050ff2957d18": 1797370264,
   "051e3c95c287": 1797541018,
-  "0529c4dc8bee": 1797541018,
-  "052ad055bc0e": 1797541018,
+  "0529c4dc8bee": 1797544506,
+  "052ad055bc0e": 1797544506,
   "052e7cc4b9d6": 1797519722,
   "0531d633b05b": 1797541018,
-  "054141b8e5c1": 1797541018,
+  "054141b8e5c1": 1797544506,
   "05415fbcfc1f": 1797541018,
   "054bbce80a26": 1797541018,
   "056075e23ced": 1797519722,
@@ -15042,7 +15262,7 @@
   "05a6a2be858a": 1797419229,
   "05ac875025e9": 1797541018,
   "05af86cb3327": 1797519722,
-  "05befb6026f5": 1797477231,
+  "05befb6026f5": 1797544506,
   "05bf4d255bb4": 1797541018,
   "05da94660827": 1797519722,
   "05e13c25358a": 1797393569,
@@ -15050,7 +15270,6 @@
   "06208b8ceb79": 1797519722,
   "063c30b0f2c3": 1797349937,
   "0645ed6c3b5b": 1797541018,
-  "06490af4438e": 1797283623,
   "0657067f82a5": 1797505220,
   "065c69782f18": 1797541018,
   "0663e1b99800": 1797541018,
@@ -15064,7 +15283,7 @@
   "06c040d614e4": 1797541018,
   "06f7fcabccdb": 1797541018,
   "06f8fb04d4ff": 1797505220,
-  "07034e400519": 1797541018,
+  "07034e400519": 1797544506,
   "070728f42767": 1797505220,
   "0711cabe0053": 1797541018,
   "0714de4f90f3": 1797370264,
@@ -15074,7 +15293,7 @@
   "073ec95d9ead": 1797541018,
   "07636401d98a": 1797541018,
   "0770ccb9e0f2": 1797541018,
-  "077a56bd1b13": 1797541018,
+  "077a56bd1b13": 1797544506,
   "07837c5ee220": 1797541018,
   "078660dc492b": 1797505220,
   "078ad9037156": 1797359867,
@@ -15086,7 +15305,7 @@
   "07d86a7345c8": 1797541018,
   "07ec0e1175cf": 1797541018,
   "07ece3bd1680": 1797541018,
-  "07efccdd599a": 1797541018,
+  "07efccdd599a": 1797544506,
   "07f35c071c54": 1797519722,
   "07fb6414d755": 1797541018,
   "08072f9822a9": 1797370264,
@@ -15094,8 +15313,8 @@
   "081517411366": 1797541018,
   "0815905755af": 1797370264,
   "0829a393c9d7": 1797310802,
-  "083616045f9e": 1797541018,
-  "0838f3cdebac": 1797541018,
+  "083616045f9e": 1797544506,
+  "0838f3cdebac": 1797544506,
   "0881493dc0b7": 1797505220,
   "088d96646c6a": 1797464996,
   "089129dccf84": 1797310802,
@@ -15108,7 +15327,7 @@
   "08e9b238780a": 1797541018,
   "08eb90c3813e": 1797370264,
   "08f1a039cc7a": 1797443509,
-  "08f474f301b8": 1797541018,
+  "08f474f301b8": 1797544506,
   "08f5ea564e2c": 1797505220,
   "09056f1ce7f2": 1797519722,
   "09065d497e8d": 1797505220,
@@ -15149,7 +15368,7 @@
   "0aa319ba59c1": 1797310802,
   "0aa8c8948d94": 1797505220,
   "0ab38044aaf8": 1797541018,
-  "0abe3db8f206": 1797541018,
+  "0abe3db8f206": 1797544506,
   "0ad0b3700569": 1797519722,
   "0aef0bb257d4": 1797505220,
   "0af8276d1980": 1797505220,
@@ -15159,7 +15378,7 @@
   "0b14ff5138e4": 1797370264,
   "0b298ac38dbd": 1797310802,
   "0b304225b727": 1797419229,
-  "0b36e38881d2": 1797541018,
+  "0b36e38881d2": 1797544506,
   "0b3a9e04a7b4": 1797370264,
   "0b46530cacab": 1797294711,
   "0b4fb6299560": 1797541018,
@@ -15205,7 +15424,7 @@
   "0dbf510cde99": 1797443509,
   "0dc5b36ca10a": 1797541018,
   "0ddaf1bed768": 1797419229,
-  "0de2a1edee5f": 1797541018,
+  "0de2a1edee5f": 1797544506,
   "0e0078d7ca31": 1797541018,
   "0e05688689e2": 1797541018,
   "0e2749c2cd14": 1797541018,
@@ -15215,7 +15434,7 @@
   "0e58750d413f": 1797519722,
   "0e699f6fa9d1": 1797370264,
   "0e6f7a886243": 1797519722,
-  "0e77d7bbac1c": 1797541018,
+  "0e77d7bbac1c": 1797544506,
   "0e8629d6d593": 1797419229,
   "0e8891f22238": 1797349937,
   "0e913c7c8e4c": 1797433513,
@@ -15235,11 +15454,11 @@
   "0f0621e069b6": 1797529960,
   "0f3ed45c214c": 1797541018,
   "0f4e1e4599d8": 1797505220,
-  "0f4e25c6e2d4": 1797541018,
+  "0f4e25c6e2d4": 1797544506,
   "0f4fa7f65eb8": 1797541018,
   "0f5d48f792cc": 1797505220,
   "0f6102cbcc37": 1797349937,
-  "0f61681369ac": 1797541018,
+  "0f61681369ac": 1797544506,
   "0f7219f19433": 1797541018,
   "0f72afa86bde": 1797519722,
   "0f7bb223300b": 1797541018,
@@ -15267,8 +15486,8 @@
   "102d0bb3fed9": 1797541018,
   "102e765871f3": 1797505220,
   "103a9b9fdf09": 1797541018,
-  "104ba09054ae": 1797541018,
-  "106333a6dbd1": 1797541018,
+  "104ba09054ae": 1797544506,
+  "106333a6dbd1": 1797544506,
   "10784cc540a2": 1797541018,
   "108d6b1038cd": 1797541018,
   "10a2c8f8ea2f": 1797419229,
@@ -15278,7 +15497,7 @@
   "10c5492ffac0": 1797541018,
   "10d37b08568d": 1797370264,
   "10d56ebeb89e": 1797505220,
-  "10d58090308b": 1797541018,
+  "10d58090308b": 1797544506,
   "10e7f96f52ce": 1797505220,
   "10e8093f6d6d": 1797519722,
   "11087c1fd0c4": 1797529960,
@@ -15295,7 +15514,7 @@
   "112dc53e35dc": 1797419229,
   "114b92936503": 1797505220,
   "114df830953f": 1797541018,
-  "115df763206f": 1797541018,
+  "115df763206f": 1797544506,
   "116f3559f7f9": 1797479908,
   "11720e02ee00": 1797479908,
   "117263956971": 1797505220,
@@ -15319,10 +15538,10 @@
   "125c14f2461e": 1797541018,
   "128780bbc104": 1797505220,
   "1289f1162bdb": 1797370264,
-  "128c9a7e1b6b": 1797541018,
+  "128c9a7e1b6b": 1797544506,
   "12970ddd873b": 1797505220,
   "12ab0a64a997": 1797541018,
-  "12aea91f33e6": 1797541018,
+  "12aea91f33e6": 1797544506,
   "12c6a406acf5": 1797505220,
   "12d44811c3a5": 1797443509,
   "12d56987abf9": 1797310802,
@@ -15332,7 +15551,7 @@
   "1307c9b6a957": 1797541018,
   "130ba8b88a32": 1797541018,
   "131232554c5b": 1797349937,
-  "1325d3534f0f": 1797541018,
+  "1325d3534f0f": 1797544506,
   "13286f259862": 1797349937,
   "13406410ce86": 1797519722,
   "13432ebaf234": 1797541018,
@@ -15345,7 +15564,7 @@
   "1360c93a53c9": 1797519722,
   "13642b0ef6cc": 1797505220,
   "136aa7e1beac": 1797335895,
-  "136b754e7787": 1797541018,
+  "136b754e7787": 1797544506,
   "136c2740ad69": 1797529960,
   "137975646da0": 1797505220,
   "137ce73f918f": 1797505220,
@@ -15370,17 +15589,17 @@
   "13f004df2959": 1797479908,
   "1404e1eecbdf": 1797505220,
   "1407ceb919d0": 1797541018,
-  "140c84b83e14": 1797541018,
+  "140c84b83e14": 1797544506,
   "140d4f680c2d": 1797505220,
   "140d6f156a5c": 1797370264,
-  "141157beae5e": 1797541018,
+  "141157beae5e": 1797544506,
   "14119ce7c26d": 1797541018,
   "14152d9a1a6e": 1797519722,
   "1417a7abb213": 1797519722,
   "141a5b34ab47": 1797541018,
   "142deac5e82a": 1797529960,
   "1432f0f02910": 1797310802,
-  "143364f18c46": 1797541018,
+  "143364f18c46": 1797544506,
   "144a94b9ef09": 1797519722,
   "145727a5f09d": 1797541018,
   "147b5c5aa203": 1797443509,
@@ -15408,7 +15627,7 @@
   "153c5ccedcda": 1797541018,
   "154c7b5407fd": 1797541018,
   "1556bcd7607f": 1797541018,
-  "1557e5322f99": 1797541018,
+  "1557e5322f99": 1797544506,
   "155a59cff5bd": 1797541018,
   "1562c8db836b": 1797541018,
   "156e09deb4f5": 1797529960,
@@ -15420,9 +15639,9 @@
   "1602753b3baf": 1797519722,
   "1613d56c2516": 1797541018,
   "1626b69f3ad1": 1797349937,
-  "1631116aefe4": 1797541018,
+  "1631116aefe4": 1797544506,
   "163fba0b213f": 1797464996,
-  "1641cb8fa48f": 1797541018,
+  "1641cb8fa48f": 1797544506,
   "16498824a5aa": 1797349937,
   "164c57c8e035": 1797519722,
   "164d8565775b": 1797443509,
@@ -15470,7 +15689,7 @@
   "18028ac97339": 1797519722,
   "18185a17bdb2": 1797541018,
   "1825aeb48c26": 1797505220,
-  "182ac3704192": 1797541018,
+  "182ac3704192": 1797544506,
   "185060fce300": 1797443509,
   "18589f40a5e3": 1797541018,
   "1858a88603a6": 1797433513,
@@ -15501,11 +15720,11 @@
   "196ee65f0179": 1797541018,
   "197c5cfd3558": 1797541018,
   "1985a018b330": 1797541018,
-  "199041e19a21": 1797541018,
+  "199041e19a21": 1797544506,
   "19959479bd65": 1797541018,
   "19aabcd18bbd": 1797519722,
   "19b29013e43f": 1797541018,
-  "19b9a6d3d5cb": 1797541018,
+  "19b9a6d3d5cb": 1797544506,
   "19c228a302a8": 1797419229,
   "19c5fcad9d78": 1797541018,
   "19d162e69fe8": 1797541018,
@@ -15544,7 +15763,7 @@
   "1b0a21493c21": 1797443509,
   "1b47859f7759": 1797541018,
   "1b4a3630df7c": 1797541018,
-  "1b5ced3d4180": 1797541018,
+  "1b5ced3d4180": 1797544506,
   "1b61d42e519d": 1797541018,
   "1b8ae88e86b7": 1797541018,
   "1b8d98ed7d1d": 1797335895,
@@ -15556,7 +15775,7 @@
   "1bdf056ff551": 1797335895,
   "1be163bc042c": 1797419229,
   "1be1f3959d03": 1797349937,
-  "1bf84f63dbf6": 1797541018,
+  "1bf84f63dbf6": 1797544506,
   "1c03b258bcaa": 1797433513,
   "1c344c1e79ca": 1797541018,
   "1c355af00a0d": 1797541018,
@@ -15564,12 +15783,12 @@
   "1c63fc895cb9": 1797541018,
   "1c6e5ed4df56": 1797454659,
   "1c79af1375df": 1797541018,
-  "1c80c8c12a42": 1797541018,
+  "1c80c8c12a42": 1797544506,
   "1c83bb8c8e3a": 1797479908,
   "1c97850f043e": 1797310802,
   "1cb390d1a314": 1797519722,
   "1cbba7aaaff9": 1797505220,
-  "1cc3c369a0d6": 1797541018,
+  "1cc3c369a0d6": 1797544506,
   "1cf23961acd9": 1797519722,
   "1cfd1e98ef03": 1797541018,
   "1d01691b7318": 1797505220,
@@ -15578,7 +15797,7 @@
   "1d1e2bc7f9c1": 1797433513,
   "1d1eb3af32d7": 1797519722,
   "1d2795adcf07": 1797505220,
-  "1d3d81944821": 1797541018,
+  "1d3d81944821": 1797544506,
   "1d54d7092221": 1797541018,
   "1d55440ed311": 1797541018,
   "1d6a7f1ccd47": 1797541018,
@@ -15610,10 +15829,10 @@
   "1ec695f0e169": 1797541018,
   "1ecb2496a0d9": 1797443509,
   "1ecc4313a0c7": 1797541018,
-  "1ed20196044d": 1797541018,
+  "1ed20196044d": 1797544506,
   "1eef679924fc": 1797310802,
   "1efeae3a9d9e": 1797541018,
-  "1f04fb8061ff": 1797541018,
+  "1f04fb8061ff": 1797544506,
   "1f0eca536f54": 1797519722,
   "1f13d7739d39": 1797505220,
   "1f263635c6d7": 1797349937,
@@ -15626,7 +15845,7 @@
   "1fa50269ee83": 1797541018,
   "1fa80bedc8d8": 1797541018,
   "1fdb1a406326": 1797505220,
-  "1fdbc7517523": 1797477231,
+  "1fdbc7517523": 1797544506,
   "1fe41455aedf": 1797443509,
   "1fe6bacafcb1": 1797541018,
   "1feb289a9c46": 1797433513,
@@ -15647,7 +15866,7 @@
   "20824ee1c165": 1797335895,
   "208f92f66cad": 1797519722,
   "209fc2aeee5d": 1797370264,
-  "20a236aa695f": 1797541018,
+  "20a236aa695f": 1797544506,
   "20a407102c66": 1797541018,
   "20b9768b803e": 1797505220,
   "20befd89ddc9": 1797505220,
@@ -15656,7 +15875,7 @@
   "20edb6b667b1": 1797419229,
   "21034e28c4ca": 1797519722,
   "2108c5682b53": 1797529960,
-  "210f0eaad12f": 1797541018,
+  "210f0eaad12f": 1797544506,
   "2110344883c3": 1797479908,
   "21134812b3e9": 1797370264,
   "2119a73eb282": 1797541018,
@@ -15664,14 +15883,14 @@
   "212c3d35aa49": 1797505220,
   "212fc8620682": 1797529960,
   "21320ec1c1fa": 1797419229,
-  "213533133685": 1797541018,
+  "213533133685": 1797544506,
   "213bdd122c73": 1797541018,
   "213d841ac6fd": 1797370264,
   "2141216f12c0": 1797519722,
   "21427cbc45fa": 1797519722,
   "21429a2a9979": 1797370264,
   "21550782ce1c": 1797370264,
-  "21602b73de69": 1797541018,
+  "21602b73de69": 1797544506,
   "216322650f6a": 1797505220,
   "218833c08e6d": 1797505220,
   "218b0af97dfd": 1797541018,
@@ -15680,10 +15899,10 @@
   "219fc5893096": 1797519722,
   "21b0fbcb29ed": 1797541018,
   "21b3f15fe8b7": 1797419229,
-  "21b8ed34d826": 1797541018,
+  "21b8ed34d826": 1797544506,
   "21bd1862e479": 1797541018,
   "21da0e180ed7": 1797393569,
-  "21e7566c7e40": 1797541018,
+  "21e7566c7e40": 1797544506,
   "220396d94798": 1797541018,
   "22082e321889": 1797541018,
   "2209866ac0bd": 1797370264,
@@ -15693,7 +15912,7 @@
   "224eb92614e2": 1797541018,
   "2261fc5b9da4": 1797335895,
   "226347451f03": 1797335895,
-  "2264cdd31257": 1797541018,
+  "2264cdd31257": 1797544506,
   "227962ba43b1": 1797541018,
   "228c6c9ff0d0": 1797541018,
   "228ee3b2e4d3": 1797541018,
@@ -15701,10 +15920,10 @@
   "22a2419cc56a": 1797443509,
   "22a8153c8f95": 1797433513,
   "22ac73ef2869": 1797505220,
-  "22beeab417cd": 1797541018,
+  "22beeab417cd": 1797544506,
   "22c3aea32812": 1797541018,
   "22c4d7bfe3d5": 1797541018,
-  "22c829292267": 1797541018,
+  "22c829292267": 1797544506,
   "22cf543da4e1": 1797370264,
   "22cf6b99fa4c": 1797370264,
   "22d4e87ecbeb": 1797519722,
@@ -15720,7 +15939,7 @@
   "2369bbe54363": 1797541018,
   "2370fd7ffa42": 1797541018,
   "2376faeef88e": 1797541018,
-  "237eb2f7e074": 1797541018,
+  "237eb2f7e074": 1797544506,
   "2386168e8145": 1797519722,
   "239055b54c2d": 1797505220,
   "2391eaceb948": 1797505220,
@@ -15733,7 +15952,7 @@
   "23fd00b87331": 1797519722,
   "240041c0ec52": 1797541018,
   "240efa2ac5e0": 1797505220,
-  "2428346537a7": 1797541018,
+  "2428346537a7": 1797544506,
   "244cf4a20ff8": 1797419229,
   "244e8de68510": 1797541018,
   "2456774abfe0": 1797370264,
@@ -15769,7 +15988,7 @@
   "257e1bedf3e6": 1797505220,
   "2598dd94a1c1": 1797370264,
   "25a42d75c890": 1797370264,
-  "25a8d2051c5a": 1797541018,
+  "25a8d2051c5a": 1797544506,
   "25adbf3e1b38": 1797443509,
   "25af63fa61e9": 1797370264,
   "25b25b57074f": 1797370264,
@@ -15789,7 +16008,7 @@
   "267281e2b401": 1797541018,
   "2677bbe6bc62": 1797519722,
   "26828716785b": 1797477231,
-  "2682b9712759": 1797541018,
+  "2682b9712759": 1797544506,
   "26857fb7e12d": 1797370264,
   "2691281b7dbd": 1797541018,
   "269b4eb3716d": 1797519722,
@@ -15811,7 +16030,7 @@
   "274bed92a8b0": 1797370264,
   "2769aa1df5ed": 1797505220,
   "2769aca8dc9c": 1797370264,
-  "277394d83315": 1797541018,
+  "277394d83315": 1797544506,
   "277c0c98d278": 1797359867,
   "27840656d991": 1797541018,
   "27841f26a352": 1797541018,
@@ -15819,7 +16038,7 @@
   "278e93ad7199": 1797505220,
   "27905d98b53f": 1797419229,
   "27a4252b565e": 1797349937,
-  "27ac11f2399e": 1797541018,
+  "27ac11f2399e": 1797544506,
   "27b3cf04c58c": 1797370264,
   "27cbf1bc58a6": 1797519722,
   "27d2b60db22a": 1797505220,
@@ -15855,7 +16074,7 @@
   "291a86669a9d": 1797310802,
   "292934cb8db8": 1797294711,
   "29311ba445bd": 1797541018,
-  "293bb1c80b17": 1797541018,
+  "293bb1c80b17": 1797544506,
   "294009be30f6": 1797519722,
   "2949a5e0b7a9": 1797541018,
   "294bcad49293": 1797505220,
@@ -15895,7 +16114,7 @@
   "2aac01a66aeb": 1797541018,
   "2ac2fab7c667": 1797541018,
   "2ae89541a286": 1797505220,
-  "2ae8fdf7e723": 1797541018,
+  "2ae8fdf7e723": 1797544506,
   "2b0a7e6cddd4": 1797541018,
   "2b0b5d521c9f": 1797370264,
   "2b155f63694e": 1797370264,
@@ -15906,7 +16125,7 @@
   "2b573e119ea6": 1797505220,
   "2b5bc2b08cb4": 1797519722,
   "2b5d5496ae0d": 1797479908,
-  "2b5e271c5756": 1797541018,
+  "2b5e271c5756": 1797544506,
   "2b73e8789be5": 1797541018,
   "2b77d9fe93aa": 1797505220,
   "2b7b09f9295d": 1797370264,
@@ -15918,7 +16137,7 @@
   "2ba6e62d9289": 1797370264,
   "2baae2f5bb86": 1797454659,
   "2bbac9498cc8": 1797433513,
-  "2bc815d00110": 1797541018,
+  "2bc815d00110": 1797544506,
   "2bca58563aaa": 1797505220,
   "2bd17f272563": 1797505220,
   "2bdca7ed2f10": 1797505220,
@@ -15953,7 +16172,7 @@
   "2d4e8fc99a93": 1797349937,
   "2d4f9a4be60a": 1797505220,
   "2d5b3b904d5e": 1797310802,
-  "2d65922790ce": 1797541018,
+  "2d65922790ce": 1797544506,
   "2d94f622f797": 1797370264,
   "2d9b9441d334": 1797541018,
   "2da41049307e": 1797370264,
@@ -15972,7 +16191,7 @@
   "2e26ce742ef7": 1797370264,
   "2e26d1c1cc04": 1797370264,
   "2e387113b46b": 1797370264,
-  "2e3f90f96bcd": 1797541018,
+  "2e3f90f96bcd": 1797544506,
   "2e4787ee8448": 1797370264,
   "2e4e01d3e21a": 1797541018,
   "2e4eca94b127": 1797541018,
@@ -15988,7 +16207,6 @@
   "2ec2e068df02": 1797541018,
   "2ecb3b42cbb6": 1797505220,
   "2ed9a6e6f908": 1797443509,
-  "2ee14ed737a5": 1797283623,
   "2ee592edf4fd": 1797419229,
   "2ee6ca6ea134": 1797370264,
   "2ee749686c03": 1797433513,
@@ -15997,14 +16215,14 @@
   "2efb053fbee4": 1797541018,
   "2efea04e4e48": 1797505220,
   "2f0017eb679f": 1797519722,
-  "2f0e2b079628": 1797477231,
+  "2f0e2b079628": 1797544506,
   "2f126c37e344": 1797519722,
   "2f471a1b8639": 1797541018,
   "2f63db11f6c1": 1797419229,
   "2f6600233814": 1797541018,
   "2f7cfdbc19c0": 1797519722,
   "2f7d96e9a141": 1797479908,
-  "2f8141d4afa6": 1797541018,
+  "2f8141d4afa6": 1797544506,
   "2f82dc88b0ae": 1797370264,
   "2f8eff9790e7": 1797519722,
   "2fae384b91d0": 1797541018,
@@ -16016,7 +16234,7 @@
   "2fe8334b16ca": 1797479908,
   "2fec2ea658bb": 1797541018,
   "3001b71d463c": 1797349937,
-  "300f9709a67e": 1797541018,
+  "300f9709a67e": 1797544506,
   "30118940d071": 1797541018,
   "30153973d582": 1797349937,
   "3028c0bae5fb": 1797541018,
@@ -16091,7 +16309,7 @@
   "335b4444a6a1": 1797419229,
   "336033184a08": 1797519722,
   "3364bd2f7202": 1797370264,
-  "3388ea3fbb3e": 1797541018,
+  "3388ea3fbb3e": 1797544506,
   "3389ff9aa923": 1797505220,
   "338d7ee7b29d": 1797541018,
   "339a576deb7f": 1797519722,
@@ -16109,7 +16327,7 @@
   "343432920d4d": 1797370264,
   "3458c2706a63": 1797393569,
   "34620d254270": 1797370264,
-  "3462ddc4e5f7": 1797541018,
+  "3462ddc4e5f7": 1797544506,
   "3480a5b0479a": 1797505220,
   "34886217293d": 1797519722,
   "34993b9b7883": 1797419229,
@@ -16132,7 +16350,7 @@
   "3548c3d86763": 1797310802,
   "3548f11cc15b": 1797419229,
   "354c4b930f2b": 1797443509,
-  "355cf498f61e": 1797477231,
+  "355cf498f61e": 1797544506,
   "3582e5c0cd02": 1797541018,
   "358696e585fb": 1797505220,
   "358a295bacb6": 1797370264,
@@ -16145,13 +16363,13 @@
   "35d37683c46c": 1797349937,
   "35da20e4f04b": 1797370264,
   "35e0ebd19142": 1797541018,
-  "35e105a7e8b6": 1797541018,
+  "35e105a7e8b6": 1797544506,
   "35f1005911e8": 1797505220,
   "3609cfb1ffbf": 1797529960,
   "3611b70f38dd": 1797370264,
   "36319042ec6e": 1797541018,
-  "363e01ec6c92": 1797541018,
-  "36470759714c": 1797541018,
+  "363e01ec6c92": 1797544506,
+  "36470759714c": 1797544506,
   "364ad16086f9": 1797359867,
   "3651ede9c11a": 1797370264,
   "365ca44ba4f3": 1797541018,
@@ -16174,15 +16392,15 @@
   "375992d7526a": 1797541018,
   "37703f13ffbc": 1797519722,
   "3778072049c3": 1797310802,
-  "377aeec70d57": 1797541018,
+  "377aeec70d57": 1797544506,
   "377fbc112883": 1797419229,
   "3784476000cc": 1797419229,
   "3797a0f037a3": 1797541018,
   "3797d0020422": 1797443509,
-  "379bbdb97f39": 1797541018,
+  "379bbdb97f39": 1797544506,
   "37c0b756e31e": 1797349937,
   "37ce8a2d1462": 1797505220,
-  "37f358dbadd3": 1797541018,
+  "37f358dbadd3": 1797544506,
   "3812023dc194": 1797370264,
   "3817b3f6b02f": 1797505220,
   "381d237e5817": 1797505220,
@@ -16204,8 +16422,8 @@
   "38dd7e02cf5f": 1797370264,
   "38dfa9d2ea94": 1797541018,
   "38f15769a172": 1797505220,
-  "38f5dea8bd15": 1797541018,
-  "38fb711a79df": 1797541018,
+  "38f5dea8bd15": 1797544506,
+  "38fb711a79df": 1797544506,
   "390e458b08f8": 1797519722,
   "3911266139a0": 1797349937,
   "391a0786387a": 1797541018,
@@ -16237,7 +16455,7 @@
   "3a2d4d2b8b3f": 1797519722,
   "3a304663caba": 1797541018,
   "3a3175c4c7f0": 1797529960,
-  "3a34f04ecca7": 1797479908,
+  "3a34f04ecca7": 1797544506,
   "3a3d0cbab6cd": 1797370264,
   "3a4b19ba7e38": 1797370264,
   "3a557cc8b830": 1797443509,
@@ -16261,7 +16479,7 @@
   "3ae5fd0797f3": 1797541018,
   "3aea231e1235": 1797541018,
   "3af91aae75ec": 1797464996,
-  "3b0f0561ae6c": 1797541018,
+  "3b0f0561ae6c": 1797544506,
   "3b21d91c3751": 1797541018,
   "3b2257fc18ca": 1797505220,
   "3b2435960b4e": 1797419229,
@@ -16276,7 +16494,7 @@
   "3b6396674bfe": 1797370264,
   "3b7424023cbe": 1797505220,
   "3b81fc1de2d4": 1797310802,
-  "3b8701772064": 1797541018,
+  "3b8701772064": 1797544506,
   "3b915a3d3db4": 1797505220,
   "3babaa9ea6c5": 1797505220,
   "3babce4106a2": 1797370264,
@@ -16305,7 +16523,7 @@
   "3ca40beee1db": 1797419229,
   "3caab15d7e83": 1797419229,
   "3cadd9459fbc": 1797541018,
-  "3cb6c5f84f33": 1797541018,
+  "3cb6c5f84f33": 1797544506,
   "3cbfbbe16591": 1797541018,
   "3cc3d619e5a0": 1797505220,
   "3ccb245fa4af": 1797541018,
@@ -16325,7 +16543,7 @@
   "3d7e42d39b6f": 1797541018,
   "3d855858257e": 1797433513,
   "3d86aa224cb6": 1797541018,
-  "3da669506f4e": 1797541018,
+  "3da669506f4e": 1797544506,
   "3dbc8fdd3f42": 1797529960,
   "3dbe2222cf10": 1797541018,
   "3dd7cd36b6d2": 1797359867,
@@ -16334,7 +16552,7 @@
   "3dea98bab2f5": 1797519722,
   "3dec76538155": 1797519722,
   "3df128386d5c": 1797541018,
-  "3df68827b72d": 1797541018,
+  "3df68827b72d": 1797544506,
   "3e0a3270d4de": 1797359867,
   "3e0b8ebc2d24": 1797541018,
   "3e146c11e2f5": 1797419229,
@@ -16351,12 +16569,12 @@
   "3ed233ce4296": 1797519722,
   "3ee0c2af7880": 1797541018,
   "3ef701c7bbb9": 1797370264,
-  "3ef945cb88ff": 1797541018,
+  "3ef945cb88ff": 1797544506,
   "3efb124c9c58": 1797419229,
   "3f0780fbfd47": 1797541018,
   "3f090d8ca22c": 1797505220,
   "3f09a152529e": 1797541018,
-  "3f1ec3580200": 1797541018,
+  "3f1ec3580200": 1797544506,
   "3f3563d5b778": 1797349937,
   "3f37485f4e49": 1797310802,
   "3f3891544170": 1797541018,
@@ -16388,15 +16606,15 @@
   "4079dcb85981": 1797349937,
   "40825f180ba2": 1797529960,
   "4095381047c6": 1797541018,
-  "40aee7c343ab": 1797477231,
+  "40aee7c343ab": 1797544506,
   "40e8764cf683": 1797505220,
   "40ecb4162329": 1797541018,
-  "40fea634ceba": 1797541018,
+  "40fea634ceba": 1797544506,
   "40feb07513c7": 1797419229,
   "410eff0d810d": 1797370264,
   "41279902bc0b": 1797310802,
   "4128524c6519": 1797541018,
-  "413eccb7d889": 1797541018,
+  "413eccb7d889": 1797544506,
   "4149300d6bd8": 1797541018,
   "4160d95785b8": 1797541018,
   "416a0ae56800": 1797519722,
@@ -16427,7 +16645,7 @@
   "42c01375942b": 1797349937,
   "42cadc7e0342": 1797370264,
   "42d671a10688": 1797541018,
-  "42db1eaba720": 1797541018,
+  "42db1eaba720": 1797544506,
   "42f513cb7ec0": 1797519722,
   "4315ae5feedf": 1797519722,
   "431dcc4c1723": 1797433513,
@@ -16441,7 +16659,7 @@
   "4365dbe0c3be": 1797541018,
   "4367d51e9fdc": 1797419229,
   "4369ed72008e": 1797541018,
-  "4387af4cb1cb": 1797541018,
+  "4387af4cb1cb": 1797544506,
   "43a7663bbf72": 1797541018,
   "43aea1fe60c1": 1797519722,
   "43bb46e00098": 1797335895,
@@ -16466,7 +16684,7 @@
   "4486fc0cee55": 1797541018,
   "448807b6aa26": 1797541018,
   "4493aba387b6": 1797310802,
-  "449442d66e87": 1797541018,
+  "449442d66e87": 1797544506,
   "449475dfdc48": 1797370264,
   "44b3a852b19e": 1797541018,
   "44beb015b9d9": 1797370264,
@@ -16485,7 +16703,7 @@
   "452eeb3fac72": 1797541018,
   "45355449b6e9": 1797479908,
   "4541dfea9767": 1797370264,
-  "4543466c0a28": 1797541018,
+  "4543466c0a28": 1797544506,
   "454919531f99": 1797541018,
   "454ee6eb7ed6": 1797519722,
   "455195104779": 1797505220,
@@ -16493,7 +16711,7 @@
   "455d49151cc1": 1797541018,
   "456bbc8cf4d8": 1797370264,
   "45825f29602b": 1797519722,
-  "459c0ecbd991": 1797541018,
+  "459c0ecbd991": 1797544506,
   "45b508455fad": 1797541018,
   "45b9a48a7006": 1797370264,
   "45bae63b640b": 1797519722,
@@ -16524,12 +16742,12 @@
   "474782decebf": 1797541018,
   "4751e6373fa3": 1797505220,
   "475687bef091": 1797541018,
-  "475b7470ab0e": 1797541018,
+  "475b7470ab0e": 1797544506,
   "477558bf646a": 1797419229,
   "4788eb1f7a3e": 1797433513,
   "47af3e439a91": 1797541018,
   "47cad17c773a": 1797519722,
-  "47dcef6d7191": 1797479908,
+  "47dcef6d7191": 1797544506,
   "47dfd4dd1bcf": 1797505220,
   "47e64c45ac4f": 1797541018,
   "47fe849869d3": 1797519722,
@@ -16572,7 +16790,7 @@
   "4a251fdc76fc": 1797541018,
   "4a376727295b": 1797310802,
   "4a54dc06fcf1": 1797505220,
-  "4a62c81c3d49": 1797541018,
+  "4a62c81c3d49": 1797544506,
   "4a69680276b5": 1797541018,
   "4a70589a8f60": 1797454659,
   "4a7a6ba35b13": 1797541018,
@@ -16611,7 +16829,6 @@
   "4bf0e9f7ae97": 1797443509,
   "4c00df4633a7": 1797370264,
   "4c0ba03d1455": 1797310802,
-  "4c1c1dba7f9f": 1797283623,
   "4c1d3bcc8061": 1797419229,
   "4c1dcb2400fe": 1797541018,
   "4c34e9fbc82a": 1797505220,
@@ -16668,7 +16885,7 @@
   "4e1c4b8176c4": 1797541018,
   "4e43f3cb0029": 1797505220,
   "4e56511953d9": 1797505220,
-  "4e60abebd7d5": 1797541018,
+  "4e60abebd7d5": 1797544506,
   "4e621247da4f": 1797370264,
   "4e754ba2e31a": 1797541018,
   "4e81fc29f536": 1797541018,
@@ -16681,10 +16898,9 @@
   "4eca1ec49585": 1797541018,
   "4ecd7d6dab4d": 1797541018,
   "4ed202630a00": 1797541018,
-  "4ed5348f2bdd": 1797541018,
+  "4ed5348f2bdd": 1797544506,
   "4ee372f66d7e": 1797359867,
   "4ee70ffbe073": 1797505220,
-  "4ee83607db32": 1797283623,
   "4ef4fefcf5e2": 1797519722,
   "4f055116da5f": 1797433513,
   "4f12792e4b1b": 1797419229,
@@ -16697,7 +16913,7 @@
   "4f6e74dafaff": 1797505220,
   "4f8ab15888d7": 1797419229,
   "4f92e5dd05af": 1797479908,
-  "4f955434277c": 1797541018,
+  "4f955434277c": 1797544506,
   "4f98e620f047": 1797419229,
   "4fa9f872deb8": 1797370264,
   "4fac38347c67": 1797505220,
@@ -16717,7 +16933,7 @@
   "50242d63afc9": 1797541018,
   "504304f8cb14": 1797541018,
   "5045b07689e6": 1797370264,
-  "504619b4cb4d": 1797541018,
+  "504619b4cb4d": 1797544506,
   "5048a78562bd": 1797541018,
   "505d20f5b29a": 1797349937,
   "5062fdc70fd8": 1797541018,
@@ -16729,7 +16945,7 @@
   "509bf41bd232": 1797370264,
   "50ae9bcc104e": 1797541018,
   "50d980ac6983": 1797433513,
-  "50e889000e89": 1797541018,
+  "50e889000e89": 1797544506,
   "50e978b51893": 1797310802,
   "50ed981a9283": 1797541018,
   "50f9c88612c8": 1797541018,
@@ -16749,23 +16965,23 @@
   "51b62df1f28d": 1797541018,
   "51c30242136d": 1797335895,
   "51c40d338fc9": 1797419229,
-  "51c448fc9be3": 1797541018,
+  "51c448fc9be3": 1797544506,
   "51cebfef4c22": 1797541018,
   "51cfa359ada6": 1797541018,
   "51f32d9213b8": 1797541018,
   "52143ac7fbf5": 1797519722,
-  "521999ceaff1": 1797541018,
+  "521999ceaff1": 1797544506,
   "5222d7d1805e": 1797393569,
   "52266f1f7ac2": 1797519722,
   "523ae9d14cfa": 1797519722,
   "524bc0d91d65": 1797370264,
   "524f5cea28d5": 1797541018,
-  "52500578221c": 1797541018,
-  "52694f364b53": 1797541018,
+  "52500578221c": 1797544506,
+  "52694f364b53": 1797544506,
   "527680c85192": 1797541018,
   "529543fabbc2": 1797505220,
   "52a6d20099ca": 1797529960,
-  "52baa456cf08": 1797541018,
+  "52baa456cf08": 1797544506,
   "52c81881baf3": 1797505220,
   "52ccf1f518eb": 1797454659,
   "52d7f1663cdb": 1797541018,
@@ -16797,7 +17013,7 @@
   "541ac3d8e5c8": 1797349937,
   "542a1c83e0d0": 1797370264,
   "542ab9621aa0": 1797541018,
-  "543162bcb8bf": 1797541018,
+  "543162bcb8bf": 1797544506,
   "54397b821a31": 1797541018,
   "543b383db287": 1797529960,
   "54465e25ab3e": 1797541018,
@@ -16809,7 +17025,7 @@
   "5464b6ce278e": 1797505220,
   "54679bd46e66": 1797541018,
   "54766b7c649d": 1797541018,
-  "5479906cd828": 1797541018,
+  "5479906cd828": 1797544506,
   "548914943afe": 1797310802,
   "54927af7c455": 1797349937,
   "54932df53c81": 1797541018,
@@ -16842,18 +17058,18 @@
   "55d011069289": 1797541018,
   "55e9421d18b1": 1797294711,
   "55f6314ccead": 1797464996,
-  "56012eb05b82": 1797541018,
+  "56012eb05b82": 1797544506,
   "56029d983044": 1797541018,
   "560fbc37174d": 1797393569,
   "561c378fd097": 1797505220,
-  "561fb277d818": 1797541018,
+  "561fb277d818": 1797544506,
   "5641e31f702e": 1797541018,
   "56569123f233": 1797505220,
   "56593c65ce62": 1797505220,
   "5679fba313f6": 1797505220,
   "568075352b74": 1797370264,
   "5694fe53f9e9": 1797541018,
-  "56a84e4d1163": 1797541018,
+  "56a84e4d1163": 1797544506,
   "56afec58dc4d": 1797541018,
   "56aff9ac6c6e": 1797541018,
   "56b7582db2f1": 1797505220,
@@ -16870,7 +17086,7 @@
   "572133ca62c2": 1797541018,
   "572932904f3d": 1797529960,
   "57326c435293": 1797370264,
-  "573dba218718": 1797541018,
+  "573dba218718": 1797544506,
   "5750ecadf3ab": 1797370264,
   "5761661e3394": 1797541018,
   "577730671730": 1797505220,
@@ -16901,7 +17117,7 @@
   "5812a418dc48": 1797541018,
   "581734900836": 1797419229,
   "582cead6a966": 1797419229,
-  "58306ac54ab6": 1797541018,
+  "58306ac54ab6": 1797544506,
   "58560d73edc4": 1797541018,
   "587069a4342f": 1797519722,
   "588593c14a9c": 1797529960,
@@ -16934,7 +17150,7 @@
   "593b7d961454": 1797505220,
   "595955884c56": 1797370264,
   "595dc455c9c3": 1797541018,
-  "5972da40e485": 1797529960,
+  "5972da40e485": 1797544506,
   "597ce2e69601": 1797541018,
   "59ac9666e7a4": 1797419229,
   "59ae34e09d93": 1797505220,
@@ -16944,7 +17160,7 @@
   "5a1c62240e70": 1797370264,
   "5a1caebf42ad": 1797505220,
   "5a285b86287f": 1797541018,
-  "5a3757a8c18d": 1797541018,
+  "5a3757a8c18d": 1797544506,
   "5a4c334c99e9": 1797541018,
   "5a505e86f388": 1797443509,
   "5a62ebe05755": 1797505220,
@@ -16954,15 +17170,15 @@
   "5a7bc1791592": 1797541018,
   "5a8090a10fa9": 1797541018,
   "5a956fc54185": 1797541018,
-  "5a99ae1babeb": 1797541018,
+  "5a99ae1babeb": 1797544506,
   "5aa490f9ac9c": 1797419229,
   "5aa5409207b7": 1797541018,
   "5ab600b2a488": 1797541018,
-  "5aca69ebc017": 1797479908,
+  "5aca69ebc017": 1797544506,
   "5adbf60d0056": 1797335895,
   "5aee107c2bc8": 1797541018,
   "5aef765ee3b5": 1797433513,
-  "5af3bf079a5a": 1797541018,
+  "5af3bf079a5a": 1797544506,
   "5afb70c21b54": 1797370264,
   "5b067da438a9": 1797541018,
   "5b0a60773ee2": 1797541018,
@@ -16982,7 +17198,6 @@
   "5ba97382b313": 1797541018,
   "5baac3f9fad7": 1797370264,
   "5bc1000aebbb": 1797541018,
-  "5bda0ca6f4a6": 1797283623,
   "5be5d75eebb6": 1797419229,
   "5be7e521a0b4": 1797370264,
   "5bf086cd0757": 1797370264,
@@ -17022,8 +17237,8 @@
   "5deaf39570ca": 1797370264,
   "5decdfe4ae99": 1797419229,
   "5df0e8e01493": 1797464996,
-  "5df8cd769816": 1797541018,
-  "5e00b389cccf": 1797541018,
+  "5df8cd769816": 1797544506,
+  "5e00b389cccf": 1797544506,
   "5e057075d8b6": 1797519722,
   "5e1a8a808287": 1797541018,
   "5e1b8bcfa622": 1797505220,
@@ -17045,7 +17260,7 @@
   "5ebf7375e35b": 1797419229,
   "5ecca98b6286": 1797393569,
   "5eec5ad2c4ef": 1797541018,
-  "5f140f216cc7": 1797541018,
+  "5f140f216cc7": 1797544506,
   "5f1ad947fc5c": 1797541018,
   "5f1ccd25a57a": 1797454659,
   "5f440d7907c1": 1797505220,
@@ -17084,23 +17299,23 @@
   "60a0176e32ea": 1797433513,
   "60ab732b29f4": 1797370264,
   "60bd1130a106": 1797541018,
-  "60c4abaa622a": 1797541018,
+  "60c4abaa622a": 1797544506,
   "60d99478b4b7": 1797529960,
   "60df7394a4d2": 1797370264,
   "60e0ae5cdebe": 1797541018,
   "60e572fb60f1": 1797541018,
   "60f0e3d1831a": 1797505220,
   "60f9b8093e9c": 1797519722,
-  "61065b2bcde5": 1797541018,
+  "61065b2bcde5": 1797544506,
   "610766be22fa": 1797519722,
   "611e8662454e": 1797541018,
   "6132305667c9": 1797505220,
   "613359845ff5": 1797294711,
-  "6153bfdcd190": 1797541018,
+  "6153bfdcd190": 1797544506,
   "615d8d36186a": 1797310802,
   "617693f72f62": 1797541018,
   "61781ba8c402": 1797519722,
-  "6186a9738606": 1797541018,
+  "6186a9738606": 1797544506,
   "61911b038a89": 1797370264,
   "619f023721dd": 1797541018,
   "619f2fd4706d": 1797335895,
@@ -17142,11 +17357,11 @@
   "637ec0f340dd": 1797541018,
   "637f5a77eef7": 1797541018,
   "6380547aaa95": 1797349937,
-  "6395143c028c": 1797541018,
-  "6395fd505141": 1797541018,
-  "63a0f86cca7b": 1797541018,
+  "6395143c028c": 1797544506,
+  "6395fd505141": 1797544506,
+  "63a0f86cca7b": 1797544506,
   "63a1e1bbad8f": 1797370264,
-  "63a7b22fd2f2": 1797541018,
+  "63a7b22fd2f2": 1797544506,
   "63bd05e64524": 1797359867,
   "63c21f790af8": 1797541018,
   "63de2d903443": 1797349937,
@@ -17177,7 +17392,7 @@
   "6579cc348076": 1797541018,
   "658d569824c7": 1797505220,
   "658e1598093c": 1797370264,
-  "658eeb63b77f": 1797541018,
+  "658eeb63b77f": 1797544506,
   "65908fb283d3": 1797541018,
   "65a5e85df85a": 1797349937,
   "65c7275269b3": 1797505220,
@@ -17193,9 +17408,9 @@
   "66416c6aff3d": 1797541018,
   "6652988627e4": 1797505220,
   "6663455f703b": 1797541018,
-  "667322b6e602": 1797541018,
+  "667322b6e602": 1797544506,
   "6680a81543d7": 1797541018,
-  "6682dd62c649": 1797541018,
+  "6682dd62c649": 1797544506,
   "6694785c3e30": 1797505220,
   "66a35d3820c8": 1797519722,
   "66c2b329d57d": 1797519722,
@@ -17205,18 +17420,18 @@
   "6705f2f6d07b": 1797541018,
   "670652105046": 1797505220,
   "670e0d564b9a": 1797541018,
-  "672da672534f": 1797541018,
+  "672da672534f": 1797544506,
   "67371ddb5152": 1797349937,
   "67391284fbb7": 1797349937,
   "6739dd2cb3e7": 1797349937,
   "673d7f854a11": 1797541018,
   "674ad9c182d1": 1797349937,
-  "674d7cd08962": 1797541018,
+  "674d7cd08962": 1797544506,
   "6756417bc79c": 1797541018,
   "677104607491": 1797505220,
   "67802bf81b2c": 1797505220,
   "6781e1437823": 1797541018,
-  "67965c3769fe": 1797541018,
+  "67965c3769fe": 1797544506,
   "67cc83aed99b": 1797519722,
   "67d1f1235998": 1797519722,
   "67e6994129eb": 1797359867,
@@ -17279,15 +17494,15 @@
   "69df25ac72ae": 1797335895,
   "69e1cedf93bf": 1797370264,
   "69f76748527b": 1797370264,
-  "69fc16a816bb": 1797541018,
+  "69fc16a816bb": 1797544506,
   "69fcaaec6df8": 1797541018,
   "69ff16646f1c": 1797541018,
   "6a08870bfa82": 1797519722,
-  "6a19c6b0d79c": 1797541018,
+  "6a19c6b0d79c": 1797544506,
   "6a2abca83a41": 1797419229,
   "6a507d951709": 1797541018,
-  "6a53136cef26": 1797541018,
-  "6a5e691fe793": 1797541018,
+  "6a53136cef26": 1797544506,
+  "6a5e691fe793": 1797544506,
   "6a63a24b2268": 1797541018,
   "6a6c7623d4ad": 1797541018,
   "6a7f26b2dac5": 1797349937,
@@ -17308,7 +17523,7 @@
   "6b4cc72b426d": 1797370264,
   "6b501b8cd796": 1797541018,
   "6b5122262520": 1797519722,
-  "6b556dd8473c": 1797541018,
+  "6b556dd8473c": 1797544506,
   "6b703535554e": 1797541018,
   "6b759f6bac3d": 1797519722,
   "6b7d1985d683": 1797370264,
@@ -17326,7 +17541,7 @@
   "6c021aa25f96": 1797541018,
   "6c1b0cf1103d": 1797443509,
   "6c26d3339ba6": 1797541018,
-  "6c466c17f5f5": 1797541018,
+  "6c466c17f5f5": 1797544506,
   "6c5378e4d2d0": 1797349937,
   "6c547d06b363": 1797541018,
   "6c5b74914899": 1797419229,
@@ -17358,11 +17573,11 @@
   "6d82c63b6e49": 1797541018,
   "6d888dd1ce57": 1797541018,
   "6db26b1dc83c": 1797541018,
-  "6db6fe5d4b8d": 1797541018,
+  "6db6fe5d4b8d": 1797544506,
   "6dbf27dc687f": 1797541018,
   "6dc63db48b89": 1797541018,
   "6de09dcf6cde": 1797393569,
-  "6de691aef4ff": 1797541018,
+  "6de691aef4ff": 1797544506,
   "6def6174ab49": 1797541018,
   "6df0d05603bd": 1797519722,
   "6dfc594ea347": 1797519722,
@@ -17386,7 +17601,7 @@
   "6e7627e2d00c": 1797541018,
   "6e821a123980": 1797370264,
   "6e84f4a6db30": 1797541018,
-  "6ea1449280e6": 1797541018,
+  "6ea1449280e6": 1797544506,
   "6eaa47d74bf5": 1797370264,
   "6eabf52ff691": 1797541018,
   "6ec235d28222": 1797541018,
@@ -17405,10 +17620,10 @@
   "6f5a8239f73a": 1797479908,
   "6f62693a93a7": 1797505220,
   "6f66422a942c": 1797541018,
-  "6f740c477a5b": 1797541018,
+  "6f740c477a5b": 1797544506,
   "6f76b864bb0b": 1797541018,
   "6f7cceef87a8": 1797519722,
-  "6f7ff8ca27d5": 1797541018,
+  "6f7ff8ca27d5": 1797544506,
   "6f8a80014efe": 1797505220,
   "6f98d4116c1f": 1797349937,
   "6f9b6815ec13": 1797310802,
@@ -17432,7 +17647,7 @@
   "70c0b321436b": 1797541018,
   "70dbc810e7ad": 1797541018,
   "70e221526b4f": 1797505220,
-  "70e3eb98be02": 1797541018,
+  "70e3eb98be02": 1797544506,
   "70f0c5300c3e": 1797541018,
   "712dc297da70": 1797541018,
   "713ae245ebc3": 1797541018,
@@ -17446,14 +17661,14 @@
   "71943d8920d8": 1797541018,
   "71992db383a5": 1797335895,
   "71998c14bdbb": 1797541018,
-  "71accf24bfd7": 1797541018,
+  "71accf24bfd7": 1797544506,
   "71bdf6d0a92f": 1797419229,
   "71cfd4d03a95": 1797310802,
   "71d9aff44501": 1797541018,
   "71dd5e104fa4": 1797433513,
   "71e38f53eaee": 1797541018,
   "71e5e7ea16f1": 1797370264,
-  "71fb4f2ef9a7": 1797541018,
+  "71fb4f2ef9a7": 1797544506,
   "7205a40f7794": 1797541018,
   "7211e6e13efd": 1797433513,
   "7212571268f4": 1797541018,
@@ -17465,11 +17680,11 @@
   "7247b3de0e7e": 1797541018,
   "726e02d0bd38": 1797541018,
   "727445a24e1b": 1797454659,
-  "728b8c70919b": 1797541018,
+  "728b8c70919b": 1797544506,
   "729d00e17348": 1797370264,
   "72a1d43bf1da": 1797310802,
   "72acdfe496b6": 1797443509,
-  "72b11b85d152": 1797541018,
+  "72b11b85d152": 1797544506,
   "72b3fdf42bdd": 1797370264,
   "72c672b41456": 1797505220,
   "72d166635925": 1797505220,
@@ -17487,7 +17702,7 @@
   "73712de8e7ac": 1797310802,
   "7374d4287ec3": 1797541018,
   "73a82092d47a": 1797359867,
-  "73b044dd548b": 1797541018,
+  "73b044dd548b": 1797544506,
   "73b0ace7f309": 1797419229,
   "73b9cb59d0a9": 1797541018,
   "73c38f796567": 1797541018,
@@ -17499,7 +17714,7 @@
   "7420ed0d5106": 1797370264,
   "743c4b702cdb": 1797519722,
   "744bd720533e": 1797541018,
-  "746130e50d45": 1797477231,
+  "746130e50d45": 1797544506,
   "7470f1e210cd": 1797505220,
   "747cd3148387": 1797433513,
   "7481289a35c7": 1797541018,
@@ -17552,7 +17767,7 @@
   "764fb8511726": 1797370264,
   "76572aa91b2f": 1797370264,
   "766bc2608a86": 1797370264,
-  "7673eef15e3e": 1797541018,
+  "7673eef15e3e": 1797544506,
   "7686eec3646a": 1797505220,
   "768a0cffe23a": 1797479908,
   "7695337bc3f9": 1797541018,
@@ -17570,12 +17785,12 @@
   "77397f45ddec": 1797541018,
   "773f802066a4": 1797541018,
   "774ac5b90f6e": 1797505220,
-  "7754e102377c": 1797541018,
+  "7754e102377c": 1797544506,
   "7756841636d0": 1797541018,
   "777857bd1f38": 1797541018,
   "77794d3aceec": 1797541018,
   "77832b3506b6": 1797541018,
-  "77936c9cbe98": 1797541018,
+  "77936c9cbe98": 1797544506,
   "779fbc65b87c": 1797541018,
   "77a5df75c58d": 1797541018,
   "77cee76c3fd1": 1797349937,
@@ -17599,7 +17814,7 @@
   "78bd63ac5c8d": 1797505220,
   "78c104fbb117": 1797370264,
   "78cbd7fb5d4c": 1797541018,
-  "78e7e659c990": 1797541018,
+  "78e7e659c990": 1797544506,
   "78f003f9d63e": 1797541018,
   "78f3f85e26e6": 1797505220,
   "790863b9689f": 1797519722,
@@ -17619,14 +17834,14 @@
   "79b7035bfbc2": 1797443509,
   "79caeff27568": 1797370264,
   "79d52562f379": 1797541018,
-  "79db1d66f183": 1797541018,
+  "79db1d66f183": 1797544506,
   "79db45b29ab2": 1797541018,
   "79e588cb4b19": 1797541018,
   "79e63ccb49a7": 1797519722,
   "79f01af41db3": 1797370264,
   "7a04feb37a87": 1797505220,
   "7a058c3e8a4e": 1797310802,
-  "7a0d041e7c05": 1797541018,
+  "7a0d041e7c05": 1797544506,
   "7a181087c699": 1797541018,
   "7a206808b46a": 1797541018,
   "7a29940869f0": 1797349937,
@@ -17665,26 +17880,26 @@
   "7c00f8fc283b": 1797541018,
   "7c1bdfbfaac7": 1797370264,
   "7c335adcf28d": 1797541018,
-  "7c365f83ba5d": 1797541018,
+  "7c365f83ba5d": 1797544506,
   "7c4b120a7869": 1797541018,
   "7c5c68769859": 1797370264,
-  "7c614acae689": 1797541018,
+  "7c614acae689": 1797544506,
   "7c63acc04a54": 1797349937,
-  "7c65b530ad7c": 1797541018,
+  "7c65b530ad7c": 1797544506,
   "7c6b4ba009be": 1797370264,
   "7c8568d2c9c1": 1797349937,
   "7ca5ebeec797": 1797519722,
   "7cac237a8c5a": 1797529960,
-  "7cc5b4cee475": 1797541018,
+  "7cc5b4cee475": 1797544506,
   "7cd8eb7988a7": 1797519722,
   "7ce1336d43f1": 1797310802,
   "7d07dfa1c926": 1797419229,
-  "7d09f077e6ae": 1797541018,
-  "7d0ab9d1136d": 1797541018,
+  "7d09f077e6ae": 1797544506,
+  "7d0ab9d1136d": 1797544506,
   "7d0ef4262d42": 1797505220,
   "7d1866c7927f": 1797541018,
   "7d25a809c903": 1797541018,
-  "7d2676b01c39": 1797541018,
+  "7d2676b01c39": 1797544506,
   "7d371f741921": 1797419229,
   "7d47624e0ad8": 1797541018,
   "7d4c3baa7b70": 1797541018,
@@ -17694,7 +17909,7 @@
   "7d8f919cc8f7": 1797541018,
   "7d9b0c2fa970": 1797359867,
   "7dac4121cc08": 1797433513,
-  "7db0ad5dfb14": 1797541018,
+  "7db0ad5dfb14": 1797544506,
   "7db4e0ec241d": 1797519722,
   "7dc1ce645c4d": 1797370264,
   "7dd10e78b545": 1797541018,
@@ -17776,7 +17991,7 @@
   "8124811e806c": 1797370264,
   "8126b8f0c458": 1797505220,
   "8134ab6c4d71": 1797541018,
-  "81363a065877": 1797541018,
+  "81363a065877": 1797544506,
   "81394ec639b9": 1797541018,
   "8145cce94299": 1797505220,
   "814c3116e1a0": 1797370264,
@@ -17786,7 +18001,7 @@
   "818e9d8fe44b": 1797519722,
   "819064a83a3f": 1797505220,
   "81987bedbbf8": 1797349937,
-  "81aa33da6acf": 1797541018,
+  "81aa33da6acf": 1797544506,
   "81b0c6ba15f2": 1797541018,
   "81bf0e2e9696": 1797541018,
   "81c25ce33c39": 1797541018,
@@ -17796,7 +18011,7 @@
   "81f0a88e685e": 1797349937,
   "820775a298f0": 1797443509,
   "82134310638b": 1797349937,
-  "82193633662e": 1797541018,
+  "82193633662e": 1797544506,
   "822a3c825e97": 1797541018,
   "822cc92f7651": 1797505220,
   "822f7b40693e": 1797541018,
@@ -17811,7 +18026,7 @@
   "829469a67867": 1797519722,
   "8298ae0a585b": 1797519722,
   "829abe7b855b": 1797519722,
-  "829f107805f4": 1797541018,
+  "829f107805f4": 1797544506,
   "82a9abf4a28e": 1797505220,
   "82b94624f7ab": 1797370264,
   "82ba9ee7a05e": 1797541018,
@@ -17888,7 +18103,7 @@
   "85bfdc47c836": 1797541018,
   "85cb74a5d04b": 1797479908,
   "85d85aed6541": 1797519722,
-  "85eacab48b4c": 1797505220,
+  "85eacab48b4c": 1797544506,
   "85ef9fc7cbf1": 1797443509,
   "85f0ff779351": 1797419229,
   "85fd74d3f8cb": 1797505220,
@@ -17904,17 +18119,17 @@
   "86b14123e146": 1797310802,
   "86b970d3d89f": 1797541018,
   "86ba3f5d114a": 1797541018,
-  "86bae4540c83": 1797477231,
+  "86bae4540c83": 1797544506,
   "86c01a1db91a": 1797359867,
   "86e093fa6256": 1797505220,
   "86e2a5245ad2": 1797519722,
   "871982fd78cb": 1797505220,
-  "872690ffc5cf": 1797541018,
+  "872690ffc5cf": 1797544506,
   "872ae6d55c8c": 1797541018,
   "8732e2e92703": 1797541018,
   "873430540e90": 1797479908,
   "8747d97793a0": 1797541018,
-  "87677ada8d32": 1797541018,
+  "87677ada8d32": 1797544506,
   "877877abf81a": 1797541018,
   "878a28ef9baf": 1797505220,
   "8797d4616625": 1797335895,
@@ -17934,7 +18149,7 @@
   "88242740189e": 1797349937,
   "882d31869e14": 1797505220,
   "883456172cff": 1797541018,
-  "884696d14b00": 1797541018,
+  "884696d14b00": 1797544506,
   "885064bdaa1e": 1797541018,
   "885e81985782": 1797370264,
   "886581ebda48": 1797519722,
@@ -17952,12 +18167,12 @@
   "88eb570c9da3": 1797541018,
   "88fb64ad8ce8": 1797541018,
   "88fdbb264cf5": 1797464996,
-  "8900a44a1e0a": 1797541018,
+  "8900a44a1e0a": 1797544506,
   "8901b90d66b6": 1797519722,
   "89023a1869bf": 1797519722,
   "8912d0711142": 1797541018,
   "8914f587e000": 1797505220,
-  "89156a131e72": 1797541018,
+  "89156a131e72": 1797544506,
   "89171f166d86": 1797477231,
   "891740d0730d": 1797519722,
   "89305a3fec5e": 1797519722,
@@ -17975,12 +18190,12 @@
   "89c900743820": 1797541018,
   "89dc403368a7": 1797541018,
   "89dc4765941a": 1797541018,
-  "89eb9071ac02": 1797541018,
+  "89eb9071ac02": 1797544506,
   "89f500303322": 1797519722,
   "89fa9126fe10": 1797310802,
   "89fc147b4607": 1797359867,
   "8a06c9158953": 1797370264,
-  "8a158b49ed06": 1797541018,
+  "8a158b49ed06": 1797544506,
   "8a21edbb2aa5": 1797505220,
   "8a2bd19c5a49": 1797519722,
   "8a2c94747337": 1797349937,
@@ -17991,7 +18206,7 @@
   "8a4868e6c5c4": 1797505220,
   "8a495ee84c88": 1797349937,
   "8a4997fd23d5": 1797349937,
-  "8a4cb62e3e3e": 1797541018,
+  "8a4cb62e3e3e": 1797544506,
   "8a55f3880ff4": 1797505220,
   "8a57ac24c761": 1797443509,
   "8a628584bd33": 1797541018,
@@ -17999,7 +18214,7 @@
   "8a7f87d6e5f3": 1797541018,
   "8aa0dd2e6b42": 1797541018,
   "8aa79ff07ed7": 1797541018,
-  "8aadbf332e7c": 1797541018,
+  "8aadbf332e7c": 1797544506,
   "8abeee29e408": 1797541018,
   "8ac9850d5061": 1797541018,
   "8ad4287222b0": 1797519722,
@@ -18008,18 +18223,17 @@
   "8b08162714b1": 1797541018,
   "8b0d2900a3c9": 1797519722,
   "8b0d7873fb0e": 1797433513,
-  "8b1104e3f719": 1797283623,
   "8b1bd09faeeb": 1797541018,
   "8b369fecd002": 1797505220,
   "8b3a175cf6eb": 1797541018,
   "8b451dbf7d40": 1797541018,
   "8b4a5d73d63b": 1797529960,
-  "8b51e3a2e81d": 1797541018,
+  "8b51e3a2e81d": 1797544506,
   "8b5713419a71": 1797505220,
   "8b6e7725dc10": 1797479908,
   "8b743bc4a216": 1797541018,
   "8b9f2672e86a": 1797370264,
-  "8bad68e7db66": 1797541018,
+  "8bad68e7db66": 1797544506,
   "8bc315a80591": 1797541018,
   "8bc86dcbde59": 1797310802,
   "8bcf91b7f695": 1797433513,
@@ -18046,7 +18260,6 @@
   "8cbf6d3bf501": 1797349937,
   "8cd12d02efc8": 1797541018,
   "8cef95b6a7d2": 1797419229,
-  "8d1fdd6be174": 1797283623,
   "8d2a30ff017e": 1797529960,
   "8d4063776877": 1797349937,
   "8d47fe4a4f36": 1797541018,
@@ -18054,7 +18267,7 @@
   "8d54ba5eb286": 1797529960,
   "8d5c62f3bac9": 1797541018,
   "8d6a7c9ca76f": 1797541018,
-  "8d6c37145084": 1797479908,
+  "8d6c37145084": 1797544506,
   "8d6f626ef76b": 1797505220,
   "8d80bc849266": 1797505220,
   "8d80deb38246": 1797349937,
@@ -18078,7 +18291,7 @@
   "8e2b666b57bf": 1797541018,
   "8e2f30ceb4a9": 1797519722,
   "8e41935635e4": 1797505220,
-  "8e4f6ff4a3af": 1797541018,
+  "8e4f6ff4a3af": 1797544506,
   "8e70e0cf954d": 1797505220,
   "8e79a9d19b5c": 1797529960,
   "8e8511348987": 1797443509,
@@ -18097,7 +18310,7 @@
   "8f182352fad0": 1797541018,
   "8f190c957f18": 1797505220,
   "8f1b370bc5b4": 1797541018,
-  "8f218dabcd64": 1797541018,
+  "8f218dabcd64": 1797544506,
   "8f2bd8de544f": 1797541018,
   "8f415b544333": 1797443509,
   "8f43540ad5f2": 1797529960,
@@ -18107,7 +18320,7 @@
   "8f584915da97": 1797541018,
   "8f6137e34172": 1797541018,
   "8f6315d01096": 1797505220,
-  "8f7ba9c3a57b": 1797541018,
+  "8f7ba9c3a57b": 1797544506,
   "8f823074ed21": 1797541018,
   "8f8fe931f14d": 1797541018,
   "8fa9f07a4cee": 1797541018,
@@ -18121,10 +18334,10 @@
   "90184b20da7f": 1797349937,
   "901bc3a685a3": 1797505220,
   "903288bae2fd": 1797310802,
-  "9033fa44dccd": 1797541018,
+  "9033fa44dccd": 1797544506,
   "9036c7a936e1": 1797479908,
   "9041b9718f52": 1797505220,
-  "9043595f4d7d": 1797541018,
+  "9043595f4d7d": 1797544506,
   "90481530ae1c": 1797393569,
   "9049f5b4e235": 1797370264,
   "904ab4740a7c": 1797370264,
@@ -18135,8 +18348,8 @@
   "906b6397c6d3": 1797505220,
   "907006ae0f2f": 1797370264,
   "908931989aa0": 1797541018,
-  "9095d20bbc72": 1797541018,
-  "9095f0771af8": 1797541018,
+  "9095d20bbc72": 1797544506,
+  "9095f0771af8": 1797544506,
   "90c67676708a": 1797519722,
   "90c7cfcbe278": 1797541018,
   "90c8828d7499": 1797541018,
@@ -18161,9 +18374,9 @@
   "91c0aad9e5c6": 1797349937,
   "91c3fde9dd98": 1797505220,
   "91d5bf893f5f": 1797370264,
-  "91d6823ba150": 1797541018,
+  "91d6823ba150": 1797544506,
   "91e07382512c": 1797541018,
-  "91e49e3b8a63": 1797541018,
+  "91e49e3b8a63": 1797544506,
   "91efb22fdd5a": 1797443509,
   "91f3cc6ade04": 1797541018,
   "91f57aacdf7d": 1797335895,
@@ -18209,7 +18422,7 @@
   "93aa90b24ce6": 1797505220,
   "93ab23f2c07c": 1797335895,
   "93d703dc81a8": 1797541018,
-  "93de6a0608dc": 1797477231,
+  "93de6a0608dc": 1797544506,
   "93e9d4dd2dcb": 1797541018,
   "93f7e5740c73": 1797370264,
   "93fbeca6c3e7": 1797519722,
@@ -18246,17 +18459,17 @@
   "959a1ee12c50": 1797370264,
   "95b204d53ae2": 1797443509,
   "95c01d1a0193": 1797505220,
-  "95de50d98c1a": 1797541018,
+  "95de50d98c1a": 1797544506,
   "95f3a467b876": 1797370264,
   "95ff6d46014c": 1797370264,
-  "96216a8e94e0": 1797541018,
+  "96216a8e94e0": 1797544506,
   "962bcbd09243": 1797541018,
   "96593612fb98": 1797541018,
   "966b654bb188": 1797370264,
   "966b994c9057": 1797294711,
   "9670f9071c36": 1797541018,
   "967461cfca09": 1797541018,
-  "96872a34deb2": 1797505220,
+  "96872a34deb2": 1797544506,
   "96a30bd023df": 1797370264,
   "96ada5d8ee8a": 1797505220,
   "96c5d15b172f": 1797370264,
@@ -18264,7 +18477,7 @@
   "96d5dd576ac3": 1797541018,
   "96d8756d15df": 1797505220,
   "96e62b1c46a6": 1797419229,
-  "96edb845023c": 1797541018,
+  "96edb845023c": 1797544506,
   "96efa9959cc3": 1797370264,
   "96f220eb6b5a": 1797541018,
   "9705ad92a876": 1797541018,
@@ -18319,7 +18532,7 @@
   "992743e0d4a7": 1797519722,
   "992b00696469": 1797419229,
   "993d02bb5be9": 1797419229,
-  "9951a348b6f2": 1797541018,
+  "9951a348b6f2": 1797544506,
   "996e96cb3cae": 1797541018,
   "9976735654a7": 1797519722,
   "997c00be7c5e": 1797349937,
@@ -18327,7 +18540,7 @@
   "999dd849f452": 1797370264,
   "99ae9236f31b": 1797419229,
   "99b660cc8225": 1797443509,
-  "99b8354757fa": 1797541018,
+  "99b8354757fa": 1797544506,
   "99c24e64563f": 1797541018,
   "99ce81353cfc": 1797349937,
   "99d1d7491722": 1797433513,
@@ -18347,7 +18560,7 @@
   "9a6bc83ab6f6": 1797541018,
   "9a75a6d71562": 1797349937,
   "9a78f209d429": 1797519722,
-  "9a7c0e74a20e": 1797541018,
+  "9a7c0e74a20e": 1797544506,
   "9a7dab404bb6": 1797370264,
   "9aaf2c38b4fa": 1797505220,
   "9ab43ab6826f": 1797541018,
@@ -18370,7 +18583,7 @@
   "9b6b1ce04fe3": 1797505220,
   "9b6fe714c18c": 1797541018,
   "9b70b9858f57": 1797505220,
-  "9b79dbf1a985": 1797541018,
+  "9b79dbf1a985": 1797544506,
   "9b7fbe9b8ae9": 1797541018,
   "9b8066f4d8e2": 1797541018,
   "9b8cdff529c8": 1797519722,
@@ -18379,7 +18592,7 @@
   "9ba289aa2960": 1797541018,
   "9ba5d1d31ae9": 1797433513,
   "9ba95b0ac097": 1797349937,
-  "9baf30d9b8bd": 1797541018,
+  "9baf30d9b8bd": 1797544506,
   "9bc5dafee244": 1797505220,
   "9bd7392451dc": 1797505220,
   "9be2ba2e967f": 1797541018,
@@ -18392,7 +18605,7 @@
   "9c56a3568c4f": 1797541018,
   "9c61f484ed0d": 1797505220,
   "9c6e92d07390": 1797541018,
-  "9c78b56e9970": 1797541018,
+  "9c78b56e9970": 1797544506,
   "9c8857eb74ac": 1797505220,
   "9c9152937bf2": 1797519722,
   "9c9c6698e16f": 1797370264,
@@ -18422,9 +18635,9 @@
   "9df3e973776e": 1797419229,
   "9e1606b781b6": 1797541018,
   "9e1fd58efa2e": 1797505220,
-  "9e22e5b7c31b": 1797541018,
+  "9e22e5b7c31b": 1797544506,
   "9e44cf8c7ba2": 1797541018,
-  "9e4a4c983c62": 1797541018,
+  "9e4a4c983c62": 1797544506,
   "9e51824c2b7b": 1797419229,
   "9e52a66eabca": 1797519722,
   "9e58bab4e2af": 1797505220,
@@ -18441,13 +18654,12 @@
   "9ef5c77e76f9": 1797370264,
   "9effb9016430": 1797541018,
   "9f0430182c1c": 1797505220,
-  "9f0ac564296a": 1797283623,
   "9f1edfdc73ba": 1797310802,
   "9f2508fbc4dd": 1797505220,
   "9f2badab7e44": 1797541018,
   "9f3004e12f9e": 1797541018,
   "9f34ac2652d4": 1797505220,
-  "9f4a22ac6bf7": 1797541018,
+  "9f4a22ac6bf7": 1797544506,
   "9f4ea7832d96": 1797370264,
   "9f4f4ce86025": 1797529960,
   "9f50bc51a9e7": 1797519722,
@@ -18487,7 +18699,7 @@
   "a079dca9dcf5": 1797370264,
   "a07d7267954d": 1797393569,
   "a083f362b8dd": 1797541018,
-  "a08dba7dfc30": 1797541018,
+  "a08dba7dfc30": 1797544506,
   "a08e38f13eaa": 1797370264,
   "a08ff8ce0652": 1797519722,
   "a094eda00586": 1797541018,
@@ -18564,22 +18776,21 @@
   "a3bbb7b5cdd1": 1797370264,
   "a3c834c33d4a": 1797349937,
   "a3c922a69947": 1797541018,
-  "a3cffacb9191": 1797283623,
   "a3d69b0bb417": 1797541018,
   "a3d8e151d186": 1797541018,
   "a3d8f6ade08a": 1797541018,
-  "a3f5a8586f97": 1797541018,
+  "a3f5a8586f97": 1797544506,
   "a408b748c023": 1797505220,
   "a40c461a2789": 1797419229,
   "a419750664d3": 1797479908,
-  "a419fde5c506": 1797541018,
+  "a419fde5c506": 1797544506,
   "a42137de703a": 1797505220,
   "a42bae01adee": 1797505220,
   "a42c9cfdd9e9": 1797433513,
   "a43842abb596": 1797541018,
   "a453d6f7e087": 1797541018,
   "a458993559a0": 1797541018,
-  "a45e6c512d7a": 1797541018,
+  "a45e6c512d7a": 1797544506,
   "a463b173ce07": 1797541018,
   "a47235f6abc5": 1797349937,
   "a47898d10ff9": 1797370264,
@@ -18595,7 +18806,7 @@
   "a4cb83fd3431": 1797541018,
   "a4d3fe60f7b9": 1797541018,
   "a4db3607313e": 1797505220,
-  "a4dc64041df2": 1797541018,
+  "a4dc64041df2": 1797544506,
   "a4fb89ab72ff": 1797505220,
   "a50fe011993a": 1797433513,
   "a52313013f4d": 1797505220,
@@ -18612,19 +18823,19 @@
   "a585af319f9a": 1797541018,
   "a58b4f4b1ffa": 1797541018,
   "a594823a0ebc": 1797529960,
-  "a5a51b9c6fc7": 1797541018,
+  "a5a51b9c6fc7": 1797544506,
   "a5acefd67ddc": 1797505220,
   "a5ad56b4adc2": 1797349937,
   "a5b859faae22": 1797541018,
   "a5ca208fcd53": 1797419229,
   "a5ca2d94d740": 1797433513,
-  "a5d9caedfedc": 1797541018,
+  "a5d9caedfedc": 1797544506,
   "a5e3dff0623f": 1797541018,
   "a5fb8e55b5ea": 1797419229,
-  "a6040b1a5b89": 1797541018,
+  "a6040b1a5b89": 1797544506,
   "a617e9ce9fe5": 1797464996,
   "a618101b989e": 1797370264,
-  "a622a90265cb": 1797541018,
+  "a622a90265cb": 1797544506,
   "a62672fbc7f7": 1797505220,
   "a62c29714282": 1797505220,
   "a63284c8fa47": 1797541018,
@@ -18632,7 +18843,7 @@
   "a67a8088d298": 1797541018,
   "a67d2781814d": 1797433513,
   "a68819bc727e": 1797359867,
-  "a694013f9d4a": 1797541018,
+  "a694013f9d4a": 1797544506,
   "a69403947726": 1797541018,
   "a6a3f4ccc2f1": 1797541018,
   "a6ab92d6749f": 1797505220,
@@ -18641,7 +18852,7 @@
   "a6b7692da0ae": 1797443509,
   "a6c56ba29d83": 1797349937,
   "a6cddfcde50d": 1797433513,
-  "a6e0d7f0def1": 1797541018,
+  "a6e0d7f0def1": 1797544506,
   "a6e19dd5f19d": 1797370264,
   "a6e27aac17a9": 1797370264,
   "a6f97417675b": 1797370264,
@@ -18690,7 +18901,7 @@
   "a90f64f77d2f": 1797541018,
   "a91337914fd8": 1797541018,
   "a918cea1732f": 1797505220,
-  "a92b43ae5992": 1797541018,
+  "a92b43ae5992": 1797544506,
   "a92c04a3ee2d": 1797370264,
   "a92e89478b9a": 1797419229,
   "a9642b5769a1": 1797310802,
@@ -18698,45 +18909,45 @@
   "a98a6bab8e7e": 1797541018,
   "a994bda472f1": 1797541018,
   "a9b42bb61690": 1797541018,
-  "a9bfbfdaecc2": 1797541018,
+  "a9bfbfdaecc2": 1797544506,
   "a9dcd78c773d": 1797370264,
   "a9de6b9c7dd7": 1797519722,
   "a9ed124ff8eb": 1797541018,
   "a9f4141396cd": 1797519722,
-  "a9f4c96eb8cb": 1797541018,
+  "a9f4c96eb8cb": 1797544506,
   "a9f668a795c8": 1797541018,
   "a9f775a391ed": 1797541018,
   "aa02e9fad6bc": 1797505220,
   "aa049a5bbd4e": 1797541018,
   "aa2d5d68e07f": 1797359867,
   "aa3d66d9fa20": 1797505220,
-  "aa4a5a61ba15": 1797541018,
+  "aa4a5a61ba15": 1797544506,
   "aa4af0c733e0": 1797541018,
   "aa501a726efc": 1797529960,
   "aa5a08dc3691": 1797370264,
-  "aa623920d86b": 1797529960,
+  "aa623920d86b": 1797544506,
   "aa7f658a9946": 1797370264,
-  "aa840bdf1eb9": 1797541018,
+  "aa840bdf1eb9": 1797544506,
   "aa862c093dfb": 1797541018,
   "aaa5a78b6b80": 1797541018,
   "aaaf29622281": 1797370264,
   "aab08bec3d01": 1797370264,
   "aab109e7d67d": 1797519722,
   "aab48090aa36": 1797310802,
-  "aacaa692ead9": 1797541018,
+  "aacaa692ead9": 1797544506,
   "aace4e2e74f3": 1797505220,
   "aad6764808f4": 1797505220,
-  "aaecda782b2c": 1797541018,
+  "aaecda782b2c": 1797544506,
   "ab039f9c2e7e": 1797505220,
   "ab04f0e6785e": 1797519722,
-  "ab07a6ec157f": 1797541018,
+  "ab07a6ec157f": 1797544506,
   "ab16e407cdc6": 1797505220,
   "ab431c94388f": 1797519722,
   "ab43a260982d": 1797505220,
   "ab48ef6f6857": 1797541018,
   "ab59a549b7f9": 1797505220,
   "ab6385ba73ce": 1797349937,
-  "ab77a107e5c4": 1797541018,
+  "ab77a107e5c4": 1797544506,
   "ab7e256ea9b7": 1797541018,
   "ab7f9df6cc25": 1797519722,
   "ab835a1e484d": 1797433513,
@@ -18744,7 +18955,7 @@
   "ab94b3e08c33": 1797505220,
   "ab9ae3b64291": 1797370264,
   "abac480dbf00": 1797370264,
-  "abad0669c6a9": 1797541018,
+  "abad0669c6a9": 1797544506,
   "abb79ce423d2": 1797419229,
   "abb926d05394": 1797310802,
   "abb935730b18": 1797359867,
@@ -18770,16 +18981,16 @@
   "ac6e6ce09da1": 1797505220,
   "ac6f16f527ae": 1797433513,
   "ac76357cba8b": 1797310802,
-  "ac99eae72895": 1797541018,
+  "ac99eae72895": 1797544506,
   "aca38b5ea2fb": 1797505220,
   "ad0c12949874": 1797505220,
-  "ad146909616d": 1797541018,
+  "ad146909616d": 1797544506,
   "ad189ad68626": 1797505220,
   "ad393b8a2903": 1797541018,
   "ad3b985f0397": 1797433513,
   "ad3d730ec8dc": 1797519722,
   "ad48f0af17d8": 1797541018,
-  "ad504d8c683c": 1797541018,
+  "ad504d8c683c": 1797544506,
   "ad98779091f0": 1797519722,
   "ada2b5dd8fba": 1797294711,
   "ada8563b7a3c": 1797541018,
@@ -18796,7 +19007,7 @@
   "adf6963bdef7": 1797541018,
   "adfafbd79298": 1797505220,
   "ae0c7d5377e9": 1797541018,
-  "ae0fc730c837": 1797477231,
+  "ae0fc730c837": 1797544506,
   "ae1f80f4c8a2": 1797479908,
   "ae365fab7bab": 1797310802,
   "ae3f9534bb3a": 1797310802,
@@ -18829,7 +19040,7 @@
   "afdfb1bbd599": 1797370264,
   "afe1a6a0cc92": 1797433513,
   "afe34f2a0ea2": 1797541018,
-  "aff572694d06": 1797541018,
+  "aff572694d06": 1797544506,
   "aff889dbe303": 1797359867,
   "affda3450c44": 1797443509,
   "affeea4245cc": 1797519722,
@@ -18854,7 +19065,7 @@
   "b10edcbe793c": 1797505220,
   "b112eb0c95c3": 1797349937,
   "b11815440f5d": 1797541018,
-  "b11a9392fd9f": 1797477231,
+  "b11a9392fd9f": 1797544506,
   "b11dc46d6d10": 1797349937,
   "b123467e5687": 1797541018,
   "b123d82b4942": 1797505220,
@@ -18869,12 +19080,12 @@
   "b16c9a291d43": 1797370264,
   "b182db11296a": 1797541018,
   "b18ce3617f2d": 1797529960,
-  "b18dc3f9b33b": 1797541018,
+  "b18dc3f9b33b": 1797544506,
   "b191595271e5": 1797335895,
   "b19abe64622a": 1797349937,
   "b1a0f48b15ca": 1797310802,
   "b1a8cf7ff44b": 1797541018,
-  "b1b02c945ba7": 1797541018,
+  "b1b02c945ba7": 1797544506,
   "b1c4ad57a551": 1797349937,
   "b1d1ba204bc7": 1797541018,
   "b1d587a07a06": 1797541018,
@@ -18882,7 +19093,7 @@
   "b1e3efcc5e40": 1797505220,
   "b1e59616d2bc": 1797505220,
   "b1ed9cf8e2dd": 1797370264,
-  "b1f57aaab297": 1797541018,
+  "b1f57aaab297": 1797544506,
   "b1f641d1f498": 1797519722,
   "b202c333fba7": 1797310802,
   "b204264f756b": 1797541018,
@@ -18892,9 +19103,9 @@
   "b21a1ca85276": 1797370264,
   "b22471db24d2": 1797349937,
   "b228a4aea068": 1797541018,
-  "b231c737336e": 1797541018,
+  "b231c737336e": 1797544506,
   "b236bef15c22": 1797541018,
-  "b2391b4c7f13": 1797541018,
+  "b2391b4c7f13": 1797544506,
   "b245c77748bd": 1797505220,
   "b252cb115985": 1797541018,
   "b255b263c7d1": 1797505220,
@@ -18903,7 +19114,7 @@
   "b2771b6a11e2": 1797310802,
   "b286252639b1": 1797541018,
   "b28f4e987a0f": 1797294711,
-  "b2a7e8827178": 1797541018,
+  "b2a7e8827178": 1797544506,
   "b2b0210aab2c": 1797370264,
   "b2d70661071c": 1797519722,
   "b2da49b13507": 1797433513,
@@ -18952,7 +19163,7 @@
   "b4dfb8e755c1": 1797541018,
   "b4e8d6b77117": 1797541018,
   "b4ee301e74f6": 1797541018,
-  "b4f7624a5cd4": 1797541018,
+  "b4f7624a5cd4": 1797544506,
   "b4fa63dc15d3": 1797541018,
   "b5002c477bc7": 1797541018,
   "b527538a75ec": 1797541018,
@@ -18988,7 +19199,7 @@
   "b6777eb84db0": 1797541018,
   "b6826fe3a474": 1797505220,
   "b6896d12f216": 1797541018,
-  "b68ce8a126a4": 1797541018,
+  "b68ce8a126a4": 1797544506,
   "b68d43dbded9": 1797433513,
   "b6938165e607": 1797443509,
   "b696a31ed3c7": 1797541018,
@@ -19001,7 +19212,7 @@
   "b6fe79c9a697": 1797479908,
   "b704d83c881e": 1797541018,
   "b70e43c1abf1": 1797479908,
-  "b712a8995575": 1797541018,
+  "b712a8995575": 1797544506,
   "b72cb19ad123": 1797541018,
   "b72fbf14d2ef": 1797541018,
   "b76a3f825a26": 1797541018,
@@ -19011,7 +19222,7 @@
   "b78ce42dc71c": 1797393569,
   "b79290927781": 1797505220,
   "b7948a91bc56": 1797349937,
-  "b79a389b0d18": 1797541018,
+  "b79a389b0d18": 1797544506,
   "b79b5f24d124": 1797541018,
   "b7a0d819aaa1": 1797370264,
   "b7b878043d39": 1797505220,
@@ -19024,7 +19235,7 @@
   "b8092e8356bd": 1797370264,
   "b8119f2099c7": 1797433513,
   "b814d252f07c": 1797541018,
-  "b818d76eaeec": 1797541018,
+  "b818d76eaeec": 1797544506,
   "b82ad87af437": 1797443509,
   "b82d36b9e3b9": 1797541018,
   "b8369d659f98": 1797519722,
@@ -19090,7 +19301,7 @@
   "bb213f23b668": 1797419229,
   "bb3a6d734261": 1797519722,
   "bb429854bd21": 1797359867,
-  "bb6ba2bc0d82": 1797541018,
+  "bb6ba2bc0d82": 1797544506,
   "bb6d0ce7777a": 1797349937,
   "bb7e7159d0d8": 1797443509,
   "bb8742818d0e": 1797505220,
@@ -19114,7 +19325,7 @@
   "bc3193fd7d5c": 1797443509,
   "bc45f44ebc97": 1797541018,
   "bc64a0f98f73": 1797370264,
-  "bc72d81212d5": 1797541018,
+  "bc72d81212d5": 1797544506,
   "bc7e4ae3636c": 1797505220,
   "bc98852724a7": 1797505220,
   "bcb1f40443bd": 1797349937,
@@ -19132,25 +19343,25 @@
   "bd844e2d1afc": 1797433513,
   "bd9a816f4b90": 1797443509,
   "bdaa8d36472a": 1797519722,
-  "bdadacd2b7b2": 1797541018,
-  "bdb64d169153": 1797541018,
+  "bdadacd2b7b2": 1797544506,
+  "bdb64d169153": 1797544506,
   "bdb92a3a97fa": 1797541018,
   "bdcae9727845": 1797541018,
   "bdd6838a5a1e": 1797529960,
   "bddf703888a2": 1797370264,
   "bde7b988a7e9": 1797370264,
-  "bdedecdc0c01": 1797541018,
+  "bdedecdc0c01": 1797544506,
   "bdf0a542d2d7": 1797541018,
   "bdf5bb75ba43": 1797529960,
   "bdfd370ba78e": 1797454659,
-  "be0296144576": 1797541018,
+  "be0296144576": 1797544506,
   "be10245ee9c7": 1797541018,
   "be21ebeb8a3b": 1797519722,
   "be393ae604ca": 1797370264,
   "be5363b579ef": 1797541018,
   "be5f9857f6bc": 1797349937,
-  "be605c9ce72e": 1797541018,
-  "be68f3567466": 1797541018,
+  "be605c9ce72e": 1797544506,
+  "be68f3567466": 1797544506,
   "be7333b5f7de": 1797519722,
   "bea548bed551": 1797519722,
   "bec3d7a3113b": 1797541018,
@@ -19200,9 +19411,9 @@
   "c0af4d0d739c": 1797370264,
   "c0b8f8a5e81c": 1797519722,
   "c0bfb0e64efc": 1797505220,
-  "c0c4b77cf98e": 1797541018,
+  "c0c4b77cf98e": 1797544506,
   "c0cdee481161": 1797541018,
-  "c0e67455a6f9": 1797541018,
+  "c0e67455a6f9": 1797544506,
   "c0f1b75d68c2": 1797541018,
   "c0ff94548f62": 1797519722,
   "c104f46caeff": 1797505220,
@@ -19235,8 +19446,8 @@
   "c2114eda587b": 1797541018,
   "c212182bdb1d": 1797541018,
   "c22a427a7e5a": 1797541018,
-  "c2307ac6b60c": 1797541018,
-  "c249ff45d8ad": 1797541018,
+  "c2307ac6b60c": 1797544506,
+  "c249ff45d8ad": 1797544506,
   "c256e75b1b96": 1797464996,
   "c258d564bb97": 1797505220,
   "c26e4076d665": 1797541018,
@@ -19271,11 +19482,11 @@
   "c3ab630d7900": 1797541018,
   "c3c84b6a819e": 1797519722,
   "c3cf276bc523": 1797541018,
-  "c3cfb716ba2e": 1797541018,
-  "c3d0231eae24": 1797541018,
+  "c3cfb716ba2e": 1797544506,
+  "c3d0231eae24": 1797544506,
   "c3eb0debd68a": 1797541018,
   "c3ec1cf1ec57": 1797505220,
-  "c4022300e5c6": 1797541018,
+  "c4022300e5c6": 1797544506,
   "c40f970c77a3": 1797370264,
   "c40fe3848e07": 1797541018,
   "c4179da97e03": 1797464996,
@@ -19285,7 +19496,7 @@
   "c43c6f9fe846": 1797541018,
   "c45bd1d0c34f": 1797519722,
   "c45f9994bc6a": 1797541018,
-  "c46251daddd7": 1797541018,
+  "c46251daddd7": 1797544506,
   "c463ef944b80": 1797541018,
   "c473ba9ce9e3": 1797519722,
   "c47a2e9c2645": 1797541018,
@@ -19294,7 +19505,7 @@
   "c4b672cf14e4": 1797294711,
   "c4c0df9d9afe": 1797505220,
   "c4c12e167d5e": 1797541018,
-  "c4c75cf9d96f": 1797541018,
+  "c4c75cf9d96f": 1797544506,
   "c4c8b002b398": 1797370264,
   "c4c9623daf91": 1797519722,
   "c4dce47909c2": 1797541018,
@@ -19314,7 +19525,7 @@
   "c586a50b9635": 1797505220,
   "c598e7d7c769": 1797519722,
   "c5b1e6feb311": 1797505220,
-  "c5b445b074b6": 1797541018,
+  "c5b445b074b6": 1797544506,
   "c5c5c1ead8d1": 1797370264,
   "c5c77701fe93": 1797541018,
   "c5cf9778b29c": 1797541018,
@@ -19332,7 +19543,7 @@
   "c646d20ed12e": 1797519722,
   "c6690a14ca37": 1797419229,
   "c6690a86d3fd": 1797505220,
-  "c670a06927ac": 1797541018,
+  "c670a06927ac": 1797544506,
   "c6844e782252": 1797505220,
   "c6ac1010f7e7": 1797541018,
   "c6c4b136eba6": 1797541018,
@@ -19342,11 +19553,11 @@
   "c711e8834218": 1797419229,
   "c71726d9d1ac": 1797541018,
   "c72d62daccef": 1797393569,
-  "c72f2e75ece6": 1797541018,
+  "c72f2e75ece6": 1797544506,
   "c736c5ae23cf": 1797370264,
   "c73f6d2c76f9": 1797370264,
   "c753829b02ee": 1797541018,
-  "c75e2a159a75": 1797541018,
+  "c75e2a159a75": 1797544506,
   "c76298f1879d": 1797519722,
   "c7648452b986": 1797335895,
   "c76b6cba531d": 1797464996,
@@ -19354,7 +19565,7 @@
   "c78befb6ca26": 1797541018,
   "c795da850eba": 1797349937,
   "c7b0340ba04d": 1797310802,
-  "c7bd2199c2b0": 1797541018,
+  "c7bd2199c2b0": 1797544506,
   "c7e17795e903": 1797519722,
   "c7ee9d3ed53d": 1797370264,
   "c7f109902b26": 1797519722,
@@ -19377,7 +19588,7 @@
   "c8ac2b9810dd": 1797519722,
   "c8b24964c7a4": 1797541018,
   "c8b7ebbfae45": 1797541018,
-  "c8cf3b8cc85a": 1797541018,
+  "c8cf3b8cc85a": 1797544506,
   "c8d4f3c2163a": 1797370264,
   "c8d544cfe8ea": 1797519722,
   "c8d8a422d018": 1797370264,
@@ -19387,7 +19598,7 @@
   "c90b67c9839c": 1797541018,
   "c91e3b9eb4bc": 1797505220,
   "c91e3eb2e12e": 1797541018,
-  "c931541578c0": 1797541018,
+  "c931541578c0": 1797544506,
   "c931742e9979": 1797479908,
   "c93a347febfb": 1797541018,
   "c942a6fde3bb": 1797479908,
@@ -19396,9 +19607,9 @@
   "c95aa1504e7f": 1797505220,
   "c95b13cfb8dd": 1797505220,
   "c962307a4144": 1797443509,
-  "c97ebbf60ed2": 1797541018,
+  "c97ebbf60ed2": 1797544506,
   "c97efc52a6cb": 1797519722,
-  "c9ab0ad81921": 1797541018,
+  "c9ab0ad81921": 1797544506,
   "c9b987eaec1e": 1797541018,
   "c9baec36220f": 1797433513,
   "c9c561252e25": 1797349937,
@@ -19425,14 +19636,14 @@
   "caa922ea108a": 1797541018,
   "caad916ec420": 1797541018,
   "caae6f6d1360": 1797370264,
-  "caba16a79b43": 1797541018,
+  "caba16a79b43": 1797544506,
   "cabf06be29dc": 1797433513,
   "cad9f38b0e13": 1797541018,
   "cadda574201a": 1797479908,
   "cae93d577576": 1797541018,
   "cb0b758233f3": 1797519722,
   "cb180b6271b7": 1797370264,
-  "cb1a90939f6a": 1797541018,
+  "cb1a90939f6a": 1797544506,
   "cb233f0b6b77": 1797541018,
   "cb246dc10b37": 1797349937,
   "cb450f675bff": 1797370264,
@@ -19476,14 +19687,14 @@
   "ccc75d9431a3": 1797505220,
   "cccf8eddaa05": 1797393569,
   "ccd27c9f4b03": 1797433513,
-  "ccd96ed558ca": 1797479908,
+  "ccd96ed558ca": 1797544506,
   "ccde3362b07d": 1797370264,
   "cce4d9def9c3": 1797541018,
   "cce8aacb6630": 1797541018,
   "cd00ccfc30af": 1797419229,
   "cd02673c163d": 1797370264,
   "cd0cbaec3c4d": 1797519722,
-  "cd33c1f0b98b": 1797541018,
+  "cd33c1f0b98b": 1797544506,
   "cd3489b33c57": 1797505220,
   "cd3de12a84c3": 1797505220,
   "cd4e4b2708c9": 1797349937,
@@ -19527,7 +19738,7 @@
   "cedb14e45961": 1797541018,
   "cf013359c978": 1797541018,
   "cf0a210af97a": 1797519722,
-  "cf1c59ae1489": 1797541018,
+  "cf1c59ae1489": 1797544506,
   "cf235678a0c9": 1797370264,
   "cf335a9f1c73": 1797419229,
   "cf4162f21da6": 1797370264,
@@ -19537,7 +19748,7 @@
   "cf59fda47d24": 1797505220,
   "cf6208ee114c": 1797541018,
   "cf7b6110bc89": 1797519722,
-  "cf7d33904bb3": 1797541018,
+  "cf7d33904bb3": 1797544506,
   "cf8432f0e501": 1797294711,
   "cf8affd2877b": 1797541018,
   "cf8f00b75aa5": 1797541018,
@@ -19616,13 +19827,13 @@
   "d3eb8db8bec7": 1797541018,
   "d3ed33084932": 1797541018,
   "d3fe6c891d84": 1797370264,
-  "d404d7673388": 1797541018,
+  "d404d7673388": 1797544506,
   "d4069241b220": 1797433513,
   "d4091d9b955b": 1797541018,
   "d41e711b8db4": 1797505220,
   "d425d317d8a5": 1797541018,
   "d426de9ce9ca": 1797529960,
-  "d42ce0cd1f3d": 1797541018,
+  "d42ce0cd1f3d": 1797544506,
   "d433fc3489c9": 1797419229,
   "d44ea702707b": 1797541018,
   "d461ca8b05be": 1797519722,
@@ -19645,7 +19856,7 @@
   "d546284e4864": 1797370264,
   "d54d44674848": 1797519722,
   "d560a29fb3eb": 1797370264,
-  "d572b3a2367f": 1797541018,
+  "d572b3a2367f": 1797544506,
   "d574a0a5b41c": 1797541018,
   "d5799cfe7cbb": 1797335895,
   "d57cb3b9954b": 1797505220,
@@ -19658,15 +19869,15 @@
   "d5b20f278b10": 1797541018,
   "d5c61efc794c": 1797505220,
   "d5ccea0b6878": 1797310802,
-  "d5d0461fd745": 1797541018,
+  "d5d0461fd745": 1797544506,
   "d5d8fe18b10c": 1797505220,
   "d5f5cc719d15": 1797541018,
   "d606c78f6eb9": 1797541018,
   "d621abd576e7": 1797335895,
   "d623210d7b95": 1797541018,
   "d62f7c805288": 1797370264,
-  "d634307c0a3f": 1797541018,
-  "d6495ded2b88": 1797477231,
+  "d634307c0a3f": 1797544506,
+  "d6495ded2b88": 1797544506,
   "d658be9c363c": 1797541018,
   "d65e97a18118": 1797541018,
   "d664af3e8e2e": 1797505220,
@@ -19686,7 +19897,7 @@
   "d6d2d10e0afb": 1797519722,
   "d6dd0bb17f38": 1797443509,
   "d6f56b44df76": 1797519722,
-  "d6f759d4d893": 1797541018,
+  "d6f759d4d893": 1797544506,
   "d7356642c834": 1797349937,
   "d735cd38f185": 1797505220,
   "d749b6394bfb": 1797541018,
@@ -19704,7 +19915,7 @@
   "d7c9c103bcd6": 1797541018,
   "d7d928febec7": 1797541018,
   "d7e04cec787c": 1797541018,
-  "d7fa231b99f0": 1797541018,
+  "d7fa231b99f0": 1797544506,
   "d7fe4cef1316": 1797335895,
   "d7fe7e96b68b": 1797370264,
   "d809f6967e1f": 1797349937,
@@ -19717,7 +19928,7 @@
   "d87a5ee12be0": 1797505220,
   "d87ad6ed5b46": 1797519722,
   "d886c1dd8719": 1797349937,
-  "d88f68e2867f": 1797541018,
+  "d88f68e2867f": 1797544506,
   "d893003c7da8": 1797529960,
   "d89895e16e82": 1797479908,
   "d89c54dba587": 1797541018,
@@ -19726,7 +19937,7 @@
   "d8a95ff301aa": 1797541018,
   "d8b07079a005": 1797370264,
   "d8ca99ee2cbe": 1797541018,
-  "d8ccb031f179": 1797541018,
+  "d8ccb031f179": 1797544506,
   "d8d424676e2d": 1797519722,
   "d8dd66e6bf18": 1797541018,
   "d8f682e33785": 1797541018,
@@ -19744,13 +19955,13 @@
   "d99287228757": 1797294711,
   "d993a7fd68ce": 1797505220,
   "d9a4a9156b0a": 1797529960,
-  "d9aa05162490": 1797541018,
+  "d9aa05162490": 1797544506,
   "d9adfadd9f92": 1797505220,
   "d9b7d8e64785": 1797294711,
   "d9cb9cf2f9fb": 1797370264,
   "d9cfbc9e0d6d": 1797505220,
   "d9d35f1db37c": 1797505220,
-  "d9e61b76cdd7": 1797541018,
+  "d9e61b76cdd7": 1797544506,
   "d9efae2ab767": 1797519722,
   "d9f68bdbc84b": 1797433513,
   "da05f1ce64ce": 1797541018,
@@ -19765,7 +19976,7 @@
   "da5048898755": 1797393569,
   "da5583b86135": 1797433513,
   "da64cefe90ab": 1797541018,
-  "da65ef406bcd": 1797541018,
+  "da65ef406bcd": 1797544506,
   "da65f7035454": 1797505220,
   "da9ddcbf006d": 1797541018,
   "daa35c4eee2e": 1797505220,
@@ -19808,14 +20019,14 @@
   "dc29dbbdceab": 1797541018,
   "dc3155ca3383": 1797541018,
   "dc4ba8ba6c45": 1797541018,
-  "dc54ff3c8c75": 1797541018,
+  "dc54ff3c8c75": 1797544506,
   "dc56f64187e7": 1797359867,
   "dc5ca4059ffe": 1797529960,
   "dc6343fdae4e": 1797433513,
   "dc7a76ac7f8f": 1797370264,
-  "dc809a630fc8": 1797541018,
-  "dc936623e545": 1797477231,
-  "dc96dee5c5f0": 1797541018,
+  "dc809a630fc8": 1797544506,
+  "dc936623e545": 1797544506,
+  "dc96dee5c5f0": 1797544506,
   "dca4a3bdb7a8": 1797541018,
   "dcb3a9ec6ddf": 1797541018,
   "dcbe0c5ca31d": 1797505220,
@@ -19850,7 +20061,7 @@
   "de0867c7571e": 1797519722,
   "de2c45b49d59": 1797505220,
   "de465404ee35": 1797310802,
-  "de57130acfd1": 1797541018,
+  "de57130acfd1": 1797544506,
   "de62b851fc50": 1797541018,
   "de66d7eefe2e": 1797505220,
   "de77ef3c6227": 1797359867,
@@ -19873,14 +20084,14 @@
   "df075e033042": 1797419229,
   "df1cd68a8b29": 1797433513,
   "df286c8e6ea1": 1797541018,
-  "df287d44c0b1": 1797541018,
+  "df287d44c0b1": 1797544506,
   "df2a1f2ba447": 1797443509,
   "df2fb62b671d": 1797505220,
   "df36eaf96555": 1797443509,
   "df4c354b3f6b": 1797443509,
   "df4eac1bd5c1": 1797519722,
   "df50d570514f": 1797505220,
-  "df55bd8c9d22": 1797541018,
+  "df55bd8c9d22": 1797544506,
   "df632a4f165e": 1797541018,
   "df9c167a07dc": 1797393569,
   "dfa19dcbd97c": 1797519722,
@@ -19917,7 +20128,7 @@
   "e10c7bea2712": 1797479908,
   "e111d2ae747e": 1797541018,
   "e11b9f7ca835": 1797349937,
-  "e11cf33377d5": 1797541018,
+  "e11cf33377d5": 1797544506,
   "e1228bc7ce50": 1797519722,
   "e123c4703cbe": 1797370264,
   "e127c05026cc": 1797541018,
@@ -19927,10 +20138,10 @@
   "e13ac256f689": 1797541018,
   "e140cb721f7f": 1797479908,
   "e142fd78f684": 1797519722,
-  "e163338319b4": 1797541018,
+  "e163338319b4": 1797544506,
   "e170be8e43a1": 1797349937,
   "e18c3a1363ac": 1797541018,
-  "e19ecf7d4e8a": 1797541018,
+  "e19ecf7d4e8a": 1797544506,
   "e1a91ffb36c5": 1797505220,
   "e1b79cf11672": 1797541018,
   "e1b96112627f": 1797541018,
@@ -19946,7 +20157,6 @@
   "e21666e9cfc2": 1797335895,
   "e21f70a48ff7": 1797541018,
   "e22637a01cbd": 1797541018,
-  "e22e581dbb5d": 1797283623,
   "e23122805a4e": 1797541018,
   "e233a492c118": 1797541018,
   "e235e086455a": 1797541018,
@@ -19960,7 +20170,7 @@
   "e273e186c4a7": 1797443509,
   "e286562d2a5e": 1797541018,
   "e286e036aacb": 1797349937,
-  "e287221f9e8f": 1797541018,
+  "e287221f9e8f": 1797544506,
   "e289e67884fe": 1797541018,
   "e28bf3c42c87": 1797541018,
   "e28d19456ec8": 1797359867,
@@ -20020,13 +20230,12 @@
   "e5b28adadcde": 1797519722,
   "e5b4afe03344": 1797541018,
   "e5b97937ad14": 1797349937,
-  "e5bec6b1f228": 1797541018,
+  "e5bec6b1f228": 1797544506,
   "e5c40d66db02": 1797541018,
   "e5ce587b0c4f": 1797541018,
   "e5d46e356774": 1797541018,
   "e5da24ccac92": 1797541018,
   "e5e0fded60d0": 1797541018,
-  "e5fa9d531f70": 1797283623,
   "e614e396c1a5": 1797310802,
   "e63006c1738b": 1797370264,
   "e644162c8995": 1797370264,
@@ -20072,7 +20281,7 @@
   "e8007165667f": 1797541018,
   "e815be77e316": 1797541018,
   "e817904dec6d": 1797529960,
-  "e827df655107": 1797541018,
+  "e827df655107": 1797544506,
   "e83879387370": 1797505220,
   "e83f1cc01ed5": 1797541018,
   "e842b1d4504c": 1797349937,
@@ -20091,9 +20300,9 @@
   "e8edb54453a5": 1797519722,
   "e92401722c42": 1797505220,
   "e94179bb9a24": 1797370264,
-  "e94b89fef93f": 1797541018,
+  "e94b89fef93f": 1797544506,
   "e98aee761350": 1797370264,
-  "e98f6d2dd0b6": 1797541018,
+  "e98f6d2dd0b6": 1797544506,
   "e99aad800561": 1797370264,
   "e9a0eb589e57": 1797541018,
   "e9a14bbdeec4": 1797541018,
@@ -20111,7 +20320,7 @@
   "ea1b4fbccd5c": 1797505220,
   "ea1bdceb1fa5": 1797443509,
   "ea3e0c7489ef": 1797541018,
-  "ea41dbf96d06": 1797541018,
+  "ea41dbf96d06": 1797544506,
   "ea48e0c127e2": 1797541018,
   "ea54f6d3799e": 1797541018,
   "ea5953705a98": 1797505220,
@@ -20128,8 +20337,8 @@
   "eabdb5b4f8f0": 1797541018,
   "eac22ec6576e": 1797541018,
   "eaca3c064cde": 1797505220,
-  "eacf516c42fa": 1797541018,
-  "eae0e2b57b24": 1797541018,
+  "eacf516c42fa": 1797544506,
+  "eae0e2b57b24": 1797544506,
   "eaf1866786d0": 1797505220,
   "eaf6d7ed28d8": 1797370264,
   "eafd90dd5c00": 1797310802,
@@ -20144,19 +20353,19 @@
   "ebaa07e6b9bb": 1797419229,
   "ebb1f98a114a": 1797370264,
   "ebccb1e6a7ca": 1797519722,
-  "ebd799704272": 1797541018,
+  "ebd799704272": 1797544506,
   "ebeece45c814": 1797359867,
   "ebf0d9ec433c": 1797541018,
   "ebf86e55f105": 1797541018,
   "ec09c0a112bf": 1797541018,
   "ec128f78f424": 1797541018,
-  "ec1bd60ca493": 1797477231,
+  "ec1bd60ca493": 1797544506,
   "ec209a34c93b": 1797541018,
   "ec244b5996ab": 1797541018,
   "ec3109a4dbdf": 1797541018,
   "ec34f7203c5e": 1797541018,
   "ec3811dc43e5": 1797541018,
-  "ec47e6feeca6": 1797541018,
+  "ec47e6feeca6": 1797544506,
   "ec498d46e7ce": 1797505220,
   "ec5139b82f05": 1797519722,
   "ec7b879978b7": 1797541018,
@@ -20178,7 +20387,7 @@
   "ed46ac2de980": 1797505220,
   "ed4f148bc670": 1797370264,
   "ed6150fdb5e9": 1797541018,
-  "ed6990af80df": 1797541018,
+  "ed6990af80df": 1797544506,
   "ed6e9fdb2464": 1797505220,
   "ed6ee2e4647e": 1797541018,
   "ed6f2280dfc1": 1797541018,
@@ -20188,7 +20397,7 @@
   "ed841ad7fcdf": 1797519722,
   "ed91cb57510c": 1797541018,
   "edbd429debb5": 1797370264,
-  "edbe55b572e4": 1797529960,
+  "edbe55b572e4": 1797544506,
   "edc3fc15c163": 1797541018,
   "edc8b84d6cc6": 1797529960,
   "edcf4f3fb267": 1797370264,
@@ -20205,12 +20414,12 @@
   "ee5109f2f4a5": 1797541018,
   "ee63e41e5b3e": 1797541018,
   "ee65d05ecec5": 1797541018,
-  "ee6c3b4711e8": 1797541018,
+  "ee6c3b4711e8": 1797544506,
   "eea7ba2c8914": 1797359867,
   "eeb1fc989fd8": 1797505220,
   "eeb88cd1ed1a": 1797310802,
-  "eebe72b7aaea": 1797541018,
-  "eebfe2a98b69": 1797541018,
+  "eebe72b7aaea": 1797544506,
+  "eebfe2a98b69": 1797544506,
   "eeda3d85d5aa": 1797505220,
   "eee7f751af32": 1797335895,
   "eeeac2bbfb04": 1797519722,
@@ -20222,7 +20431,7 @@
   "ef437ee18a44": 1797294711,
   "ef4390250e91": 1797541018,
   "ef49b11c46cc": 1797370264,
-  "ef502a8e7bb1": 1797541018,
+  "ef502a8e7bb1": 1797544506,
   "ef5ad31b72b7": 1797479908,
   "ef61841272cd": 1797505220,
   "ef6486593f6d": 1797370264,
@@ -20244,7 +20453,7 @@
   "eff32555e381": 1797541018,
   "effb23e823c5": 1797370264,
   "f00101cd35a8": 1797541018,
-  "f01b7f3f69d1": 1797541018,
+  "f01b7f3f69d1": 1797544506,
   "f022d9dbe0c5": 1797310802,
   "f027c912e0c5": 1797541018,
   "f028cb3d4572": 1797310802,
@@ -20254,12 +20463,12 @@
   "f0bb5b5b9696": 1797505220,
   "f0bc097bdcab": 1797541018,
   "f0bf6a1efd02": 1797541018,
-  "f0c695e9af16": 1797541018,
-  "f0c943225939": 1797541018,
+  "f0c695e9af16": 1797544506,
+  "f0c943225939": 1797544506,
   "f0cf7c954f98": 1797505220,
   "f0d5b672e935": 1797541018,
-  "f0d7b65ea32b": 1797479908,
-  "f0dd91442f23": 1797541018,
+  "f0d7b65ea32b": 1797544506,
+  "f0dd91442f23": 1797544506,
   "f0e0ac78ba70": 1797541018,
   "f0e20fe64f64": 1797541018,
   "f0e3a7ed35ef": 1797349937,
@@ -20312,7 +20521,7 @@
   "f2fac813105b": 1797349937,
   "f3001e7b36c7": 1797419229,
   "f30752046ba5": 1797541018,
-  "f30f1f94da9a": 1797541018,
+  "f30f1f94da9a": 1797544506,
   "f329cacd65db": 1797519722,
   "f3305653aa06": 1797443509,
   "f33294e8ab62": 1797370264,
@@ -20339,7 +20548,7 @@
   "f4471b6634b9": 1797294711,
   "f447b0ee0f41": 1797505220,
   "f44d5e789dab": 1797529960,
-  "f45ff4ff45cc": 1797541018,
+  "f45ff4ff45cc": 1797544506,
   "f46b861a4465": 1797541018,
   "f4779045080b": 1797419229,
   "f48b5bbda94c": 1797519722,
@@ -20369,7 +20578,7 @@
   "f55296a337eb": 1797541018,
   "f56c58949cae": 1797541018,
   "f570aa029ad4": 1797541018,
-  "f57e2d4a9681": 1797541018,
+  "f57e2d4a9681": 1797544506,
   "f58836140f3a": 1797310802,
   "f5a6ca5e5e40": 1797505220,
   "f5b1893f37a3": 1797419229,
@@ -20379,7 +20588,7 @@
   "f5e57c86f9fb": 1797370264,
   "f604d11bd6d4": 1797419229,
   "f60fb418d4f3": 1797519722,
-  "f61f3a09e7e7": 1797541018,
+  "f61f3a09e7e7": 1797544506,
   "f6251a63467e": 1797541018,
   "f628e5c774a6": 1797370264,
   "f629bd6c3720": 1797541018,
@@ -20391,10 +20600,10 @@
   "f67d18fbd9de": 1797443509,
   "f67e2e33e4ee": 1797505220,
   "f68a2abb54bb": 1797519722,
-  "f690839b9af6": 1797477231,
+  "f690839b9af6": 1797544506,
   "f6a8b2108813": 1797541018,
   "f6abcdfab6da": 1797419229,
-  "f6aca2781b8c": 1797541018,
+  "f6aca2781b8c": 1797544506,
   "f6ad1940eeff": 1797505220,
   "f6b242f3bc60": 1797454659,
   "f6b28160b7d7": 1797541018,
@@ -20403,12 +20612,12 @@
   "f6c42ea23b67": 1797370264,
   "f6c49e07157f": 1797541018,
   "f6c8917327b7": 1797529960,
-  "f6ca8393a142": 1797541018,
+  "f6ca8393a142": 1797544506,
   "f6e640ae4e1c": 1797519722,
   "f6f1bc7fd073": 1797370264,
   "f6f8866491d5": 1797541018,
   "f6fc15c291b0": 1797349937,
-  "f705e9b76f3b": 1797541018,
+  "f705e9b76f3b": 1797544506,
   "f7120dac86e9": 1797294711,
   "f71291745b0e": 1797505220,
   "f71327943c8b": 1797505220,
@@ -20422,9 +20631,9 @@
   "f754e3a39450": 1797433513,
   "f75ca5ffe540": 1797335895,
   "f770c36f6185": 1797370264,
-  "f78aa1a851ae": 1797541018,
+  "f78aa1a851ae": 1797544506,
   "f78df13d8ba0": 1797541018,
-  "f79e4113279c": 1797541018,
+  "f79e4113279c": 1797544506,
   "f7a4ea7d242d": 1797541018,
   "f7a5cfac5671": 1797310802,
   "f7aa1226a203": 1797541018,
@@ -20444,7 +20653,7 @@
   "f81e38b7ab1f": 1797541018,
   "f83831ad1be8": 1797541018,
   "f8407c5ac8ac": 1797541018,
-  "f856c3d51989": 1797541018,
+  "f856c3d51989": 1797544506,
   "f85bb467762d": 1797541018,
   "f862b7238e13": 1797541018,
   "f862ef3c1706": 1797541018,
@@ -20458,7 +20667,7 @@
   "f8c9347f277a": 1797370264,
   "f8d4267b0832": 1797294711,
   "f8d5c9b298bc": 1797519722,
-  "f8e7f715e2b4": 1797541018,
+  "f8e7f715e2b4": 1797544506,
   "f8f68833d4a2": 1797519722,
   "f8f7cec6a9b1": 1797541018,
   "f8f982af3390": 1797505220,
@@ -20478,14 +20687,14 @@
   "f982c93cf64c": 1797541018,
   "f98ca070bb9d": 1797349937,
   "f9969434f1e6": 1797541018,
-  "f9980a1cc0dc": 1797541018,
+  "f9980a1cc0dc": 1797544506,
   "f99a54360cda": 1797479908,
   "f99d577c9abd": 1797505220,
-  "f9a01c1985ec": 1797541018,
+  "f9a01c1985ec": 1797544506,
   "f9bc7a64158c": 1797541018,
   "f9c6de46fa8b": 1797370264,
   "f9d8eaf8ac69": 1797541018,
-  "f9dd48fabebf": 1797541018,
+  "f9dd48fabebf": 1797544506,
   "f9df0b793e02": 1797541018,
   "fa086b4bfde1": 1797541018,
   "fa0a1931a903": 1797505220,
@@ -20502,10 +20711,10 @@
   "fa71061bc887": 1797519722,
   "fa7d60ce0a23": 1797349937,
   "fa9750247168": 1797541018,
-  "fa9a3b1b64b1": 1797541018,
+  "fa9a3b1b64b1": 1797544506,
   "fa9aeaf5363c": 1797370264,
   "fad04f6819b7": 1797443509,
-  "fadc6eb16ebf": 1797541018,
+  "fadc6eb16ebf": 1797544506,
   "fade7e7590a2": 1797479908,
   "faeb643ebdd6": 1797349937,
   "fb05a78faef7": 1797505220,
@@ -20513,34 +20722,34 @@
   "fb2eabccc2ce": 1797541018,
   "fb2fa9dbdac9": 1797370264,
   "fb319297d740": 1797505220,
-  "fb333bf80769": 1797541018,
-  "fb409c3c4d04": 1797541018,
+  "fb333bf80769": 1797544506,
+  "fb409c3c4d04": 1797544506,
   "fb63187df336": 1797519722,
   "fb76d2a263a9": 1797541018,
   "fb84c1f4892a": 1797370264,
   "fba44e2f2205": 1797433513,
-  "fbaa23774eb7": 1797541018,
-  "fbc360ec7465": 1797541018,
+  "fbaa23774eb7": 1797544506,
+  "fbc360ec7465": 1797544506,
   "fbc6cae5922d": 1797541018,
   "fbcd5d1c35be": 1797505220,
   "fbcf16427300": 1797519722,
-  "fbeafa7734aa": 1797479908,
+  "fbeafa7734aa": 1797544506,
   "fbeb039cf322": 1797519722,
   "fbf7387a424d": 1797541018,
   "fc0f7c5d9c44": 1797505220,
-  "fc1859506299": 1797479908,
+  "fc1859506299": 1797544506,
   "fc22818f9ec2": 1797335895,
   "fc361d5f2bd2": 1797349937,
   "fc396ddeca6b": 1797370264,
   "fc3b256b587d": 1797505220,
-  "fc3dafed1877": 1797541018,
+  "fc3dafed1877": 1797544506,
   "fc5a0c7c653f": 1797519722,
   "fc5d4f1b50bc": 1797370264,
   "fc71f0ccd980": 1797310802,
   "fc7b1a0aa198": 1797541018,
   "fc8ce73d08ca": 1797505220,
   "fc94b0caee95": 1797541018,
-  "fca561da49ec": 1797541018,
+  "fca561da49ec": 1797544506,
   "fcb6d08717b2": 1797541018,
   "fcb9844ef0af": 1797519722,
   "fcc0c1dca475": 1797370264,
@@ -20555,7 +20764,7 @@
   "fd211b159030": 1797541018,
   "fd33d045438a": 1797541018,
   "fd3c0965ad1b": 1797443509,
-  "fd57ab958062": 1797541018,
+  "fd57ab958062": 1797544506,
   "fd61271d2f05": 1797541018,
   "fd61b299db9c": 1797541018,
   "fd67016c610b": 1797505220,
@@ -20591,7 +20800,7 @@
   "feecce12908a": 1797541018,
   "fef405325759": 1797505220,
   "ff03b1790eca": 1797349937,
-  "ff05f2876f1d": 1797541018,
+  "ff05f2876f1d": 1797544506,
   "ff06d33be32c": 1797433513,
   "ff0c2f846842": 1797541018,
   "ff0ef5f615e3": 1797519722,
@@ -20599,7 +20808,7 @@
   "ff214fad5ffd": 1797541018,
   "ff40402a3ba2": 1797349937,
   "ff4f2b7b4129": 1797541018,
-  "ff61e3bcddfa": 1797541018,
+  "ff61e3bcddfa": 1797544506,
   "ff6e7ca8cb03": 1797505220,
   "ff8103221200": 1797541018,
   "ff81c983b566": 1797370264,
@@ -20609,17 +20818,17 @@
   "ffa71397d7f1": 1797419229,
   "ffa7c1e513b7": 1797541018,
   "ffab45dbfce3": 1797519722,
-  "ffcb0f2eab53": 1797541018,
-  "ffcc208c72a3": 1797541018,
+  "ffcb0f2eab53": 1797544506,
+  "ffcc208c72a3": 1797544506,
   "ffd0f8d10290": 1797310802,
-  "ffd7069e86d3": 1797541018,
-  "ffe551567233": 1797541018,
+  "ffd7069e86d3": 1797544506,
+  "ffe551567233": 1797544506,
   "ffe5aa07aeab": 1797370264,
   "fff155d38113": 1797541018,
   "fff73adf2fb7": 1797529960,
   "fffb0cd5233e": 1797370264,
   "fffbdb06470a": 1797433513,
-  "fffee5733ec1": 1797541018
+  "fffee5733ec1": 1797544506
  },
  "_prev_auto": {
   "cards": {
@@ -25731,7 +25940,6 @@
     "05e13c25358a": 1797349935,
     "06089b67dd06": 1797541017,
     "06208b8ceb79": 1797519720,
-    "06490af4438e": 1797283623,
     "0657067f82a5": 1797505218,
     "0663e1b99800": 1797541017,
     "067d3dcbe42c": 1797541017,
@@ -26290,7 +26498,6 @@
     "2e9b0ecbfbb5": 1797505218,
     "2e9bdf3e25a9": 1797541017,
     "2ecb3b42cbb6": 1797505218,
-    "2ee14ed737a5": 1797283623,
     "2ee592edf4fd": 1797419227,
     "2ee6ca6ea134": 1797370263,
     "2ef299a4722b": 1797541017,
@@ -26735,7 +26942,6 @@
     "4ed202630a00": 1797541017,
     "4ee372f66d7e": 1797359866,
     "4ee70ffbe073": 1797505218,
-    "4ee83607db32": 1797283623,
     "4ef4fefcf5e2": 1797519720,
     "4f055116da5f": 1797433512,
     "4f12792e4b1b": 1797419227,
@@ -26935,7 +27141,6 @@
     "5ba97382b313": 1797541017,
     "5baac3f9fad7": 1797370263,
     "5bc1000aebbb": 1797541017,
-    "5bda0ca6f4a6": 1797283623,
     "5be5d75eebb6": 1797419227,
     "5be7e521a0b4": 1797370263,
     "5bf086cd0757": 1797370263,
@@ -27588,7 +27793,6 @@
     "8ad6697b7505": 1797541017,
     "8afab5842629": 1797505218,
     "8b0d2900a3c9": 1797519720,
-    "8b1104e3f719": 1797283623,
     "8b369fecd002": 1797505218,
     "8b451dbf7d40": 1797541017,
     "8b4a5d73d63b": 1797529960,
@@ -27613,7 +27817,6 @@
     "8cb16f03ec2f": 1797505218,
     "8cbf6d3bf501": 1797349935,
     "8cef95b6a7d2": 1797419227,
-    "8d1fdd6be174": 1797283623,
     "8d2a30ff017e": 1797519720,
     "8d4063776877": 1797349935,
     "8d6f626ef76b": 1797505218,
@@ -27865,7 +28068,6 @@
     "9ef5c77e76f9": 1797370263,
     "9effb9016430": 1797505218,
     "9f0430182c1c": 1797505218,
-    "9f0ac564296a": 1797283623,
     "9f1edfdc73ba": 1797310802,
     "9f2508fbc4dd": 1797505218,
     "9f2badab7e44": 1797541017,
@@ -27953,7 +28155,6 @@
     "a3bbb7b5cdd1": 1797370263,
     "a3c834c33d4a": 1797349935,
     "a3c922a69947": 1797541017,
-    "a3cffacb9191": 1797283623,
     "a3d69b0bb417": 1797541017,
     "a3d8e151d186": 1797541017,
     "a408b748c023": 1797505218,
@@ -28835,7 +29036,6 @@
     "e210df4b3741": 1797541017,
     "e21666e9cfc2": 1797335892,
     "e22637a01cbd": 1797541017,
-    "e22e581dbb5d": 1797283623,
     "e23122805a4e": 1797541017,
     "e233a492c118": 1797541017,
     "e235e086455a": 1797541017,
@@ -50148,38 +50348,38 @@
     "20a236aa695f": 1797433512,
     "2a2e6ea3a4a0": 1797433512,
     "2a8307e47db8": 1797433512,
-    "363e01ec6c92": 1797541017,
+    "363e01ec6c92": 1797544506,
     "365ca44ba4f3": 1797433512,
-    "449442d66e87": 1797541017,
+    "449442d66e87": 1797544506,
     "4543466c0a28": 1797433512,
     "46b28beff26c": 1797433512,
     "561fb277d818": 1797433512,
     "59ed31f2ac0f": 1797433512,
     "5b4ffe79b57a": 1797433512,
     "60c4abaa622a": 1797433512,
-    "6a53136cef26": 1797541017,
+    "6a53136cef26": 1797544506,
     "6e4a9c0ceb21": 1797433512,
     "72b11b85d152": 1797433512,
-    "73b044dd548b": 1797541017,
+    "73b044dd548b": 1797544506,
     "94beff4332b8": 1797433512,
-    "95de50d98c1a": 1797541017,
+    "95de50d98c1a": 1797544506,
     "96edb845023c": 1797433512,
     "9a1def114f00": 1797433512,
     "9dea6b13fe72": 1797433512,
     "a08dba7dfc30": 1797433512,
     "a3f5a8586f97": 1797433512,
-    "a694013f9d4a": 1797541017,
+    "a694013f9d4a": 1797544506,
     "b228a4aea068": 1797433512,
     "b231c737336e": 1797433512,
     "b85fb2f5e055": 1797433512,
     "bacee04162bc": 1797433512,
-    "bc72d81212d5": 1797541017,
+    "bc72d81212d5": 1797544506,
     "be605c9ce72e": 1797433512,
     "c0cdee481161": 1797433512,
     "c3d0231eae24": 1797433512,
-    "c931541578c0": 1797541017,
+    "c931541578c0": 1797544506,
     "d572b3a2367f": 1797433512,
-    "e287221f9e8f": 1797541017,
+    "e287221f9e8f": 1797544506,
     "e3491b164f8f": 1797433512,
     "eab899225541": 1797433512,
     "ef75598fe863": 1797433512,
@@ -50723,18 +50923,17 @@
   },
   "posdoc": {
    "contados": {
-    "00158b723222": 1797541017,
-    "0abe3db8f206": 1797541017,
-    "21b8ed34d826": 1797541017,
-    "4c1c1dba7f9f": 1797283623,
-    "521999ceaff1": 1797541017,
+    "00158b723222": 1797544506,
+    "0abe3db8f206": 1797544506,
+    "21b8ed34d826": 1797544506,
+    "521999ceaff1": 1797544506,
     "61911b038a89": 1797370263,
     "63a0f86cca7b": 1797468739,
-    "9043595f4d7d": 1797541017,
-    "a5a51b9c6fc7": 1797541017,
-    "a6040b1a5b89": 1797541017,
-    "c5b445b074b6": 1797541017,
-    "f57e2d4a9681": 1797541017
+    "9043595f4d7d": 1797544506,
+    "a5a51b9c6fc7": 1797544506,
+    "a6040b1a5b89": 1797544506,
+    "c5b445b074b6": 1797544506,
+    "f57e2d4a9681": 1797544506
    },
    "descobertos": {},
    "dias": {
@@ -52445,41 +52644,6 @@
     "https://magnetism.eu/uploads/Externe/7f/2038_992_post-doc_annonce_neurowave.pdf"
    ],
    "quando": 1797015328.8819976,
-   "versao": 6
-  },
-  "https://magnetism.eu/Offre_emploi/2046/5-job-market.htm": {
-   "campos": [
-    [
-     "Institui\u00e7\u00e3o",
-     "CIC nanoGUNE"
-    ],
-    [
-     "Local",
-     "Donostia-San Sebasti\u00e1n, Spain"
-    ],
-    [
-     "Do que se trata",
-     "https://www.nanogune.eu/en/nanogune/join-us/open-position/542-post-doctoral-researcher-kinetic-inductance-intercalated-van-der-waals-superconductors"
-    ],
-    [
-     "Remunera\u00e7\u00e3o",
-     "https://www.nanogune.eu/en/nanogune/join-us/open-position/542-post-doctoral-researcher-kinetic-inductance-intercalated-van-der-waals-superconductors"
-    ],
-    [
-     "Inscri\u00e7\u00f5es",
-     "at\u00e9 15/12/2026 (expiration)"
-    ]
-   ],
-   "en_v1": true,
-   "en_v2": true,
-   "fim_inscricao": [
-    1797379140.0,
-    true
-   ],
-   "html": "<ul><li><b>Institui\u00e7\u00e3o:</b> CIC nanoGUNE</li><li><b>Local:</b> Donostia-San Sebasti\u00e1n, Spain</li><li><b>Do que se trata:</b> https://www.nanogune.eu/en/nanogune/join-us/open-position/542-post-doctoral-researcher-kinetic-inductance-intercalated-van-der-waals-superconductors</li><li><b>Remunera\u00e7\u00e3o:</b> https://www.nanogune.eu/en/nanogune/join-us/open-position/542-post-doctoral-researcher-kinetic-inductance-intercalated-van-der-waals-superconductors</li><li><b>Inscri\u00e7\u00f5es:</b> at\u00e9 15/12/2026 (expiration)</li></ul><p><i>Extra\u00eddo automaticamente de: p\u00e1gina. Confira sempre no edital.</i></p>",
-   "inscricao": [],
-   "pdfs": [],
-   "quando": 1797015325.4253485,
    "versao": 6
   },
   "https://magnetism.eu/Offre_emploi/2051/5-job-market.htm": {
@@ -58627,7 +58791,7 @@
   "fade-exatas": 0,
   "fade-farmacia": 0,
   "icti-bolsas-doutores": 0,
-  "inct-neurocomp": 5,
+  "inct-neurocomp": 6,
   "oportunidades-docentes": 0,
   "pci-farmacia": 0,
   "posdoc-exterior": 0,
@@ -58713,9 +58877,9 @@
   },
   "inct-neurocomp": {
    "erro": "erro ao acessar a p\u00e1gina (https://inctneurocomp.substack.com/feed: 403 Client Error: Forbidden for url: https://inctneurocomp.substack.com/feed)",
-   "erro_q": 1797540975,
+   "erro_q": 1797544478,
    "grupo": "Oportunidades",
-   "lido": 1797540975,
+   "lido": 1797544478,
    "n": 2,
    "nome": "INCT NeuroComp - Oportunidades",
    "ok": 1797474159,
@@ -58875,7 +59039,6 @@
   "46b28beff26cf524": 1796939751.4602447,
   "475b7470ab0e7959": 1796939751.4602447,
   "48b4980c5e9484af": 1797197040.6425595,
-  "4c1c1dba7f9f5b09": 1796939751.4602447,
   "504619b4cb4d8739": 1796939751.4602447,
   "51aa410e1da7a3cb": 1797034768.3880131,
   "52500578221c154c": 1797519719.8749778,
@@ -59230,7 +59393,6 @@
   "00158b723222ef51": 1797015321.9784718,
   "0abe3db8f2061628": 1797015323.9784718,
   "4387af4cb1cb41c6": 1797015324.9784718,
-  "4c1c1dba7f9f5b09": 1797015325.9784718,
   "7d0ab9d1136d0296": 1797015326.9784718,
   "9043595f4d7d2bb0": 1797015329.9784718,
   "cc964df33ea91361": 1797015322.9784718,
@@ -59297,7 +59459,6 @@
   "48047486affae0a7": 1797273870.302916,
   "48b4980c5e9484af": 1797273968.302916,
   "493a114d73d620b8": 1797273869.302916,
-  "4c1c1dba7f9f5b09": 1797273924.302916,
   "504619b4cb4d8739": 1797273911.302916,
   "56012eb05b82fe41": 1797505214.011328,
   "577d7b0b2d1a7774": 1797273883.302916,

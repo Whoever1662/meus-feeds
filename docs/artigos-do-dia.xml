@@ -5,6 +5,13 @@
 <description>Feed gerado de http://feeds.aps.org/rss/recent/prl.xml</description>
 <lastBuildDate>Thu, 17 Dec 2026 20:56:29 GMT</lastBuildDate>
 <item>
+<title>[AVISO] Problema: INCT NeuroComp - Oportunidades</title>
+<link>https://inctneurocomp.substack.com/feed</link>
+<guid isPermaLink="false">aviso-c4e2dd4abc55ec8a</guid>
+<pubDate>Thu, 17 Dec 2026 21:54:37 GMT</pubDate>
+<description>INCT NeuroComp - Oportunidades: 6 execuções seguidas sem dados; erro ao acessar a página (https://inctneurocomp.substack.com/feed: 403 Client Error: Forbidden for url: https://inctneurocomp.substack.com/feed). Página: https://inctneurocomp.substack.com/feed</description>
+</item>
+<item>
 <title>★★★★★ 1. [arXiv mes-hall] Entanglement and quantum synchronization in chiral antiferromagnets</title>
 <link>https://arxiv.org/abs/2612.24734</link>
 <guid isPermaLink="false">fbeafa7734aa6ff2</guid>

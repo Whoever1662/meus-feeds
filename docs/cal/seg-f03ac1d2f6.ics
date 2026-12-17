@@ -8,8 +8,20 @@ X-WR-TIMEZONE:America/Sao_Paulo
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
+UID:seg-f03ac1d2f6-20261028-prova@meus-feeds
+DTSTAMP:20261217T215505Z
+DTSTART;VALUE=DATE:20261028
+DTEND;VALUE=DATE:20261029
+SUMMARY:C) Do resultado preliminar dos pedidos de condições especiais\, p
+ ara realização das Provas · SEDUC-CE 2026: professor de Física (CEV/UE
+ CE)
+DESCRIPTION:CEV/UECE · https://whoever1662.github.io/meus-feeds/e/seg-f03a
+ c1d2f6.html
+URL:https://whoever1662.github.io/meus-feeds/e/seg-f03ac1d2f6.html
+END:VEVENT
+BEGIN:VEVENT
 UID:seg-f03ac1d2f6-20261028-res@meus-feeds
-DTSTAMP:20261217T205658Z
+DTSTAMP:20261217T215505Z
 DTSTART;VALUE=DATE:20261028
 DTEND;VALUE=DATE:20261029
 SUMMARY:Comunicado Nº 305/2026-CEV/UECE\, de - Dispõe sobre o resultado p
@@ -20,8 +32,20 @@ DESCRIPTION:CEV/UECE · https://whoever1662.github.io/meus-feeds/e/seg-f03a
 URL:https://whoever1662.github.io/meus-feeds/e/seg-f03ac1d2f6.html
 END:VEVENT
 BEGIN:VEVENT
+UID:seg-f03ac1d2f6-20261029-res@meus-feeds
+DTSTAMP:20261217T215505Z
+DTSTART;VALUE=DATE:20261029
+DTEND;VALUE=DATE:20261030
+SUMMARY:Período para interposição de recurso referente aos resultados pr
+ eliminares descritos no... (início) · SEDUC-CE 2026: professor de Físic
+ a (CEV/UECE)
+DESCRIPTION:CEV/UECE · https://whoever1662.github.io/meus-feeds/e/seg-f03a
+ c1d2f6.html
+URL:https://whoever1662.github.io/meus-feeds/e/seg-f03ac1d2f6.html
+END:VEVENT
+BEGIN:VEVENT
 UID:seg-f03ac1d2f6-20261030-res@meus-feeds
-DTSTAMP:20261217T205658Z
+DTSTAMP:20261217T215505Z
 DTSTART;VALUE=DATE:20261030
 DTEND;VALUE=DATE:20261031
 SUMMARY:A interposição de recursos contra o resultado preliminar das insc
@@ -33,7 +57,7 @@ URL:https://whoever1662.github.io/meus-feeds/e/seg-f03ac1d2f6.html
 END:VEVENT
 BEGIN:VEVENT
 UID:seg-f03ac1d2f6-20261107-res@meus-feeds
-DTSTAMP:20261217T205658Z
+DTSTAMP:20261217T215505Z
 DTSTART;VALUE=DATE:20261107
 DTEND;VALUE=DATE:20261108
 SUMMARY:Comunicado Nº 320/2026-CEV/UECE\, de - Dispõe sobre o resultado d
@@ -44,23 +68,57 @@ DESCRIPTION:CEV/UECE · https://whoever1662.github.io/meus-feeds/e/seg-f03a
 URL:https://whoever1662.github.io/meus-feeds/e/seg-f03ac1d2f6.html
 END:VEVENT
 BEGIN:VEVENT
+UID:seg-f03ac1d2f6-20261109-prova@meus-feeds
+DTSTAMP:20261217T215505Z
+DTSTART;VALUE=DATE:20261109
+DTEND;VALUE=DATE:20261110
+SUMMARY:C) Do resultado definitivo dos pedidos de condições especiais\, p
+ ara realização das Provas · SEDUC-CE 2026: professor de Física (CEV/UE
+ CE)
+DESCRIPTION:CEV/UECE · https://whoever1662.github.io/meus-feeds/e/seg-f03a
+ c1d2f6.html
+URL:https://whoever1662.github.io/meus-feeds/e/seg-f03ac1d2f6.html
+END:VEVENT
+BEGIN:VEVENT
+UID:seg-f03ac1d2f6-20261117-prova@meus-feeds
+DTSTAMP:20261217T215505Z
+DTSTART;VALUE=DATE:20261117
+DTEND;VALUE=DATE:20261118
+SUMMARY:Provas objetivas da 1ª Etapa\, no site do Concurso · SEDUC-CE 202
+ 6: professor de Física (CEV/UECE)
+DESCRIPTION:CEV/UECE · https://whoever1662.github.io/meus-feeds/e/seg-f03a
+ c1d2f6.html
+URL:https://whoever1662.github.io/meus-feeds/e/seg-f03ac1d2f6.html
+END:VEVENT
+BEGIN:VEVENT
 UID:seg-f03ac1d2f6-20261122-prova@meus-feeds
-DTSTAMP:20261217T205658Z
+DTSTAMP:20261217T215505Z
 DTSTART;VALUE=DATE:20261122
 DTEND;VALUE=DATE:20261123
-SUMMARY:Convocados para as Provas Objetivas do Concurso\, que serão aplica
- das no dia \, em horários · SEDUC-CE 2026: professor de Física (CEV/UEC
- E)
+SUMMARY:Aplicação das Provas Objetivas. Dom · SEDUC-CE 2026: professor d
+ e Física (CEV/UECE)
 DESCRIPTION:CEV/UECE · https://whoever1662.github.io/meus-feeds/e/seg-f03a
  c1d2f6.html
 URL:https://whoever1662.github.io/meus-feeds/e/seg-f03ac1d2f6.html
 END:VEVENT
 BEGIN:VEVENT
 UID:seg-f03ac1d2f6-20261123-res@meus-feeds
-DTSTAMP:20261217T205658Z
+DTSTAMP:20261217T215505Z
 DTSTART;VALUE=DATE:20261123
 DTEND;VALUE=DATE:20261124
-SUMMARY:Gabarito preliminar · SEDUC-CE 2026: professor de Física (CEV/UEC
+SUMMARY:Divulgação no site do Concurso\, após as 17 horas\, dos enunciad
+ os das questões dos... · SEDUC-CE 2026: professor de Física (CEV/UECE)
+DESCRIPTION:CEV/UECE · https://whoever1662.github.io/meus-feeds/e/seg-f03a
+ c1d2f6.html
+URL:https://whoever1662.github.io/meus-feeds/e/seg-f03ac1d2f6.html
+END:VEVENT
+BEGIN:VEVENT
+UID:seg-f03ac1d2f6-20261127-res@meus-feeds
+DTSTAMP:20261217T215505Z
+DTSTART;VALUE=DATE:20261127
+DTEND;VALUE=DATE:20261128
+SUMMARY:Divulgação do Espelho da Folha de respostas do candidato\, para c
+ onsulta individual\, no... · SEDUC-CE 2026: professor de Física (CEV/UEC
  E)
 DESCRIPTION:CEV/UECE · https://whoever1662.github.io/meus-feeds/e/seg-f03a
  c1d2f6.html
@@ -68,33 +126,12 @@ URL:https://whoever1662.github.io/meus-feeds/e/seg-f03ac1d2f6.html
 END:VEVENT
 BEGIN:VEVENT
 UID:seg-f03ac1d2f6-20261130-res@meus-feeds
-DTSTAMP:20261217T205658Z
+DTSTAMP:20261217T215505Z
 DTSTART;VALUE=DATE:20261130
 DTEND;VALUE=DATE:20261201
-SUMMARY:Recursos contra o gabarito · SEDUC-CE 2026: professor de Física (
- CEV/UECE)
-DESCRIPTION:CEV/UECE · https://whoever1662.github.io/meus-feeds/e/seg-f03a
- c1d2f6.html
-URL:https://whoever1662.github.io/meus-feeds/e/seg-f03ac1d2f6.html
-END:VEVENT
-BEGIN:VEVENT
-UID:seg-f03ac1d2f6-20261218-res@meus-feeds
-DTSTAMP:20261217T205658Z
-DTSTART;VALUE=DATE:20261218
-DTEND;VALUE=DATE:20261219
-SUMMARY:Gabarito definitivo e resultado dos recursos · SEDUC-CE 2026: prof
- essor de Física (CEV/UECE)
-DESCRIPTION:CEV/UECE · https://whoever1662.github.io/meus-feeds/e/seg-f03a
- c1d2f6.html
-URL:https://whoever1662.github.io/meus-feeds/e/seg-f03ac1d2f6.html
-END:VEVENT
-BEGIN:VEVENT
-UID:seg-f03ac1d2f6-20261222-prova@meus-feeds
-DTSTAMP:20261217T205658Z
-DTSTART;VALUE=DATE:20261222
-DTEND;VALUE=DATE:20261223
-SUMMARY:Resultado da prova objetiva · SEDUC-CE 2026: professor de Física 
- (CEV/UECE)
+SUMMARY:Recurso\, somente online\, no site do Concurso\, questionando a for
+ mulação de questões e... (início) · SEDUC-CE 2026: professor de Físi
+ ca (CEV/UECE)
 DESCRIPTION:CEV/UECE · https://whoever1662.github.io/meus-feeds/e/seg-f03a
  c1d2f6.html
 URL:https://whoever1662.github.io/meus-feeds/e/seg-f03ac1d2f6.html

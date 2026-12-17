@@ -1,0 +1,44 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//meus-feeds//calendario//PT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:UFMT - MT abre processo seletivo para professor substituto de 
+ Física e
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:56012eb05b82fe41-20270201-insc@meus-feeds
+DTSTAMP:20261217T110019Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Início das inscrições · UFMT - MT abre processo seletivo para p
+ rofessor substituto de Física em Sinop
+DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/56012eb05
+ b82fe41.html
+URL:https://whoever1662.github.io/meus-feeds/e/56012eb05b82fe41.html
+END:VEVENT
+BEGIN:VEVENT
+UID:56012eb05b82fe41-20270204-insc@meus-feeds
+DTSTAMP:20261217T110019Z
+DTSTART;VALUE=DATE:20270204
+DTEND;VALUE=DATE:20270205
+SUMMARY:Fim das inscrições · UFMT - MT abre processo seletivo para profe
+ ssor substituto de Física em Sinop
+DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/56012eb05
+ b82fe41.html
+URL:https://whoever1662.github.io/meus-feeds/e/56012eb05b82fe41.html
+END:VEVENT
+BEGIN:VEVENT
+UID:56012eb05b82fe41-20270211-prova@meus-feeds
+DTSTAMP:20261217T110019Z
+DTSTART;VALUE=DATE:20270211
+DTEND;VALUE=DATE:20270212
+SUMMARY:Prova · UFMT - MT abre processo seletivo para professor substituto
+  de Física em Sinop
+DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/56012eb05
+ b82fe41.html
+URL:https://whoever1662.github.io/meus-feeds/e/56012eb05b82fe41.html
+END:VEVENT
+END:VCALENDAR

@@ -464,6 +464,102 @@ def _contar(grupo, agora):
     lista.sort(key=lambda x: (-x[1], x[0]))
     return lista[:MAXIMO], total, total_mes, tendencia
 
+# v153: na pagina de temas de ARTIGOS os nomes aparecem em ingles (a contagem segue pelo nome em portugues,
+# entao o historico nao se perde); Pos-docs e Oportunidades continuam em portugues
+EM_INGLES = {
+    "Magnetismo curvilíneo": "Curvilinear magnetism",
+    "Superfícies curvas e potencial de da Costa": "Curved surfaces and the da Costa potential",
+    "Buracos de minhoca e geometria efetiva": "Wormholes and effective geometry",
+    "Cavity magnonics": "Cavity magnonics",
+    "Mágnons / ondas de spin": "Magnons / spin waves",
+    "Spintrônica": "Spintronics",
+    "Spin caloritrônica": "Spin caloritronics",
+    "Antiferromagnetos / altermagnetos": "Antiferromagnets / altermagnets",
+    "Ressonância magnética (FMR, EPR, RMN)": "Magnetic resonance (FMR, EPR, NMR)",
+    "Magnetoimpedância (GMI)": "Magnetoimpedance (GMI)",
+    "YIG / granadas": "YIG / garnets",
+    "Skyrmions, paredes de domínio, vórtices": "Skyrmions, domain walls, vortices",
+    "Memórias e junções túnel (MTJ, MRAM)": "Memories and tunnel junctions (MTJ, MRAM)",
+    "Nanomagnetismo e nanoestruturas": "Nanomagnetism and nanostructures",
+    "Magnetismo (geral)": "Magnetism (general)",
+    "Magnetismo": "Magnetism",
+    "Materiais 2D / van der Waals": "2D / van der Waals materials",
+    "Materiais quânticos e topológicos": "Quantum and topological materials",
+    "Supercondutividade": "Superconductivity",
+    "Informação e computação quântica": "Quantum information and computing",
+    "Sensores quânticos, NV, magnetometria": "Quantum sensing, NV centers, magnetometry",
+    "Computação neuromórfica / memristores": "Neuromorphic computing / memristors",
+    "Dinâmica ultrarrápida / THz": "Ultrafast dynamics / THz",
+    "Magneto-ótica": "Magneto-optics",
+    "Fotônica, ótica e plasmônica": "Photonics, optics and plasmonics",
+    "Filmes finos e crescimento": "Thin films and growth",
+    "Nanofabricação e dispositivos": "Nanofabrication and devices",
+    "Ferroelétricos e multiferroicos": "Ferroelectrics and multiferroics",
+    "Óxidos e perovskitas": "Oxides and perovskites",
+    "Semicondutores": "Semiconductors",
+    "Simulação, DFT e micromagnetismo": "Simulation, DFT and micromagnetics",
+    "IA e aprendizado de máquina": "AI and machine learning",
+    "Raios X, síncrotron e nêutrons": "X-rays, synchrotron and neutrons",
+    "Baixas temperaturas e criogenia": "Low temperatures and cryogenics",
+    "Energia (baterias, solar, hidrogênio)": "Energy (batteries, solar, hydrogen)",
+    "Biomedicina e saúde": "Biomedicine and health",
+    "Física estatística e sistemas complexos": "Statistical physics and complex systems",
+    "Altas energias, astro e cosmologia": "High energy, astrophysics and cosmology",
+    "Anisotropia e exchange bias": "Anisotropy and exchange bias",
+    "Dzyaloshinskii-Moriya e magnetismo quiral": "Dzyaloshinskii-Moriya and chiral magnetism",
+    "Frustração, spin ice e líquidos de spin": "Frustration, spin ice and spin liquids",
+    "Torque spin-órbita e chaveamento": "Spin-orbit torque and switching",
+    "Orbitrônica": "Orbitronics",
+    "Magnetorresistência e spin valves": "Magnetoresistance and spin valves",
+    "Efeitos Hall (anômalo, topológico, quântico)": "Hall effects (anomalous, topological, quantum)",
+    "Magnetocalórico": "Magnetocaloric effect",
+    "Magnetoelástico e ondas acústicas": "Magnetoelastic effects and acoustic waves",
+    "Ímãs permanentes e ferritas": "Permanent magnets and ferrites",
+    "Ligas de Heusler e ligas magnéticas": "Heusler and magnetic alloys",
+    "Manganitas e magnetorresistência colossal": "Manganites and colossal magnetoresistance",
+    "Terras raras": "Rare earths",
+    "Magnetismo molecular e MOFs": "Molecular magnetism and MOFs",
+    "Ferrofluidos e nanopartículas magnéticas": "Ferrofluids and magnetic nanoparticles",
+    "Micro-ondas, RF e cavidades": "Microwaves, RF and cavities",
+    "Transporte elétrico": "Electrical transport",
+    "Fônons e transporte térmico": "Phonons and thermal transport",
+    "Termoeletricidade": "Thermoelectricity",
+    "Interfaces e heteroestruturas": "Interfaces and heterostructures",
+    "Rashba e acoplamento spin-órbita": "Rashba and spin-orbit coupling",
+    "Fortemente correlacionados e muitos corpos": "Strongly correlated and many-body systems",
+    "Transições de fase e criticalidade": "Phase transitions and criticality",
+    "Fase de Berry e geometria": "Berry phase and geometry",
+    "Microscopia (STM, AFM, MFM, TEM)": "Microscopy (STM, AFM, MFM, TEM)",
+    "Espectroscopia (Raman, IR, Brillouin)": "Spectroscopy (Raman, IR, Brillouin)",
+    "Pontos quânticos e nanocristais": "Quantum dots and nanocrystals",
+    "Optoeletrônica e éxcitons": "Optoelectronics and excitons",
+    "Ótica quântica e emaranhamento": "Quantum optics and entanglement",
+    "Átomos frios e íons aprisionados": "Cold atoms and trapped ions",
+    "Matéria mole, polímeros e coloides": "Soft matter, polymers and colloids",
+    "Biofísica": "Biophysics",
+    "Fluidos e turbulência": "Fluids and turbulence",
+    "Dinâmica não linear, caos e sólitons": "Nonlinear dynamics, chaos and solitons",
+    "Física de plasmas": "Plasma physics",
+    "Física médica e radiação": "Medical physics and radiation",
+    "Geofísica e paleomagnetismo": "Geophysics and paleomagnetism",
+    "Clima, ambiente e sustentabilidade": "Climate, environment and sustainability",
+    "Engenharia": "Engineering",
+    "Química": "Chemistry",
+    "Inovação e transferência de tecnologia": "Innovation and technology transfer",
+    "Gestão e administração": "Management and administration",
+    "Física nuclear e de partículas": "Nuclear and particle physics",
+    "Software, dados e computação": "Software, data and computing",
+    "Cooperação internacional": "International cooperation",
+    "Ensino e divulgação": "Teaching and outreach",
+}
+
+
+def _em_ingles(resultado):
+    lista, total, total_mes, tendencia = resultado
+    lista = [(EM_INGLES.get(x[0], x[0]),) + tuple(x[1:]) for x in lista]
+    lista.sort(key=lambda x: (-x[1], x[0]))
+    return lista, total, total_mes, tendencia
+
 
 def atualizar(estado, artigos, entradas):
     """Registra os artigos lidos das revistas e os itens de Oportunidades e devolve
@@ -504,7 +600,7 @@ def atualizar(estado, artigos, entradas):
             _descobrir(dados[nome], nome, agora)
         except Exception as exc:                 # noqa: BLE001 - temas nunca derrubam a rodada
             print(f"[TEMAS] descoberta falhou em {nome}: {exc}")
-    return {"artigos": _contar(dados["artigos"], agora),
+    return {"artigos": _em_ingles(_contar(dados["artigos"], agora)),
             "posdoc": _contar(dados["posdoc"], agora),
             "oportunidades": _contar(dados["oportunidades"], agora)}
 

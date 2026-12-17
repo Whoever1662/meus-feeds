@@ -29,8 +29,8 @@ def _card_artigo(a, novo):
     revista = (m3.group(1) if m3 else "") or a.get("revista") or ""
     titulo = legivel.texto(m3.group(2) if m3 else titulo)
     tipo = " · ".join(x for x in ((f"{pos}º do dia" if pos else ""), revista, quando) if x)
-    selos = (("<span class='selo-novo'>NOVO HOJE</span>" if novo else "")
-             + ("<span class='selo-grupo'>grupo seguido</span>" if a.get("_seguido") else ""))
+    selos = (("<span class='selo-grupo'>grupo seguido</span>" if a.get("_seguido") else "")
+             + ("<span class='selo-novo'>NOVO HOJE</span>" if novo else ""))
     m_aut = re.search(r"<b>Autores:</b>\s*([^<]+)", a.get("descricao_html") or "")
     autores = html.unescape(m_aut.group(1)) if m_aut else ""
     return (f"<div class='card v136 artigo s{n}{' novo' if novo else ''}' data-id='{esc(chave)}' data-s='{n}'"

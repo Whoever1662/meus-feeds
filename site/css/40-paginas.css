@@ -646,3 +646,14 @@ body.modo-lista .lista-grade>.card .resumo{display:none}
 .ficha-outros .sub-docs a{display:inline-block;max-width:100%;padding:4px 10px;border:1px solid var(--borda);border-radius:999px;color:var(--tinta);overflow-wrap:anywhere}
 .ficha-outros .sub-docs a:hover{border-color:var(--acento);color:var(--acento);text-decoration:none}
 }
+@layer v153{
+/* botao secundario (ex.: "Por o prazo no Google Agenda") ficava com texto branco sobre fundo transparente */
+a.botao.sec{background:transparent;color:var(--acento);border:1px solid var(--acento)}
+a.botao.sec:hover{background:var(--acento);color:var(--sobre-acento);filter:none}
+}
+@layer v153{
+/* "atualizado as ..." sai do meio do topo (entre a busca e o Feed RSS) e fica embaixo do nome do site, no computador e no celular */
+.topo-in .quando{display:none}
+.marca .q-cel{display:block;font-size:.72rem;color:var(--topo-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.marca .q-cel .pulso{width:7px;height:7px;margin-right:5px}
+}

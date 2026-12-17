@@ -3,7 +3,52 @@
 <title>Artigos do dia</title>
 <link>http://feeds.aps.org/rss/recent/prl.xml</link>
 <description>Feed gerado de http://feeds.aps.org/rss/recent/prl.xml</description>
-<lastBuildDate>Wed, 16 Dec 2026 23:49:54 GMT</lastBuildDate>
+<lastBuildDate>Thu, 17 Dec 2026 03:58:26 GMT</lastBuildDate>
+<item>
+<title>★★★★★ 1. [arXiv mes-hall] Entanglement and quantum synchronization in chiral antiferromagnets</title>
+<link>https://arxiv.org/abs/2612.24734</link>
+<guid isPermaLink="false">fbeafa7734aa6ff2</guid>
+<pubDate>Thu, 17 Dec 2026 03:58:25 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;1º de 5 do dia&lt;/b&gt; · afinidade alta (52 pontos) · cavity magnonic, cavity magnon, magnon photon, magnon, magnonic, antiferromagnet&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; M. Wanic, W. Rudzi\'nski, C. Jasiukiewicz, A. Ernst, Z. Toklikishvili, X. Wang, J. Berakdar, M. Trybus, L. Chotorlishvili&lt;/p&gt;
+&lt;p&gt;We develop a Gaussian open-system description of magnon--magnon and magnon--photon correlations in a chiral antiferromagnetic bilayer coupled linearly to quantized resonant cavity modes. In contrast to uniform-mode cavity magnonics, we retain finite-wave-vector magnons whose propagation is nonreciprocal because of broken inversion symmetry and the Dzyaloshinskii--Moriya interaction (DMI). The analytical calculations employ a van der Waals antiferromagnet parameter set, whereas micromagnetic simulations of a synthetic antiferromagnet demonstrate the corresponding nonreciprocal dispersion and realistic excitation of finite- $\bm k$ modes in the GHz regime which can be excited in the whole selected magnetic layer via microwave field or excite locally through nano-antenna. The linear Zeeman interaction considered here describes resonant single-photon--single-magnon conversion. By solving the complete multimode Langevin problem and reducing the resulting covariance matrix, we show that DMI makes the correlations direction selective and strongly modifies their wave-vector dependence. For the van der Waals parameter set, finite-wave-vector magnon pairs retain steady-state entanglement up to a higher critical temperature than the strict uniform mode. The uniform-mode entanglement survives over a finite low-temperature interval but is more rapidly suppressed by thermal noise. We showed that the synchronization diagnostic can remain appreciable in regions where the logarithmic negativity vanishes. This shows that the two quantities depend on different combinations of covariance-matrix elements; it does not imply residual entanglement or, by itself, certify a nonclassical resource. The formalism is applicable to van der Waals and synthetic antiferromagnets at their respective material, cavity, and temperature scales.&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;arXiv cond-mat.mes-hall (preprint, sem revisão por pares)&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>★★★★★ 2. [arXiv mes-hall] Terahertz-induced conversion of a $PT$-symmetric antiferromagnet into an oscillating altermagnet</title>
+<link>https://arxiv.org/abs/2612.23730</link>
+<guid isPermaLink="false">ccd96ed558ca5947</guid>
+<pubDate>Thu, 17 Dec 2026 03:58:24 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;2º de 5 do dia&lt;/b&gt; · afinidade alta (44 pontos) · altermagnet, antiferromagnet, spin current, antiferromagnet + terahertz&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Nurhaliza Jalil, Tasrief Surungan, Ahmad R. T. Nugraha&lt;/p&gt;
+&lt;p&gt;Opposite spins can share the same band energy in a collinear antiferromagnet even though the local magnetic moments are large. When inversion exchanges the two magnetic sublattices, a terahertz pulse can lift this degeneracy by displacing the ions. We derive a symmetry rule that identifies which field directions and lattice vibrations produce a splitting that changes sign across momentum space, the defining band signature of an altermagnet. The frequency-dependent response contains a direct electronic contribution and a resonant contribution from infrared-active vibrations. In a tight-binding model of a buckled square layer, a pulse at 5~THz with a peak field of 0.7~MV/cm produces a valence-band splitting of 74~meV that reverses every 100~fs. Simulated spin-resolved photoemission follows this reversal. In a honeycomb layer, rotating the in-plane polarization rotates the splitting pattern in the opposite direction through half the angle. For a hole-doped square layer, a single obliquely incident pulse can both displace the ions and drive the carriers. Their correlated motion produces a rectified spin current whose phonon contribution changes sign across resonance.&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;arXiv cond-mat.mes-hall (preprint, sem revisão por pares)&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>★★★★★ 3. [arXiv mtrl-sci] Wide-field two-colour magneto-optical microscopy of altermagnetic domains in {\alpha}-MnTe</title>
+<link>https://arxiv.org/abs/2612.23394</link>
+<guid isPermaLink="false">fc18595062999f54</guid>
+<pubDate>Thu, 17 Dec 2026 03:58:23 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;3º de 5 do dia&lt;/b&gt; · afinidade alta (34 pontos) · grupo seguido, altermagnet, spintronic&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Oliver J. Amin, Michal Hubert, Elisa M. Dawa, Ivan Soldatov, Jan Dzian, Alfred Dal Din, Andrew W. Rushforth, Richard P. Campion, Libor \v{S}mejkal, Tomas Jungwirth, Kevin W. Edmonds, Rudolf Sch\"afer e mais 3&lt;/p&gt;
+&lt;p&gt;Altermagnets combine compensated magnetic order with time-reversal-symmetry breaking of the electronic structure, enabling electrical and optical responses typically associated with ferromagnets despite vanishing net magnetisation. Resolving their real-space magnetic ordering is essential for developing altermagnetic materials for scalable spintronic technologies. Recent advances in magneto-optical microscopy have opened an accessible route to imaging altermagnetic domains in laboratory setups. However, the slow point-by-point scanning of existing techniques limits single-shot capture of extended magnetic configurations. Here, we demonstrate a symmetry-resolved wide-field optical microscopy technique to image orientational and time-reversed domains in thin-film ${\alpha}$-MnTe. Tuning illumination to opposite-sign extrema of the polar magneto-optical spectrum yields differential contrast snapshots of microscopic altermagnetic states across a wide field of view. In lithographic gratings that constrain the N\'eel-vector axis, macroscopically uniform regions (${&amp;gt;100 \times 80 \text{ }{\mu}\text{m}^2}$) are prepared and reversibly switched by thermal cycling in a ${\pm 80}$ mT out-of-plane magnetic field. Separating contributions that are odd and even under time reversal of the magnetic state isolates the Kerr and Voigt components, resolving the sign of the altermagnetic order and the orientation of the N\'eel vector relative to the light polarisation, respectively. Our results establish a viable platform for high-throughput, multi-state altermagnetic domain imaging, opening a pathway toward real-time characterisation and device-relevant studies.&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;arXiv cond-mat.mtrl-sci (preprint, sem revisão por pares)&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>★★★★★ 4. [arXiv mtrl-sci] Lifetime thresholds for reversing the magnon spin Seebeck response in a model of MnPS$_3$</title>
+<link>https://arxiv.org/abs/2612.08315</link>
+<guid isPermaLink="false">5aca69ebc017a7ab</guid>
+<pubDate>Thu, 17 Dec 2026 03:58:22 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;4º de 5 do dia&lt;/b&gt; · afinidade alta (31 pontos) · spin Seebeck, magnon, spin wave, spin current&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Jyotirmoy Sau&lt;/p&gt;
+&lt;p&gt;Magnons carrying opposite spins can reverse a thermal spin current when their contributions exchange dominance. How much energy dependence in the magnon transport time is required for such a reversal? The criterion derived here applies to the part of the bulk spin Seebeck response that changes sign when two sublattice anisotropies are interchanged in a fixed magnetic domain. At zero field, rigid shifts of the spin-wave energies give a definite sign if each mode retains its transport time. For a common transport time that follows the shifted energy, the velocity-weighted parent spectrum gives an exact minimum lifetime contrast for cancellation. A separate bound on the logarithmic slope excludes reversal for slowly varying lifetimes. For a trial splitting of $4~\mu$eV on the neutron-derived MnPS$_3$ band, cancellation at 33 K requires a lifetime contrast of at least 14.0. For a twentyfold contrast, an optimal profile reaches zero at 27.7 K. A Gaussian centered at 10 meV with width 1 meV reaches zero at 32.7 K. At 33 K, halving the peak width to 0.5 meV excludes reversal at that contrast for every in-band peak center. The associated motional electric polarization tracks the same bulk spin flux. The MnPS$_3$ calculation specifies lifetime information needed to test the mechanism in a film.&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;arXiv cond-mat.mtrl-sci (preprint, sem revisão por pares)&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>★★★★★ 5. [Nat. Commun.] Electric field control of anisotropic spin traffic between spin-filtering and magnon-scattering in a layered antiferromagnet</title>
+<link>https://www.nature.com/articles/s41467-026-80134-2</link>
+<guid isPermaLink="false">85eacab48b4c7297</guid>
+<pubDate>Thu, 17 Dec 2026 03:58:21 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;5º de 5 do dia&lt;/b&gt; · afinidade alta (30 pontos) · magnon, antiferromagnet, antiferromagnet + magnon&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Mohamed Soliman, Jaime Garrido Aldea, Davy Borowski, Dorye L. Esteras, Neeraj. K. Rajak, Niels Chapuis, Abdelkarim Ouerghi, Arnaud Gloppe, Jérôme Robert, Bernard Doudin, Takashi Taniguchi, Kenji Watanabe e mais 3&lt;/p&gt;
+&lt;p&gt;CrSBr, a van der Waals layered antiferromagnet, exhibits positive and negative magnetoresistance that can be modulated by electronic gating. Here, Soliman, Garrido-Aldea and coauthors determine how the combination of electron doping and displacement field determine the positive and negative magnetoresistance properties.&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;Nature Communications&lt;/i&gt;&lt;/p&gt;</description>
+</item>
 <item>
 <title>★★★★★ 1. [PRB] Perfect chiral state transfer in multinode cavity magnonics</title>
 <link>http://link.aps.org/doi/10.1103/dj3j-sz2h</link>

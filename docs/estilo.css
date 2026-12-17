@@ -1324,6 +1324,14 @@ body.modo-lista .lista-grade>.card .resumo{display:none}
 .temas-dest{padding:8px 12px}
 }
 }
+@layer v153{
+.ficha-outros{margin:14px 0 0;padding:12px 14px;background:var(--sup);border:1px solid var(--borda);border-radius:12px}
+.ficha-outros h4{margin:0 0 8px;font-size:.8rem;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:.05em}
+.ficha-outros .sub-docs{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;border:0}
+.ficha-outros .sub-docs li{min-width:0}
+.ficha-outros .sub-docs a{display:inline-block;max-width:100%;padding:4px 10px;border:1px solid var(--borda);border-radius:999px;color:var(--tinta);overflow-wrap:anywhere}
+.ficha-outros .sub-docs a:hover{border-color:var(--acento);color:var(--acento);text-decoration:none}
+}
 /* ---- css/60-navegador-antigo.css ---- */
 /* Navegadores antigos (sem aspect-ratio, logo sem camadas): versao simples e legivel. */
 @supports not (aspect-ratio:1/1){

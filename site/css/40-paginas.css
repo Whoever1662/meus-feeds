@@ -172,7 +172,7 @@
 .radar-sit{margin-left:6px;font-size:.78rem}
 .radar-ver{margin-left:auto;font-size:.82rem}
 @media (max-width:760px){
-.funil{grid-template-columns:1fr}
+.funil{grid-template-columns:minmax(0,1fr)}
 }
 .linha-tempo .meta>.tag:first-child{display:inline-block}
 .linha-tempo .card-tipo{visibility:hidden}
@@ -397,7 +397,7 @@ body.modo-lista .lista-grade>.card.v143 .cargos{display:none}
 .busca-aviso{color:var(--acento);font-weight:600}
 .busca-arq{margin:14px 0}
 .busca-res .lista-grade{margin-bottom:12px}
-.dia-artigos,.funil-col{content-visibility:auto;contain-intrinsic-size:auto 600px}
+.dia-artigos,.funil-col{content-visibility:auto;contain-intrinsic-block-size:auto 600px;min-width:0}
 @media (max-width:760px){
 .stats.stats3 .stat b{font-size:1.25rem}
 }
@@ -627,7 +627,7 @@ body.modo-lista .lista-grade>.card .resumo{display:none}
 .temas .graf-tema circle:hover{opacity:1;r:4}
 .temas .graf-tema .g{stroke:var(--borda);stroke-dasharray:3 3}
 .temas .sem-graf{font-size:.78rem;color:var(--sub);margin:6px 0}
-.temas-pag{content-visibility:auto;contain-intrinsic-size:auto 900px}
+.temas-pag{content-visibility:auto;contain-intrinsic-block-size:auto 900px}
 /* v151: o item do calendário da ficha usava o ícone de RSS (a máscara do ::before cobria o desenho antigo) */
 .fl-ico.cal{background-image:none}
 .fl-ico.cal::before{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Crect x='4' y='5' width='16' height='15' rx='3'/%3E%3Cpath d='M4 10h16M9 3v4M15 3v4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Crect x='4' y='5' width='16' height='15' rx='3'/%3E%3Cpath d='M4 10h16M9 3v4M15 3v4'/%3E%3C/svg%3E") center/contain no-repeat}

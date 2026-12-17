@@ -96,6 +96,9 @@ def testar(pw, nome, base, lista, problemas):
                     continue
                 if larga:
                     problemas.append(f"{onde}: pagina mais larga que a tela, {larga}")
+                # Aviso do Firefox quando a pagina esta em segundo plano (teste sem tela):
+                # a animacao de troca de pagina e pulada; nao e erro do site.
+                erros[:] = [e for e in erros if "Skipped ViewTransition" not in e]
                 for e in dict.fromkeys(erros):
                     problemas.append(f"{onde}: erro de JS: {e}")
             ctx.close()

@@ -9,36 +9,36 @@ X-WR-TIMEZONE:America/Sao_Paulo
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:7c65b530ad7cfce3-20261217-res@meus-feeds
-DTSTAMP:20261217T005219Z
+UID:7c65b530ad7cfce3-20261217-isen@meus-feeds
+DTSTAMP:20261217T012943Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
 SUMMARY:Fim do pedido de isenção · IFG - GO abre concurso público com 6
  3 vagas para professores EBTT
-DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/7c65b530a
- d7cfce3.html
-URL:https://whoever1662.github.io/meus-feeds/e/7c65b530ad7cfce3.html
+DESCRIPTION:Concurso · https://whoever1662.github.io/meus-feeds/./#seguind
+ o
+URL:https://whoever1662.github.io/meus-feeds/./#seguindo
 END:VEVENT
 BEGIN:VEVENT
-UID:7c65b530ad7cfce3-20270114-res@meus-feeds
-DTSTAMP:20261217T005219Z
+UID:7c65b530ad7cfce3-20270114-insc@meus-feeds
+DTSTAMP:20261217T012943Z
 DTSTART;VALUE=DATE:20270114
 DTEND;VALUE=DATE:20270115
 SUMMARY:Fim das inscrições · IFG - GO abre concurso público com 63 vaga
  s para professores EBTT
-DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/7c65b530a
- d7cfce3.html
-URL:https://whoever1662.github.io/meus-feeds/e/7c65b530ad7cfce3.html
+DESCRIPTION:Concurso · https://whoever1662.github.io/meus-feeds/./#seguind
+ o
+URL:https://whoever1662.github.io/meus-feeds/./#seguindo
 END:VEVENT
 BEGIN:VEVENT
 UID:7c65b530ad7cfce3-20270509-prova@meus-feeds
-DTSTAMP:20261217T005219Z
+DTSTAMP:20261217T012943Z
 DTSTART;VALUE=DATE:20270509
 DTEND;VALUE=DATE:20270510
 SUMMARY:Prova · IFG - GO abre concurso público com 63 vagas para professo
  res EBTT
-DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/7c65b530a
- d7cfce3.html
-URL:https://whoever1662.github.io/meus-feeds/e/7c65b530ad7cfce3.html
+DESCRIPTION:Concurso · https://whoever1662.github.io/meus-feeds/./#seguind
+ o
+URL:https://whoever1662.github.io/meus-feeds/./#seguindo
 END:VEVENT
 END:VCALENDAR

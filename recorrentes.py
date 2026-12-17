@@ -160,6 +160,19 @@ MAX_DESCOBERTOS = 40
 MAX_FRASES = 4000
 
 
+# v153: codigos de categoria do arXiv (cond-mat.mtrl-sci, quant-ph, physics.optics...) nao sao temas
+_ARXIV = re.compile(r"(physics|eess|cs|math|stat|q-bio|q-fin|econ|nlin)(\s+[a-z]{2,}(-[a-z]+)?)?")
+_ARXIV_PALAVRAS = {"cond-mat", "mtrl-sci", "str-el", "mes-hall", "supr-con", "stat-mech", "dis-nn", "quant-ph",
+                   "quant-gas", "app-ph", "atom-ph", "chem-ph", "comp-ph", "flu-dyn", "plasm-ph", "class-ph",
+                   "ins-det", "data-an", "bio-ph", "gr-qc", "math-ph", "hep-th", "hep-ph", "hep-ex", "hep-lat",
+                   "nucl-th", "nucl-ex", "astro-ph", "soft-matter"}
+
+
+def _e_categoria(frase):
+    ws = frase.split()
+    return any(w in _ARXIV_PALAVRAS for w in ws) or bool(_ARXIV.fullmatch(frase))
+
+
 def _candidatas(texto, palavras):
     """Expressoes candidatas de um item: palavras-chave (1 a 4 palavras) e n-gramas de 2 e 3 palavras."""
     saida = set()
@@ -178,7 +191,7 @@ def _candidatas(texto, palavras):
                 if g[0] in _GENERICAS or g[-1] in _GENERICAS:    # "large kagome", "magnetic field"
                     continue
                 saida.add(" ".join(g))
-    return {f for f in saida if f not in _FRASES_GENERICAS}
+    return {f for f in saida if f not in _FRASES_GENERICAS and not _e_categoria(f)}
 
 
 def _coberta(frase):
@@ -198,7 +211,11 @@ def _descobrir(grupo, nome_grupo, agora):
         return time.strftime("%Y-%m-%d", time.gmtime(agora - 3 * 3600 - atras * 86400))
     d30, d60 = dia(30), dia(60)
     total30 = sum(v["n"] for d, v in dias.items() if d > d30) or 1
-    # saem: 60 dias sem aparecer
+    # saem: codigos de categoria do arXiv (v153) e 60 dias sem aparecer
+    for f in [f for f in desc if _e_categoria(f)]:
+        del desc[f]
+    for f in [f for f in frases if _e_categoria(f)]:
+        del frases[f]
     for f in [f for f in desc if not any(d > d60 for d in (frases.get(f) or {}))]:
         del desc[f]
     # entram: frequentes, especificas e ainda nao cobertas

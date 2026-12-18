@@ -150,7 +150,8 @@ def ficha(e, contagem, atualizado):
                 valor_html = "<ul class='docs'>" + "".join(f"<li>{esc(v.strip())}</li>" for v in valor.split(";")) + "</ul>"
             info.append(f"<dt>{esc(rotulo)}</dt><dd>{valor_html}</dd>")
         if info:
-            meio.append("<div class='secao'><h2>Sobre a vaga</h2><dl>" + "".join(info) + "</dl></div>")
+            meio.append(f"<div class='secao'><h2>{'Sobre a oportunidade' if reg.get('op_v') else 'Sobre a vaga'}</h2><dl>"
+                        + "".join(info) + "</dl></div>")
         temas = campos.get("Temas da prova") if e["aba"] in ("concursos", "farmacia", "acompanhando") else None
         if temas:
             lista = temas if isinstance(temas, list) else [t.strip(" .") for t in re.split(r";|\n", temas) if t.strip(" .")]

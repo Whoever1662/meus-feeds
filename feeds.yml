@@ -36,6 +36,8 @@
 #                          houver) e poe no feed: cargo, requisitos, remuneracao,
 #                          datas principais e prova. Usa a IA gratuita do GitHub
 #                          e, se ela nao estiver disponivel, regras simples
+#   resumo: oportunidade   (v160) junto com resumir: le o edital de fomento: do que se trata,
+#                          quem pode participar, valores, quantidade, duracao e prazo
 #   arquivo                nome do .xml gerado (opcional)
 #
 # Os filtros ignoram maiusculas e acentos: "educacao fisica" tambem pega
@@ -157,6 +159,7 @@ feeds:
     url: "https://www.gov.br/capes/pt-br/assuntos/editais-e-resultados-capes"
     item: ["#content-core a", "#content a", "main a"]
     resumir: true
+    resumo: oportunidade  # v160: objeto, quem pode, valores, quantidade e prazo do edital
     max_pdfs: 3           # as páginas da CAPES têm muitos PDFs; lê só os 3 primeiros (edital antes)
     descartar_encerrados: true
     oculto: true          # só alimenta "Editais CAPES e CNPq"
@@ -210,6 +213,7 @@ feeds:
     contexto: auto
     titulo_nao_contem: ["retificação", "resultado", "faq", "anexo", "errata", "compartilhe"]
     resumir: true
+    resumo: oportunidade  # v160: objeto, quem pode, valores, quantidade e prazo do edital
     max_pdfs: 3
     descartar_encerrados: true
     oculto: true          # só alimenta "Editais CAPES e CNPq"
@@ -234,6 +238,7 @@ feeds:
     excluir_categorias: ["Coluna Ciência Fundamental", "Divulgação científica", "Institucional",
                          "Encontros Serrapilheira", "Ciências ambientais"]
     resumir: true
+    resumo: oportunidade  # v160: objeto, quem pode, valores, quantidade e prazo do edital
     descartar_encerrados: true
     oculto: true          # só alimenta "Editais e chamadas"
     arquivo: "serrapilheira"
@@ -309,6 +314,8 @@ feeds:
   - nome: "FAPESQ - Bolsas"
     completar: true        # fontes e filtros em fontes.yml
     grupo: "Oportunidades"
+    resumir: true          # v160: le a noticia (e o PDF do edital) para o resumo
+    resumo: oportunidade  # v160: objeto, quem pode, valores, quantidade e prazo do edital
     descartar_encerrados: true
     aba: oportunidades
     etiqueta: "FAPESQ"
@@ -321,6 +328,8 @@ feeds:
   - nome: "Editais das FAPs do Nordeste"
     completar: true
     grupo: "Oportunidades"
+    resumir: true          # v160: le a pagina (e o PDF do edital) para o resumo
+    resumo: oportunidade  # v160: objeto, quem pode, valores, quantidade e prazo do edital
     descartar_encerrados: true
     fica_enquanto_listado: true   # lista oficial de abertos: o item fica enquanto a fonte o listar
     aba: oportunidades

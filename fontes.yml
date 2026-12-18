@@ -234,9 +234,9 @@ feeds:
       - {url: "https://fapitec.se.gov.br/editais-abertos/", rotulo: "FAPITEC", item: "main article li",
          link: "h3 a", titulo: "h3", checar: false}
       - {url: "https://www.fapema.br/category/editais/editais-em-aberto/feed/", rotulo: "FAPEMA", rss: true,
-         filtrar_no_texto: true, dias_max: 90, checar: false}
+         filtrar_no_texto: true, dias_max: 90, checar: false, resumir_links: true}
       - {url: "https://www.fapeal.br/category/editais/feed/", rotulo: "FAPEAL", rss: true,
-         filtrar_no_texto: true, dias_max: 90, checar: false}
+         filtrar_no_texto: true, dias_max: 90, checar: false, resumir_links: true}
       - {url: "https://news.google.com/rss/search?hl=pt-BR&gl=BR&ceid=BR:pt-419&q=FACEPE%20%28edital%20OR%20chamada%20OR%20bolsas%29%20when%3A60d", rotulo: "FACEPE", rss: true, checar: false,
          dias_max: 60, titulo_regex: &fap_ne_chamada '^(?=.{25,})(?=.*\b(editais|edital|chamadas?|inscricoes|inscricao|abre|abrem|abertas?|abertos?|lanca|lancam|lancado|lancada|submissao|selecao|seletivo|candidaturas?)\b)(?=.*\b(bolsas?|bolsistas?|pos-?graduacao|iniciacao cientifica|doutorado|mestrado|pos-?doc\w*|fixacao|pesquisa|pesquisadores?|projetos?|universal|cientistas?)\b)(?!.*\b(resultados?|contemplad\w*|repasses?|ranking|relatorios?|homologa\w*|aprovad\w*|selecionad\w*|seleciona \d+|empresas?|startups?|empreendedor\w*|inovacao aberta|fapesp|premi\w*|libras|eventos?)\b)'}
       - {url: "https://news.google.com/rss/search?hl=pt-BR&gl=BR&ceid=BR:pt-419&q=FUNCAP%20Cear%C3%A1%20%28edital%20OR%20chamada%20OR%20bolsas%29%20when%3A60d", rotulo: "FUNCAP", rss: true, checar: false,

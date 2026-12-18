@@ -232,11 +232,15 @@ def links_de_pdf(html_pagina, base, texto_pagina=""):
 
     def prioridade(item):
         rotulo = item[1]
-        return ("edital" not in rotulo and "abertura" not in rotulo,
-                any(k in rotulo for k in ("retific", "resultado", "gabarito", "homolog")))
+        return ("edital" not in rotulo and "abertura" not in rotulo and "chamada" not in rotulo,
+                any(k in rotulo for k in ("retific", "resultado", "gabarito", "homolog", "inscritos", "listagem",
+                                          "lista de", "lista_", "alterac", "errata", "anexo")))
 
     vistos, ordem = set(), []
     for url, rotulo in sorted(achados, key=prioridade):
+        # v160: carta de servicos do portal (CNPq) aparece em toda pagina e nao e documento do edital
+        if re.search(r"carta[ _-]de[ _-]servicos", rotulo):
+            continue
         if url not in vistos:
             vistos.add(url)
             ordem.append(url)
@@ -1185,6 +1189,298 @@ def extrair(fonte, titulo, listagem=""):
     return [(r, v) for r, v in campos if v]
 
 
+# ------------------------------------------------- v160: oportunidades (editais de fomento e bolsas)
+# Edital de agencia (CNPq, CAPES, FAPs, Serrapilheira) nao e concurso: o que importa e o que financia, quem
+# pode pedir, quanto paga (por bolsa ou por proposta, separado do total da chamada), quantas bolsas e o prazo
+# de submissao. Campo que nao aparece fica de fora (nada de texto solto da pagina no lugar).
+
+OP_VERSAO = 1               # suba para refazer so os resumos de oportunidades
+
+_ORGAOS_OP = ["FAPESB", "FAPITEC", "FAPEMA", "FAPEAL", "FACEPE", "FUNCAP", "FAPESQ", "FAPERN", "FAPEPI",
+              "FAPESP", "FAPEMIG", "FAPERJ", "CNPq", "CAPES", "FINEP", "Serrapilheira", "ICTi", "Fiocruz", "Embrapa"]
+_ORGAO_HOST = {"cnpq": "CNPq", "capes": "CAPES", "fapesb": "FAPESB", "fapitec": "FAPITEC", "fapema": "FAPEMA",
+               "fapeal": "FAPEAL", "facepe": "FACEPE", "funcap": "FUNCAP", "fapesq": "FAPESQ", "fapern": "FAPERN",
+               "fapepi": "FAPEPI", "serrapilheira": "Instituto Serrapilheira"}
+
+
+def orgao_oportunidade(titulo, link=""):
+    """Sigla da agencia pelo titulo ("Edital FAPESB/SECTI No 003/2026" -> "FAPESB/SECTI") ou pelo endereco."""
+    for sigla in _ORGAOS_OP:
+        m = re.search(rf"\b{re.escape(sigla)}(?:/[A-Z]{{2,10}})*\b", titulo or "", re.I)
+        if m:
+            achado = m.group(0)
+            return "Instituto Serrapilheira" if sigla == "Serrapilheira" else (
+                achado if achado.upper() == achado or "/" in achado else sigla)
+    caminho = (link or "").lower()
+    for chave, nome in _ORGAO_HOST.items():
+        if chave in caminho:
+            return nome
+    return None
+
+
+_OBJ_VERBO = (r"tem (?:por|como) (?:objeto|objetivo|finalidade)|objetiva(?:m)?|tem por fim|visa(?:m)?|"
+              r"destina-se a|se destina a|tem o objetivo de")
+_TITULO_OBJ = re.compile(r"(?:^|\n)[ \t]*(?:\d+(?:\.\d+)*\s*[.)\-–]?\s*)?(?:d[oa]s?\s+)?(?:objeto|objetivos?(?: geral)?|"
+                         r"finalidade)\s*(?:da chamada|do edital)?\s*[:.\-–]?[ \t]*\n")
+_NUM_ITEM = re.compile(r"^\s*(?:\d+(?:\.\d+)*\s*[.)\-–]?\s+|[a-z]\)\s*|[ivx]{1,4}\s*[-–)]\s*)")
+
+
+def _sem_numero(frase):
+    """"5.1 O prazo...", "a) Apoiar..." -> sem a numeracao do item."""
+    if not frase:
+        return frase
+    f = re.sub(r"^(?:\d+(?:\.\d+)*\s*[.)\-–]?\s*)?[A-ZÀ-Ú]{4,}(?:\s+[A-ZÀ-Ú]{2,})*\s+(?=\d|[A-ZÀ-Ú][a-zà-ú])", "",
+               frase.strip())                       # titulo da secao ("5. DURACAO") colado na frase
+    f = _NUM_ITEM.sub("", f, count=1).strip()
+    return (f[:1].upper() + f[1:]) if f else frase
+
+
+def _ate_o_ponto(orig, ini, fim, limite=260):
+    """Como frase_em_volta, mas ";" nao corta (listas de prazos e niveis dentro da mesma frase)."""
+    esq, _ = _limites(orig, ini, fim)
+    m = re.search(r"\.(?:\s|$)", orig[fim:fim + 500])
+    dir_ = fim + (m.start() + 1 if m else 500)
+    return cortar(sem_titulo_de_secao(orig[esq:dir_]).strip(" ;"), limite)
+
+
+def _frase_apos(orig, pos, limite=320):
+    """A frase que comeca logo depois de `pos` (pula numeracao de item)."""
+    resto = orig[pos:]
+    pulo = len(resto) - len(resto.lstrip())
+    resto = resto.lstrip()
+    m = _NUM_ITEM.match(resto)
+    ini = pos + pulo + (m.end() if m else 0)
+    if ini >= len(orig):
+        return None
+    return frase_em_volta(orig, ini, ini + 1, limite)
+
+
+def objeto_oportunidade(orig, norm, pagina, titulo):
+    cands = []
+    for m in re.finditer(rf"\b(?:{_OBJ_VERBO})\b", norm):
+        frase = frase_em_volta(orig, m.start(), m.end(), 420)
+        fn = sem_acento(frase)
+        if len(frase) < 40 or "r$" in fn[:40]:
+            continue
+        # "O CNPq torna publica a Chamada ..., que tem por objeto conceder bolsas" -> "Conceder bolsas"
+        mv = re.search(rf"\b(?:{_OBJ_VERBO})\b\s*(?::\s*)?", fn)
+        corte = frase[mv.end():] if mv else frase
+        if len(corte) >= 40 and mv and mv.start() > 0:
+            frase = corte[:1].upper() + corte[1:]
+        cands.append((frase_completa(frase) >= 2, 0, m.start(), frase))
+    for m in _TITULO_OBJ.finditer(norm):
+        frase = _frase_apos(orig, m.end(), 420)
+        if frase and len(frase) >= 40:
+            cands.append((frase_completa(frase) >= 2, 1, m.start(), frase))
+    if cands:
+        cands.sort()
+        return _sem_numero(cortar(sem_titulo_de_secao(cands[0][3]), 320))
+    texto = do_que_trata(pagina, titulo)
+    return texto
+
+
+# Inicio de cada item de uma lista: "a)", "I -", "3.2.1.1", "-", "•"
+_MARCA_ITEM = re.compile(r"(?:(?<=\n)|(?<=;\s)|(?<=:\s)|(?<=^))[ \t]*(?:[a-z]\)|\([a-z]\)|[ivx]{1,4}\s*[-–)]|[-•●▪]"
+                         r"|\d+(?:\.\d+){2,}\.?)\s+")
+# Linha que abre outra secao: "4. RECURSOS", "3.3 Da proposta", "DOS RECURSOS FINANCEIROS"
+_TITULO_SECAO = re.compile(r"\n[ \t]*(?:\d{1,2}(?:\.\d{1,2})?\s*[.)\-–]?\s+[A-ZÀ-Ú]|[A-ZÀ-Ú][A-ZÀ-Ú ,/]{8,}\n)")
+_CHAVES_QUEM = [r"criterios de elegibilidade", r"requisitos (?:e compromissos )?(?:obrigatorios )?(?:do|da|dos|das|para o|para a|para)"
+                r" (?:proponentes?|candidat\w*|bolsistas?|coordenador\w*|pesquisador\w*|equipe|inscricao|participacao|concorrer)",
+                r"(?:poderao|podem|podera|pode) (?:submeter|participar|se candidatar|concorrer|apresentar propostas?|"
+                r"se inscrever|pleitear)", r"sao elegiveis", r"publico[- ]alvo", r"quem pode (?:participar|se inscrever|concorrer)",
+                r"(?:o|a) (?:proponente|candidat[oa]) deve(?:ra)?(?: atender| preencher| possuir| ter| ser)?",
+                r"requisitos? (?:do|da) (?:proponente|candidat\w*)", r"elegibilidade"]
+_SINAL_QUEM = re.compile(r"doutor|mestr|graduad|vinculo|pesquisador|residente|brasileir|estrangeir|lattes|bolsista|"
+                         r"estudante|instituic|empresa|matriculad|docente|professor|nacionalidade|domicil|sediad")
+
+
+def _itens_apos(orig, ini, fim_max):
+    trecho = orig[ini:fim_max]
+    marcas = list(_MARCA_ITEM.finditer(trecho))
+    if not marcas or marcas[0].start() > 260:
+        return []
+    itens = []
+    for i, mk in enumerate(marcas[:8]):
+        fim = marcas[i + 1].start() if i + 1 < len(marcas) else len(trecho)
+        texto = trecho[mk.end():fim]
+        corte = _TITULO_SECAO.search(texto)
+        parar = bool(corte)
+        if corte:
+            texto = texto[:corte.start()]
+        fim_linha = re.search(r"[.;]\s*\n", texto)     # item acaba no ";" ou "." do fim da linha
+        if fim_linha:
+            parar = parar or bool(texto[fim_linha.end():].strip())
+            texto = texto[:fim_linha.start()]
+        texto = limpar(texto).strip(" ;,.")
+        texto = re.sub(r"(?:;|,)?\s+(?:e|ou)$", "", texto).strip(" ;,")
+        if len(texto) >= 8 and not texto.endswith(":") and not re.search(r"(?i)itens abaixo|seguintes requisitos", texto):
+            itens.append(cortar(texto[:1].upper() + texto[1:], 170))
+        if parar or len(itens) >= 6:
+            break
+    return itens
+
+
+def quem_pode(orig, norm):
+    melhores = []
+    for k, chave in enumerate(_CHAVES_QUEM):
+        for m in re.finditer(chave, norm):
+            itens = _itens_apos(orig, m.end(), m.end() + 2200)
+            itens = [x for x in itens if not REAIS_RE.search(x)]
+            sinais = sum(bool(_SINAL_QUEM.search(sem_acento(x))) for x in itens)
+            if len(itens) >= 2 and sinais:
+                melhores.append((-sinais, k, m.start(), itens))
+    if melhores:
+        melhores.sort(key=lambda x: x[:3])
+        return melhores[0][3]
+    frase = frase_com(orig, norm, _CHAVES_QUEM, excluir=("r$",), limite=240)
+    if frase and _SINAL_QUEM.search(sem_acento(frase)) and not frase.rstrip().endswith(":"):
+        return frase
+    return None
+
+
+_REAL_ESCALA = re.compile(r"\s*(mil|milh(?:ao|oes)|bilh(?:ao|oes))\b")
+_CLASSES_VALOR = [
+    ("total", ("valor global", "valor total", "total de", "totalizando", "montante", "recursos financeiros",
+               "orcamento", "disponibilizad", "sera(o) destinad", "serao destinad", "sera destinad", "dotacao",
+               "investimento de", "recursos da ordem", "recursos no valor", "valor estimado", "global estimado",
+               "aporte de", "em apoio")),
+    ("proposta", ("cada proposta", "por proposta", "por projeto", "cada projeto", "valor maximo", "faixa",
+                  "solicitar ate", "solicitar o valor", "limite de", "teto", "por pesquisador", "por grupo",
+                  "por proponente", "cada proponente", "por beneficiario", "valor de ate", "propostas de ate",
+                  "projetos de ate")),
+    ("bolsa", ("mensalidade", "mensal", "bolsa no valor", "valor da bolsa", "valor das bolsas", "bolsa de",
+               "bolsas de", "valor mensal")),
+]
+_ROTULO_VALOR = {"bolsa": "Bolsa", "proposta": "Por proposta", "total": "Total da chamada"}
+
+
+def valores_oportunidade(orig, norm):
+    achados = {"bolsa": [], "proposta": [], "total": []}
+    vistos = set()
+    for m in REAIS_RE.finditer(orig):
+        antes = norm[max(0, m.start() - 130): m.start()]
+        depois = norm[m.end(): m.end() + 70]
+        if "taxa" in antes[-50:] or "inscricao" in antes[-30:] or "multa" in antes[-40:]:
+            continue
+        valor = re.sub(r"R\$\s?", "R$ ", m.group(0))
+        esc = _REAL_ESCALA.match(depois)
+        if esc:
+            valor += " " + orig[m.end():m.end() + esc.end()].strip()
+        if valor in vistos:
+            continue
+        mensal = re.match(r"[^.;\n]{0,40}?(?:mensa|por mes|ao mes|/mes)", depois) or re.search(
+            r"(?:mensalidade|valor mensal|mensal de|mensais? de)[^.;\n]{0,30}$", antes)
+        cands = []
+        for cls, chaves in _CLASSES_VALOR:
+            for k in chaves:
+                p = antes.rfind(k)
+                if p >= 0:
+                    cands.append((p, cls))
+        cls = max(cands)[1] if cands else None
+        if mensal:
+            cls = "bolsa"
+        elif cls == "bolsa" and not mensal:
+            # "bolsas" perto de um valor grande e o orcamento das bolsas, nao o valor de cada uma
+            num = float(re.sub(r"[^\d,]", "", m.group(0)).replace(",", ".") or 0)
+            cls = "total" if (num >= 30000 or esc) else "bolsa"
+        if cls is None:
+            continue
+        # "Linha 1 (Bolsas DT) ... R$ x": diz de que parte da chamada e o valor
+        rot = re.search(r"linhas?\s+(\d+(?:\s*(?:e|,)\s*\d+)*)[^.;]{0,90}$", antes)
+        extra = ""
+        if rot and cls == "total":
+            extra = f" (linha{'s' if re.search(r'\d\D+\d', rot.group(1)) else ''} {rot.group(1)})"
+        if cls == "bolsa" and mensal:
+            extra = " por mês"
+        vistos.add(valor)
+        if len(achados[cls]) < 3:
+            achados[cls].append(valor + extra)
+    saida = []
+    for cls in ("bolsa", "proposta", "total"):
+        if achados[cls]:
+            vals = achados[cls]
+            pre = "até " if cls == "proposta" else ""
+            saida.append(f"{_ROTULO_VALOR[cls]}: {pre}" + (" e ".join(vals) if len(vals) <= 2 else
+                                                           ", ".join(vals[:-1]) + " e " + vals[-1]))
+    return saida or None
+
+
+_QTD_RE = re.compile(r"\b(?:ate|no maximo|serao (?:concedid\w+|selecionad\w+|apoiad\w+|contemplad\w+|financiad\w+)|"
+                     r"apoiar|selecionar|conceder|contemplar|financiar|aprovad\w+|oferta de|oferece|serao ofertad\w+|"
+                     r"total de)\s+(?:no maximo\s+|ate\s+|de\s+)?(\d{1,4})\s*(?:\([a-z ]+\)\s*)?"
+                     r"(?:novas?\s+)?(bolsas?|bolsistas|projetos|propostas|pesquisador\w*|vagas|cotas|candidat\w+|"
+                     r"jovens cientistas|cientistas|grupos)\b")
+
+
+def quantidade_oportunidade(orig, norm):
+    for m in _QTD_RE.finditer(norm):
+        frase = frase_em_volta(orig, m.start(), m.end(), 240)
+        fn = sem_acento(frase)
+        if re.search(r"cada proponente|por proponente|por cpf|uma unica|apenas uma|apenas 1|por pesquisador|"
+                     r"por instituic|reserva|pessoas? com deficiencia|cotas? para", fn):
+            continue
+        return _sem_numero(frase)
+    return None
+
+
+def duracao_oportunidade(orig, norm):
+    rx = re.compile(r"\b(?:prazo (?:maximo )?de (?:execucao|vigencia|duracao)|duracao|vigencia (?:das? bolsas?|"
+                    r"dos? projetos?|maxima)|(?:serao|sera) concedidas? (?:pelo prazo|por um periodo|por ate|por)|"
+                    r"periodo de (?:execucao|vigencia))")
+    for m in rx.finditer(norm):
+        frase = _ate_o_ponto(orig, m.start(), m.end(), 260)
+        if re.search(r"\d+\s*(?:\([a-z ]+\)\s*)?(?:meses|anos?)\b", sem_acento(frase)):
+            return _sem_numero(frase)
+    return None
+
+
+def prazo_oportunidade(orig, norm):
+    periodo = evento(orig, norm, inicio_ou_fim=True, chaves=[
+        r"periodo de (?:submissao|inscric|envio)", r"inscricoes? (?:abertas|(?:poderao ser|serao) (?:feitas|realizadas))",
+        r"inscricoes?:", r"submissao de propostas?:", r"recebimento das propostas"])
+    if periodo and re.search(r"\s(?:a|ate|e|-|–)\s", sem_acento(periodo)):
+        return periodo
+    limite = evento(orig, norm, chaves=[
+        r"data limite (?:para )?(?:a )?(?:submissao|envio|inscric|apresentacao)",
+        r"prazo (?:final |limite )?(?:para )?(?:a )?(?:submissao|envio|inscric|apresentacao)",
+        r"(?:submissao|envio) (?:das|de) propostas?(?: ate)?", r"inscricoes? (?:ate|vao ate|seguem ate|encerram)",
+        r"(?:submeter|enviar) (?:as |suas )?propostas? ate"])
+    if limite:
+        return limite if re.match(r"(?i)\s*(?:at[eé]|a partir)", limite) or re.search(r"\s(?:a|até|ate)\s", limite) \
+            else "até " + limite
+    return periodo
+
+
+def _ano_passado(valor, agora=None):
+    anos = [int(a) for a in re.findall(r"\b(20\d{2})\b", valor or "")]
+    ano_atual = datetime.datetime.fromtimestamp(agora or time.time()).year
+    return bool(anos) and max(anos) < ano_atual
+
+
+def extrair_oportunidade(fonte, titulo, listagem="", link=""):
+    """v160: campos de um edital de fomento ou chamada de bolsas."""
+    orig, norm = preparar((fonte["pagina"] or "") + "\n" + (fonte["pdf"] or ""))
+    resultado = evento(orig, norm, [r"resultado final", r"divulgacao do resultado final", r"homologacao do resultado final"])
+    if _ano_passado(resultado):
+        resultado = None               # resultado de edital antigo citado na pagina
+    campos = [
+        ("Instituição", orgao_oportunidade(titulo, link)),
+        ("Do que se trata", objeto_oportunidade(orig, norm, fonte["pagina"], titulo)),
+        ("Quem pode participar", quem_pode(orig, norm)),
+        ("Valores", valores_oportunidade(orig, norm)),
+        ("Quantidade", quantidade_oportunidade(orig, norm)),
+        ("Duração", duracao_oportunidade(orig, norm)),
+        ("Inscrições", prazo_oportunidade(orig, norm)),
+        ("Resultado final", resultado),
+    ]
+    return [(r, v) for r, v in campos if v]
+
+
+def pagina_basta_oportunidade(campos):
+    achados = {r for r, _ in campos}
+    return {"Inscrições", "Valores", "Quem pode participar"} <= achados
+
+
 # ---------------------------------------------------------- formatacao
 
 def para_html(campos, fonte):
@@ -1220,6 +1516,7 @@ def enriquecer(itens, cfg, estado, novos=frozenset(), primeira_vez=False):
     estado.pop("_ia", None)   # resto da versao com IA
     for it in itens:
         it["_max_pdfs"] = cfg.get("max_pdfs")
+        it["_tipo_resumo"] = cfg.get("resumo")      # v160: "oportunidade" usa o extrator de editais de fomento
     ordem = sorted(itens, key=lambda it: it.get("link") not in novos)   # novos primeiro
     nome = cfg.get("nome")
     # 1) decide quem sera resumido agora (na 1a geracao, so os mais novos)
@@ -1238,7 +1535,10 @@ def enriquecer(itens, cfg, estado, novos=frozenset(), primeira_vez=False):
                 # falha passageira (site fora, 429): tenta de novo depois de 12 h
                 reg.get("erro") and not reg.get("html") and reg.get("quando", 0) < time.time() - 12 * 3600) or (
                 # vaga no exterior lida antes de existirem os campos em ingles (cidade, laboratorio...)
-                re.search(r"magnetism\.eu|nature\.com/naturecareers", link) and not reg.get("en_v2"))
+                re.search(r"magnetism\.eu|nature\.com/naturecareers", link) and not reg.get("en_v2")) or (
+                # v160: oportunidade lida com os campos de concurso: refaz com os campos de edital de fomento
+                it.get("_tipo_resumo") == "oportunidade" and reg.get("op_v", 0) < OP_VERSAO and
+                (reg.get("html") or reg.get("sem_resumo")))
             if not (velho and not primeira_vez and refazer < REFAZER_POR_VEZ):
                 continue
             refazer += 1
@@ -1253,6 +1553,11 @@ def enriquecer(itens, cfg, estado, novos=frozenset(), primeira_vez=False):
         from concurrent.futures import ThreadPoolExecutor
         with ThreadPoolExecutor(max_workers=EM_PARALELO) as pool:
             for it, registro in zip(fila, pool.map(_resumir_seguro, fila)):
+                antigo = cache.get(it["link"]) or {}
+                if registro.get("erro") and not registro.get("html") and antigo.get("html") \
+                        and not registro.get("fora_do_ar"):
+                    # v160: refazer falhou (site fora do ar agora): fica o resumo antigo, tenta de novo depois
+                    continue
                 cache[it["link"]] = registro
     # 3) poe o resumo na descricao
     for it in ordem:
@@ -1614,11 +1919,18 @@ def resumir_link(item):
                      "encerrado ou removido.</i></p>").format(codigo)
         return {"html": aviso, "quando": time.time(), "versao": VERSAO, "erro": str(exc)[:200],
                 "fora_do_ar": codigo in (404, 410)}
-    campos = extrair(fonte, titulo, item.get("descricao", ""))
-    if fonte["pdfs_citados"] and not fonte.get("pdfs_lidos") and not pagina_basta(campos, fonte, titulo):
+    oportunidade = item.get("_tipo_resumo") == "oportunidade"
+    if oportunidade:
+        campos = extrair_oportunidade(fonte, titulo, item.get("descricao", ""), link)
+        basta = pagina_basta_oportunidade(campos)
+    else:
+        campos = extrair(fonte, titulo, item.get("descricao", ""))
+        basta = pagina_basta(campos, fonte, titulo)
+    if fonte["pdfs_citados"] and not fonte.get("pdfs_lidos") and not basta:
         ler_pdfs(fonte)          # a pagina nao tinha o essencial: agora le os PDFs
         if fonte["pdf"]:
-            campos = extrair(fonte, titulo, item.get("descricao", ""))
+            campos = (extrair_oportunidade(fonte, titulo, item.get("descricao", ""), link) if oportunidade
+                      else extrair(fonte, titulo, item.get("descricao", "")))
     if len((fonte["pagina"] or "") + (fonte["pdf"] or "")) < 150:
         print(f"[RESUMO] página sem texto legível: {cortar(titulo, 70)}")
         return {"html": "", "quando": time.time(), "versao": VERSAO, "erro": "sem texto"}
@@ -1626,6 +1938,7 @@ def resumir_link(item):
           f"{cortar(titulo, 70)}")
     agora = time.time()
     return {"html": para_html(campos, fonte), "quando": agora, "versao": VERSAO, "en_v1": True, "en_v2": True,
+            "op_v": OP_VERSAO if oportunidade else 0,
             "campos": [[r, v] for r, v in campos],
             "pdfs": (fonte.get("pdfs_citados") or fonte.get("pdfs") or [])[:8],
             "inscricao": fonte.get("inscricao") or [],

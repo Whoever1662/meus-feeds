@@ -72,7 +72,7 @@ window.MF=(function(){
   return mudou?ws.join(' '):null}
  /* destaca as palavras achadas no titulo e nos motivos (sem mexer no resto do cartao) */
  function realce(el,P){var ws=P.w.concat(P.fr);if(!ws.length)return;
-  el.querySelectorAll('h3 a, h3, .motivos, .resumo, .card-org').forEach(function(box){
+  el.querySelectorAll('h3 a, h3, .motivos, .resumo, .card-org, .cargos, .tag-et, .prev-resumo, .pts').forEach(function(box){
    if(box.querySelector('mark'))return;var tw=document.createTreeWalker(box,NodeFilter.SHOW_TEXT),ns=[],n;while((n=tw.nextNode()))ns.push(n);
    ns.forEach(function(no){var s=no.nodeValue,mapa=[],t='';
     for(var i=0;i<s.length;i++){var c=norm(s[i])||' ';for(var j=0;j<c.length;j++){t+=c[j];mapa.push(i)}}

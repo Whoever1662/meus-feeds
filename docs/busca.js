@@ -26,7 +26,7 @@
    if(vistos[id]&&vistos[id].pt>=pt)return;if(vistos[id]){var a=vistos[id];a.g.l.splice(a.g.l.indexOf(a),1)}
    var G=gs[g.k]||(gs[g.k]={g:g,l:[]}),r={el:el,pt:pt,g:G,id:id};G.l.push(r);vistos[id]=r});
   var lista=Object.keys(gs).map(function(k){return gs[k]}).filter(function(G){return G.l.length});
-  lista.forEach(function(G){G.l.sort(function(a,b){return b.pt-a.pt||(+b.el.dataset.s||0)-(+a.el.dataset.s||0)||
+  lista.forEach(function(G){G.l.sort(function(a,b){return (+b.el.dataset.s||0)-(+a.el.dataset.s||0)||b.pt-a.pt||
    (+a.el.dataset.ord||9e12)-(+b.el.dataset.ord||9e12)});G.max=G.l[0].pt});
   lista.sort(function(a,b){return b.max-a.max||b.l.length-a.l.length});return lista}
  function copia(el){if(el.classList.contains('ficha')){var c=document.createElement('div');c.className='card v143 seg-res';
@@ -51,7 +51,7 @@
    if(!total){var v=document.createElement('p');v.className='vazio';v.textContent='Nada encontrado para “'+txt+'”.';box.appendChild(v)}
    if(total<5){var ar=document.createElement('p');ar.className='busca-arq';var aa=document.createElement('a');
     aa.href='arquivo/?q='+encodeURIComponent(txt);aa.textContent='Procurar também no Arquivo (itens que já saíram) →';ar.appendChild(aa);box.appendChild(ar)}
-   if(window.botoesSeguir)botoesSeguir();
+   if(window.botoesSeguir)botoesSeguir();if(window.pintarLidos)pintarLidos(box);
    var lb=lerB(),k=-1;lb.forEach(function(b,i){if(b.q==txt)k=i});
    if(k>=0){var ids=[];lista.forEach(function(G){G.l.forEach(function(r){ids.push(r.id)})});lb[k].v=ids;gravarB(lb)}
    var sv=res.querySelector('.salvar-busca'),ja=k>=0;sv.hidden=!total;sv.disabled=ja;sv.textContent=ja?'Busca salva ✓':'Salvar esta busca';

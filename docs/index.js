@@ -2,15 +2,15 @@ var OCULTOS={};try{OCULTOS=JSON.parse(localStorage.getItem('ocultos')||'{}')}cat
 function salvarOcultos(){try{localStorage.setItem('ocultos',JSON.stringify(OCULTOS))}catch(e){}}
 window.aplicarOcultos=aplicarOcultos;
 function aplicarOcultos(){var co=document.getElementById('cedo-ocultos');if(co)co.parentNode.removeChild(co);/* v154 */
- document.querySelectorAll('.card[data-id]').forEach(function(c){c.classList.toggle('oculto',!!OCULTOS[c.dataset.id])});
- document.querySelectorAll('.painel').forEach(function(p){var n=p.querySelectorAll('.card.oculto').length,m=p.querySelector('.mostrar-ocultos');
+ document.querySelectorAll('.card[data-id],.prev[data-id]').forEach(function(c){c.classList.toggle('oculto',!!OCULTOS[c.dataset.id])});
+ document.querySelectorAll('.painel').forEach(function(p){var n=p.querySelectorAll('.card.oculto,.prev.oculto').length,m=p.querySelector('.mostrar-ocultos');
   if(!m){m=document.createElement('p');m.className='mostrar-ocultos';p.appendChild(m)}
   m.innerHTML=n?(n+' item(ns) ocultado(s) por você nesta aba · <button>mostrar de novo</button>'):'';
-  var b=m.querySelector('button');if(b)b.onclick=function(){p.querySelectorAll('.card.oculto').forEach(function(c){delete OCULTOS[c.dataset.id]});
+  var b=m.querySelector('button');if(b)b.onclick=function(){p.querySelectorAll('.card.oculto,.prev.oculto').forEach(function(c){delete OCULTOS[c.dataset.id]});
    salvarOcultos();aplicarOcultos()}})}
 /* v143 (B9): tratado no documento, assim o botao funciona tambem nas copias dos resultados da busca */
-document.addEventListener('click',function(ev){var b=ev.target.closest('.card .ocultar');if(!b)return;ev.preventDefault();
- var id=b.closest('.card').dataset.id;OCULTOS[id]=Date.now();salvarOcultos();
+document.addEventListener('click',function(ev){var b=ev.target.closest('.card .ocultar,.prev .ocultar');if(!b)return;ev.preventDefault();
+ var id=b.closest('.card,.prev').dataset.id;OCULTOS[id]=Date.now();salvarOcultos();
  document.querySelectorAll('#p-busca .card[data-id="'+id+'"]').forEach(function(c){c.remove()});aplicarOcultos();
  document.querySelectorAll('.painel').forEach(function(p){if(p._aplicar)p._aplicar()})});
 /* v143 (L3): os motivos ficam numa linha; um toque abre o texto todo */
@@ -71,8 +71,9 @@ function avisoFeed(id,tipo){var v=document.getElementById('aviso-feed');if(v)v.r
     if(f.dataset.alerta){var w=document.createElement('span');w.className='hoje-alerta';w.textContent='⚠ '+f.dataset.alerta;li.appendChild(w)}
     ul.appendChild(li)});
   itens().forEach(function(it){n++;var li=document.createElement('li'),a=document.createElement('a');a.href='e/'+it.id+'/';
-   a.textContent=it.nome;li.appendChild(a);var s=document.createElement('span');s.className='pts';s.textContent=it.tipo+': '+it.prazo;
+   a.textContent=it.nome;li.appendChild(a);var s=document.createElement('span');s.className='pts';s.textContent=it.tipo+' \u00b7 '+it.prazo;
    li.appendChild(s);ul.appendChild(li)});
+  var rz=h.querySelector('.seg-resumo');if(rz)rz.textContent=n?(n==1?'1 item seguido':n+' itens seguidos'):'';
   if(!n)ul.innerHTML="<li class='seg-vazio'>Você ainda não segue nada. Toque em ☆ Seguir num edital, numa oportunidade ou "+
    "num pós-doc e ele aparece aqui, com a próxima data.</li>"}
  // v140: oportunidades e pos-docs seguidos (o que se sabe deles vem do card na propria pagina)
@@ -80,12 +81,12 @@ function avisoFeed(id,tipo){var v=document.getElementById('aviso-feed');if(v)v.r
  function itens(){var r=[],agora=Date.now()/1000;if(!TI)return r;lerS().forEach(function(id){if(!/^[A-Za-z0-9_-]+$/.test(id)||ficha(id))return;
    var c=TI.content.querySelector('i[data-f="'+id+'"]');if(!c)return;
    var fim=+c.dataset.fim,d=fim?Math.round((fim-agora)/86400):null;
-   r.push({id:id,nome:c.dataset.nome,tipo:c.dataset.tipo=='posdocs'?'Pós-doc':'Oportunidade',
+   r.push({id:id,nome:c.dataset.nome,s:+c.dataset.s||0,tipo:c.dataset.tipo=='posdocs'?'Pós-doc':'Oportunidade',
     prazo:d===null?'sem prazo informado':d<0?'prazo encerrado':d==0?'fecha hoje':d==1?'fecha amanhã':'fecha em '+d+' dias'})});return r}
  function montarItens(){var box=pa&&pa.querySelector('.seguidos-itens');if(!box)return 0;var ul=box.querySelector('ul'),its=itens();
   ul.innerHTML='';its.forEach(function(it){var li=document.createElement('li'),a=document.createElement('a');a.href='e/'+it.id+'/';
    li.dataset.tipo=it.tipo=='Pós-doc'?'posdocs':'oportunidades';
-   a.className='si-tit';a.textContent=it.nome;li.appendChild(a);var s=document.createElement('span');s.className='pts';
+   a.className='si-tit';a.textContent=it.nome;li.appendChild(a);if(it.s){var af=document.createElement('span');af.className='afin a'+it.s+' mini';af.title='afinidade '+it.s+' de 5';for(var q=0;q<5;q++){var ib=document.createElement('i');if(q<it.s)ib.className='ok';af.appendChild(ib)}li.appendChild(af)}var s=document.createElement('span');s.className='pts';
    s.textContent=it.tipo+' · '+it.prazo;li.appendChild(s);var bs=document.createElement('span');bs.className='si-botoes';
    var sb=document.createElement('button');sb.className='seguir';sb.dataset.f=it.id;sb.dataset.t='o';bs.appendChild(sb);
    bs.appendChild(botao('gcal','Google Agenda',it.id));var k=botao('copiar','Copiar link');k.dataset.href='cal/'+it.id+'.ics';bs.appendChild(k);
@@ -96,15 +97,15 @@ function avisoFeed(id,tipo){var v=document.getElementById('aviso-feed');if(v)v.r
    ['oportunidades','Oportunidades'],['posdocs','Pós-docs']],n={};
   pa.querySelectorAll('.subaba').forEach(function(b){var k=b.dataset.aba||'concursos';n[k]=(n[k]||0)+1});
   pa.querySelectorAll('.seguidos-itens li').forEach(function(li){n[li.dataset.tipo]=(n[li.dataset.tipo]||0)+1});
-  nav.innerHTML='';nomes.forEach(function(x){if(!n[x[0]])return;var a=document.createElement('a');a.href='seguindo/';
+  nav.innerHTML='';var tipos_=nomes.filter(function(x){return n[x[0]]}).length;if(tipos_>1){var at=document.createElement('a');at.href='seguindo/';at.dataset.tipo='todos';at.textContent='Todos ';var ct=document.createElement('span');ct.className='n';ct.textContent=nomes.reduce(function(s,x){return s+(n[x[0]]||0)},0);at.appendChild(ct);at.onclick=function(e){e.preventDefault();verTipo('todos')};nav.appendChild(at);n.todos=1}nomes.forEach(function(x){if(!n[x[0]])return;var a=document.createElement('a');a.href='seguindo/';
    a.dataset.tipo=x[0];a.textContent=x[1]+' ';var c=document.createElement('span');c.className='n';c.textContent=n[x[0]];a.appendChild(c);
    a.onclick=function(e){e.preventDefault();verTipo(x[0])};nav.appendChild(a)});
   nav.hidden=!nav.children.length;if(!n[tipoAt])tipoAt=(nav.firstChild&&nav.firstChild.dataset.tipo)||'';verTipo(tipoAt)}
- function verTipo(k){tipoAt=k;var nav=pa.querySelector('.seg-nav'),conc=k=='concursos'||k=='farmacia';
+ function verTipo(k){tipoAt=k;var nav=pa.querySelector('.seg-nav'),todos=k=='todos',conc=todos||k=='concursos'||k=='farmacia';
   nav.querySelectorAll('a').forEach(function(a){a.classList.toggle('ativa',a.dataset.tipo==k)});
-  var bs=[].filter.call(pa.querySelectorAll('.subaba'),function(b){var on=conc&&(b.dataset.aba||'concursos')==k;b.hidden=!on;return on});
-  var barra=pa.querySelector('.subabas');if(barra)barra.hidden=!conc;
-  var box=pa.querySelector('.seguidos-itens');if(box){var m=0;box.querySelectorAll('li').forEach(function(li){var on=li.dataset.tipo==k;li.hidden=!on;if(on)m++});box.hidden=!m}
+  var bs=[].filter.call(pa.querySelectorAll('.subaba'),function(b){var on=todos||conc&&(b.dataset.aba||'concursos')==k;b.hidden=!on;return on});
+  var barra=pa.querySelector('.subabas');if(barra)barra.hidden=!conc||!bs.length;
+  var box=pa.querySelector('.seguidos-itens');if(box){var m=0;box.querySelectorAll('li').forEach(function(li){var on=todos||li.dataset.tipo==k;li.hidden=!on;if(on)m++});box.hidden=!m}
   pa.querySelectorAll('.concurso').forEach(function(c){c.hidden=!conc});
   var at=pa.querySelector('.subaba.ativa:not([hidden])');if(conc&&!at&&bs[0])bs[0].click()}
  window.verTipoSeguido=function(k){if(pa)verTipo(k)};
@@ -130,7 +131,7 @@ function avisoFeed(id,tipo){var v=document.getElementById('aviso-feed');if(v)v.r
  function semana(){var b=document.querySelector('#p-hoje .hoje-semana');if(!b)return;var l=lerS(),n=0;
   b.querySelectorAll('.linha[data-f]').forEach(function(x){var on=l.indexOf(x.dataset.f)>=0;x.hidden=!on;if(on)n++});
   var ls=b.querySelector('.linhas');if(ls)ls.hidden=!n;var vz=b.querySelector('.semana-vazia');if(vz)vz.hidden=!!n;
-  var c=b.querySelector('.funil-passo');if(c){c.textContent=n;c.classList.toggle('zero',!n)}var st=document.querySelector('.n-semana');if(st){st.textContent=n;st.classList.toggle('zero',!n)}}
+  var c=b.querySelector('.funil-passo');if(c){c.textContent=n;c.classList.toggle('zero',!n)}var st=document.querySelector('.n-semana');if(st){st.textContent=n;st.classList.toggle('zero',!n);var ro=st.nextElementSibling;if(ro)ro.textContent=n==1?'seguido fecha em 7 dias':'seguidos fecham em 7 dias'}}
  document.addEventListener('parte-carregada',function(e){if(e.detail&&e.detail.closest&&e.detail.closest('#p-calendario'))cal()});
  function montar(){if(!pa||!t){botoes();hojeLista();return}var l=lerS(),barra=pa.querySelector('.subabas');
   pa.querySelectorAll('.subaba.dyn,.concurso.ficha').forEach(function(x){x.remove()});var n=0,primeiro=null;
@@ -188,7 +189,7 @@ ligarTopicos(document);carregarFichas(montarSeguidos);
 function lerSeguidos(){try{return JSON.parse(localStorage.getItem('seguidos')||'[]')}catch(e){return []}}
 (function(){var modo='';try{modo=localStorage.getItem('modo')||''}catch(e){}
  function poe(m){modo=m;document.documentElement.classList.toggle('modo-lista',m=='lista');
-  document.querySelectorAll('button.modo').forEach(function(b){b.setAttribute('aria-pressed',m=='lista');b.textContent=m=='lista'?'Cartões':'Lista'})}
+  document.querySelectorAll('button.modo').forEach(function(b){b.setAttribute('aria-pressed',m=='lista');b.textContent=m=='lista'?'▦ Ver em cartões':'☰ Ver em lista'})}
  poe(modo);document.addEventListener('click',function(e){var b=e.target.closest('button.modo');if(!b)return;
   var m=modo=='lista'?'':'lista';try{localStorage.setItem('modo',m)}catch(x){}poe(m)})})();
 document.querySelectorAll('.painel').forEach(function(p){
@@ -253,11 +254,14 @@ document.querySelectorAll('.painel').forEach(function(p){
  p.querySelectorAll('.limpar-filtros').forEach(function(b){b.onclick=function(){busca.value='';chip='';
   fbox.querySelectorAll('[data-f]').forEach(function(x){if(x.type=='checkbox')x.checked=false;else x.value=''});
   chips.forEach(function(x,i){x.classList.toggle('ativo',i==0)});empurrou=false;aplicar()}});
- if(ordem)ordem.onchange=function(){var cs=cards.slice(),novos=lista.querySelector('.novo-div'),ant=[].slice.call(lista.querySelectorAll('.divisor')).pop();
+ if(ordem)ordem.onchange=function(){var cs=cards.slice(),novos=lista.querySelector('.novo-div'),ant=lista.querySelector('.ant-div')||[].slice.call(lista.querySelectorAll('.divisor:not(.andam-div)')).pop(),andv=lista.querySelector('.andam-div');
   function est(a,b){return (+b.dataset.pts)-(+a.dataset.pts)||(+a.dataset.ord||9e12)-(+b.dataset.ord||9e12)}
-  if(ordem.value=='novos'&&novos){var n=cs.filter(function(c){return c.classList.contains('novo')}).sort(est),
-    v=cs.filter(function(c){return !c.classList.contains('novo')}).sort(est);
-   lista.appendChild(novos);n.forEach(function(c){lista.appendChild(c)});lista.appendChild(ant);v.forEach(function(c){lista.appendChild(c)})}
+  if(ordem.value=='novos'&&(novos||andv)){var ab=cs.filter(function(c){return !c.classList.contains('andam')}),
+    n=ab.filter(function(c){return c.classList.contains('novo')}).sort(est),
+    v=ab.filter(function(c){return !c.classList.contains('novo')}).sort(est),
+    a=cs.filter(function(c){return c.classList.contains('andam')}).sort(est);
+   if(novos){lista.appendChild(novos);n.forEach(function(c){lista.appendChild(c)});if(ant)lista.appendChild(ant)}
+   v.forEach(function(c){lista.appendChild(c)});if(andv){lista.appendChild(andv);a.forEach(function(c){lista.appendChild(c)})}}
   else{cs.sort(ordem.value=='prazo'?function(a,b){return (+a.dataset.ord||9e12)-(+b.dataset.ord||9e12)}:est);cs.forEach(function(c){lista.appendChild(c)})}
   aplicar(true)};
  if(lerUrl())aplicar(true)});

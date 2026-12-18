@@ -234,8 +234,8 @@
 .hoje-seguindo .seg-vazio{display:block;color:var(--sub);font-size:.88rem}
 .area-seguindo .bq{margin-top:10px}
 .feed-concurso{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:14px 0 0;padding:10px 14px;font-size:.86rem;color:var(--sub)}
-.feed-concurso span:nth-child(2){flex:1 1 16rem}
-.feed-concurso .copiar{flex:0 0 auto;width:auto;display:inline-block;line-height:1.4;font-size:.8rem;border:1px solid var(--linha);border-radius:8px;padding:4px 10px;color:var(--tinta);background:var(--sup)}
+.feed-concurso .fc-txt{flex:1 1 16rem}
+.feed-concurso .copiar-velho{flex:0 0 auto;width:auto;display:inline-block;line-height:1.4;font-size:.8rem;border:1px solid var(--linha);border-radius:8px;padding:4px 10px;color:var(--tinta);background:var(--sup)}
 .aviso-feed p{margin:0;flex:1 1 100%}
 .aviso-feed .acao{flex:0 0 auto;width:auto;display:inline-block;line-height:1.4;font-size:.8rem;border:1px solid var(--linha);border-radius:8px;padding:4px 10px;background:transparent;color:var(--tinta);border-color:var(--borda)}
 .aviso-feed .copiar{background:var(--acento);border-color:var(--acento);color:var(--sobre-acento)}
@@ -304,6 +304,7 @@ html.modo-lista .lista-grade>.card.v143 .cargos{display:none}
 .stat span{color:var(--sub);font-size:.76rem}
 .bloco.bq{border-radius:0;padding:0;margin:26px 0 10px;background:none;border:0}
 .bq .funil-passo{width:auto;padding:0 6px;border-radius:999px;min-width:22px;height:22px;font-size:.75rem;font-weight:700;box-shadow:none;background:var(--bq,var(--sub));color:var(--sobre-acento)}
+.bq .funil-passo.zero{background:var(--linha);color:var(--sub)}
 @media (max-width:760px){
 .stat{border-bottom:1px solid var(--linha)}
 .stat:nth-child(2n){border-right:0}
@@ -445,15 +446,33 @@ html.modo-lista .lista-grade>.card .resumo{display:none}
 .temas h3 small,.temas h4 small{font-weight:400;color:var(--sub);font-size:.78rem;margin-left:8px}
 .temas .sobe{color:var(--ok);font-size:.8em}
 .temas .desce{color:var(--erro);font-size:.8em}
-.temas-dest{background:var(--sup);border:1px solid var(--borda);border-left:4px solid var(--acento3);border-radius:12px;box-shadow:var(--sombra);padding:10px 16px;margin:0 0 18px}
-.td-linha{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:4px 14px;align-items:baseline;padding:8px 0}
-.td-linha+.td-linha{border-top:1px solid var(--linha)}
-.td-linha h3{font-size:.88rem}
-.td-linha h3 small{display:block;margin:0;font-size:.75rem}
-.td-linha ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.td-linha li{display:inline-flex;align-items:center;gap:6px;background:var(--cinza2);border-radius:6px;padding:3px 8px;font-size:.8rem;color:var(--tinta);max-width:100%}
-.td-linha li span{overflow-wrap:anywhere}
-.td-linha li b{font-size:.75rem;color:var(--sub);font-variant-numeric:tabular-nums}
+.temas-dest{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:16px 32px;background:var(--sup);border:1px solid var(--borda);border-top:4px solid var(--acento);border-radius:12px;box-shadow:var(--sombra);padding:14px 18px 16px;margin:0 0 18px}
+.td-col{min-width:0}
+.td-col h3{margin:0 0 10px;font-size:.92rem;color:var(--tinta)}
+.td-col h3 small{display:block;margin-top:2px;font-size:.74rem;font-weight:400;color:var(--sub)}
+.td-barras{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.td-barras li{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"nome num" "barra num";column-gap:12px;row-gap:4px;align-items:center;font-size:.83rem}
+.td-nome{grid-area:nome;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--tinta)}
+.td-barra{grid-area:barra;position:relative;display:block;height:7px;border-radius:99px;background:var(--cinza2);overflow:hidden}
+.td-barra i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--acento3)}
+.td-barra i.td-sem{background:var(--acento)}
+.td-fortes .td-barra i{background:var(--ouro)}
+.td-barras b{grid-area:num;min-width:2.6rem;text-align:right;font-size:.95rem;color:var(--tinta);font-variant-numeric:tabular-nums;line-height:1.1}
+.td-barras b small{display:block;font-size:.68rem;font-weight:400;color:var(--sub);white-space:nowrap}
+.td-estrela{margin-left:5px;color:var(--ouro);font-size:.8rem}
+.tp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:8px;margin:0 0 4px}
+.tp-stats p{margin:0;padding:8px 10px;border-radius:10px;background:var(--cinza2)}
+.tp-stats b{display:block;font-size:1.15rem;color:var(--tinta);font-variant-numeric:tabular-nums}
+.tp-stats b.sobe{color:var(--verde)}
+.tp-stats b.desce{color:var(--verm)}
+.tp-stats span{display:block;font-size:.74rem;color:var(--sub);line-height:1.3}
+.tema-painel h4 small{margin-left:8px;font-weight:400;font-size:.74rem;color:var(--sub)}
+.tp-semanas ol{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:6px}
+.tp-semanas li{display:grid;grid-template-columns:7.5rem minmax(0,1fr) 3.4rem 5.5rem;gap:10px;align-items:center;font-size:.8rem;color:var(--sub)}
+.tp-semanas .ts-barra{position:relative;display:block;height:8px;border-radius:99px;background:var(--cinza2);overflow:hidden}
+.tp-semanas .ts-barra i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--acento)}
+.tp-semanas b{text-align:right;color:var(--tinta);font-variant-numeric:tabular-nums}
+.tp-semanas small{font-size:.74rem}
 .temas h3.temas-sub{margin:0 0 8px;font-size:.95rem}
 .temas-sub .n{font-size:.75rem;font-weight:600;color:var(--sub);background:var(--cinza2);border-radius:999px;padding:1px 8px;margin-left:4px}
 .temas-lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
@@ -499,10 +518,10 @@ html.modo-lista .lista-grade>.card .resumo{display:none}
 .fl-ico.cal{background-image:none}
 .fl-ico.cal::before{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Crect x='4' y='5' width='16' height='15' rx='3'/%3E%3Cpath d='M4 10h16M9 3v4M15 3v4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Crect x='4' y='5' width='16' height='15' rx='3'/%3E%3Cpath d='M4 10h16M9 3v4M15 3v4'/%3E%3C/svg%3E") center/contain no-repeat}
 @media (max-width:600px){
-.td-linha{grid-template-columns:minmax(0,1fr)}
-.td-linha h3 small{display:inline;margin-left:6px}
+.tp-semanas li{grid-template-columns:5.6rem minmax(0,1fr) 3rem;row-gap:2px}
+.tp-semanas small{grid-column:1/-1;margin-top:-2px}
 .tema{padding:11px 12px 10px 12px}
-.temas-dest{padding:8px 12px}
+.temas-dest{padding:12px 14px 14px}
 }
 .ficha-outros{margin:14px 0 0;padding:12px 14px;background:var(--sup);border:1px solid var(--borda);border-radius:12px}
 .ficha-outros h4{margin:0 0 8px;font-size:.8rem;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:.05em}
@@ -515,8 +534,17 @@ a.botao.sec:hover{background:var(--acento);color:var(--sobre-acento);filter:none
 .topo-in .quando{min-width:0;text-overflow:ellipsis;display:none}
 .marca .q-cel{display:block;font-size:.72rem;color:var(--topo-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
 .marca .q-cel .pulso{width:7px;height:7px;margin-right:5px}
-[hidden]{display:none}
+/* v157: o atributo hidden sempre esconde, mesmo com regra de display mais forte (ex.: .concurso.ativo em Seguindo) */
+[hidden]{display:none!important}
 @supports not (aspect-ratio:1/1){
 [hidden]{display:none}
 }
 .amostra-linha{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+/* v157: faixas Feed e Calendario da ficha com a mesma estrutura: acao principal, depois Copiar link, mesmos botoes */
+.feed-concurso.fc2{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center}
+.feed-concurso .fc-acoes{display:grid;grid-template-columns:9rem 9rem;gap:8px;margin:0}
+.feed-concurso .fc-acoes .acao{display:flex;align-items:center;justify-content:center;box-sizing:border-box;-webkit-appearance:none;appearance:none;width:100%;height:2.1rem;white-space:nowrap;margin:0;line-height:1.2;font:inherit;font-size:.8rem;font-weight:600;border:1px solid var(--borda);border-radius:8px;padding:0 10px;background:var(--sup);color:var(--tinta);text-decoration:none;cursor:pointer}
+.feed-concurso .fc-acoes .fc-abrir{border-color:var(--acento);color:var(--acento)}
+.feed-concurso .fc-acoes .acao:hover{border-color:var(--acento);background:var(--acento);color:var(--sobre-acento)}
+@media (max-width:560px){.feed-concurso.fc2{grid-template-columns:auto minmax(0,1fr)}.feed-concurso .fc-acoes{grid-column:1/-1;grid-template-columns:1fr 1fr}}

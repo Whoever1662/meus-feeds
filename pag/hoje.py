@@ -76,7 +76,7 @@ def _painel_hoje(por_aba, artigos, eventos, contagem, previstos=None):
     # v144: so o que voce segue; todas as linhas vao no HTML com o id de seguir e o navegador esconde o resto
     linhas = "".join(
         f"<div class='linha' data-f='{esc(id_seguir(e) or '')}' hidden>{afinidade(e['estrelas'], mini=True)}"
-        f"<a href='e/{e['guid']}.html'>{esc(e['titulo'])}</a>{selo_prazo(e['fim'], 'até')}</div>"
+        f"<a href='e/{e['guid']}/'>{esc(e['titulo'])}</a>{selo_prazo(e['fim'], 'até')}</div>"
         for e in semana if id_seguir(e))
     partes.append(_area_hoje("semana", "Esta semana",
         "<div class='bloco bq bq-prazo hoje-semana' id='hoje-semana'>"
@@ -158,5 +158,5 @@ def _sec_atual(painel):
 
 def _cab_bloco(nome, n, explica, link=""):
     """v136: cabecalho de bloco do Hoje no desenho das colunas do funil (numero na bolinha e explicacao)."""
-    return (f"<div class='bloco-topo bq-topo'><span class='funil-passo'>{n}</span>"
+    return (f"<div class='bloco-topo bq-topo'><span class='funil-passo{' zero' if str(n) == '0' else ''}'>{n}</span>"
             f"<div><h2>{esc(nome)}</h2><small>{esc(explica)}</small></div>{link}</div>")

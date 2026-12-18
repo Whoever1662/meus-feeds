@@ -4,7 +4,7 @@ Recebe os itens ja pontuados (estrelas) e os resumos guardados, e gera:
   docs/index.html        abas Fisica, Farmacia, Editais, Pos-docs, Artigos e Feeds
   docs/calendario.html   prazos, provas e resultados em calendario mensal
   docs/cal/<id>.ics      v140: um calendario por item (concurso, oportunidade, pos-doc), para o Google Agenda
-  docs/e/<guid>.html     ficha de cada item: datas, temas, links de inscricao...
+  docs/e/<guid>/         ficha de cada item (v157; e/<guid>.html antigo redireciona): datas, temas, links de inscricao...
 Nao baixa nada: so formata o que o gerar_feeds.py ja juntou.
 
 
@@ -97,10 +97,18 @@ def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="",
     for e in entradas:
         if e["guid"] not in feitas:
             feitas.add(e["guid"])
-            (pasta / f"{e['guid']}.html").write_text(ficha(e, contagem, atualizado), encoding="utf-8")
+            # v157: ficha em e/<id>/ (sem .html); e/<id>.html antigo leva ate ela
+            (pasta / e["guid"]).mkdir(exist_ok=True)
+            (pasta / e["guid"] / "index.html").write_text(ficha(e, contagem, atualizado), encoding="utf-8")
+            (pasta / f"{e['guid']}.html").write_text(redireciona(f"{e['guid']}/", e["titulo"][:80].replace("<", "")), encoding="utf-8")
     for velho in pasta.glob("*.html"):
         if velho.stem not in feitas:
             velho.unlink()
+    for velho in pasta.iterdir():
+        if velho.is_dir() and velho.name not in feitas:
+            for f in velho.iterdir():
+                f.unlink()
+            velho.rmdir()
 
     if (saida / "temas.html").exists():   # pagina "Temas que mais caem" foi removida
         (saida / "temas.html").unlink()
@@ -108,10 +116,13 @@ def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="",
     (saida / "calendario.html").write_text(_redireciona_calendario(), encoding="utf-8")
     (saida / "calendario").mkdir(exist_ok=True)       # v150: o Calendario virou Seguindo > Agenda
     (saida / "calendario" / "index.html").write_text(_redireciona_calendario("../seguindo/agenda/"), encoding="utf-8")
-    (saida / "saude.html").write_text(_pagina_saude(saude or {}, contagem, atualizado,
-                                                         saude_oficiais, rodada, cortados), encoding="utf-8")
-    (saida / "cortados.html").write_text(_pagina_cortados(cortados or {}, contagem, atualizado), encoding="utf-8")
-    (saida / "arquivo.html").write_text(_pagina_arquivo(arquivo or [], contagem, atualizado), encoding="utf-8")
+    # v157: Saude das fontes, O que o filtro tirou e Arquivo em pastas (sem .html); os enderecos antigos levam ate elas
+    for nome, html_ in (("saude", _pagina_saude(saude or {}, contagem, atualizado, saude_oficiais, rodada, cortados)),
+                        ("cortados", _pagina_cortados(cortados or {}, contagem, atualizado)),
+                        ("arquivo", _pagina_arquivo(arquivo or [], contagem, atualizado))):
+        (saida / nome).mkdir(exist_ok=True)
+        (saida / nome / "index.html").write_text(html_, encoding="utf-8")
+        (saida / f"{nome}.html").write_text(redireciona(f"{nome}/"), encoding="utf-8")
     escrever_calendarios(saida, entradas, fichas, eventos, base)
 
     unicos = {e["guid"]: e for e in entradas}.values()
@@ -156,11 +167,12 @@ def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="",
             return _painel_feeds(grupos, sufixo)
         return ""
 
-    legenda = ("<p class='legenda'>Afinidade em barras: " + afinidade(5, mini=True) + " alta (destaque) · "
-               + afinidade(4, mini=True) + " boa · " + afinidade(3, mini=True) + " média · "
-               + afinidade(2, mini=True) + " baixa · " + afinidade(1, mini=True) + " muito baixa. "
-               "O ponto verde marca o que é novo. "
-               "Itens de afinidade baixa não saem; saem só os de inscrição encerrada. </p>")
+    # v157: legenda em itens que quebram de linha inteiros (no celular nada fica cortado)
+    legenda = ("<div class='legenda-afin' role='note'><b>Afinidade</b>"
+               + "".join(f"<span class='la'>{afinidade(n, mini=True)}{rot}</span>"
+                         for n, rot in ((5, "alta"), (4, "boa"), (3, "média"), (2, "baixa"), (1, "muito baixa")))
+               + "<span class='la la-novo'><i class='ponto-novo'></i>novo hoje</span></div>"
+               "<p class='legenda legenda-nota'>Itens de afinidade baixa não saem; saem só os de inscrição encerrada.</p>")
     fixos = [k for k, f in (fichas or {}).items() if f.get("fixo")]
     # v146: o que o navegador precisa para montar Seguindo, Esta semana e a contagem de datas em qualquer pagina
     # (oportunidades e pos-docs seguidos e as datas dos proximos dias), sem baixar as outras paginas
@@ -183,12 +195,16 @@ def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="",
         _GER.update(aba=aba, pag=pag)
         corpo = painel(aba).replace("<section class='painel", "<section class='painel ativo", 1)
         extra = dados + (t_fichas if aba == "hoje" else "")
+        # v157: Previstos tem a explicacao propria; a frase de Editais abertos e a legenda de afinidade nao cabem la
+        previstos_pag = (aba, pag) in (("concursos", 1), ("farmacia", 1))
+        if previstos_pag and aba in INTRO:
+            corpo = corpo.replace(f"<p class='intro'>{INTRO[aba]}</p>", "", 1)
         if aba == "acompanhando":
             corpo = corpo.replace("<p class='vazio seguidos-vazio'>", "<noscript><p class='vazio'>Seguir guarda a sua lista neste "
                                   "navegador e precisa de JavaScript ligado. Sem ele, as seções Física e Farmácia "
                                   "funcionam normalmente.</p></noscript><p class='vazio seguidos-vazio so-js'>", 1)
         html_ = (cabecalho("", _GRUPO_ABA.get(aba, aba), contagem, atualizado) + "<main id='conteudo'>" + corpo
-                 + (legenda if aba != "feeds" and (aba, pag) != ("acompanhando", 1) else "") + extra + "</main>")
+                 + (legenda if aba != "feeds" and (aba, pag) != ("acompanhando", 1) and not previstos_pag else "") + extra + "</main>")
         titulo = " · ".join(x for x in (sub.get((aba, pag)), titulos.get(aba)) if x)
         titulo = titulo if aba == "hoje" else titulo + " · Meus feeds"
         destino = saida / caminho if caminho else saida

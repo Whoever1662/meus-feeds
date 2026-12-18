@@ -168,9 +168,24 @@ _ARXIV_PALAVRAS = {"cond-mat", "mtrl-sci", "str-el", "mes-hall", "supr-con", "st
                    "nucl-th", "nucl-ex", "astro-ph", "soft-matter"}
 
 
+# v157: nome de revista e linha de citacao ("Advanced Functional Materials, Volume 36, Issue 98, 7 December 2026.")
+# nao sao temas: a revista nova entrava inteira como "✦ Advanced functional"
+_CITACAO = re.compile(r"[A-Z][\w&'\- ]{2,80},\s*Volume\s+\d+,\s*Issue\s+\d+[^.]*\.?|\bEarly ?View\b|\bAccepted Article\b"
+                      r"|\bPublication date:.*?(?=Source:|$)|\bSource:\s*[^,]{3,90}(?:,\s*Volume\s+\d+)?|\bAuthor\(s\):.*$")
+_REVISTA = re.compile(r"\badvanced (functional|energy|optical|electronic|science|quantum|physics|materials|photonics|"
+                      r"intelligent|sustainable|healthcare|engineering|theory|sensor|devices)\b|\bnature (communications|physics|"
+                      r"materials|nanotechnology|electronics|photonics)\b|\bphysical review\b|\bscientific reports\b|"
+                      r"\bapplied physics letters\b|\bjournal of (applied|magnetism)\b|\bnano letters\b|\bacs nano\b|"
+                      r"\bsmall methods\b|\bsmall structures\b|\bnpj\b|\bsensors and actuators\b|\bmagnetism and magnetic\b")
+
+
+def sem_citacao(texto):
+    return _CITACAO.sub(" ", texto or "")
+
+
 def _e_categoria(frase):
     ws = frase.split()
-    return any(w in _ARXIV_PALAVRAS for w in ws) or bool(_ARXIV.fullmatch(frase))
+    return any(w in _ARXIV_PALAVRAS for w in ws) or bool(_ARXIV.fullmatch(frase)) or bool(_REVISTA.search(frase))
 
 
 def _candidatas(texto, palavras):
@@ -321,7 +336,7 @@ def _semana(grupo, artigos, agora):
         k = _chave(link)
         if k in sem:
             continue
-        texto = f"{a.get('titulo', '')} {a.get('descricao', '')}"
+        texto = sem_citacao(f"{a.get('titulo', '')} {a.get('descricao', '')}")
         palavras = a.get("palavras") or []
         temas = [_id(n) for n in assuntos(texto + " " + " ".join(palavras))]
         t_norm, p_norm = _norm(texto), {_norm(p) for p in palavras}
@@ -380,10 +395,11 @@ def _registrar(grupo, itens, agora):
             dia = dias.setdefault(hoje, {"n": 0, "t": {}})
             dia["n"] += 1
             chaves_item = []
-            for nome in assuntos(texto + " " + " ".join(palavras or [])):
+            for nome in assuntos(sem_citacao(texto) + " " + " ".join(palavras or [])):
                 k = _id(nome)
                 dia["t"][k] = dia["t"].get(k, 0) + 1
                 chaves_item.append(k)
+            texto = sem_citacao(texto)
             t_norm, p_norm = _norm(texto), {_norm(p) for p in palavras or []}
             for f in _candidatas(texto, palavras):
                 por_dia = frases.setdefault(f, {})

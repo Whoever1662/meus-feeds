@@ -51,7 +51,9 @@ def _resumo_artigo(a, corte=280):
             texto = html.unescape(re.sub(r"<[^>]+>", "", p)).strip()
             break
     texto = legivel.texto(texto or (a.get("descricao") or "").strip())
-    if not texto:
+    # v157: algumas revistas (Nature) mandam o titulo no lugar do resumo; repetir o titulo nao ajuda
+    _so = lambda t: re.sub(r"\W+", "", (t or "").lower())
+    if not texto or _so(texto) == _so(legivel.texto(a.get("titulo") or "")):
         return ""
     if len(texto) <= corte + 80:
         return f"<p class='resumo'>{esc(texto)}</p>"
@@ -109,12 +111,25 @@ def _mini_grafico(serie):
             f"vector-effect='non-scaling-stroke'/></svg>")
 
 
+SEMANAS_GRAFICO = 6      # v157: com menos semanas a linha fica quase reta e sem datas; vai um resumo por semana
+
+
 def _grafico_grande(serie, un="artigo"):
     """Grafico semanal dos ultimos 2 anos (% dos artigos de cada semana com o tema e a media de 4 semanas).
     Vai so como numeros curtos (data-*): o desenho e feito no navegador quando o painel abre (site/comum.js),
-    para a pagina nao pesar com dezenas de graficos de 104 semanas."""
-    if not serie or len(serie) < 2:
-        return "<p class='sem-graf'>O gráfico aparece a partir da 2ª semana de dados.</p>"
+    para a pagina nao pesar com dezenas de graficos de 104 semanas.
+    v157: com menos de 6 semanas, um resumo em barras de cada semana, sem grafico."""
+    if not serie:
+        return "<p class='sem-graf'>Ainda sem semanas de dados para este tema.</p>"
+    if len(serie) < SEMANAS_GRAFICO:
+        topo = max(v for _, v, _ in serie) or 1
+        linhas = "".join(
+            f"<li><span>semana de {_rot_semana(w)[:6]}</span><span class='ts-barra' aria-hidden='true'>"
+            f"<i style='width:{100 * v / topo:.0f}%'></i></span><b>{100 * v:.1f}%</b>"
+            f"<small>{c} {un}{'' if c == 1 else 's'}</small></li>" for w, v, c in serie)
+        n = len(serie)
+        return (f"<div class='tp-semanas'><ol>{linhas}</ol><p class='sem-graf'>Só {n} semana{'' if n == 1 else 's'} "
+                f"de dados até agora; o gráfico de linha aparece com {SEMANAS_GRAFICO} semanas.</p></div>")
     import datetime as _dt
     ini = _dt.date.fromisoformat(serie[0][0])
     ws = ",".join(str((_dt.date.fromisoformat(w) - ini).days // 7) for w, _, _ in serie)
@@ -130,8 +145,8 @@ def _sem_tex(t):
 
 
 def _semana_html(artigos, serie=None, c2a=0, c30=0, seta="", un="artigo", c7=0):
-    """Painel expansivel do tema (v151: no padrao das listas do site): uma linha de numeros que a linha do
-    tema ainda nao mostra, o grafico semanal de 2 anos e os itens dos ultimos 7 dias (maior afinidade primeiro)."""
+    """Painel expansivel do tema. v157: numeros em destaque, grafico so com 6 semanas ou mais (antes disso um resumo
+    por semana em barras) e a lista da semana so com afinidade media ou maior (3 a 5)."""
     artigos = artigos or []
     if not artigos and not serie:
         return ""
@@ -140,24 +155,30 @@ def _semana_html(artigos, serie=None, c2a=0, c30=0, seta="", un="artigo", c7=0):
     cor = {"▲": "sobe", "▼": "desce"}.get(seta, "")
     c7 = max(c7 or 0, len(artigos))
     das = "das" if un == "vaga" else "dos"
-    top = f"{len(artigos)} {'melhores' if len(artigos) != 1 else 'melhor'} da semana" + (f" (de {c7})" if c7 > len(artigos) else "")
-    numeros = (f"<p class='tp-num'><b>{c7}</b> nos últimos 7 dias · <b class='{cor}'>{100 * fatia4:.1f}%"
-               f"{(' ' + seta) if seta else ''}</b> {das} {un}s das últimas 4 semanas</p>")
-    if artigos:
+    bons = [a for a in artigos if (a[3] or 0) >= 3]
+    n_top = sum(1 for a in bons if a[3] >= 5)
+    numeros = ("<div class='tp-stats'>"
+               f"<p><b>{c7}</b><span>{un}s nos últimos 7 dias</span></p>"
+               f"<p><b class='{cor}'>{100 * fatia4:.1f}%{(' ' + seta) if seta else ''}</b><span>{das} {un}s das últimas 4 semanas</span></p>"
+               f"<p><b>{len(bons)}</b><span>de afinidade média ou maior na semana</span></p></div>")
+    if bons:
         lista = "<ol class='tp-lista'>" + "".join(
             f"<li{' class=tp-top' if n >= 5 else ''}>{afinidade(n, mini=True)}"
             f"<a href='{esc(url_segura(link))}' target='_blank' rel='noopener'>{esc(_sem_tex(titulo))}</a>"
             + (f"<span class='tag'>{esc(rev)}</span>" if rev else "") + "</li>"
-            for titulo, link, rev, n in artigos) + "</ol>"
-        titulo_lista = f"<h4>{top}<small>somem após 1 semana</small></h4>"
+            for titulo, link, rev, n in bons) + "</ol>"
+        titulo_lista = (f"<h4>Afinidade média ou maior na semana<small>{len(bons)} de {c7}; somem após 1 semana</small></h4>")
     else:
-        lista, titulo_lista = f"<p class='tp-vazio'>{'Nenhuma' if un == 'vaga' else 'Nenhum'} {un} do tema nos últimos 7 dias.</p>", ""
-    n_top = sum(1 for _, _, _, n in artigos if n >= 5)   # v142: destaque so com 5
-    texto = f"Ver os {len(artigos)} da semana e o gráfico" if artigos else "Ver o gráfico de 2 anos"
+        nenhum = "Nenhuma" if un == "vaga" else "Nenhum"
+        lista = (f"<p class='tp-vazio'>{nenhum} {un} de afinidade média ou maior neste tema nos últimos 7 dias"
+                 + (f" ({c7} no total, todos de afinidade baixa)" if c7 else "") + ".</p>")
+        titulo_lista = "<h4>Afinidade média ou maior na semana</h4>"
+    texto = f"Ver {len(bons)} da semana e a tendência" if bons else "Ver a tendência"
     marca = f"<span class='tm-a5'>{n_top} com afinidade 5</span>" if n_top else ""
     return (f"<details class='tema-mais'><summary><span class='tm-txt'>{texto}</span>{marca}</summary>"
-            f"<div class='tema-painel'>{numeros}<h4>Tendência semanal<small>% {das} {un}s de cada semana; "
-            f"a linha é a média de 4 semanas</small></h4>{_grafico_grande(serie, un)}{titulo_lista}{lista}</div></details>")
+            f"<div class='tema-painel'>{numeros}<h4>Tendência semanal<small>% {das} {un}s de cada semana com o tema"
+            f"{'; a linha é a média de 4 semanas' if serie and len(serie) >= SEMANAS_GRAFICO else ''}</small></h4>"
+            f"{_grafico_grande(serie, un)}{titulo_lista}{lista}</div></details>")
 
 
 def _bloco_temas(titulo, dados, legenda):
@@ -203,29 +224,39 @@ def _bloco_temas(titulo, dados, legenda):
 
 
 def _destaques_temas(lista, un, tendencia):
-    """v151: os destaques num cartao so, uma linha por criterio (o que subiu ou mais apareceu no mes, o que
-    mais teve itens fortes e o que mais apareceu na semana). Linha igual a anterior nao se repete."""
+    """v157: destaques em duas colunas de barras (antes eram 3 linhas de pilulas cinza que repetiam os mesmos temas).
+    Mais frequentes: barra dos ultimos 30 dias com a ultima semana em tom mais forte (junta "no mes" e "na semana").
+    Mais fortes para voce: temas com mais itens de afinidade 4 ou 5 em 6 meses (barra dourada)."""
     def c7(x):
         return (x[6] if len(x) > 6 else len(x[5]) if len(x) > 5 else 0) or 0
 
     def nf(x):
         return (x[7] if len(x) > 7 else 0) or 0
-    if tendencia:
-        col1 = ("Subindo", sorted((x for x in lista if x[3] == "▲"), key=lambda x: -x[2])[:5], lambda x: x[2], "itens nos últimos 30 dias")
-    else:
-        col1 = ("Mais no mês", sorted(lista, key=lambda x: -x[2])[:5], lambda x: x[2], "itens nos últimos 30 dias")
-    linhas = [col1,
-              ("Mais fortes", sorted((x for x in lista if nf(x)), key=lambda x: -nf(x))[:5], nf, "itens de afinidade 4-5 em 6 meses"),
-              ("Na semana", sorted((x for x in lista if c7(x)), key=lambda x: -c7(x))[:5], c7, "itens nos últimos 7 dias")]
-    html_, vistos = [], []
-    for nome, itens, num, rot in linhas:
-        chave = [x[0] for x in itens]
-        if not itens or chave in vistos:
-            continue
-        vistos.append(chave)
-        chips = "".join(f"<li><span>{esc(x[0])}</span><b title='{num(x)} {rot}'>{num(x)}</b></li>" for x in itens)
-        html_.append(f"<div class='td-linha'><h3>{nome}<small>{rot}</small></h3><ul>{chips}</ul></div>")
-    return "<section class='temas-dest' aria-label='Destaques'>" + "".join(html_) + "</section>" if html_ else ""
+    fortes = sorted((x for x in lista if nf(x)), key=lambda x: -nf(x))[:6]
+    nomes_fortes = {x[0] for x in fortes}
+    subindo = sorted((x for x in lista if x[3] == "▲"), key=lambda x: -x[2])[:6] if tendencia else []
+    freq = subindo or sorted(lista, key=lambda x: -x[2])[:6]
+    tit = "Subindo no mês" if subindo else "Mais frequentes"
+
+    def barras(itens, valor, sub, classe=""):
+        topo = max((valor(x) for x in itens), default=0) or 1
+        linhas = []
+        for x in itens:
+            v = valor(x)
+            semana = (f"<i class='td-sem' style='width:{100 * min(c7(x), v) / topo:.0f}%'></i>" if not classe else "")
+            estrela = ("<span class='td-estrela' title='também está entre os de afinidade 4 ou 5'>★</span>"
+                       if not classe and x[0] in nomes_fortes else "")
+            linhas.append(f"<li><span class='td-nome' title='{esc(x[0])}'>{esc(x[0])}{estrela}</span>"
+                          f"<span class='td-barra' aria-hidden='true'><i style='width:{100 * v / topo:.0f}%'></i>{semana}</span>"
+                          f"<b>{v}{sub(x)}</b></li>")
+        return f"<ol class='td-barras'>{''.join(linhas)}</ol>"
+    cols = [f"<div class='td-col'><h3>{tit}<small>{un}s nos últimos 30 dias; o trecho mais escuro é a última semana</small></h3>"
+            + barras(freq, lambda x: x[2], lambda x: f"<small>{c7(x)} na semana</small>" if c7(x) else "") + "</div>"]
+    if fortes:
+        cols.append("<div class='td-col td-fortes'><h3>Mais fortes para você<small>"
+                    f"{un}s de afinidade 4 ou 5 nos últimos 6 meses</small></h3>"
+                    + barras(fortes, nf, lambda x: "", "forte") + "</div>")
+    return "<section class='temas-dest' aria-label='Destaques'>" + "".join(cols) + "</section>"
 
 
 # v143 (L10): partes pesadas (Temas e artigos de dias anteriores) vao para docs/partes/ e so sao baixadas

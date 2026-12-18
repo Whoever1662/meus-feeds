@@ -211,6 +211,15 @@ feeds:
                         "motorista", "limpeza", "agente de cuidado", "cuidador", "processos de negócio",
                         "analista de projetos", "financeir", "recursos humanos"]
 
+  # v157: notícias de bolsas da FAPESQ (Paraíba). Entra só título com "bolsa"/"bolsas"/
+  # "bolsista" e de pelo menos 25 letras (o item "Bolsas" do menu não entra).
+  fapesq-bolsas:
+    urls:
+      - {url: "https://fapesq.rpp.br/noticias", rotulo: "FAPESQ", item: "a", checar: false,
+         titulo_regex: "^(?=.{25,}).*\\bbols(a|as|ista|istas)\\b"}
+      - {url: "https://news.google.com/rss/search?hl=pt-BR&gl=BR&ceid=BR:pt-419&q=FAPESQ%20%28bolsa%20OR%20bolsas%20OR%20bolsista%29%20when%3A90d", rotulo: "FAPESQ", rss: true, checar: false,
+         titulo_regex: "^(?=.{25,}).*\\bbols(a|as|ista|istas)\\b"}
+
   fade-farmacia:
     urls: *fade_urls
     contem: [farmac, bioquímic, "análises clínicas", laboratório, biomédic, biomedicina, microbiolog,

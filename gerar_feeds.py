@@ -71,7 +71,8 @@ def slugify(texto):
 
 
 def limpar(texto):
-    return re.sub(r"\s+", " ", texto or "").strip()
+    texto = (texto or "").replace("ơ", "ti").replace("Ɵ", "ti")   # v157: ligadura "ti" de PDF
+    return re.sub(r"\s+", " ", texto).strip()
 
 
 def como_lista(valor):
@@ -435,7 +436,8 @@ def montar_rss(cfg, itens, estado_feed):
             f"<pubDate>{email.utils.formatdate(quando, usegmt=True)}</pubDate>",
         ]
         if it.get("descricao_html"):
-            partes.append(f"<description>{escape(it['descricao_html'])}</description>")
+            desc = re.sub(r"(/e/[0-9a-f]{16})\.html", r"\1/", it["descricao_html"])   # v157: ficha sem .html
+            partes.append(f"<description>{escape(desc)}</description>")
         elif it["descricao"]:
             partes.append(f"<description>{escape(it['descricao'])}</description>")
         partes.append("</item>")
@@ -514,7 +516,10 @@ def registrar_saude(cfg, slug, problema, saude, avisos, novos_alertas, n=None):
     agora = time.time()
     falhas = saude.get(slug, 0)
     det = SAUDE_DET.setdefault(slug, {})
-    det.update({"nome": cfg["nome"], "url": endereco_principal(cfg), "grupo": cfg.get("grupo", "Outros"),
+    # v157: na Saude das fontes, a secao do site onde a fonte entra (o "grupo" do feeds.yml e "Oportunidades" para quase todas)
+    _sec = {"concursos": "Física", "farmacia": "Farmácia", "oportunidades": "Oportunidades", "acompanhando": "Seguindo",
+            "posdocs": "Pós-docs", "artigos": "Artigos"}.get(cfg.get("aba") or "", cfg.get("grupo", "Outros"))
+    det.update({"nome": cfg["nome"], "url": endereco_principal(cfg), "grupo": _sec,
                 "lido": round(agora)})
     if problema:
         det.update({"erro": problema[:200], "erro_q": round(agora)})
@@ -855,7 +860,7 @@ SITES_SO_LEITOR_RSS = ("substack.com",)   # v156: so respondem a leitor de RSS (
 # limite de pedidos). Nesses, uma segunda tentativa com mais paciencia e, se tudo falhar, a ultima
 # leitura boa (ate 30 dias) segue no site.
 SITES_INSTAVEIS = ("substack.com", "uema.br", "uepb.edu.br", "sbfisica.org.br", "fade.org.br",
-                   "serrapilheira.org", "ufape.edu.br", "upe.br", "urca.br", "uern.br", "uespi.br", "uece.br")
+                   "serrapilheira.org", "fapesq.rpp.br", "ufape.edu.br", "upe.br", "urca.br", "uern.br", "uespi.br", "uece.br")
 
 
 class _RespostaFeita:
@@ -903,7 +908,7 @@ def _host_de(url):
     return (urlsplit(url).hostname or "").lower()
 
 
-SITES_LENTOS = {"fade.org.br": 6.0}   # respondem 429 a pedidos seguidos: mais calma
+SITES_LENTOS = {"fade.org.br": 12.0}   # v157: 6 s ainda dava 429 de vez em quando   # respondem 429 a pedidos seguidos: mais calma
 _ERROS_DOWNLOAD = {}   # falha de rede ja vista nesta execucao (nao tenta de novo)
 SITES_AO_MESMO_TEMPO = 10
 
@@ -1022,8 +1027,10 @@ def baixar_listagem(url, condicional_ok=True):
     if resp.status_code in (403, 429, 503) and _host_de(url).endswith(SITES_SO_LEITOR_RSS):
         return _espelho_rss2json(url)        # v156: Substack recusou o servidor do GitHub
     if resp.status_code == 429:
-        print(f"[AVISO] {url[:70]}... pediu para esperar (429); nova tentativa em 30 s")
-        time.sleep(30)
+        ra = str(resp.headers.get("Retry-After") or "").strip()
+        espera = min(int(ra), 90) if ra.isdigit() and int(ra) > 30 else 30   # v157: respeita o Retry-After do site
+        print(f"[AVISO] {url[:70]}... pediu para esperar (429); nova tentativa em {espera} s")
+        time.sleep(espera)
         resp = resumir.baixar(url, headers=cab, timeout=(10, 40))
     condicional.anotar(url, resp)
     return resp
@@ -1124,7 +1131,7 @@ def itens_de_rss(conteudo, cfg):
     for el in raiz.iter():
         if _local(el.tag) not in ("item", "entry"):
             continue
-        titulo = legivel.texto(limpar(BeautifulSoup(_texto_filho(el, "title"), "html.parser").get_text(" ")))
+        titulo = legivel.texto(limpar(BeautifulSoup(legivel.indices_html(_texto_filho(el, "title")), "html.parser").get_text(" ")))  # v157: SiO<sub>2</sub> -> SiO₂
         link = _texto_filho(el, "link")
         if not link:
             for f in _filhos(el, "link"):
@@ -1481,6 +1488,22 @@ def _cargos_do_cache(cfg, pci_info):
     return out
 
 
+# v157: filtro "cargo_nao" de cada busca de cargo do PCI ("física", "farmac"), para tirar do site um
+# item guardado antes do filtro existir (ex.: "Geografia física" que entrou como Física)
+_PCI_FILTROS = {}
+
+
+def _so_cargos_barrados(pci_info, descricao=""):
+    cc = (pci_info or {}).get("cc") or {}
+    vistos = [(b, xs) for b, xs in cc.items() if _PCI_FILTROS.get(b) and xs]
+    if vistos:
+        return all(all(_PCI_FILTROS[b].search(x) for x in xs) for b, xs in vistos)
+    # sem registro do PCI: os cargos que ficaram escritos na descricao do item ("Cargos: A; B. ...")
+    m = re.match(r"Cargos: (.+?)(?: \(e mais \d+\))?\. ", str(descricao or "") + " ")
+    cargos = [x.strip() for x in m.group(1).split(";") if x.strip()] if m else []
+    return bool(cargos) and any(all(f.search(x) for x in cargos) for f in _PCI_FILTROS.values() if f)
+
+
 def itens_do_pci(sub, estado=None):
     """Itens de uma fonte "pci:" (servico oficial do PCI), ja filtrados pelo CARGO.
 
@@ -1496,6 +1519,7 @@ def itens_do_pci(sub, estado=None):
         return None
     sim = re.compile(p.get("cargo_sim") or ".", re.I)
     nao = re.compile(p["cargo_nao"], re.I) if p.get("cargo_nao") else None
+    _PCI_FILTROS[p["cargo"]] = nao
     orgao_nao = re.compile(p["orgao_nao"], re.I) if p.get("orgao_nao") else None
     regioes = {x.upper() for x in como_lista(p.get("regioes"))}
     cache = estado.setdefault("_pci", {}) if estado is not None else {}
@@ -1574,6 +1598,8 @@ def guardar_para_site(cfg, itens, estado):
         fim, inicio = resumir.prazo(reg), None
         oficial = datas_oficiais_pci(it.get("link"), it.get("titulo"), estado)
         pci_info = (estado.get("_pci") or {}).get((it.get("link") or "").split("#")[0])
+        if not acompanhando and _so_cargos_barrados(pci_info, it.get("descricao")):
+            continue                 # v157: todos os cargos dele saem pelo filtro de cargo (ex.: Geografia física)
         if oficial:                  # datas do proprio PCI: valem mais que as lidas do texto
             inicio, fim = oficial[0], (oficial[1], True)
         elif fim and not fim[1]:
@@ -1641,7 +1667,7 @@ def pontuar_itens(itens, criterios, nome="Afinidade"):
         it["titulo"] = titulo_sem_rabicho(it["titulo"])
         it["_titulo_base"] = it["titulo"]
         it["titulo"] = f"{estrelas} {it['titulo']}"
-        ficha = (f' · <a href="{escape(SITE["base"])}e/{it["guid"]}.html">ficha completa</a>'
+        ficha = (f' · <a href="{escape(SITE["base"])}e/{it["guid"]}/">ficha completa</a>'
                  if SITE.get("base") and it.get("guid") else "")
         cabeca = (f"<p><b>{escape(nome)} {nivel}</b> ({pontos} pontos)"
                   + (f" · {escape('; '.join(motivos))}" if motivos else "") + ficha + "</p>")
@@ -2206,6 +2232,12 @@ def main():
     SITE["rotulos_inst"] = {str(e.get("rotulo")) for c in config.get("feeds") or [] for e in como_lista(c.get("urls"))
                             if isinstance(e, dict) and e.get("rotulo_e_instituicao") and e.get("rotulo")}
     SITE["ocultar"] = [str(t) for t in config.get("ocultar") or []]
+    # v157: filtros de cargo do PCI ja no comeco (servem tambem quando o PCI nao responde)
+    for c in config.get("feeds") or []:
+        for e in como_lista(c.get("urls")):
+            pci = (e.get("pci") or {}) if isinstance(e, dict) else {}
+            if pci.get("cargo") and pci.get("cargo_nao"):
+                _PCI_FILTROS[pci["cargo"]] = re.compile(pci["cargo_nao"], re.I)
 
     saude = estado.setdefault("_saude", {})
     SAUDE_DET.clear()
@@ -2464,6 +2496,9 @@ def main():
                      em_andamento=(config.get("em_andamento") or []) + (dados_ajustes.get("em_andamento") or []))
     # v138: concurso com inscricoes encerradas e etapas por vir continua na aba, com Seguir, ate o resultado
     andamento = fichas.entradas_em_andamento(estado, SITE["entradas"], ignorar=ja_vistos)
+    # v157: concurso em andamento cujos cargos o filtro de cargo tira (ex.: Geografia física em Física) sai
+    andamento = [e for e in andamento if not (e.get("cargos") and _so_cargos_barrados(
+        None, "Cargos: " + "; ".join(e["cargos"]) + ". "))]
     for e in andamento:
         e["visto"], e["novo"] = e.get("publicado") or time.time(), False
     SITE["entradas"] += andamento

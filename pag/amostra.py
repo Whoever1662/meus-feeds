@@ -70,10 +70,10 @@ def escrever_amostra(saida, entradas, artigos, previstos, contagem, atualizado):
             partes.append(_sec("Ficha", "<div class='amostra-ficha'>" + m.group(1) + "</div>",
                                "A ficha de um edital, como em docs/e/."))
 
-    corpo = (cabecalho("../", "hoje", contagem, atualizado) + "<main id='conteudo'><div class='painel ativo'>"
+    corpo = (cabecalho("", "hoje", contagem, atualizado) + "<main id='conteudo'><div class='painel ativo'>"
              "<h1 class='amostra-tit'>Amostra dos componentes</h1>"
              "<p class='legenda'>Página de conferência do visual. O topo e a barra de abas acima também fazem parte.</p>"
              + "".join(partes) + "</div></main>")
     (saida / "amostra").mkdir(exist_ok=True)
     (saida / "amostra" / "index.html").write_text(
-        pagina("Amostra · Meus feeds", corpo, raiz="../", aqui="amostra/"), encoding="utf-8")
+        pagina("Amostra · Meus feeds", corpo, aqui="amostra/"), encoding="utf-8")

@@ -110,7 +110,7 @@ def eventos_calendario(entradas, fichas):
             pseudo = {"guid": k, "ficha": k, "titulo": f.get("nome") or k, "andamento": True,
                       "estrelas": base_e["estrelas"] if base_e else 3,
                       "etiqueta": base_e["etiqueta"] if base_e else "Concurso",
-                      "href": f"e/{base_e['guid']}.html" if base_e else "./#seguindo"}
+                      "href": f"e/{base_e['guid']}/" if base_e else "./#seguindo"}
             eventos.append((d, n, _classe_etapa(n), pseudo))
     return sorted(eventos, key=lambda x: (x[0], -x[3]["estrelas"]))
 SEM_CURTO = ("seg", "ter", "qua", "qui", "sex", "sáb", "dom")
@@ -142,7 +142,7 @@ def _calendario(eventos):
         dias = (d - h).days
         quando = "hoje" if dias == 0 else "amanhã" if dias == 1 else f"em {dias} dias"
         itens = "".join(
-            f"<a class='ag-ev' data-f='{esc(id_seguir(e))}' href='{esc(e.get('href') or 'e/' + e['guid'] + '.html')}'>"
+            f"<a class='ag-ev' data-f='{esc(id_seguir(e))}' href='{esc(e.get('href') or 'e/' + e['guid'] + '/')}'>"
             f"<span class='ag-tipo t-{classe}'>{TIPO_CAL[classe]}</span>"
             + afinidade(e["estrelas"], mini=True) +
             f"<span class='ag-tit'>{esc(e['titulo'])}"
@@ -186,7 +186,7 @@ def _ics_item(k, nome, eventos, base):
         if uid in usados:
             continue
         usados.add(uid)
-        ficha_url = base + (e.get("href") or f"e/{e['guid']}.html")
+        ficha_url = base + (e.get("href") or f"e/{e['guid']}/")
         linhas += ["BEGIN:VEVENT", f"UID:{uid}@meus-feeds", f"DTSTAMP:{agora}",
                    f"DTSTART;VALUE=DATE:{d:%Y%m%d}", f"DTEND;VALUE=DATE:{d + datetime.timedelta(days=1):%Y%m%d}",
                    f"SUMMARY:{txt(rotulo + ' · ' + e['titulo'])[:240]}",

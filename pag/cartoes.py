@@ -37,7 +37,7 @@ def ficha(e, contagem, atualizado):
     campos = dict(resumir.campos_do_registro(reg))
     titulo = e["titulo"]
     fim = e.get("fim")
-    topo = (f"<div class='ficha-topo'><a class='voltar' href='../{rota(_aba_link(e))}'>← {esc(e['etiqueta'])}</a>"
+    topo = (f"<div class='ficha-topo'><a class='voltar' href='../../{rota(_aba_link(e))}'>← {esc(e['etiqueta'])}</a>"
             f"<h1 class='serif'>{esc(titulo)}</h1><div class='linha1'>{afinidade(e['estrelas'], mini=True)}"
             f"<span>{esc(e['ranking_nome'])} {esc(e['nivel'])} · {e['pontos']} pontos</span>"
             + ("<span class='destaque'>DESTAQUE · 5 ESTRELAS</span>" if e["estrelas"] == 5 else "")
@@ -107,6 +107,10 @@ def ficha(e, contagem, atualizado):
                 continue
             if isinstance(valor, str) and (len(valor.strip(" .:")) < 4 or valor.rstrip().endswith(":")):
                 continue                     # campo que veio vazio ("Pré-Requisitos:")
+            if rotulo == "Do que se trata" and isinstance(valor, str):
+                valor = resumir._sem_titulo(valor, e.get("titulo") or "")   # v157: leitura antiga que repetia o titulo
+                if len(valor) < 60:
+                    continue
             valor_html = ("<ul>" + "".join(f"<li>{esc(v)}</li>" for v in valor) + "</ul>"
                           if isinstance(valor, list) else esc(valor))
             if rotulo == "Remuneração" and e.get("salario_brl"):
@@ -126,9 +130,9 @@ def ficha(e, contagem, atualizado):
                             + "".join(f"<li>{esc(t)}</li>" for t in lista) + "</ul></div>")
     meio.append("<p class='legenda'>Extraído automaticamente da página e dos PDFs do edital. "
                 "Confira sempre no edital oficial.</p>")
-    corpo = (cabecalho("../", e["aba"], contagem, atualizado) + "<main id='conteudo'>" + topo
+    corpo = (cabecalho("../../", e["aba"], contagem, atualizado) + "<main id='conteudo'>" + topo
              + f"<div class='grade'><div>{''.join(meio)}</div><aside class='lateral'>{''.join(lado)}</aside></div></main>")
-    return pagina(titulo, corpo, raiz="../")
+    return pagina(titulo, corpo, raiz="../../")
 
 
 # ---------------------------------------------------------------- inicio
@@ -143,7 +147,7 @@ def _card_compacto(e):
             "<button class='ocultar' aria-label='Ocultar este item neste navegador' "
             "title='Tirar este item do site (neste navegador)'>✕</button>"
             + afinidade(e["estrelas"], dica=f"afinidade {e['estrelas']} de 5" + (f" · {e['pontos']} pontos" if e.get("pontos") else ""), mini=True)
-            + f"<h3><a href='e/{e['guid']}.html'>{esc(e['titulo'])}</a></h3>"
+            + f"<h3><a href='e/{e['guid']}/'>{esc(e['titulo'])}</a></h3>"
             f"<div class='meta'><span class='tag'>{esc(e['etiqueta'])}</span>"
             + selo_item(e) + "</div>"
             "</div>")
@@ -209,9 +213,33 @@ _PAISES = re.compile(r"\b(france|germany|spain|italy|portugal|usa|united states|
                      r"australia|singapore|korea|ireland|israel|chile|argentina|mexico|exterior)\b")
 
 
+# v157: siglas de instituicao cujo estado nao esta na sigla (ou em que a sigla engana:
+# UESC e de Santa Cruz, na Bahia, nao de SC)
+_SIGLA_INST = {"UESC": "BA", "UESB": "BA", "UEFS": "BA", "UNEB": "BA", "UFRB": "BA", "UFOB": "BA", "UFSB": "BA",
+               "UNIVASF": "PE", "UFAPE": "PE", "UFRPE": "PE", "UFCG": "PB", "UFERSA": "RN", "UFCA": "CE",
+               "UNILAB": "CE", "URCA": "CE", "UVA": "CE", "UFRA": "PA", "UFOPA": "PA", "UNIFESSPA": "PA",
+               "UFLA": "MG", "UFV": "MG", "UFOP": "MG", "UFSJ": "MG", "UNIFAL": "MG", "UNIFEI": "MG",
+               "UFTM": "MG", "UFVJM": "MG", "UFU": "MG", "UFJF": "MG", "UFABC": "SP", "UNICAMP": "SP",
+               "UNIFESP": "SP", "UFSCAR": "SP", "UNESP": "SP", "USP": "SP", "ITA": "SP", "UFPEL": "RS",
+               "UFSM": "RS", "FURG": "RS", "UNIPAMPA": "RS", "UFCSPA": "RS", "UFFS": "SC", "UTFPR": "PR",
+               "UNILA": "PR", "UEM": "PR", "UEL": "PR", "UEPG": "PR", "UNIOESTE": "PR", "UNICENTRO": "PR",
+               "UFGD": "MS", "UNB": "DF", "UFG": "GO", "UFCAT": "GO", "UFJ": "GO", "UNIFAP": "AP",
+               "UFRR": "RR", "UERR": "RR", "UFAM": "AM", "UEA": "AM", "UFRJ": "RJ", "UFF": "RJ", "UERJ": "RJ",
+               "UFRRJ": "RJ", "UNIRIO": "RJ", "UENF": "RJ", "CBPF": "RJ", "UFES": "ES", "UFS": "SE", "UNB": "DF"}
+_SIGLA_INST_RE = re.compile(r"\b(" + "|".join(sorted(_SIGLA_INST, key=len, reverse=True)) + r")\b", re.I)
+
+
 def ufs_de(texto):
     """Estados citados no texto (nome do estado ou sigla: 'UFPE', '- PE', '/PE')."""
     achou = []
+    for m in _SIGLA_INST_RE.finditer(str(texto or "")):
+        if m.group(1).upper() in ("UVA", "ITA", "UEA", "UEL", "UEM", "UFF", "UFS", "UFU", "UFV") and m.group(1) != m.group(1).upper():
+            continue    # palavra comum escrita em minusculas ("uva", "ufs"): so vale a sigla em maiusculas
+        uf = _SIGLA_INST[m.group(1).upper()]
+        if uf not in achou:
+            achou.append(uf)
+    texto = _SIGLA_INST_RE.sub(lambda m: m.group(0) if m.group(1).upper() in ("UVA", "ITA", "UEA", "UEL", "UEM", "UFF", "UFS", "UFU", "UFV")
+                               and m.group(1) != m.group(1).upper() else " ", str(texto or ""))
     n = " " + norm(texto) + " "
     bruto = str(texto or "").lower()
     for nome, uf in _UF_NOMES:
@@ -291,6 +319,7 @@ def _org_curto(org):
     -> 'Universidade Federal de Sergipe'); se ainda ficar longo, corta numa palavra inteira com reticencias."""
     org = re.split(r",\s+(?:atrav[eé]s|por meio|por interm[eé]dio|representad|neste ato|no uso|motivad|torna|com sede|"
                    r"situad|inscrit|CNPJ)\b|\s+[-–]\s+(?:CNPJ|torna)\b", org.strip(), maxsplit=1, flags=re.I)[0].strip(" ,;")
+    org = re.sub(r"\s+(?:n[º°o]\.?|N[º°o]\.?)$", "", org).strip(" ,;")   # v157: "CNPq nº" -> "CNPq"
     if len(org) > 90:
         org = org[:89].rsplit(" ", 1)[0].rstrip(" ,;") + "…"
     return org
@@ -331,7 +360,7 @@ def _card(e, sem_estrelas=False):
     classe = "doc" if sem_estrelas else f"s{e['estrelas']}"
     sub = (afin + f"<span class='tag tag-et'>{esc(e['etiqueta'])}</span>"
            + (f"<span class='card-selos'>{selos}</span>" if selos else "")
-           + (f"<a class='tag provas' href='e/{e['guid']}.html#provas' title='Provas anteriores do mesmo órgão (PCI)'>"
+           + (f"<a class='tag provas' href='e/{e['guid']}/#provas' title='Provas anteriores do mesmo órgão (PCI)'>"
               f"📝 {len(e['provas'])} prova{'s' if len(e['provas']) > 1 else ''}</a>" if e.get("provas") else "")
            + (f"<span class='tag salario' title='convertido pelo câmbio do BCE; valor bruto aproximado'>"
               f"{esc(e['salario_brl'])}</span>" if e.get("salario_brl") else ""))
@@ -339,7 +368,7 @@ def _card(e, sem_estrelas=False):
             f"data-et='{esc(e['etiqueta'])}' data-grp='{esc(e.get('aba') or '')}' data-s='{0 if sem_estrelas else e['estrelas']}' "
             f"data-pts='{e['pontos']}' data-ord='{int(fim)}' data-visto='{int(e.get('visto') or 0)}'"
             f" data-sal='{1 if e.get('salario_brl') else 0}'{attrs}>"
-            f"<h3><a href='e/{e['guid']}.html'>{esc(e['titulo'])}</a></h3>"
+            f"<h3><a href='e/{e['guid']}/'>{esc(e['titulo'])}</a></h3>"
             f"<div class='card-linha'><span class='card-org'>{esc(linha_org)}</span>{selo_item(e)}</div>"
             f"<div class='card-sub'>{sub}</div>"
             + (f"<div class='cargos'>{esc(_cargos_curto(cargos))}"
@@ -348,7 +377,7 @@ def _card(e, sem_estrelas=False):
             + (f"<p class='motivos' tabindex='0' title='Toque para ver todos os motivos'>{esc(' · '.join(e['motivos']))}</p>"
                if e.get("motivos") else "")
             + _tambem_em(e)
-            + f"<div class='card-acoes'><a class='acao abrir' href='e/{e['guid']}.html'>Abrir</a>{seguir}"
+            + f"<div class='card-acoes'><a class='acao abrir' href='e/{e['guid']}/'>Abrir</a>{seguir}"
               "<button class='ocultar' aria-label='Ocultar este item neste navegador' "
               "title='Tirar este item do site (neste navegador)'>✕ Ocultar</button></div>"
             + "</div>")
@@ -519,15 +548,16 @@ def _ficha(fid, f):
             + ("<ol class='linha-tempo'>" + "".join(linhas) + "</ol>" if linhas else
                "" if outros else "<p class='vazio'>Nenhum documento lido da página oficial ainda.</p>")
             + outros
-            + f"<div class='feed-concurso'><span class='fl-ico' aria-hidden='true'></span>"
-            f"<span>Feed deste concurso para o seu leitor de RSS: documentos novos, avisos e próximas etapas.</span>"
-            f"<a href='concurso/{esc(fid)}.xml'>abrir</a>"
-            f"<button class='acao copiar' data-href='concurso/{esc(fid)}.xml'>Copiar link</button></div>"
-            + f"<div class='feed-concurso cal-concurso'><span class='fl-ico cal' aria-hidden='true'></span>"
-            f"<span>Calendário deste concurso: etapas, provas e resultados, para assinar no Google Agenda.</span>"
-            f"<button class='acao copiar' data-href='cal/{esc(fid)}.ics'>Copiar link</button>"
-            f"<a class='acao gcal' data-cal='{esc(fid)}' href='cal/{esc(fid)}.ics' target='_blank' rel='noopener'>"
-            "Google Agenda</a></div>"
+            # v157: as duas faixas com a mesma estrutura: icone, texto, acao principal e Copiar link no fim
+            + f"<div class='feed-concurso fc2'><span class='fl-ico' aria-hidden='true'></span>"
+            f"<span class='fc-txt'>Feed deste concurso para o seu leitor de RSS: documentos novos, avisos e próximas etapas.</span>"
+            f"<span class='fc-acoes'><a class='acao fc-abrir' href='concurso/{esc(fid)}.xml'>Abrir feed</a>"
+            f"<button class='acao copiar' data-href='concurso/{esc(fid)}.xml'>Copiar link</button></span></div>"
+            + f"<div class='feed-concurso cal-concurso fc2'><span class='fl-ico cal' aria-hidden='true'></span>"
+            f"<span class='fc-txt'>Calendário deste concurso: etapas, provas e resultados, para assinar no Google Agenda.</span>"
+            f"<span class='fc-acoes'><a class='acao gcal fc-abrir' data-cal='{esc(fid)}' href='cal/{esc(fid)}.ics' target='_blank' rel='noopener'>"
+            "Google Agenda</a>"
+            f"<button class='acao copiar' data-href='cal/{esc(fid)}.ics'>Copiar link</button></span></div>"
             + rodape + "</div>")
 
 

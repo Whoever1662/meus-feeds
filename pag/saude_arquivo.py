@@ -1,4 +1,4 @@
-"""Pagina Saude das fontes (saude.html) e Arquivo (arquivo.html).
+"""Pagina Saude das fontes (saude/) e Arquivo (arquivo/); v157: sem .html no endereco.
 
 Os nomes de uma parte ficam visiveis nas outras: o paginas.py os compartilha ao importar."""
 import datetime
@@ -29,7 +29,10 @@ def _erro_curto(txt):
               (r"\b404\b|Not Found", "página não encontrada (404)"),
               (r"\b403\b|Forbidden", "o site recusou o acesso (403)"),
               (r"\b50[0-9]\b|Server Error|Bad Gateway|Service Unavailable", "o site está com erro no servidor"),
-              (r"ConnectionError|Connection aborted|RemoteDisconnected|Max retries", "a conexão com o site caiu")]
+              (r"ConnectionError|Connection aborted|RemoteDisconnected|Max retries", "a conexão com o site caiu"),
+              # v157: erro do leitor de XML em ingles cru ("not well-formed (invalid token)")
+              (r"not well-formed|mismatched tag|undefined entity|ParseError|no element found|syntax error",
+               "o feed veio com defeito de formato (o site pode ter mandado uma página no lugar do feed)")]
     curto = next((r for pad, r in regras if re.search(pad, t)), "")
     if not curto:
         curto = t.strip().split("\n")[0][:120] or "erro sem descrição"
@@ -81,7 +84,7 @@ def _pagina_saude(det, contagem, atualizado, oficiais=None, rodada=None, cortado
         cartoes.append(f"<div class='sd-card {estado_}'><div class='sd-topo'><b class='sd-nome'>{nome}</b>"
                        f"<span class='sd-selo {estado_}'><span class='bola'></span>{rotulos[estado_]}</span></div>"
                        f"<div class='sd-meta'><span>{esc(grupo)}</span><span>última leitura boa {quando(d.get('ok'))}</span>"
-                       f"<span>{d.get('n', '–')} itens</span></div>{detalhe}</div>")
+                       f"<span>{d.get('n', '–')} {'item' if d.get('n') == 1 else 'itens'}</span></div>{detalhe}</div>")
     resumo = ("<div class='sd-resumo'>"
               + "".join(f"<span class='sd-cont {k}'><b>{cont[k]}</b> {rotulos[k]}</span>" for k in ("erro", "aviso", "ok"))
               + "</div><p class='intro'>" + (f"Tudo funcionando nas {len(fontes)} fontes. " if not (cont['erro'] or cont['aviso'])
@@ -94,7 +97,7 @@ def _pagina_saude(det, contagem, atualizado, oficiais=None, rodada=None, cortado
              + _saude_oficiais(oficiais or [], quando)
              + _link_cortados(cortados)
              + "".join(f"<p class='legenda'>{esc(x)}</p>" for x in (rodada or []) if x) + "</main>")
-    return pagina("Saúde das fontes · Meus feeds", corpo)
+    return pagina("Saúde das fontes · Meus feeds", corpo, aqui="saude/")
 
 
 def _saude_oficiais(oficiais, quando):
@@ -122,7 +125,7 @@ def _saude_oficiais(oficiais, quando):
 
 def _link_cortados(cortados):
     n = sum(len(v) for v in (cortados or {}).values())
-    return (f"<p class='legenda'><a href='cortados.html'>O que o filtro de afinidade tirou</a>: "
+    return (f"<p class='legenda'><a href='cortados/'>O que o filtro de afinidade tirou</a>: "
             f"{n} {'item' if n == 1 else 'itens'} nos últimos {DIAS_CORTADOS_SITE} dias, para conferir se não sumiu nada bom.</p>")
 
 
@@ -147,12 +150,12 @@ def _pagina_cortados(cortados, contagem, atualizado):
         blocos.append(f"<h2 class='sd-tit'>{d:%d/%m} <span class='qtd'>{len(itens)}</span></h2>"
                       f"<div class='sd-lista'>{cartoes}</div>")
     corpo = (cabecalho("", "", contagem, atualizado) + "<main id='conteudo'><div class='ficha-topo'>"
-             "<a class='voltar' href='saude.html'>← Saúde das fontes</a><h1>O que o filtro tirou</h1>"
+             "<a class='voltar' href='saude/'>← Saúde das fontes</a><h1>O que o filtro tirou</h1>"
              "<p class='intro'>Itens que as fontes trouxeram mas não entraram no site nem nos feeds: "
              "\"sem tema seu\" quando nenhum dos seus temas apareceu (afinidade 1), \"post antigo\" quando o endereço "
              "mostra um mês velho. Se algo bom aparecer aqui, vale ajustar os termos daquela fonte em criterios.yml.</p></div>"
              + ("".join(blocos) or "<p class='legenda'>Nada foi tirado nos últimos dias.</p>") + "</main>")
-    return pagina("O que o filtro tirou · Meus feeds", corpo)
+    return pagina("O que o filtro tirou · Meus feeds", corpo, aqui="cortados/")
 
 
 NOMES_ABA = {"concursos": "Física", "farmacia": "Farmácia", "oportunidades": "Oportunidades"}
@@ -171,7 +174,7 @@ def _pagina_arquivo(lista, contagem, atualizado):
         grafico[mes] = grafico.get(mes, 0) + 1
     meses_pt = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
     maior = max(grafico.values(), default=1)
-    barras = "".join(f"<div class='mes-barra' title='{n} itens'><span style='height:{100 * n / maior:.0f}%'></span>"
+    barras = "".join(f"<div class='mes-barra' title='{n} {'item' if n == 1 else 'itens'}'><span style='height:{100 * n / maior:.0f}%'></span>"
                      f"<small>{meses_pt[int(m[5:]) - 1]}/{m[2:4]}</small></div>"
                      for m, n in sorted(grafico.items())[-24:])
     blocos = []
@@ -184,12 +187,16 @@ def _pagina_arquivo(lista, contagem, atualizado):
                 datas.append(f"prazo {data_br(v['f'])}")
             if v.get("p"):
                 datas.append(f"apareceu {data_br(v['p'])}")
-            extra = " · ".join(x for x in (v.get("i"), v.get("loc")) if x)
+            # v157: orgao lido do titulo ("CNPq – envio de projetos até") fica de fora; secao e etiqueta iguais aparecem uma vez
+            org = v.get("i") or ""
+            org = "" if re.search(r"\s(?:at[eé]|de|do|da|para|e)$|[–-]\s", org) else _org_curto(org)
+            extra = " · ".join(x for x in (org, v.get("loc")) if x)
+            sec_, et_ = NOMES_ABA.get(v.get("a"), v.get("a") or ""), v.get("et") or ""
+            rotulo_ = " · ".join(dict.fromkeys(x for x in (sec_, et_) if x))
             itens_.append(f"<li data-a='{esc(v.get('a') or '')}'"
                           + attrs_busca(v.get("t") or "", v.get("i") or "", v.get("loc") or "", v.get("et") or "") + f">{afinidade(v.get('s') or 0, mini=True)} "
                           + (f"<a href='{esc(v['l'])}'>{esc(v.get('t'))}</a>" if url_segura(v.get("l")) else esc(v.get("t")))
-                          + f"<div class='pts'>{esc(NOMES_ABA.get(v.get('a'), v.get('a') or ''))} · "
-                          f"{esc(v.get('et') or '')}" + (f" · {esc(extra)}" if extra else "")
+                          + f"<div class='pts'>{esc(rotulo_)}" + (f" · {esc(extra)}" if extra else "")
                           + (f" · {' · '.join(datas)}" if datas else "") + "</div></li>")
         blocos.append(f"<div class='secao arq-mes'><h2>{nome_mes} <span class='qtd'>{len(por_mes[mes])}</span></h2>"
                       f"<ul class='arq'>{''.join(itens_)}</ul></div>")
@@ -204,4 +211,4 @@ def _pagina_arquivo(lista, contagem, atualizado):
              + f"<div class='ferramentas'>{chips}</div><div class='ferramentas fixa'><input type='search' class='busca-arq' "
                "placeholder='Buscar no arquivo…' aria-label='Buscar no arquivo' autocomplete='off'></div>"
                "<p class='conta-itens' aria-live='polite'></p>" + vazio + "".join(blocos) + "</main>")
-    return pagina("Arquivo · Meus feeds", corpo, ["arquivo.js"])
+    return pagina("Arquivo · Meus feeds", corpo, ["arquivo.js"], aqui="arquivo/")

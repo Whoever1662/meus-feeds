@@ -302,6 +302,19 @@ feeds:
     ranking: criterios      # pontos por tema em criterios.yml
     arquivo: "icti-bolsas-doutores"
 
+  # ==================== FAPESQ (Paraíba) ====================
+  # v157: só as notícias de bolsas da FAPESQ. O site da FAPESQ costuma não responder a
+  # acesso de fora do Brasil (o GitHub roda nos EUA); quando falha, a busca do Google
+  # Notícias cobre, e a última leitura boa do site fica guardada por 30 dias.
+  - nome: "FAPESQ - Bolsas"
+    completar: true        # fontes e filtros em fontes.yml
+    grupo: "Oportunidades"
+    descartar_encerrados: true
+    aba: oportunidades
+    etiqueta: "FAPESQ"
+    ranking: criterios      # pontos por tema em criterios.yml
+    arquivo: "fapesq-bolsas"
+
   # ==================== Oportunidades Docentes ====================
   # Entram: concursos e seleções de professor (superior, EBTT, substituto,
   # visitante, educação básica estadual), seleção de pesquisadores, bolsas para

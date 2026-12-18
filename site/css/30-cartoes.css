@@ -4,13 +4,12 @@ nav.abas-faixa .n.nv,nav.abas-faixa a.ativa .n.nv{margin-left:4px}
 .chip.zerado{opacity:.55}
 .chip.ativo .n{opacity:.85}
 .card{margin-bottom:10px;transition:border-color .15s,box-shadow .15s;position:relative}
-.card.compacto.novo:not(.s5):not(.s4){background:var(--sup)}
 .grande .prazo{display:inline-block;line-height:1.4;padding:4px 10px}
 .ocultar:hover{color:var(--verm);border-color:var(--verm)}
 .card.compacto .ocultar{order:9}
 .divisor{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--sub);margin:18px 2px 8px;display:flex;align-items:center;gap:10px}
 .divisor::after{content:"";flex:1;height:1px;background:var(--borda)}
-.card.s1 h3 a{color:var(--sub)}
+
 .card.s5 .estrelas{font-size:1.05rem}
 .estrelas{color:var(--ouro);letter-spacing:1.5px;font-size:.95rem}
 .card h3 a{color:var(--tinta)}
@@ -75,7 +74,6 @@ nav.abas-faixa .n.nv,nav.abas-faixa a.ativa .n.nv{margin-left:4px}
 .card{padding:12px 14px}
 .card h3{font-size:.98rem;padding-right:0}
 }
-.card.novo:not(.s5):not(.s4){background:var(--sup)}
 .card.s4{border-left:4px solid var(--s4)}
 .card.s2{border-left:4px solid var(--s2)}
 .card.compacto.s5{box-shadow:none;border-left:4px solid var(--s5)}
@@ -167,6 +165,7 @@ html.modo-lista .lista-grade>.card.v143 .card-linha{flex:1 1 100%;order:2}
 html.modo-lista .lista-grade>.card.v143 .card-sub,html.modo-lista .lista-grade>.card.v143 .motivos{display:none}
 html.modo-lista .lista-grade>.card.v143 .card-acoes{border:0;padding:0;margin:0;order:1}
 html.modo-lista .lista-grade>.card.v143 .card-acoes .abrir{display:none}
+@media (max-width:560px){html.modo-lista .lista-grade>.card.v143 .card-acoes{order:3}}
 @media (max-width:760px){
 nav.abas-faixa .n{margin-left:0}
 }
@@ -225,7 +224,7 @@ nav.abas-faixa .n.nv{display:none}
 .abrir-ferr .nb:not(:empty){background:var(--acento);color:var(--sobre-acento);border-radius:999px;font-size:.72rem;padding:0 7px;line-height:1.6}
 .abrir-ferr.com{border-color:var(--acento);color:var(--acento)}
 :not(.ferr-aberta)>.abrir-ferr~.ferramentas,:not(.ferr-aberta)>.abrir-ferr~.filtros{display:none}
-.abrir-busca{font-size:1.3rem;display:inline-flex;align-items:center;justify-content:center;order:5;width:42px;height:42px;flex:none;border:1px solid var(--topo-borda);border-radius:999px;background:var(--sup);color:var(--topo-tinta);cursor:pointer;padding:0}
+.abrir-busca{font-size:1.3rem;display:inline-flex;align-items:center;justify-content:center;order:5;width:42px;height:42px;flex:none;border:1px solid var(--topo-borda);border-radius:999px;background:var(--sup);color:var(--tinta);cursor:pointer;padding:0}
 .abrir-busca svg{width:20px;height:20px}
 .abrir-busca .ic-fechar,body.busca-aberta .abrir-busca .ic-lupa{display:none}
 body.busca-aberta .abrir-busca .ic-fechar{display:block}
@@ -247,7 +246,19 @@ nav.abas-faixa .n.nv,nav.abas-faixa a.ativa .n.nv{background:var(--notif);color:
 /* aba Seguindo com novidade dos concursos seguidos: no celular o selo vermelho toma o lugar do numero */
 @media (max-width:760px){nav.abas-faixa a.seg-nv .n.nv{display:inline-block}nav.abas-faixa a.seg-nv .n:not(.nv){display:none}}
 .subaba .mais.nv{background:var(--notif);color:var(--notif-tinta);font-weight:700}
-/* itens ja lidos (classe posta pelo cedo.js): cor mais apagada, para mostrar que foram vistos */
-[data-id].lido h3,[data-id].lido h3 a,[data-id].lido .card-org,[data-id].lido .card-tipo,[data-id].lido .motivos,[data-id].lido .prev-tipo,[data-id].lido .prev-resumo,[data-id].lido .prev-resumo a{color:var(--lido-tinta)}
-.card.lido[data-id][data-s],.prev.lido[data-id]{background:var(--lido-fundo)}
-[data-id].lido .selo-novo{opacity:.55}
+/* v157: itens do dia com fundo levemente esverdeado (--novo-fundo, claro e escuro); lido vence */
+.card.novo[data-id],.prev.prev-novo[data-id]{background:var(--novo-fundo)}
+/* itens ja lidos (classe posta pelo cedo.js). v157: bem mais diferentes do nao lido: fundo rebaixado (mais perto do
+   fundo da pagina), sem sombra, borda esquerda cinza, titulo sem negrito e em cinza, selos e barras apagados */
+[data-id].lido h3,[data-id].lido h3 a,[data-id].lido .card-org,[data-id].lido .card-tipo,[data-id].lido .motivos,[data-id].lido .prev-tipo,[data-id].lido .prev-resumo,[data-id].lido .prev-resumo a,[data-id].lido .autores,[data-id].lido .cargos{color:var(--lido-tinta)}
+.card.lido[data-id],.prev.lido[data-id]{background:var(--lido-fundo);box-shadow:none;border-color:var(--lido-borda);border-left-color:var(--lido-borda)}
+.card.lido[data-id]::after{background:var(--lido-borda)}
+[data-id].lido h3,[data-id].lido h3 a{font-weight:500}
+[data-id].lido h3 a::before{display:none}
+[data-id].lido .selo-novo,[data-id].lido .afin,[data-id].lido .tag,[data-id].lido .card-selos,[data-id].lido .estrelas{opacity:.5}
+/* v157: bolinha antes do titulo: vazia = nao lido, com check = lido */
+button.lido-b{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;min-width:22px;margin:0 8px 0 0;padding:0;vertical-align:-4px;border-radius:50%;border:2px solid var(--borda-forte,var(--sub));background:transparent;color:var(--sobre-acento);font:700 .75rem/1 inherit;cursor:pointer;position:relative}
+button.lido-b::before{content:"";position:absolute;inset:-10px}
+button.lido-b:hover{border-color:var(--acento)}
+button.lido-b[aria-pressed=true]{background:var(--lido-check);border-color:var(--lido-check)}
+@media (max-width:560px){button.lido-b{width:24px;height:24px;min-width:24px}}

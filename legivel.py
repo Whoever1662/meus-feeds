@@ -129,6 +129,59 @@ def acentos_latex(t):
     return t
 
 
+_ELEM = set("""H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr
+Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt
+Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu""".split())
+_SIMB = re.compile(r"[A-Z][a-z]?")
+_TAG_INDICE = re.compile(r"<(sub|sup|inf)>\s*([^<>]{1,12}?)\s*</\1>", re.I)
+# v157: formula que perdeu o subscrito ao virar texto ("SiO 2", "Ba TiO 3", "Fe 3 O 4")
+_SOLTA = re.compile(r"(?<![\w\-])((?:[A-Z][a-z]?){1,6}) (\d{1,2})(?=$|[\s,;:.)\]/\-–]|$)")
+
+
+def _so_elementos(g):
+    partes = _SIMB.findall(g)
+    return "".join(partes) == g and all(x in _ELEM for x in partes)
+
+
+def indices_html(t):
+    """v157: <sub>2</sub> e <sup>3+</sup> (titulos das revistas) viram ₂ e ³⁺ antes de o HTML virar texto,
+    para nao sair "SiO 2"."""
+    if not t or "<" not in t and "&lt;" not in t:
+        return t or ""
+    t = re.sub(r"&lt;(/?)(sub|sup|inf)&gt;", r"<\1\2>", t, flags=re.I)
+
+    def troca(m):
+        tabela = _ALTO if m.group(1).lower() == "sup" else _BAIXO
+        v = m.group(2)
+        if all(c in tabela for c in v):
+            return "".join(tabela[c] for c in v)
+        return ("^" if tabela is _ALTO else "_") + v
+    return _TAG_INDICE.sub(troca, t)
+
+
+def formulas_soltas(t):
+    """Junta de volta o numero da formula ("SiO 2" -> SiO₂). So quando tudo antes do numero sao simbolos de
+    elementos e a formula tem 2 simbolos ou mais com minuscula (ou vem colada a outro pedaco): "In 2D", "Phase 2",
+    "In 2 steps" e "PB 2" ficam."""
+    if not t or not re.search(r"[A-Z][a-z]? \d", t):
+        return t or ""
+    pedacos = list(_SOLTA.finditer(t))
+    if not pedacos:
+        return t
+    fora = []
+    for i, m in enumerate(pedacos):
+        g = m.group(1)
+        if not _so_elementos(g):
+            continue
+        vizinho = ((i + 1 < len(pedacos) and pedacos[i + 1].start() == m.end() + 1 and _so_elementos(pedacos[i + 1].group(1)))
+                   or (i and pedacos[i - 1].end() + 1 == m.start() and _so_elementos(pedacos[i - 1].group(1))))
+        if (len(_SIMB.findall(g)) >= 2 and g != g.upper()) or vizinho:   # "PB 2", "SC 3" (estados) ficam
+            fora.append(m)
+    for m in reversed(fora):
+        t = t[:m.start()] + m.group(1) + "".join(_BAIXO[c] for c in m.group(2)) + t[m.end():]
+    return re.sub(r"([₀-₉]) (?=(?:[A-Z][a-z]?)+[₀-₉])", r"\1", t)
+
+
 def texto(t):
     if not t:
         return t or ""
@@ -145,4 +198,6 @@ def texto(t):
                    lambda m: _GREGO[m.group(1)], t)
     if "{" in t and "$" not in t and "\\" not in t:   # v156: "{α}-MnTe" (chave que sobrou do LaTeX)
         t = re.sub(r"\{([^{}\s,;]{1,8})\}", r"\1", t)
-    return t
+    if "<" in t:
+        t = indices_html(t)
+    return formulas_soltas(t)

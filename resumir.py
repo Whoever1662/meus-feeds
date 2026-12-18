@@ -66,7 +66,7 @@ INSTITUICAO_RE = re.compile(
 
 LIGADURAS = {"ﬁ": "fi", "ﬂ": "fl", "ﬀ": "ff", "ﬃ": "ffi", "ﬄ": "ffl",
              " ": " ", "–": "-", "—": "-", "’": "'", "“": '"',
-             "”": '"'}
+             "”": '"', "ơ": "ti", "Ɵ": "ti"}   # v157: ligadura "ti" de PDF (Cienơfico)
 
 
 def preparar(texto):
@@ -94,7 +94,8 @@ def sem_acento(texto):
 
 
 def limpar(texto):
-    return re.sub(r"\s+", " ", texto or "").strip()
+    texto = (texto or "").replace("ơ", "ti").replace("Ɵ", "ti")
+    return re.sub(r"\s+", " ", texto).strip()
 
 
 def cortar(texto, limite):
@@ -898,8 +899,21 @@ def do_que_trata(pagina, titulo):
         if frase_completa(texto) >= 3 or texto.rstrip().endswith(":"):
             i = j
             continue                      # ainda fragmento: tenta o proximo paragrafo
+        texto = _sem_titulo(texto, titulo)
+        if len(texto) < 60:
+            i = j
+            continue
         return cortar(texto, 320)
     return None
+
+
+def _sem_titulo(texto, titulo):
+    """v157: tira o titulo repetido no comeco do paragrafo (hifen ou travessao, tanto faz)."""
+    palavras = re.findall(r"\w+", titulo or "")
+    if len(palavras) < 3:
+        return texto
+    m = re.match(r"\W*" + r"\W+".join(map(re.escape, palavras)) + r"\W*", texto, re.I)
+    return texto[m.end():].strip() if m else texto
 
 # ------------------------------------------------- varias areas de Fisica
 

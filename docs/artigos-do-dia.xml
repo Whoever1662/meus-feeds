@@ -3,7 +3,7 @@
 <title>Artigos do dia</title>
 <link>http://feeds.aps.org/rss/recent/prl.xml</link>
 <description>Feed gerado de http://feeds.aps.org/rss/recent/prl.xml</description>
-<lastBuildDate>Thu, 17 Dec 2026 23:49:31 GMT</lastBuildDate>
+<lastBuildDate>Fri, 18 Dec 2026 04:03:51 GMT</lastBuildDate>
 <item>
 <title>[AVISO] Voltou a funcionar: INCT NeuroComp - Oportunidades</title>
 <link>https://inctneurocomp.substack.com/feed</link>
@@ -17,6 +17,51 @@
 <guid isPermaLink="false">aviso-c4e2dd4abc55ec8a</guid>
 <pubDate>Thu, 17 Dec 2026 21:54:37 GMT</pubDate>
 <description>INCT NeuroComp - Oportunidades: 6 execuções seguidas sem dados; erro ao acessar a página (https://inctneurocomp.substack.com/feed: 403 Client Error: Forbidden for url: https://inctneurocomp.substack.com/feed). Página: https://inctneurocomp.substack.com/feed</description>
+</item>
+<item>
+<title>★★★★★ 1. [arXiv mes-hall] Curvature-controlled skyrmion motion in modulated nanotubes</title>
+<link>https://arxiv.org/abs/2612.27145</link>
+<guid isPermaLink="false">103a9b9fdf09029e</guid>
+<pubDate>Fri, 18 Dec 2026 04:03:50 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;1º de 5 do dia&lt;/b&gt; · afinidade alta (63 pontos) · grupo seguido, curved magnetic, curved magnet, curvature induced, magnetic nanotube, skyrmion&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; J. I. Costilla, J. V. Nunes, M. Castro, K. V. Yershov, D. Altbir, O. Dolores, J. W. Alegre, B. R. Pujada, V. P. Kravchuk, V. L. Carvalho-Santos&lt;/p&gt;
+&lt;p&gt;The interplay between curvature and soliton dynamics plays a crucial role in non-planar spintronics. In this work, we derive the generalized Thiele equation-incorporating Zhang-Li spin-transfer torque to determine the current-driven dynamics of a N\'eel skyrmion on a modulated magnetic nanotube. In the zero-damping and zero-current limit, the skyrmion exhibits spontaneous, curvature-induced azimuthal motion. For finite damping and driving currents, the curvature-induced force leads to a critical current uc below which the skyrmion becomes axially pinned. Above this threshold, the skyrmion overcomes the curvature potential barrier, following oscillatory trajectories determined by the geometry. These results provide a deeper understanding of how to control skyrmion dynamics in curved magnetic shells.&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;arXiv cond-mat.mes-hall (preprint, sem revisão por pares)&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>★★★★★ 2. [arXiv mtrl-sci] Coupling phase interference effects in a multimode cavity magnonics system</title>
+<link>https://arxiv.org/abs/2607.20234</link>
+<guid isPermaLink="false">e427235b206c35da</guid>
+<pubDate>Fri, 18 Dec 2026 04:03:49 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;2º de 5 do dia&lt;/b&gt; · afinidade alta (57 pontos) · cavity magnonic, cavity magnon, magnon, magnonic, YIG, yttrium iron garnet&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; M. Avicena, G. Bourcin, V. Vlaminck, J. Bourhill, V. Castel&lt;/p&gt;
+&lt;p&gt;Coupling phases play a decisive yet often overlooked role in cavity magnonics, particularly in complex multimode systems. Here, we investigate phase-mediated interference effects in a cavity magnonics system comprising a four-post re-entrant microwave cavity coupled to Yttrium Iron Garnet (YIG) spheres. Using an input-output model that explicitly accounts for both internal and external coupling phases, we achieve agreement with experimental microwave transmission measurements. Our results unravel the emergence of a positionally-dependent uncoupled mode due to interference of cavity photon-magnon (internal) coupling phases. Further, we experimentally observed large nonreciprocity at the antiresonance frequencies and show that this feature arises due to the far-detuned modes' odd parity cavity photon-probe (external) coupling phase interfering with the internal coupling phases. Bridging theory, simulation and experiment, these results establish coupling-phase engineering as a key principle for accurately modeling and designing multimode cavity magnonics devices.&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;arXiv cond-mat.mtrl-sci (preprint, sem revisão por pares)&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>★★★★★ 3. [PRB] Absence of bulk altermagnetism in vanadium oxychalcogenides</title>
+<link>http://link.aps.org/doi/10.1103/vzrj-5gc6</link>
+<guid isPermaLink="false">0e2749c2cd14ccf8</guid>
+<pubDate>Fri, 18 Dec 2026 04:03:48 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;3º de 5 do dia&lt;/b&gt; · afinidade alta (32 pontos) · grupo seguido, altermagnet&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Bishal Thapa, Po-Hao Chang, Kirill D. Belashchenko, Igor I. Mazin&lt;/p&gt;
+&lt;p&gt;Vanadium-based oxychalcogenide compounds with the inverse Lieb lattice (ILL) structural pattern have been recently proposed as candidate altermagnets (AMs). However, early studies postulated ferromagnetic interlayer coupling, a critical requirement for preserving the bulk AM state. Here, we present …&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;Physical Review B&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>★★★★☆ 4. [PRB] Altermagnetic spin splitting and anomalous Hall responses in rare-earth hexagonal antimonides</title>
+<link>http://link.aps.org/doi/10.1103/297j-h9rq</link>
+<guid isPermaLink="false">0cda1c7691d2894a</guid>
+<pubDate>Fri, 18 Dec 2026 04:03:47 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;4º de 5 do dia&lt;/b&gt; · afinidade boa (29 pontos) · altermagnet, antiferromagnet, spintronic, orbitronic&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Chanchal K. Barman, Alessio Filippetti, Fabio Bernardini&lt;/p&gt;
+&lt;p&gt;We propose the little explored class of hexagonal rare-earth antimonides as potentially viable materials for efficient spintronic and spin-orbitronic implementations. Taking antiferromagnetic GdPdSb as a reference, we show by ab initio calculations and symmetry analysis that the peculiar structural …&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;Physical Review B&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>★★★★☆ 5. [Commun. Phys.] Spin superfluidity of chiral magnons in spiral antiferromagnets</title>
+<link>https://www.nature.com/articles/s42005-026-02987-9</link>
+<guid isPermaLink="false">967461cfca099e64</guid>
+<pubDate>Fri, 18 Dec 2026 04:03:46 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;5º de 5 do dia&lt;/b&gt; · afinidade boa (29 pontos) · magnon, antiferromagnet, antiferromagnet + magnon&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Weidi Wang, Ka Shen&lt;/p&gt;
+&lt;p&gt;Spin superfluidity of chiral magnons in spiral antiferromagnets&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;Communications Physics&lt;/i&gt;&lt;/p&gt;</description>
 </item>
 <item>
 <title>★★★★★ 1. [arXiv mes-hall] Entanglement and quantum synchronization in chiral antiferromagnets</title>

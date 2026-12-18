@@ -48,6 +48,11 @@ ARQ_ESTADO = SAIDA / "estado.json"
 MAX_ITENS = 60
 MAX_NO_FEED = 100        # itens no arquivo de cada feed; os mais antigos sao apagados
 HORAS_SEM_RELER = 6       # rodada manual nao rele feed lido ha menos disso (a agendada sempre le)
+# v159: muda a cada versao que mexe na leitura; a 1a rodada depois de subir a versao rele todos os feeds
+# (antes a rodada manual reaproveitava o .xml da versao anterior, com os defeitos dela)
+VERSAO_LEITURA = "v159"
+# v159: noticia do Google Noticias com mais que isso nao entra (a busca devolvia noticias de 2017 a 2020)
+NOTICIA_DIAS_MAX = 45
 FALHAS_PARA_ALERTA = 6   # execucoes seguidas sem dados antes de avisar (6 = 1 dia)
 ARQ_ALERTA = RAIZ / "alerta.txt"   # fora de docs/: so serve para o workflow avisar
 CABECALHOS = {
@@ -865,7 +870,8 @@ SITES_SO_LEITOR_RSS = ("substack.com",)   # v156: so respondem a leitor de RSS (
 # limite de pedidos). Nesses, uma segunda tentativa com mais paciencia e, se tudo falhar, a ultima
 # leitura boa (ate 30 dias) segue no site.
 SITES_INSTAVEIS = ("substack.com", "uema.br", "uepb.edu.br", "sbfisica.org.br", "fade.org.br",
-                   "serrapilheira.org", "fapesq.rpp.br", "ufape.edu.br", "upe.br", "urca.br", "uern.br", "uespi.br", "uece.br")
+                   "serrapilheira.org", "fapesq.rpp.br", "ufape.edu.br", "upe.br", "urca.br", "uern.br", "uespi.br", "uece.br",
+                   "fapema.br", "fapeal.br", "ba.gov.br", "fapitec.se.gov.br")
 
 
 class _RespostaFeita:
@@ -1178,6 +1184,9 @@ def itens_de_rss(conteudo, cfg):
                 else f"{titulo} {' '.join(categorias)}" if cfg.get("filtrar_com_categorias") else titulo)
         if not passa_filtros(alvo, cfg):
             continue
+        # v159: "titulo_regex" valia so para pagina HTML; no RSS (Google Noticias da FAPESQ) passava tudo
+        if cfg.get("titulo_regex") and not re.search(cfg["titulo_regex"], sem_acento(titulo).lower()):
+            continue
         if any(sem_acento(p) in sem_acento(titulo) for p in como_lista(cfg.get("titulo_nao_contem"))):
             continue
         itens.append({"titulo": titulo, "link": link.strip(), "descricao": descricao[:300],
@@ -1211,6 +1220,16 @@ def _tem_tema(texto_n, termos):
 
 def artigo_de_rss(el, titulo, link, bruto, cfg):
     """Item de revista: so entra se o titulo ou o abstract tocar nos temas."""
+    # v159: o arXiv repete no RSS as versoes revistas de artigos antigos ("Announce Type: replace");
+    # um artigo de julho nao e novidade de hoje. So entram os anuncios novos e de ate 2 meses.
+    if re.search(r"Announce Type:\s*replace", bruto or "", flags=re.I):
+        return None
+    m = re.search(r"arxiv\.org/abs/(\d{2})(\d{2})\.\d+", link or "")
+    if m:
+        hoje = datetime.datetime.utcnow()
+        meses = (hoje.year % 100 - int(m.group(1))) * 12 + hoje.month - int(m.group(2))
+        if meses > 2:
+            return None
     autores = [limpar("".join(f.itertext())) for f in _filhos(el, "creator")]
     for a in _filhos(el, "author"):
         nome = _texto_filho(a, "name") or "".join(a.itertext())
@@ -1330,7 +1349,17 @@ def _aba_do_item(cfg, it):
 
 
 def assinatura_cfg(cfg):
-    return hashlib.sha1(json.dumps(cfg, sort_keys=True, ensure_ascii=False, default=str).encode()).hexdigest()[:10]
+    return hashlib.sha1(json.dumps([VERSAO_LEITURA, cfg], sort_keys=True, ensure_ascii=False,
+                                   default=str).encode()).hexdigest()[:10]
+
+
+def noticia_velha(it, dias=None):
+    """v159: item do Google Noticias publicado ha mais de NOTICIA_DIAS_MAX dias.
+    Com "dias_max" dado na fonte, vale para qualquer RSS com data (ex.: FAPEMA, FAPEAL)."""
+    if not dias and "news.google." not in (it.get("link") or ""):
+        return False
+    data = it.get("data") or it.get("publicado")
+    return bool(data) and time.time() - data > (dias or NOTICIA_DIAS_MAX) * 86400
 
 
 def pode_pular(cfg, slug, estado):
@@ -1364,6 +1393,7 @@ def reaproveitar(cfg, slug, estado):
     """Feed pulado: usa os itens do .xml anterior (as estrelas sao refeitas,
     para valer qualquer mudanca nos criterios do ranking)."""
     itens = ler_feed_gerado(slug)               # (sem os avisos de previstos: ver ler_feed_gerado)
+    itens = [it for it in itens if not noticia_velha(it)]   # v159: noticia antiga nao fica pela porta dos fundos
     marcar_presentes(itens)
     for it in itens:
         it["titulo"] = re.sub(r"^[★☆]{5}\s+", "", it["titulo"])
@@ -1588,6 +1618,8 @@ def _rotulo_inst(titulo):
 
 _MINUSCULAS = {"de", "da", "do", "das", "dos", "e", "a", "o", "as", "os", "ao", "aos", "à", "às", "em", "no", "na",
                "nos", "nas", "para", "por", "com", "contra", "sobre", "entre", "of", "and", "the", "for", "in"}
+_SIGLAS_LONGAS = {"FAPESB", "FAPITEC", "FAPEMA", "FAPEAL", "FACEPE", "FUNCAP", "FAPESQ", "FAPERN", "FAPEPI", "FAPESP",
+                  "FAPEMIG", "FAPERJ", "CAPES", "SECTI", "SECTIES", "FINEP", "EMBRAPA", "FIOCRUZ", "SEMAC"}
 _PROPRIOS = {"brasil": "Brasil", "nordeste": "Nordeste", "amazônia": "Amazônia", "brasileira": "brasileira"}
 
 
@@ -1609,6 +1641,12 @@ def _sem_caixa_alta(titulo):
             saida.append(tok)
             continue
         nucleo = re.sub(r"[^\w]", "", tok)
+        # v159: "FAPITEC/SE/SEMAC" e siglas longas de agencia (FAPESB, FUNCAP) nao viram "fapitec/se/semac"
+        partes = [re.sub(r"[^\w]", "", p) for p in tok.split("/")]
+        if (len(partes) > 1 and all(p and p.isupper() and len(p) <= 8 for p in partes)) or nucleo in _SIGLAS_LONGAS:
+            saida.append(tok)
+            inicio = False
+            continue
         sigla = (nucleo and (not nucleo.isupper() or len(nucleo) <= 4 or re.search(r"\d", nucleo))
                  and nucleo.lower() not in _MINUSCULAS and not (nucleo.isupper() and len(nucleo) <= 4 and
                                                                 re.fullmatch(r"[A-ZÀ-Ú]{2,4}", nucleo) and
@@ -1663,6 +1701,12 @@ def guardar_para_site(cfg, itens, estado):
         if it.get("_previsto") or PREVISTO_NO_TITULO.search(re.sub(r"^[★☆]{5}\s+", "", it.get("titulo") or "")):
             continue
         novo_prev = False
+        if noticia_velha(it):
+            continue                 # v159: noticia de 2019 da busca do Google Noticias (Farmacia)
+        if cfg.get("abrangencia") == "nordeste_ou_nacional" and "news.google." in (it.get("link") or "") and \
+                not abrange_nordeste_ou_nacional(sem_acento(re.sub(r"\s+[-–]\s+[^-–]{2,60}$", "",
+                                                                   re.sub(r"^(?:[★☆]{5}\s+)?(?:\[[^\]]+\]\s*)?", "", it.get("titulo") or ""))).lower()):
+            continue                 # v159: "CRF Roraima ... - Click Sergipe": o nome do jornal nao conta como estado
         if cfg.get("aba") == "concursos" and _fora_de_fisica(it.get("titulo") or ""):
             continue                 # v158: orgao de saude (SES-DF) ou curso de outra disciplina (UESC Matematica)
         if not acompanhando and resumir.encerrado(reg):
@@ -1710,7 +1754,8 @@ def guardar_para_site(cfg, itens, estado):
                                                      CAMBIO["reais"]) if cfg.get("aba") == "oportunidades" else None),
             "descricao_html": it.get("descricao_html"), "publicado": it.get("data"),
             # sem prazo: sai em 1 semana; Acompanhando: nunca sai
-            "dias_sem_prazo": 0 if acompanhando else DIAS_SEM_PRAZO})
+            # v159: feed de lista oficial de editais abertos (FAPs do NE): fica enquanto a fonte listar
+            "dias_sem_prazo": 0 if (acompanhando or cfg.get("fica_enquanto_listado")) else DIAS_SEM_PRAZO})
 
 
 def pontuar_itens(itens, criterios, nome="Afinidade"):
@@ -2070,6 +2115,7 @@ def ler_paginas(cfg):
                 condicional.guardar_itens(url, assin, achados, n_brutos)
                 if _host_de(url).endswith(SITES_INSTAVEIS) and achados:
                     condicional.guardar_boa(url, assin, achados, n_brutos)   # v156: reserva de 30 dias
+            achados = [it for it in achados if not noticia_velha(it, sub.get("dias_max"))]   # v159
             for it in achados:
                 it["_origem"] = rotulo or ""
                 # rotulo que e o nome da instituicao (ex.: UFC); "PCI" ou "AC" nao sao
@@ -2091,7 +2137,7 @@ def ler_paginas(cfg):
             # (ate 3 dias) seguem no site, em vez de sumirem nesta rodada e voltarem como novos na outra
             guardado = None if sub.get("pci") else condicional.itens_recentes(url, assin)
             if guardado and guardado[0]:
-                achados = guardado[0]
+                achados = [it for it in guardado[0] if not noticia_velha(it, sub.get("dias_max"))]   # v159
                 for it in achados:
                     it["_origem"] = rotulo or ""
                     it["_inst"] = (rotulo or "") if sub.get("rotulo_e_instituicao") else ""
@@ -2542,8 +2588,11 @@ def main():
         dias = e.get("dias_sem_prazo") or 0
         if not e.get("fim") and dias:
             desde = min(e["visto"], e.get("publicado") or e["visto"])
-            # v158: noticia antiga que so apareceu hoje (FAPESQ) nao entra ja "saindo hoje": fica 3 dias no minimo
-            e["expira"] = max(desde + dias * 86400, (e.get("visto") or agora_ts) + 3 * 86400)
+            e["expira"] = desde + dias * 86400
+            # v158: noticia de poucos dias que so apareceu hoje (FAPESQ) nao entra ja "saindo hoje": fica 3 dias.
+            # v159: so se for recente (ate 30 dias); antes valia para qualquer data e trouxe noticias de 2019
+            if (e.get("publicado") or e["visto"]) > agora_ts - 30 * 86400:
+                e["expira"] = max(e["expira"], (e.get("visto") or agora_ts) + 3 * 86400)
             if agora_ts > e["expira"]:
                 continue
         restantes.append(e)

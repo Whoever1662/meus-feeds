@@ -315,6 +315,19 @@ feeds:
     ranking: criterios      # pontos por tema em criterios.yml
     arquivo: "fapesq-bolsas"
 
+  # ==================== Editais das FAPs do Nordeste ====================
+  # v159: editais abertos da FAPESB, FAPITEC, FAPEMA e FAPEAL (paginas oficiais) e da FACEPE,
+  # FUNCAP, FAPEPI e FAPERN (Google Noticias, so chamada aberta). Fontes e filtros em fontes.yml.
+  - nome: "Editais das FAPs do Nordeste"
+    completar: true
+    grupo: "Oportunidades"
+    descartar_encerrados: true
+    fica_enquanto_listado: true   # lista oficial de abertos: o item fica enquanto a fonte o listar
+    aba: oportunidades
+    etiqueta: "FAP"
+    ranking: criterios
+    arquivo: "faps-nordeste"
+
   # ==================== Oportunidades Docentes ====================
   # Entram: concursos e seleções de professor (superior, EBTT, substituto,
   # visitante, educação básica estadual), seleção de pesquisadores, bolsas para

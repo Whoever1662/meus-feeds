@@ -180,8 +180,9 @@ feeds:
       - {url: "https://www.pciconcursos.com.br/vagas/farmacia", so_sem_pci: true}
       - {url: "https://www.pciconcursos.com.br/vagas/tecnico-em-farmacia", so_sem_pci: true}
       - {url: "https://www.pciconcursos.com.br/vagas/professor-farmacia", so_sem_pci: true}
-      - url: "https://news.google.com/rss/search?hl=pt-BR&gl=BR&ceid=BR:pt-419&q=%22concurso%20p%C3%BAblico%22%20%28%22farmac%C3%AAutico%22%20OR%20%22farmac%C3%AAutico%20bioqu%C3%ADmico%22%20OR%20%22farm%C3%A1cia%22%29%20%28edital%20OR%20%22aberto%22%20OR%20%22inscri%C3%A7%C3%B5es%22%29%20%28Nordeste%20OR%20Bahia%20OR%20Alagoas%20OR%20Pernambuco%20OR%20Sergipe%20OR%20Para%C3%ADba%20OR%20Cear%C3%A1%20OR%20Maranh%C3%A3o%20OR%20Piau%C3%AD%20OR%20%22Rio%20Grande%20do%20Norte%22%29"
+      - url: "https://news.google.com/rss/search?hl=pt-BR&gl=BR&ceid=BR:pt-419&q=%22concurso%20p%C3%BAblico%22%20%28%22farmac%C3%AAutico%22%20OR%20%22farmac%C3%AAutico%20bioqu%C3%ADmico%22%20OR%20%22farm%C3%A1cia%22%29%20%28edital%20OR%20%22aberto%22%20OR%20%22inscri%C3%A7%C3%B5es%22%29%20%28Nordeste%20OR%20Bahia%20OR%20Alagoas%20OR%20Pernambuco%20OR%20Sergipe%20OR%20Para%C3%ADba%20OR%20Cear%C3%A1%20OR%20Maranh%C3%A3o%20OR%20Piau%C3%AD%20OR%20%22Rio%20Grande%20do%20Norte%22%29%20when%3A30d"
         rotulo: "Notícias"
+        dias_max: 45        # v159: a busca sem data trazia noticias de 2017 a 2020
         rss: true
         ano_atual_ou_seguinte: false
     nao_contem: ["prefeitura", "consórcio", "municipa", "municipio", "vereadores", "semed",
@@ -215,10 +216,41 @@ feeds:
   # "bolsista" e de pelo menos 25 letras (o item "Bolsas" do menu não entra).
   fapesq-bolsas:
     urls:
+      # v159: so chamada aberta de bolsa (edital, inscricoes, abre, lanca... + bolsa, pos-graduacao, doutorado...);
+      # fora: resultado, contemplados, repasse, ranking, relatorio, empresas/startups, premio, noticia da FAPESP
       - {url: "https://fapesq.rpp.br/noticias", rotulo: "FAPESQ", item: "a", checar: false,
-         titulo_regex: "^(?=.{25,}).*\\bbols(a|as|ista|istas)\\b"}
-      - {url: "https://news.google.com/rss/search?hl=pt-BR&gl=BR&ceid=BR:pt-419&q=FAPESQ%20%28bolsa%20OR%20bolsas%20OR%20bolsista%29%20when%3A90d", rotulo: "FAPESQ", rss: true, checar: false,
-         titulo_regex: "^(?=.{25,}).*\\bbols(a|as|ista|istas)\\b"}
+         titulo_regex: &fap_chamada '^(?=.{25,})(?=.*\b(editais|edital|chamadas?|inscricoes|inscricao|abre|abrem|abertas?|abertos?|lanca|lancam|lancado|lancada|submissao|selecao|seletivo|candidaturas?)\b)(?=.*\b(bolsas?|bolsistas?|pos-?graduacao|iniciacao cientifica|doutorado|mestrado|pos-?doc\w*|fixacao de)\b)(?!.*\b(resultados?|contemplad\w*|repasses?|ranking|relatorios?|homologa\w*|aprovad\w*|selecionad\w*|seleciona \d+|empresas?|startups?|fapesp|premi\w*|libras)\b)'}
+      - {url: "https://news.google.com/rss/search?hl=pt-BR&gl=BR&ceid=BR:pt-419&q=FAPESQ%20%28bolsa%20OR%20bolsas%20OR%20bolsista%29%20when%3A60d", rotulo: "FAPESQ", rss: true, checar: false,
+         dias_max: 60, titulo_regex: *fap_chamada}
+
+  # v159: editais das fundacoes de amparo do Nordeste. Pagina oficial primeiro; Google Noticias so onde
+  # a pagina oficial nao abre de fora do Brasil (FACEPE fora do ar, FUNCAP 403, FAPERN sem resposta) ou
+  # nao separa os abertos (FAPEPI). Lixo fora: resultado, retificacao, homologacao, empresas/startups
+  # (Centelha, Tecnova, subvencao), eventos, premios, monitores, credenciamento ad hoc, prestacao de contas.
+  faps-nordeste:
+    urls:
+      - {url: "https://www.ba.gov.br/fapesb/editais/all/Abertos", rotulo: "FAPESB", item: "table tbody tr",
+         link: "a[href]", titulo: "a", contexto: bloco, data_no_texto: true, checar: false}
+      - {url: "https://fapitec.se.gov.br/editais-abertos/", rotulo: "FAPITEC", item: "main article li",
+         link: "h3 a", titulo: "h3", checar: false}
+      - {url: "https://www.fapema.br/category/editais/editais-em-aberto/feed/", rotulo: "FAPEMA", rss: true,
+         filtrar_no_texto: true, dias_max: 90, checar: false}
+      - {url: "https://www.fapeal.br/category/editais/feed/", rotulo: "FAPEAL", rss: true,
+         filtrar_no_texto: true, dias_max: 90, checar: false}
+      - {url: "https://news.google.com/rss/search?hl=pt-BR&gl=BR&ceid=BR:pt-419&q=FACEPE%20%28edital%20OR%20chamada%20OR%20bolsas%29%20when%3A60d", rotulo: "FACEPE", rss: true, checar: false,
+         dias_max: 60, titulo_regex: &fap_ne_chamada '^(?=.{25,})(?=.*\b(editais|edital|chamadas?|inscricoes|inscricao|abre|abrem|abertas?|abertos?|lanca|lancam|lancado|lancada|submissao|selecao|seletivo|candidaturas?)\b)(?=.*\b(bolsas?|bolsistas?|pos-?graduacao|iniciacao cientifica|doutorado|mestrado|pos-?doc\w*|fixacao|pesquisa|pesquisadores?|projetos?|universal|cientistas?)\b)(?!.*\b(resultados?|contemplad\w*|repasses?|ranking|relatorios?|homologa\w*|aprovad\w*|selecionad\w*|seleciona \d+|empresas?|startups?|empreendedor\w*|inovacao aberta|fapesp|premi\w*|libras|eventos?)\b)'}
+      - {url: "https://news.google.com/rss/search?hl=pt-BR&gl=BR&ceid=BR:pt-419&q=FUNCAP%20Cear%C3%A1%20%28edital%20OR%20chamada%20OR%20bolsas%29%20when%3A60d", rotulo: "FUNCAP", rss: true, checar: false,
+         dias_max: 60, titulo_regex: *fap_ne_chamada}
+      - {url: "https://news.google.com/rss/search?hl=pt-BR&gl=BR&ceid=BR:pt-419&q=FAPEPI%20%28edital%20OR%20chamada%20OR%20bolsas%29%20when%3A60d", rotulo: "FAPEPI", rss: true, checar: false,
+         dias_max: 60, titulo_regex: *fap_ne_chamada}
+      - {url: "https://news.google.com/rss/search?hl=pt-BR&gl=BR&ceid=BR:pt-419&q=FAPERN%20%28edital%20OR%20chamada%20OR%20bolsas%29%20when%3A60d", rotulo: "FAPERN", rss: true, checar: false,
+         dias_max: 60, titulo_regex: *fap_ne_chamada}
+    nao_contem: [resultado, retifica, errata, homologa, subvencao, empresa, startup, centelha, tecnova,
+                 premio, veterinar, "agricultura familiar", "terceiro setor", "ciencia na mesa",
+                 "concurso de artigos", pagamento, "prestacao de contas", "ad hoc", credenciamento,
+                 "lista de", feira, "inovacao aberta", magistrad, "teses e dissertacoes", "publicacao de"]
+    nao_contem_palavras: [evento, eventos, monitor, monitores, monitoria]
+    rotulo_e_instituicao: true
 
   fade-farmacia:
     urls: *fade_urls
@@ -327,6 +359,12 @@ feeds:
       - {url: "http://feeds.aps.org/rss/recent/prmaterials.xml", rotulo: "PR Materials", revista: "Physical Review Materials"}
       - {url: "http://feeds.aps.org/rss/recent/prresearch.xml", rotulo: "PR Research", revista: "Physical Review Research"}
       - {url: "http://feeds.aps.org/rss/recent/prx.xml", rotulo: "PRX", revista: "Physical Review X", revista_bonus: 3}
+      # v159: revistas de ponta onde mais saem os temas de superficies curvas/da Costa, buracos de minhoca e
+      # geometria efetiva (contagem no OpenAlex, 12 meses: PRD 80, EPJ C 54, CQG 27, PRA 5)
+      - {url: "http://feeds.aps.org/rss/recent/pra.xml", rotulo: "PRA", revista: "Physical Review A"}
+      - {url: "http://feeds.aps.org/rss/recent/prd.xml", rotulo: "PRD", revista: "Physical Review D"}
+      - {url: "https://api.crossref.org/journals/1434-6044/works?sort=created&order=desc&rows=60&select=DOI,URL,title,author,abstract,created,published-online,published-print,issued", rotulo: "EPJ C", revista: "The European Physical Journal C", crossref: true}
+      - {url: "https://api.crossref.org/journals/0264-9381/works?sort=created&order=desc&rows=60&select=DOI,URL,title,author,abstract,created,published-online,published-print,issued", rotulo: "CQG", revista: "Classical and Quantum Gravity", crossref: true}
       - {url: "https://api.crossref.org/journals/0003-6951/works?sort=created&order=desc&rows=60&select=DOI,URL,title,author,abstract,created,published-online,published-print,issued", rotulo: "APL", revista: "Applied Physics Letters", crossref: true}
       - {url: "https://api.crossref.org/journals/0021-8979/works?sort=created&order=desc&rows=60&select=DOI,URL,title,author,abstract,created,published-online,published-print,issued", rotulo: "J. Appl. Phys.", revista: "Journal of Applied Physics", crossref: true}
       - {url: "https://www.nature.com/nature.rss", rotulo: "Nature", revista: "Nature", revista_bonus: 3}

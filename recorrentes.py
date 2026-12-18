@@ -148,7 +148,8 @@ data prazo resultado nivel superior area areas curso cursos campus servidor serv
 position positions postdoc postdoctoral fellow fellowship job jobs university institute department group lab laboratory
 applications apply candidate candidates contract salary deadline large giant huge small tiny ultra highly fast slow
 broad narrow observation observed demonstration demonstrated realization realized unusual emergent emerging tunable
-controlled induced driven mediated dependent""".split())
+controlled induced driven mediated dependent
+remain remains remained challenging challenge challenges""".split())
 _FRASES_GENERICAS = {"room temperature", "ground state", "phase diagram", "electric field", "first time", "et al",
                      "long range", "short range", "time resolved", "high resolution", "wide range", "real space",
                      "large scale", "low cost", "high quality", "two dimensional", "three dimensional",
@@ -183,9 +184,16 @@ def sem_citacao(texto):
     return _CITACAO.sub(" ", texto or "")
 
 
+# v159: pedacos de expressao fixa ("van der", "der waals") e restos de nome de revista ("cells advanced")
+# apareciam como temas novos (✦ Van der, ✦ Der waals, ✦ Cells advanced, ✦ Condensed matter and materials;
+# "remains challenging" saiu pelas palavras genericas)
+_FRAGMENTO = re.compile(r"\b(?:van|der)\b|^advanced\b|\badvanced$|^condensed matter and\b")
+
+
 def _e_categoria(frase):
     ws = frase.split()
-    return any(w in _ARXIV_PALAVRAS for w in ws) or bool(_ARXIV.fullmatch(frase)) or bool(_REVISTA.search(frase))
+    return any(w in _ARXIV_PALAVRAS for w in ws) or bool(_ARXIV.fullmatch(frase)) or bool(_REVISTA.search(frase)) \
+        or bool(_FRAGMENTO.search(frase)) or all(w in _STOP or w in _GENERICAS for w in ws)
 
 
 def _candidatas(texto, palavras):

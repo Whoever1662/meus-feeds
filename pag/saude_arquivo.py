@@ -184,6 +184,8 @@ def _pagina_arquivo(lista, contagem, atualizado):
         nome_mes = f"{meses_pt[int(mes[5:]) - 1]}/{mes[:4]}"
         itens_ = []
         for v in por_mes[mes]:
+            # v159: titulo sem o prefixo do RSS ("[PREVISTO] UFRPE (novo): ...")
+            v = dict(v, t=re.sub(r"^\[[^\]]{1,20}\]\s*(?:[^:]{1,60}\((?:novo|atualizado)\):\s*)?", "", v.get("t") or ""))
             datas = []
             if v.get("f"):
                 datas.append(f"prazo {data_br(v['f'])}")

@@ -65,8 +65,9 @@ def _resumo_artigo(a, corte=280):
     # v157: algumas revistas (Nature) mandam o titulo no lugar do resumo; repetir o titulo nao ajuda
     _so = lambda t: re.sub(r"\W+", "", (t or "").lower())
     so_t, so_ti = _so(texto), _so(legivel.texto(a.get("titulo") or ""))
+    # v159: o titulo guardado pode trazer estrelas e [revista] na frente, entao basta o resumo caber dentro dele
     # v158: resumo que e so o titulo (ou o titulo + nome da revista/data) tambem sai
-    if not texto or not so_t or so_t == so_ti or so_ti.startswith(so_t) or \
+    if not texto or not so_t or so_t == so_ti or so_t in so_ti or \
             (so_ti and so_t.startswith(so_ti) and len(so_t) - len(so_ti) < 90):
         return ""
     if len(texto) <= corte + 80:
@@ -343,6 +344,8 @@ def _painel_artigos(artigos, recorrentes=None):
     dias = lotes_de_artigos(artigos)                  # v135: um bloco por lote publicado
     dia_hoje = hoje()
     blocos = []
+    # v159: versao nova de arXiv antigo (2607.x em dezembro) sai da lista dos dias, nao so perde o selo de novo
+    dias = [(d, l) for d, l in ((d, [a for a in lote if not arxiv_antigo(a)]) for d, lote in dias) if l]
     for i, (d, lote) in enumerate(dias):
         destaque = i == 0
         if d is None:

@@ -1,0 +1,44 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//meus-feeds//calendario//PT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:IFMG - MG abre processo seletivo para professores visitantes e
+ m Ibirit
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:4e24a6a189c10c73-20261223-insc@meus-feeds
+DTSTAMP:20261218T110046Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:Início das inscrições · IFMG - MG abre processo seletivo para p
+ rofessores visitantes em Ibirité
+DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/4e24a6a18
+ 9c10c73.html
+URL:https://whoever1662.github.io/meus-feeds/e/4e24a6a189c10c73.html
+END:VEVENT
+BEGIN:VEVENT
+UID:4e24a6a189c10c73-20261229-isen@meus-feeds
+DTSTAMP:20261218T110046Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:Fim do pedido de isenção · IFMG - MG abre processo seletivo para
+  professores visitantes em Ibirité
+DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/4e24a6a18
+ 9c10c73.html
+URL:https://whoever1662.github.io/meus-feeds/e/4e24a6a189c10c73.html
+END:VEVENT
+BEGIN:VEVENT
+UID:4e24a6a189c10c73-20270115-insc@meus-feeds
+DTSTAMP:20261218T110046Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Fim das inscrições · IFMG - MG abre processo seletivo para profe
+ ssores visitantes em Ibirité
+DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/4e24a6a18
+ 9c10c73.html
+URL:https://whoever1662.github.io/meus-feeds/e/4e24a6a189c10c73.html
+END:VEVENT
+END:VCALENDAR

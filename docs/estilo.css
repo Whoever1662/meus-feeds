@@ -970,8 +970,8 @@ html.modo-lista .lista-grade>.card.v143 .cargos{display:none}
 .prev.s5{border-left-color:var(--s5);background:var(--sup);box-shadow:var(--sombra)}
 .prev{min-width:0;border-color:var(--borda);transition:border-color .15s;border-left-color:var(--acento3)}
 .prev:hover,.ag-ev:hover{border-top-color:var(--acento3);border-right-color:var(--acento3);border-bottom-color:var(--acento3);box-shadow:var(--sombra2)}
-.funil-col,.ag-evs,.hoje-seguindo ul,.seguidos-itens ul,.arq ul{display:flex;flex-direction:column;gap:8px}
-.hoje-seguindo ul,.seguidos-itens ul,.arq ul{list-style:none;margin:0;padding:0}
+.funil-col,.ag-evs,.hoje-seguindo ul,.seguidos-itens ul,.arq ul,ul.arq{display:flex;flex-direction:column;gap:8px}
+.hoje-seguindo ul,.seguidos-itens ul,.arq ul,ul.arq{list-style:none;margin:0;padding:0}
 .hoje-seguindo li.seg-vazio{border-left-color:var(--borda);box-shadow:none;color:var(--sub)}
 .ag-ev{font-size:.92rem;white-space:normal;display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;color:var(--tinta);text-decoration:none}
 .ag-ev[hidden]{display:none}

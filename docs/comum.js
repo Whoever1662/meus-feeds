@@ -22,11 +22,16 @@ var p=med.map(function(v,i){return x(i).toFixed(1)+','+y(v).toFixed(1)}).join(' 
 s+="<defs><linearGradient id='"+gid+"' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='currentColor' stop-opacity='.28'/>"+
 "<stop offset='1' stop-color='currentColor' stop-opacity='0'/></linearGradient></defs><polygon points='"+x(0).toFixed(1)+","+B+" "+p+" "+
 x(n-1).toFixed(1)+","+B+"' fill='url(#"+gid+")'/><polyline points='"+p+"' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linejoin='round'/>";
-var ult=-1;for(var i=0;i<n;i++){var t=dt(i),mo=t.getUTCMonth(),an=String(t.getUTCFullYear()).slice(2),
+/* v157: eixo com a 1a e a ultima semana (dia/mes) e o inicio dos meses no meio, sem rotulos encostados */
+var ult=-1,meio=[];
+for(var i=0;i<n;i++){var t=dt(i),mo=t.getUTCMonth(),an=String(t.getUTCFullYear()).slice(2),
 r=('0'+t.getUTCDate()).slice(-2)+'/'+M[mo]+'/'+an;s+="<circle cx='"+x(i).toFixed(1)+"' cy='"+y(vs[i]).toFixed(1)+
-"' r='2'><title>semana de "+r+": "+(100*vs[i]).toFixed(1)+"% ("+cs[i]+" "+(el.dataset.u||'artigo')+(cs[i]==1?'':'s')+")</title></circle>";
-var m=t.getUTCFullYear()*12+mo;if(m!==ult&&(n<=26?(L>=420||mo%2===0):mo%(L<500?6:3)===0))s+="<text x='"+x(i).toFixed(1)+"' y='"+(A-8)+
-"' text-anchor='middle'>"+M[mo]+'/'+an+"</text>";ult=m}
+"' r='"+(n>40?1.5:2.5)+"'><title>semana de "+r+": "+(100*vs[i]).toFixed(1)+"% ("+cs[i]+" "+(el.dataset.u||'artigo')+(cs[i]==1?'':'s')+")</title></circle>";
+var m=t.getUTCFullYear()*12+mo;if(i&&m!==ult)meio.push([x(i),M[mo]+'/'+an,'middle']);ult=m}
+function rot(i){var t=dt(i);return ('0'+t.getUTCDate()).slice(-2)+'/'+M[t.getUTCMonth()]}
+var rots=[[x(0),rot(0),'start'],[x(n-1),rot(n-1),'end']];
+meio.forEach(function(q){if(rots.every(function(u){return Math.abs(u[0]-q[0])>=56}))rots.push(q)});
+rots.forEach(function(q){s+="<text x='"+q[0].toFixed(1)+"' y='"+(A-8)+"' text-anchor='"+q[2]+"'>"+q[1]+"</text>"});
 el.innerHTML="<svg viewBox='0 0 "+(L+6)+" "+A+"' role='img' aria-label='Tendência semanal do tema'>"+s+"</svg>"}
 document.addEventListener('toggle',function(e){var t=e.target;if(t.open&&t.querySelectorAll)
 t.querySelectorAll('.graf-tema[data-v]').forEach(desenha)},true)})();

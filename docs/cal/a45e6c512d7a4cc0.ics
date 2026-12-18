@@ -10,24 +10,24 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:a45e6c512d7a4cc0-20270215-insc@meus-feeds
-DTSTAMP:20261218T150048Z
+DTSTAMP:20261218T164638Z
 DTSTART;VALUE=DATE:20270215
 DTEND;VALUE=DATE:20270216
 SUMMARY:Fim das inscrições · Serrapilheira lança edital com R$ 3 milhõ
  es em apoio a cinco jovens cientistas
 DESCRIPTION:Editais e bolsas · https://whoever1662.github.io/meus-feeds/e/
- a45e6c512d7a4cc0.html
-URL:https://whoever1662.github.io/meus-feeds/e/a45e6c512d7a4cc0.html
+ a45e6c512d7a4cc0/
+URL:https://whoever1662.github.io/meus-feeds/e/a45e6c512d7a4cc0/
 END:VEVENT
 BEGIN:VEVENT
 UID:a45e6c512d7a4cc0-20270625-res@meus-feeds
-DTSTAMP:20261218T150048Z
+DTSTAMP:20261218T164638Z
 DTSTART;VALUE=DATE:20270625
 DTEND;VALUE=DATE:20270626
 SUMMARY:Resultado final · Serrapilheira lança edital com R$ 3 milhões em
   apoio a cinco jovens cientistas
 DESCRIPTION:Editais e bolsas · https://whoever1662.github.io/meus-feeds/e/
- a45e6c512d7a4cc0.html
-URL:https://whoever1662.github.io/meus-feeds/e/a45e6c512d7a4cc0.html
+ a45e6c512d7a4cc0/
+URL:https://whoever1662.github.io/meus-feeds/e/a45e6c512d7a4cc0/
 END:VEVENT
 END:VCALENDAR

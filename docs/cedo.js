@@ -1,10 +1,13 @@
 /* v156: roda logo depois da barra de abas, antes do resto da pagina aparecer, para nada piscar.
    Lidos: localStorage 'lidos' = {id do item: dia em que foi lido}. Um item fica lido quando sua ficha
-   (e/<id>.html) e aberta ou quando se clica num link do cartao dele (titulo, Abrir...). Some depois de 150 dias.
+   (e/<id>/) e aberta, quando se clica num link do cartao dele (titulo, Abrir...), quando se toca a bolinha antes
+   do titulo (v157; toque de novo desfaz) ou quando o cartao passa pela tela e sai por cima (v157, desligavel).
+   Some depois de 150 dias.
    - Os contadores das abas (o numero e o +N de novidades) contam so o que nao foi lido.
    - Itens lidos ganham a classe 'lido' assim que entram na pagina (cor mais apagada, no CSS).
    - Botao "Marcar tudo como lido" logo abaixo da barra de abas em Hoje, Fisica e Farmacia (cada secao:
-     Editais, Previstos, Pos-docs, Oportunidades, Artigos). Marca so os itens da pagina aberta; depois vira
+     Editais, Previstos, Pos-docs, Oportunidades, Artigos). Marca so os itens da pagina aberta que estao a vista (v157:
+     respeita filtros, busca e ocultos); depois vira
      "Desfazer". Nao aparece em Seguindo nem nas paginas de Temas.
    - Aba Seguindo: +N com os avisos e documentos novos (ultimos 14 dias) dos concursos seguidos; some quando
      a ficha do concurso e aberta em Seguindo.
@@ -13,6 +16,10 @@
 (function(){
  var H=document.documentElement,L={},dia=Math.floor(Date.now()/864e5),O={},modo='';
  try{L=JSON.parse(localStorage.getItem('lidos')||'{}')||{}}catch(e){L={}}
+ var nav=document.querySelector('nav.abas-faixa'),ativa=nav&&nav.querySelector('a.ativa[data-aba]'),
+  aba=ativa?ativa.getAttribute('data-aba'):'',
+  comBotao=/^(hoje|concursos|farmacia)$/.test(aba)&&!/\/temas\/?$/.test(location.pathname)&&!/\/e\/[\w-]+(\.html|\/(index\.html)?)$/.test(location.pathname),
+  rolar=null,bar=null,antes=null,pronto=false;
  try{O=JSON.parse(localStorage.getItem('ocultos')||'{}')||{}}catch(e){O={}}
  try{modo=localStorage.getItem('modo')||''}catch(e){}
  function salvar(){for(var k in L)if(dia-L[k]>150)delete L[k];
@@ -24,7 +31,15 @@
  /* marca (ou desmarca) a classe 'lido' nos itens */
  function pintar(el){var i=el.getAttribute('data-id');if(!ok(i))return;
   if(L[i]){el.classList.add('lido');el.setAttribute('data-lj','1')}
-  else if(el.hasAttribute('data-lj')){el.classList.remove('lido');el.removeAttribute('data-lj')}}
+  else if(el.hasAttribute('data-lj')){el.classList.remove('lido');el.removeAttribute('data-lj')}
+  marcador(el,i);if(rolar)rolar(el)}
+ /* v157: bolinha antes do titulo de cada cartao: toque marca como lido, toque de novo volta a nao lido */
+ function marcador(el,i){if(!comBotao||!el.classList||!(el.classList.contains('card')||el.classList.contains('prev')))return;
+  var h=el.querySelector('h3');if(!h)return;var b=h.querySelector('button.lido-b');
+  if(!b){b=document.createElement('button');b.type='button';b.className='lido-b';h.insertBefore(b,h.firstChild)}
+  var lido=!!L[i];b.setAttribute('aria-pressed',lido?'true':'false');
+  b.setAttribute('aria-label',lido?'Lido. Tocar para marcar como n\u00e3o lido':'Marcar como lido');
+  b.title=lido?'Lido (toque para voltar a n\u00e3o lido)':'Marcar como lido';b.textContent=lido?'\u2713':''}
  function pintarTudo(){document.querySelectorAll('[data-id]').forEach(pintar)}
  function contar(){
   document.querySelectorAll('nav.abas-faixa a[data-ids]').forEach(function(a){
@@ -55,13 +70,13 @@
  window.novSeguido=function(f){var a=document.querySelector('nav.abas-faixa a[data-seg]'),k=0;
   if(a)(seg(a)[f]||[]).forEach(function(i){if(!L[i])k++});return k};
  /* botao Marcar tudo como lido: so nas paginas de listas (Hoje, Fisica e Farmacia), nunca em Seguindo */
- var nav=document.querySelector('nav.abas-faixa'),ativa=nav&&nav.querySelector('a.ativa[data-aba]'),
-  aba=ativa?ativa.getAttribute('data-aba'):'',
-  comBotao=/^(hoje|concursos|farmacia)$/.test(aba)&&!/\/temas\/?$/.test(location.pathname),
-  bar=null,antes=null,pronto=false;
+
  function daPagina(){var l=[],vis={};
   document.querySelectorAll('main [data-id]').forEach(function(el){var i=el.getAttribute('data-id');
-   if(ok(i)&&!vis[i]){vis[i]=1;l.push(i)}});return l}
+   if(ok(i)&&!vis[i]&&!O[i]&&visivel(el)){vis[i]=1;l.push(i)}});return l}
+ /* v157: so o que esta a vista: itens escondidos por um filtro, pela busca ou ocultados ficam como estao */
+ function visivel(el){for(var x=el;x&&x!==document.body;x=x.parentElement){
+   if(x.hidden||(x.style&&x.style.display=='none')||(x.classList&&x.classList.contains('oculto')))return false}return true}
  function botao(){
   if(!comBotao)return;
   if(!bar){bar=document.createElement('div');bar.className='marcar-lidos';
@@ -70,14 +85,35 @@
     if(antes){L=antes;antes=null}
     else{antes=JSON.parse(JSON.stringify(L));daPagina().forEach(function(i){if(!L[i])L[i]=dia})}
     salvar();pintarTudo();contar()});
+   var t=document.createElement('label');t.className='rolar-lido';var cx=document.createElement('input');cx.type='checkbox';
+   cx.checked=rolarOn;cx.addEventListener('change',function(){rolarOn=cx.checked;try{localStorage.setItem('rolar',rolarOn?'1':'0')}catch(e){}});
+   t.appendChild(cx);t.appendChild(document.createTextNode(' marcar lido ao rolar'));bar.insertBefore(t,bar.firstChild);
    nav.insertAdjacentElement('afterend',bar)}
-  var b=bar.firstChild,falta=pronto?daPagina().filter(function(i){return !L[i]}).length:1;
+  var b=bar.querySelector('button'),falta=pronto?daPagina().filter(function(i){return !L[i]}).length:1;
   b.disabled=!antes&&!falta;
   b.textContent=antes?'\u21b6 Desfazer':(falta?'\u2713 Marcar tudo como lido':'\u2713 Tudo lido nesta p\u00e1gina');
  }
+ /* filtros e busca mudam o que esta a vista: refaz o texto do botao */
+ ['input','change','click'].forEach(function(t){document.addEventListener(t,function(){if(bar)setTimeout(botao,0)})});
  function ler(id){if(!ok(id)||L[id])return;L[id]=dia;salvar();pintarTudo();contar()}
+ function alternar(id){if(!ok(id))return;if(L[id])delete L[id];else L[id]=dia;salvar();pintarTudo();contar()}
+ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button.lido-b');if(!b)return;
+  e.preventDefault();e.stopPropagation();var c=b.closest('[data-id]');if(c)alternar(c.getAttribute('data-id'))},true);
+ /* v157: marcar como lido ao rolar. Um cartao conta como lido quando ficou na tela (60% dele, ou 60% da tela
+    se for maior que ela) por 1,5 s e depois saiu por cima. Cartao escondido por filtro, busca ou Ocultar nao conta.
+    Liga e desliga no seletor ao lado de "Marcar tudo como lido" (guardado em localStorage 'rolar'). */
+ var rolarOn=true;try{rolarOn=localStorage.getItem('rolar')!=='0'}catch(e){}
+ if(comBotao&&window.IntersectionObserver){
+  var vistos={},io=new IntersectionObserver(function(es){var agora=Date.now();es.forEach(function(en){
+    var el=en.target,i=el.getAttribute('data-id'),r=en.boundingClientRect,vh=window.innerHeight||1,
+     cheio=en.isIntersecting&&(en.intersectionRatio>=.6||en.intersectionRect.height>=.6*vh);
+    if(cheio){if(!vistos[i])vistos[i]=agora}
+    else if(!en.isIntersecting&&r.height>0&&r.bottom<=0){if(vistos[i]&&agora-vistos[i]>=1500&&rolarOn&&!O[i]&&visivel(el))ler(i);delete vistos[i]}
+    else if(!en.isIntersecting)delete vistos[i]})},{threshold:[0,.2,.4,.6,.8,1]});
+  var obs={};rolar=function(el){var i=el.getAttribute('data-id');if(L[i]||!el.classList||!(el.classList.contains('card')||el.classList.contains('prev')))return;
+   if(obs[i]===el)return;obs[i]=el;io.observe(el)}}
  window.marcarLido=ler;
- var m=location.pathname.match(/\/e\/([\w-]+)\.html$/);
+ var m=location.pathname.match(/\/e\/([\w-]+)(?:\.html|\/(?:index\.html)?)$/);
  if(m&&!L[m[1]]){L[m[1]]=dia;salvar()}
  contar();
  /* itens lidos ja entram apagados: observa a pagina enquanto ela chega */

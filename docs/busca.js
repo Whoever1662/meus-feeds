@@ -50,7 +50,7 @@
    info.innerHTML='';if(aviso){var pa=document.createElement('p');pa.className='busca-aviso';pa.textContent=aviso;info.appendChild(pa)}
    if(!total){var v=document.createElement('p');v.className='vazio';v.textContent='Nada encontrado para “'+txt+'”.';box.appendChild(v)}
    if(total<5){var ar=document.createElement('p');ar.className='busca-arq';var aa=document.createElement('a');
-    aa.href='arquivo.html?q='+encodeURIComponent(txt);aa.textContent='Procurar também no Arquivo (itens que já saíram) →';ar.appendChild(aa);box.appendChild(ar)}
+    aa.href='arquivo/?q='+encodeURIComponent(txt);aa.textContent='Procurar também no Arquivo (itens que já saíram) →';ar.appendChild(aa);box.appendChild(ar)}
    if(window.botoesSeguir)botoesSeguir();
    var lb=lerB(),k=-1;lb.forEach(function(b,i){if(b.q==txt)k=i});
    if(k>=0){var ids=[];lista.forEach(function(G){G.l.forEach(function(r){ids.push(r.id)})});lb[k].v=ids;gravarB(lb)}

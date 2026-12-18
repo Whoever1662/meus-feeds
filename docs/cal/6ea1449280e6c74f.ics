@@ -10,13 +10,13 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:6ea1449280e6c74f-20270115-insc@meus-feeds
-DTSTAMP:20261218T150048Z
+DTSTAMP:20261218T164638Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Fim das inscrições · Chamada Pública CNPq/Petrobras nº 31/2026
   - Projeto InspirAÇÃO
 DESCRIPTION:Editais e bolsas · https://whoever1662.github.io/meus-feeds/e/
- 6ea1449280e6c74f.html
-URL:https://whoever1662.github.io/meus-feeds/e/6ea1449280e6c74f.html
+ 6ea1449280e6c74f/
+URL:https://whoever1662.github.io/meus-feeds/e/6ea1449280e6c74f/
 END:VEVENT
 END:VCALENDAR

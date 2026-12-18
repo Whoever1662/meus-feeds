@@ -22,7 +22,7 @@ main{padding:20px 18px 48px}
 .bloco-topo h2{font-size:1.05rem;margin:0}
 .bloco-topo a{margin-left:auto;font-size:.85rem}
 .intro{color:var(--sub);font-size:.9rem;margin:0 0 12px}
-.legenda{color:var(--sub);font-size:.8rem;margin-top:24px;text-align:center}
+.legenda{color:var(--sub);font-size:.8rem;margin-top:24px;text-align:left}
 /* v157: legenda de afinidade em itens inteiros que quebram de linha (nada cortado no celular) */
 .legenda-afin{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 16px;margin:28px auto 0;padding:10px 14px;max-width:100%;box-sizing:border-box;font-size:.8rem;color:var(--sub);border-top:1px solid var(--linha)}
 .legenda-afin>b{font-weight:600;color:var(--tinta)}
@@ -258,3 +258,5 @@ body.busca-aberta .bt-rss{display:none}
 @view-transition{navigation:auto}
 @keyframes entrar{from{opacity:0;transform:translateY(4px)}
 to{opacity:1;transform:none}}
+.rodape-site{width:calc(100% - 36px);max-width:1004px;padding-left:0;padding-right:0}
+@media (max-width:760px){.rodape-site{width:calc(100% - 24px)}}

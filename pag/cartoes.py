@@ -9,7 +9,7 @@ import re
 import time
 import unicodedata as _ud
 from pathlib import Path
-from urllib.parse import quote, urlsplit
+from urllib.parse import quote, unquote, urlsplit
 
 import recorrentes as rec_mod
 import resumir
@@ -27,8 +27,25 @@ def _nome_pdf(url):
     nome = url.rstrip("/").split("/")[-1].split("?")[0]
     if nome in ("file", "download", "@@download", "view"):
         nome = url.rstrip("/").split("/")[-3] if url.count("/") > 3 else nome
-    nome = re.sub(r"\.pdf$", "", nome, flags=re.I).replace("_", " ").replace("-", " ")
-    return (nome[:70] or "documento") + " (PDF)"
+    nome = re.sub(r"\.pdf$", "", unquote(nome), flags=re.I).replace("_", " ").replace("-", " ").replace("+", " ")
+    nome = re.sub(r"\s+", " ", nome).strip()
+    # v158: nome cru de sistema (SEI 23090.026167 2026 81, hash, numero) vira um nome legivel
+    palavras = [w for w in re.findall(r"[A-Za-zÀ-ú]{3,}", nome) if w.upper() not in ("SEI", "PDF", "DOC")]
+    if len(palavras) < 2:
+        return "Documento do edital (PDF)"
+    return nome[:1].upper() + nome[1:70] + " (PDF)"
+
+
+def _nomes_pdfs(pdfs):
+    nomes = [_nome_pdf(u) for u in pdfs]
+    rep = {n for n in nomes if nomes.count(n) > 1}
+    cont, saida = {}, []
+    for u, n in zip(pdfs, nomes):
+        if n in rep:
+            cont[n] = cont.get(n, 0) + 1
+            n = n.replace(" (PDF)", f" {cont[n]} (PDF)")
+        saida.append((u, n))
+    return saida
 
 
 def ficha(e, contagem, atualizado):
@@ -39,7 +56,9 @@ def ficha(e, contagem, atualizado):
     fim = e.get("fim")
     topo = (f"<div class='ficha-topo'><a class='voltar' href='../../{rota(_aba_link(e))}'>← {esc(e['etiqueta'])}</a>"
             f"<h1 class='serif'>{esc(titulo)}</h1><div class='linha1'>{afinidade(e['estrelas'], mini=True)}"
-            f"<span>{esc(e['ranking_nome'])} {esc(e['nivel'])} · {e['pontos']} pontos</span>"
+            + f"<span>{esc(e['ranking_nome'] if (e.get('nivel') or '').strip() else 'Afinidade')} "
+              f"{esc(e['nivel'] if (e.get('nivel') or '').strip() else str(e['estrelas']) + ' de 5')}"
+            + (f" · {e['pontos']} pontos" if (e.get('pontos') or 0) > 0 else "") + "</span>"
             + ("<span class='destaque'>DESTAQUE · 5 ESTRELAS</span>" if e["estrelas"] == 5 else "")
             + ("<span class='selo-novo'>NOVO HOJE</span>" if e.get("novo") else "") + "</div></div>")
 
@@ -47,7 +66,9 @@ def ficha(e, contagem, atualizado):
     lado = ["<div class='secao'><h2>Prazo</h2><div class='grande'>"
             + (selo_item(e) or "<span class='prazo nd'>não identificado</span>") + "</div>"]
     if url_segura(e["link"]):
-        lado.append(f"<a class='botao' href='{esc(url_segura(e['link']))}'>Abrir página do edital</a>")
+        rot_pag = {"posdocs": "Abrir a página da vaga", "oportunidades": "Abrir a página da oportunidade",
+                   "artigos": "Abrir o artigo"}.get(e.get("aba"), "Abrir a página do edital")
+        lado.append(f"<a class='botao bt-oficial' href='{esc(url_segura(e['link']))}' target='_blank' rel='noopener'>{rot_pag} ↗</a>")
     # v138: so links do proprio orgao, de banca ou de site publico; nunca a URL crua no botao
     vistos_insc = set()
     for texto, url in reg.get("inscricao") or []:
@@ -61,6 +82,11 @@ def ficha(e, contagem, atualizado):
     if fim:
         lado.append(f"<a class='botao sec' href='{esc(_agenda('Prazo: ' + titulo, fim, e['link']))}'>"
                     "Pôr o prazo no Google Agenda</a>")
+    # v158: Seguir tambem na ficha (o mesmo botao dos cartoes; o index.js cuida dele)
+    sid = id_seguir(e)
+    if sid:
+        lado.append(f"<button class='botao sec seguir' data-f='{esc(sid)}'" + ("" if e.get("ficha") else " data-t='o'")
+                    + " aria-pressed='false' title='Seguir: o item aparece em Seguindo e na Agenda'>☆ Seguir</button>")
     lado.append("</div>")
     if e.get("provas"):
         lado.append("<div class='secao' id='provas'><h2>Provas anteriores (PCI)</h2><ul class='provas-ficha'>"
@@ -76,7 +102,7 @@ def ficha(e, contagem, atualizado):
     pdfs = [u for u in pdfs if url_segura(u)]
     if pdfs:
         lado.append("<div class='secao'><h2>Documentos</h2><ul>"
-                    + "".join(f"<li><a href='{esc(url_segura(u))}'>{esc(_nome_pdf(u))}</a></li>" for u in pdfs) + "</ul></div>")
+                    + "".join(f"<li><a href='{esc(url_segura(u))}'>{esc(n)}</a></li>" for u, n in _nomes_pdfs(pdfs)) + "</ul></div>")
 
     # coluna principal
     meio = []
@@ -107,6 +133,10 @@ def ficha(e, contagem, atualizado):
                 continue
             if isinstance(valor, str) and (len(valor.strip(" .:")) < 4 or valor.rstrip().endswith(":")):
                 continue                     # campo que veio vazio ("Pré-Requisitos:")
+            if rotulo == "Titulação exigida" and isinstance(valor, str) and e.get("aba") != "farmacia" \
+                    and re.search(r"(?i)medicina|resid[eê]ncia m[eé]dica|enfermagem|odontologia|nutri[cç][aã]o",
+                                  valor) and not re.search(r"(?i)f[ií]sica", valor):
+                continue                     # v158: titulacao de outra area (Medicina) num edital de Fisica
             if rotulo == "Do que se trata" and isinstance(valor, str):
                 valor = resumir._sem_titulo(valor, e.get("titulo") or "")   # v157: leitura antiga que repetia o titulo
                 if len(valor) < 60:
@@ -132,7 +162,7 @@ def ficha(e, contagem, atualizado):
                 "Confira sempre no edital oficial.</p>")
     corpo = (cabecalho("../../", e["aba"], contagem, atualizado) + "<main id='conteudo'>" + topo
              + f"<div class='grade'><div>{''.join(meio)}</div><aside class='lateral'>{''.join(lado)}</aside></div></main>")
-    return pagina(titulo, corpo, raiz="../../")
+    return pagina(titulo, corpo, ["index.js"] if id_seguir(e) else [], raiz="../../")
 
 
 # ---------------------------------------------------------------- inicio
@@ -146,7 +176,7 @@ def _card_compacto(e):
             + ">"
             "<button class='ocultar' aria-label='Ocultar este item neste navegador' "
             "title='Tirar este item do site (neste navegador)'>✕</button>"
-            + afinidade(e["estrelas"], dica=f"afinidade {e['estrelas']} de 5" + (f" · {e['pontos']} pontos" if e.get("pontos") else ""), mini=True)
+            + afinidade(e["estrelas"], dica=f"afinidade {e['estrelas']} de 5" + (f" · {e['pontos']} pontos" if (e.get("pontos") or 0) > 0 else ""), mini=True)
             + f"<h3><a href='e/{e['guid']}/'>{esc(e['titulo'])}</a></h3>"
             f"<div class='meta'><span class='tag'>{esc(e['etiqueta'])}</span>"
             + selo_item(e) + "</div>"
@@ -320,6 +350,13 @@ def _org_curto(org):
     org = re.split(r",\s+(?:atrav[eé]s|por meio|por interm[eé]dio|representad|neste ato|no uso|motivad|torna|com sede|"
                    r"situad|inscrit|CNPJ)\b|\s+[-–]\s+(?:CNPJ|torna)\b", org.strip(), maxsplit=1, flags=re.I)[0].strip(" ,;")
     org = re.sub(r"\s+(?:n[º°o]\.?|N[º°o]\.?)$", "", org).strip(" ,;")   # v157: "CNPq nº" -> "CNPq"
+    # v158: nome por extenso das agencias vira a sigla (e corrige "Cientifico" sem acento); "CNPq, o CISB e a SAAB"
+    # perde os artigos
+    org = re.sub(r"Conselho Nacional de Desenvolvimento Cient[ií]fico e Tecnol[oó]gico(?:\s*(?:[-–]\s*|\()CNPq\)?)?",
+                 "CNPq", org, flags=re.I)
+    org = re.sub(r"Coordena[cç][aã]o de Aperfei[cç]oamento de Pessoal de N[ií]vel Superior(?:\s*(?:[-–]\s*|\()CAPES\)?)?",
+                 "CAPES", org, flags=re.I)
+    org = re.sub(r"(,|\be)\s+(?:o|a|os|as)\s+(?=[A-ZÀ-Ú])", r"\1 ", org)
     if len(org) > 90:
         org = org[:89].rsplit(" ", 1)[0].rstrip(" ,;") + "…"
     return org
@@ -356,7 +393,7 @@ def _card(e, sem_estrelas=False):
                         " ".join([e.get("etiqueta") or "", " ".join(cargos), e.get("pci_vagas") or "",
                                   e.get("pci_formacao") or ""]), " ".join(e.get("motivos") or []),
                         " ".join([e.get("titulo") or "", e.get("etiqueta") or "", " ".join(cargos)]))
-    afin = ("" if sem_estrelas else afinidade(e["estrelas"], e["pontos"] or None, f"{e['ranking_nome']} {e['nivel']}"))
+    afin = ("" if sem_estrelas else afinidade(e["estrelas"], e["pontos"] if (e.get("pontos") or 0) > 0 else None, f"{e['ranking_nome']} {e['nivel']}"))
     classe = "doc" if sem_estrelas else f"s{e['estrelas']}"
     sub = (afin + f"<span class='tag tag-et'>{esc(e['etiqueta'])}</span>"
            + (f"<span class='card-selos'>{selos}</span>" if selos else "")
@@ -364,13 +401,14 @@ def _card(e, sem_estrelas=False):
               f"📝 {len(e['provas'])} prova{'s' if len(e['provas']) > 1 else ''}</a>" if e.get("provas") else "")
            + (f"<span class='tag salario' title='convertido pelo câmbio do BCE; valor bruto aproximado'>"
               f"{esc(e['salario_brl'])}</span>" if e.get("salario_brl") else ""))
-    return (f"<div class='card v143 {classe}{' novo' if e.get('novo') else ''}' data-id='{e['guid']}' "
+    return (f"<div class='card v143 {classe}{' novo' if e.get('novo') else ''}{' andam' if e.get('andamento') else ''}' data-id='{e['guid']}' "
             f"data-et='{esc(e['etiqueta'])}' data-grp='{esc(e.get('aba') or '')}' data-s='{0 if sem_estrelas else e['estrelas']}' "
             f"data-pts='{e['pontos']}' data-ord='{int(fim)}' data-visto='{int(e.get('visto') or 0)}'"
             f" data-sal='{1 if e.get('salario_brl') else 0}'{attrs}>"
             f"<h3><a href='e/{e['guid']}/'>{esc(e['titulo'])}</a></h3>"
-            f"<div class='card-linha'><span class='card-org'>{esc(linha_org)}</span>{selo_item(e)}</div>"
-            f"<div class='card-sub'>{sub}</div>"
+            + (f"<div class='card-linha'><span class='card-org'>{esc(linha_org)}</span>{selo_item(e)}</div>"
+               f"<div class='card-sub'>{sub}</div>" if linha_org else
+               f"<div class='card-sub'>{selo_item(e)}{sub}</div>")
             + (f"<div class='cargos'>{esc(_cargos_curto(cargos))}"
                + (f"<span class='pci-vagas'> · {esc(e['pci_vagas'])}</span>" if e.get("pci_vagas") else "")
                + "</div>" if cargos else "")
@@ -384,12 +422,18 @@ def _card(e, sem_estrelas=False):
 
 
 def _com_divisores(ordem, novos):
-    """Cartoes com um divisor "Novos hoje" antes dos novos e "Anteriores" depois."""
+    """Cartoes com um divisor "Novos hoje" antes dos novos e "Anteriores" depois.
+    v158: concurso de inscricao encerrada (em andamento) vai para um grupo proprio no fim."""
+    andam = [e for e in ordem if e.get("andamento")]
+    abertos = [e for e in ordem if not e.get("andamento")]
+    fim = ("<div class='divisor andam-div'>Inscrições encerradas · concurso em andamento</div>"
+           + "".join(_card(e) for e in andam)) if andam else ""
     if not novos:
-        return "".join(_card(e) for e in ordem)
+        return "".join(_card(e) for e in abertos) + fim
     return (f"<div class='divisor novo-div'>Novos hoje · {novos}</div>"
-            + "".join(_card(e) for e in ordem if e.get("novo"))
-            + "<div class='divisor'>Anteriores</div>" + "".join(_card(e) for e in ordem if not e.get("novo")))
+            + "".join(_card(e) for e in abertos if e.get("novo"))
+            + "<div class='divisor ant-div'>Anteriores</div>" + "".join(_card(e) for e in abertos if not e.get("novo"))
+            + fim)
 
 
 def _bloco_preparo(nome, prep, ficha=False):
@@ -529,9 +573,11 @@ def _ficha(fid, f):
                  "organizar por elas.</p></div>")
     fixo = bool(f.get("fixo"))
     conferida = f"conferida em {data_br(f['conferida'])}" if f.get("conferida") else "ainda não conferida na página oficial"
-    rodape = (f"<p class='legenda ficha-fonte'>{conferida}"
-              + (f" · <a href='{esc(f['url'])}'>página do concurso ↗</a>" if url_segura(f.get("url")) else "")
-              + (" · a página oficial não abriu na última tentativa" if f.get("erro") else "") + "</p>")
+    # v158: a pagina oficial vira botao na cor principal, no topo da ficha e de novo no rodape (antes era link miudo)
+    bt_oficial = (f"<a class='botao bt-oficial' href='{esc(url_segura(f['url']))}' target='_blank' rel='noopener'>"
+                  "Abrir a página do concurso ↗</a>") if url_segura(f.get("url")) else ""
+    rodape = (f"<div class='ficha-fonte'><span class='legenda'>Página oficial {conferida}"
+              + (" · não abriu na última tentativa" if f.get("erro") else "") + "</span>" + bt_oficial + "</div>")
     return (f"<div class='concurso ficha' data-c='f{esc(fid)}' data-f='{esc(fid)}' data-nome='{esc(f.get('nome'))}' "
             + attrs_busca(f.get("nome") or "", "", "", " ".join(str(v) for _, v in f.get("resumo") or [])) + " "
             f"data-prox='{int(prox[0]) if prox else 0}' data-proxn='{esc(prox[1]) if prox else ''}' "
@@ -543,7 +589,7 @@ def _ficha(fid, f):
             + f"<div class='concurso-topo'><h2>{esc(f.get('nome'))}</h2>"
             f"<span class='qtd'>{len(docs)} documento{'' if len(docs) == 1 else 's'} na página oficial</span>"
             f"<button class='seguir' data-f='{esc(fid)}' aria-pressed='true'>"
-            f"{'★ Seguindo (fixo)' if fixo else '★ Seguindo'}</button></div>"
+            f"{'★ Seguindo (fixo)' if fixo else '★ Seguindo'}</button>{bt_oficial}</div>"
             + (f"<dl class='ficha-resumo'>{resumo}</dl>" if resumo else "")
             + ("<ol class='linha-tempo'>" + "".join(linhas) + "</ol>" if linhas else
                "" if outros else "<p class='vazio'>Nenhum documento lido da página oficial ainda.</p>")
@@ -716,7 +762,7 @@ def _ferramentas(aba, itens, etiquetas, chips):
             "<span class='nf'></span></button>"
             "<select class='ordem' aria-label='Ordenar'><option value='novos'>Novos, depois afinidade</option>"
             "<option value='pts'>Só por afinidade</option><option value='prazo'>Prazo mais próximo</option></select>"
-            "<button class='acao modo' aria-pressed='false' title='Trocar entre cartões e lista compacta'>Lista</button>"
+            "<button class='acao modo' aria-pressed='false' title='Trocar entre cartões e lista compacta'>☰ Ver em lista</button>"
             f"</div><div class='chips-rapidos'>{''.join(chips)}</div>"
             f"<div class='filtros' id='f-{aba}'>{filtros}</div>")
 

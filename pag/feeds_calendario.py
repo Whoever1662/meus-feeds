@@ -149,7 +149,7 @@ def _calendario(eventos):
             + (f" <span class='ag-etapa'>· {esc(nome)}</span>" if e.get("andamento") else "") + "</span>"
             "</a>"
             for nome, classe, e in evs if id_seguir(e)) + "<span class='ag-nada'>nada marcado para hoje</span>"
-        linhas.append(f"<div class='ag-dia{' hoje' if dias == 0 else ''}{' perto' if 0 < dias < 7 else ''}'>"
+        linhas.append(f"<div class='ag-dia{' hoje' if dias == 0 else ''}{' perto' if 0 < dias <= 7 else ''}'>"
                       f"<div class='ag-data'><b>{d.day}</b><span>{SEM_CURTO[d.weekday()]}</span></div>"
                       f"<div class='ag-evs'><div class='ag-quando'>{quando}</div>{itens}</div></div>")
     # v144 (L10): a agenda (todos os eventos, filtrados no navegador) so baixa quando ha algo seguido

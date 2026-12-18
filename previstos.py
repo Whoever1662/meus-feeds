@@ -764,6 +764,7 @@ def _descobrir(config, estado, baixar, regiao_ok, manuais, cliente_pci, avisar, 
                           "obs_motivo": f"vaga de {(area or {}).get('nome', 'sua área')} ainda não confirmada",
                           "resumo": ult["t"], "link": ult["l"], "fonte": ult.get("f") or "",
                           "fontes": _fontes(c), "n_noticias": len(c["n"]), "nasceu": c.get("nasceu"),
+                          "data_noticia": ult.get("d"),
                           "mudou": c.get("m") or ult.get("d") or agora})
             continue
         if not c.get("visivel") or c.get("passou") or not c.get("n"):
@@ -784,7 +785,10 @@ def _descobrir(config, estado, baixar, regiao_ok, manuais, cliente_pci, avisar, 
         if pci_c.get("p") and _SELECAO.search(_sem_acento(pci_c["p"].get("titulo") or "")):
             pci_c["p"] = None                  # achado antigo era selecao temporaria
         ult = c.get("r") or c["n"][0]
+        if re.search(r"\breda\b|regime especial de direito administrativo", _sem_acento(ult.get("t") or "")):
+            continue                           # v158: REDA (temporario, ex.: SEC BA) nao e concurso previsto
         saida.append({**(c.get("info") or {}),
+                      "data_noticia": ult.get("d"),
                       "nome": c["rotulo"], "aba": c["aba"], "tipo": c.get("tipo") or _tipo_da_chave(c["chave"]),
                       "situacao": "edital" if pci_c.get("p") else c["s"], "auto": True,
                       "resumo": ult["t"], "link": ult["l"], "fonte": ult.get("f") or "",

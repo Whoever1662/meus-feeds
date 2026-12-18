@@ -165,4 +165,7 @@ def salvar(estado, agora=None):
 
 
 def resumo():
-    return f"{CONTA['304']} página(s) sem mudança (304) e {CONTA['200']} baixada(s) inteira(s) com validador"
+    # v158: sem jargao (304, validador) na pagina Saude das fontes
+    n1, n2 = CONTA['304'], CONTA['200']
+    return (f"Nesta atualização, {n1} {'página não tinha mudado' if n1 == 1 else 'páginas não tinham mudado'} desde a "
+            f"leitura anterior e {n2} {'foi lida' if n2 == 1 else 'foram lidas'} de novo por inteiro.")

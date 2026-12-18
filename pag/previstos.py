@@ -50,6 +50,9 @@ def _cartao_previsto(x, rotulo_aba=""):
     passos = "".join(f"<i class='{'ok' if i <= etapa else ''}' title='{esc(n)}'></i>"
                      for i, (_, n, _) in enumerate(_FUNIL)) + "<i title='Edital'></i>"
     desde = f" desde {data_br(x['mudou'])}" if x.get("mudou") else ""
+    dn = x.get("data_noticia")
+    if dn and x.get("mudou") and x["mudou"] - dn > 30 * 86400:
+        desde = f" · notícia mais recente de {data_br(dn)}"   # v158: notícia velha nao parece fato de agora
     linhas = [f"<div class='prev-passos'>{passos}<span>{esc(rot.lower())}{desde}</span></div>"]
     selos = []                                    # v136: o que a maquina conferiu
     if x.get("area_ok"):
@@ -94,7 +97,10 @@ def _cartao_previsto(x, rotulo_aba=""):
             f"<div class='prev-topo'><span class='prev-tipo'>{esc((rotulo_aba + ' · ') if rotulo_aba else '')}"
             f"{esc(_TIPO.get(x.get('tipo'), x.get('tipo') or ''))}</span>"
             + ("<span class='selo-novo'>NOVO</span>" if novo else "") + "</div>"
-            f"<h3>{esc(x['nome'])}</h3>" + "".join(linhas) + "</article>")
+            f"<h3>{esc(x['nome'])}</h3>" + "".join(linhas)
+            # v158: Ocultar tambem nos previstos (o mesmo do cartao de edital)
+            + "<div class='card-acoes prev-acoes'><button class='ocultar' aria-label='Ocultar este item neste navegador' "
+              "title='Tirar este item do site (neste navegador)'>✕ Ocultar</button></div></article>")
 
 
 def _sem_acento_classe(txt):
@@ -129,7 +135,7 @@ def _quadro_previstos(previstos, aba="concursos"):
               "anterior, de prova ou de resultado não cria cartão; previsão com mais de 2 meses só entra depois "
               "de eu conferir que nada mais novo saiu. Em universidade e instituto federal o cartão só entra "
               "se alguma notícia citar vaga da sua área. As mudanças chegam também no feed "
-              "<i>Previstos</i> desta aba (aba Feeds).</p>")
+              "<i>Previstos</i> desta aba (botão Feed RSS, no topo).</p>")
     if not previstos:                   # a subpagina aparece mesmo vazia, para nao sumir do site
         return (_rotulo_previstos([]), como + "<p class='vazio'>Nenhum concurso previsto no momento. Os cartões "
                 "aparecem sozinhos quando sai notícia de um concurso previsto do Nordeste ou nacional (se for só "

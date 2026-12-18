@@ -47,17 +47,25 @@
    for(i=0;i<ids.length;i++)if(ids[i]&&!L[ids[i]])n++;
    for(i=0;i<nv.length;i++)if(nv[i]&&!L[nv[i]])k++;
    var sn=a.querySelector('.n:not(.nv)'),sv=a.querySelector('.n.nv');
-   if(sn)sn.textContent=n||'';
+   /* v158: aba com itens e nada por ler mostra um check cinza no lugar do numero (a aba nao muda de largura) */
+   var tem=ids.join('')!=='';
+   if(sn){sn.textContent=n?String(n):(tem?'\u2713':'');sn.classList.toggle('tudo-lido',tem&&!n);
+    sn.title=n?(n+(n>1?' itens n\u00e3o lidos':' item n\u00e3o lido')):(tem?'Tudo lido':'')}
+   a.classList.toggle('tem-nv',!!k);
    if(k){if(!sv){sv=document.createElement('span');sv.className='n nv';a.appendChild(sv)}sv.textContent='+'+k}
    else if(sv)sv.parentNode.removeChild(sv)});
   /* v156: aba Seguindo: +N com as novidades (avisos, documentos novos) dos concursos que voce segue */
   document.querySelectorAll('nav.abas-faixa a[data-seg]').forEach(function(a){
    var S=seg(a),l=seguidos(a),k=0;
    l.forEach(function(f){(S[f]||[]).forEach(function(i){if(!L[i])k++})});
-   var sv=a.querySelector('.n.nv');a.classList.toggle('seg-nv',!!k);
+   /* v158: a aba Seguindo mostra em todas as paginas quantos itens voce segue (antes so em Seguindo) */
+   var sq=a.querySelector('.n:not(.nv)');if(!sq){sq=document.createElement('span');sq.className='n';a.insertBefore(sq,a.querySelector('.n.nv'))}
+   sq.textContent=l.length?String(l.length):'\u00b7';sq.classList.toggle('vazia',!l.length);sq.title=l.length?(l.length+(l.length>1?' itens seguidos':' item seguido')):'';
+   var sv=a.querySelector('.n.nv');a.classList.toggle('seg-nv',!!k);a.classList.toggle('tem-nv',!!k);
    if(k){if(!sv){sv=document.createElement('span');sv.className='n nv';a.appendChild(sv)}sv.textContent='+'+k}
    else if(sv)sv.parentNode.removeChild(sv)});
   botao();
+  H.classList.add('contou');
  }
  function seg(a){var S={};(a.getAttribute('data-seg')||'').split(';').forEach(function(p){var j=p.indexOf(':');
   if(j>0)S[p.slice(0,j)]=p.slice(j+1).split(',').filter(ok)});return S}
@@ -113,6 +121,9 @@
   var obs={};rolar=function(el){var i=el.getAttribute('data-id');if(L[i]||!el.classList||!(el.classList.contains('card')||el.classList.contains('prev')))return;
    if(obs[i]===el)return;obs[i]=el;io.observe(el)}}
  window.marcarLido=ler;
+ /* v158: a busca monta os cartoes depois da carga: pinta lido e poe a bolinha neles tambem */
+ window.pintarLidos=function(raiz){var cb=comBotao,ro=rolar;comBotao=true;rolar=null;
+  (raiz||document).querySelectorAll('[data-id]').forEach(pintar);comBotao=cb;rolar=ro};
  var m=location.pathname.match(/\/e\/([\w-]+)(?:\.html|\/(?:index\.html)?)$/);
  if(m&&!L[m[1]]){L[m[1]]=dia;salvar()}
  contar();
@@ -125,7 +136,7 @@
  /* modo lista e ocultos: so nas paginas que tem o index.js (ele tira este estilo quando assume) */
  var eu=document.currentScript,oc=Object.keys(O).filter(ok),comIndex=!!(eu&&/[?&]o=1/.test(eu.src));
  if(comIndex&&modo=='lista')H.classList.add('modo-lista');
- if(oc.length&&comIndex)estilo('cedo-ocultos',oc.map(function(i){return '.card[data-id="'+i+'"]'}).join(',')+'{display:none}');
+ if(oc.length&&comIndex)estilo('cedo-ocultos',oc.map(function(i){return '.card[data-id="'+i+'"],.prev[data-id="'+i+'"]'}).join(',')+'{display:none}');
  /* clique em qualquer link de um cartao marca o item como lido (o botao Seguir e o Ocultar nao) */
  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
   var c=a.closest('[data-id]');if(c)ler(c.getAttribute('data-id'))},true);

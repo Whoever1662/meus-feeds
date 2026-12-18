@@ -24,7 +24,7 @@ def escrever_amostra(saida, entradas, artigos, previstos, contagem, atualizado):
                        "<button class='seguir' aria-pressed='false'>☆ Seguir</button>"
                        "<button class='seguir' aria-pressed='true'>★ Seguindo</button>"
                        "<button class='acao'>Salvar esta busca</button>"
-                       "<button class='modo' aria-pressed='false'>Lista</button></div>"
+                       "<button class='modo' aria-pressed='false'>☰ Ver em lista</button></div>"
                        "<div class='marcar-lidos'><button type='button'>✓ Marcar tudo como lido</button></div>"
                        "<div class='marcar-lidos'><button type='button' disabled>✓ Tudo lido nesta página</button></div>",
                        "Os dois últimos são o botão de baixo das abas em Hoje, Física e Farmácia: marca só os itens da "
@@ -32,6 +32,9 @@ def escrever_amostra(saida, entradas, artigos, previstos, contagem, atualizado):
 
     partes.append(_sec("Selos e marcas", "<div class='amostra-linha'>"
                        + selo_prazo(agora + 3 * 86400) + selo_prazo(agora + 40 * 86400) + selo_prazo(agora - 86400)
+                       + selo_item({"inicio": agora + 5 * 86400, "fim": agora + 20 * 86400})
+                       + selo_item({"fim": agora + 7 * 86400, "aba": "oportunidades"})
+                       + selo_item({"andamento": {"prox": (agora + 10 * 86400, "prova objetiva")}})
                        + "<span class='selo-grupo'>grupo seguido</span><span class='selo-novo'>NOVO HOJE</span>"
                        + "<span class='tag'>etiqueta</span>"
                        + "".join(afinidade(n) for n in (1, 2, 3, 4, 5)) + "</div>"))

@@ -178,7 +178,7 @@ def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="",
     # (oportunidades e pos-docs seguidos e as datas dos proximos dias), sem baixar as outras paginas
     h0 = hoje()
     t_itens = "".join(f"<i data-f='{esc(id_seguir(e))}' data-nome='{esc(e['titulo'])}' data-tipo='{aba}' "
-                      f"data-fim='{int(e.get('fim') or 0)}'></i>"
+                      f"data-fim='{int(e.get('fim') or 0)}' data-s='{int(e.get('estrelas') or 0)}'></i>"
                       for aba in ("posdocs", "oportunidades") for e in por_aba[aba] if id_seguir(e) and not e.get("ficha"))
     t_ev = "".join(f"<i data-f='{esc(id_seguir(e))}' data-d='{(d - h0).days}'></i>"
                    for d, _, _, e in eventos if id_seguir(e) and 0 <= (d - h0).days < DIAS_NO_CALENDARIO)

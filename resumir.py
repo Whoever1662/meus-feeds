@@ -291,7 +291,8 @@ def link_de_inscricao_ok(url, base):
         return False
     if host == "docs.google.com" and u.path.startswith("/forms/"):
         return True                                    # formulario de bolsa/pos-doc
-    if _dominio_base(host) == _dominio_base(urlparse(base or "").netloc):
+    if _dominio_base(host) == _dominio_base(urlparse(base or "").netloc) and \
+            not any(b in host for b in _BLOGS):   # v158: em blog agregador, outro post nao e inscricao
         return True
     if re.search(r"\.(gov|edu|jus|leg|mp|mil)\.br$", host) or re.search(r"(^|\.)u[a-z]{2,6}\.br$", host):
         return True
@@ -303,6 +304,8 @@ def rotulo_inscricao(texto):
     t = limpar(texto or "")
     if not t or re.search(r"https?://|www\.|\.com|\.br/|/", t) or len(t) > 60:
         return ""
+    if _NAV_BLOG.search(t.strip(" »«›‹→←.")):
+        return ""                        # v158: link de navegacao do blog, nao e inscricao
     return t
 
 
@@ -676,7 +679,7 @@ def remuneracao(orig, norm, preferir=None):
         partes.append(f"{valor} ({rotulo})")
         if len(partes) >= 4:
             break
-    return " + ".join(partes) if partes else None
+    return _rotulos_remuneracao(" + ".join(partes)) if partes else None
 
 
 def taxa(orig, norm):
@@ -1486,11 +1489,64 @@ def fim_das_inscricoes(valor, referencia=None):
     return quando, len(datas) >= 2 or bool(re.search(r"\bate\b", v))
 
 
+_NAV_BLOG = re.compile(r"(?i)^(?:postagem|postagens|post|posts|mensagem|artigo)s? (?:mais )?(?:recentes?|antigas?|"
+                       r"anterior(?:es)?|seguintes?|novas?)$|^(?:p[aá]gina inicial|in[ií]cio|home|pr[oó]xim[ao]s?|"
+                       r"anterior|newer posts?|older posts?|leia mais|veja mais|ler mais|saiba mais|continue lendo|"
+                       r"compartilhar|coment[aá]rios?)$")
+_BLOGS = ("blogspot.", "wordpress.com", "medium.com", "tumblr.com", "wixsite.com", "webnode.")
+
+
+def _rotulos_remuneracao(texto):
+    """v158: "R$ x (remuneracao) + R$ y (vencimento) + ... (remuneracao)" -> sem rotulo repetido e sem "+"
+    (os valores nao se somam)."""
+    partes = [p.strip() for p in re.split(r"\s\+\s", texto) if p.strip()]
+    if len(partes) < 2:
+        return texto
+    vistos, saida = set(), []
+    for p in partes:
+        m = re.search(r"\(([^)]+)\)\s*$", p)
+        rot = m.group(1).lower() if m else p
+        if rot in vistos:
+            continue
+        vistos.add(rot)
+        saida.append(p)
+    return " · ".join(saida)
+
+
+def arrumar_campos(campos):
+    """v158: limpa campos lidos (tambem os guardados em leituras antigas)."""
+    d = dict(campos)
+    saida = []
+    for rotulo, valor in campos:
+        if isinstance(valor, str):
+            v = valor.strip()
+            if rotulo == "Data da prova" and v == (d.get("Inscrições") or "").strip():
+                continue                  # prova = periodo de inscricao: leitura errada
+            if rotulo == "Do que se trata":
+                outros = " ".join(x for r, x in campos if r != rotulo and isinstance(x, str))
+                if v[:1].islower() or (len(v) > 40 and v[:60] in outros):
+                    continue              # comeca no meio da frase ou repete Cargo e vagas
+                v = re.sub(r"\s+[-–|:]\s+\S{0,3}(\.\.\.|…)$", "", v)   # cortado pela fonte (" - D...")
+            if rotulo == "Remuneração":
+                v = _rotulos_remuneracao(v)
+                m = re.match(r"(?i)^from\s+(.+?)\s+to\s+(.+)$", v)
+                if m:
+                    v = f"de {m.group(1)} a {m.group(2)}"
+                v = re.sub(r"(?i)\bper month\b", "por mês", v)
+                v = re.sub(r"(?i)\bper (?:year|annum)\b", "por ano", v)
+                v = re.sub(r"(?i)\bgross\b", "bruto", v)
+            if rotulo == "Inscrições" and "(expiration)" in v:
+                v = re.sub(r"^até\s+", "anúncio expira em ", v.replace(" (expiration)", ""))
+            valor = v
+        saida.append((rotulo, valor))
+    return saida
+
+
 def campos_do_registro(registro):
     """Campos (rotulo, valor) de um resumo; resumos antigos so tem o HTML."""
     registro = registro or {}
     if registro.get("campos"):
-        return [tuple(c) for c in registro["campos"]]
+        return arrumar_campos([tuple(c) for c in registro["campos"]])
     campos = []
     for m in re.finditer(r"<li><b>(.*?):</b>\s*(.*?)</li>(?=<li><b>|</ul>)", registro.get("html") or "", re.S):
         valor = m.group(2)
@@ -1499,7 +1555,7 @@ def campos_do_registro(registro):
         else:
             valor = html.unescape(re.sub(r"<[^>]+>", "", valor))
         campos.append((html.unescape(m.group(1)), valor))
-    return campos
+    return arrumar_campos(campos)
 
 
 def data_do_campo(registro, rotulo):

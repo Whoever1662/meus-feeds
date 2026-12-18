@@ -39,7 +39,7 @@ def _painel_hoje(por_aba, artigos, eventos, contagem, previstos=None):
                             "<a href='seguindo/'>ver →</a>")
                + "<div class='lista-compacta'>" + "".join(_card_compacto(e) for e in docs) + "</div></div>")
     partes.append(_area_hoje("acompanhando area-seguindo", "Seguindo",
-                  "<div class='hoje-seguindo'><div class='bq-cab'><h2>O que você segue</h2>"
+                  "<div class='hoje-seguindo'><div class='bq-cab'><span class='seg-resumo'></span>"
                   "<a href='seguindo/'>ver em Seguindo →</a></div><ul><li class='seg-vazio'>Você ainda não segue "
                   "nada. Toque em ☆ Seguir num edital, numa oportunidade ou num pós-doc e ele aparece aqui, com a "
                   "próxima data.</li></ul></div>" + seg))
@@ -62,6 +62,7 @@ def _painel_hoje(por_aba, artigos, eventos, contagem, previstos=None):
     art = ""
     if artigos and artigos[0].get("data"):
         lote = lotes_de_artigos(artigos)[0][1]         # v135: o ultimo lote publicado, nao o dia do calendario
+        lote = [a for a in lote if not arxiv_antigo(a)] or lote   # v158: versao nova de arXiv antigo nao e "do dia"
         art = ("<div class='bloco bq bq-artigos'>"
                + _cab_bloco("Artigos do dia", len(lote), "os de maior afinidade entre os lidos das revistas "
                             "na última noite", "<a href='fisica/artigos/'>ver os dos últimos 30 dias →</a>")

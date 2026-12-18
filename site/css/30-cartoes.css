@@ -81,7 +81,7 @@ nav.abas-faixa .n.nv,nav.abas-faixa a.ativa .n.nv{margin-left:4px}
 .destaque{border-radius:5px;padding:1px 7px;font-size:.75rem;letter-spacing:.04em;background:var(--s5bg);color:var(--destaque-tinta);border:1px solid var(--s4);font-weight:700}
 .divisor.novo-div{margin-top:4px;color:var(--novo)}
 .subaba .mais{color:var(--sobre-acento);padding:1px 7px;font-size:.75rem;border-radius:999px;background:var(--novo)}
-.card.s4{background:linear-gradient(90deg,var(--s4bg),var(--sup) 35%)}
+
 .divisor.novo-div::after{background:var(--s4)}
 .paginas-abas .pag .n.novos{background:var(--novo);color:var(--sobre-acento)}
 .card.v136 .card-topo{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
@@ -113,7 +113,7 @@ nav.abas-faixa .n.nv,nav.abas-faixa a.ativa .n.nv{margin-left:4px}
 .card.v136.s5{border-left:4px solid var(--s5)}
 .card.v136.s4{border-left:4px solid var(--s4)}
 .card.v136.s3{border-left:4px solid var(--s3)}
-.card.v136.s2,.card.v136.s1{border-left:4px solid var(--s2)}
+.card.v136.s2{border-left:4px solid var(--s2)}.card.v136.s1{border-left:4px solid var(--s1)}
 .tag{padding:2px 8px;border-radius:6px;background:var(--cinza2);color:var(--sub)}
 button.seguir:hover{border-color:var(--acento);color:var(--acento)}
 button.seguir{font:inherit;font-size:.75rem;font-weight:700;border:1px solid var(--borda);background:var(--sup);color:var(--sub);border-radius:999px;padding:2px 9px;cursor:pointer;white-space:nowrap;flex:none;width:auto;display:inline-block}
@@ -169,7 +169,7 @@ html.modo-lista .lista-grade>.card.v143 .card-acoes .abrir{display:none}
 @media (max-width:760px){
 nav.abas-faixa .n{margin-left:0}
 }
-.card.oculto{display:none}
+.card.oculto,.prev.oculto{display:none}
 @media (max-width:760px){
 .card.compacto h3{order:2;flex:1 1 100%}
 }
@@ -189,7 +189,7 @@ nav.abas-faixa .n{margin-left:0}
 .chip.ativo .n{background:none;color:inherit}
 .lista-compacta,.lista,.lista-grade{background:none;border:0;border-radius:0;box-shadow:none;overflow:visible}
 .lista>.divisor,.lista-grade>.divisor{font-size:.75rem;letter-spacing:.07em;background:none;border:0;padding:8px 4px 0}
-.lista>.card:not(.s3):not(.s4):not(.s5)::after,.lista-grade>.card:not(.s3):not(.s4):not(.s5)::after,.lista-compacta>.card:not(.s3):not(.s4):not(.s5)::after{background:var(--s2)}
+
 .linhas{border-radius:12px;background:none;border:0;padding:0;box-shadow:none}
 .lista-grade,.lista,.lista-compacta{align-items:stretch}
 .lista>.card,.lista-grade>.card{position:relative;background:var(--sup);opacity:1;box-shadow:var(--sombra);width:auto;max-width:none;margin:0;box-sizing:border-box}
@@ -202,7 +202,7 @@ nav.abas-faixa .n,nav.abas-faixa .n.nv,nav.abas-faixa a.ativa .n.nv{position:abs
 nav.abas-faixa .n.nv{display:none}
 .ferramentas .acao,.ferramentas.fixa .acao{width:auto;flex:none}
 }
-.card,.lista-compacta>.card,.linha{background:var(--sup);border:1px solid var(--borda);border-left:4px solid var(--s2);border-radius:12px;box-shadow:var(--sombra);padding:12px 14px;margin:0;opacity:1}
+.card,.lista-compacta>.card,.linha{background:var(--sup);border:1px solid var(--borda);border-left:4px solid var(--borda);border-radius:12px;box-shadow:var(--sombra);padding:12px 14px;margin:0;opacity:1}
 .card.s5{border-left:4px solid var(--s5);border-left-color:var(--s5);background:var(--sup);box-shadow:var(--sombra)}
 .card.s4{border-left-color:var(--s4)}
 .card.s3{border-left:4px solid var(--s3);border-left-color:var(--s3)}
@@ -246,8 +246,6 @@ nav.abas-faixa .n.nv,nav.abas-faixa a.ativa .n.nv{background:var(--notif);color:
 /* aba Seguindo com novidade dos concursos seguidos: no celular o selo vermelho toma o lugar do numero */
 @media (max-width:760px){nav.abas-faixa a.seg-nv .n.nv{display:inline-block}nav.abas-faixa a.seg-nv .n:not(.nv){display:none}}
 .subaba .mais.nv{background:var(--notif);color:var(--notif-tinta);font-weight:700}
-/* v157: itens do dia com fundo levemente esverdeado (--novo-fundo, claro e escuro); lido vence */
-.card.novo[data-id],.prev.prev-novo[data-id]{background:var(--novo-fundo)}
 /* itens ja lidos (classe posta pelo cedo.js). v157: bem mais diferentes do nao lido: fundo rebaixado (mais perto do
    fundo da pagina), sem sombra, borda esquerda cinza, titulo sem negrito e em cinza, selos e barras apagados */
 [data-id].lido h3,[data-id].lido h3 a,[data-id].lido .card-org,[data-id].lido .card-tipo,[data-id].lido .motivos,[data-id].lido .prev-tipo,[data-id].lido .prev-resumo,[data-id].lido .prev-resumo a,[data-id].lido .autores,[data-id].lido .cargos{color:var(--lido-tinta)}
@@ -262,3 +260,31 @@ button.lido-b::before{content:"";position:absolute;inset:-10px}
 button.lido-b:hover{border-color:var(--acento)}
 button.lido-b[aria-pressed=true]{background:var(--lido-check);border-color:var(--lido-check)}
 @media (max-width:560px){button.lido-b{width:24px;height:24px;min-width:24px}}
+/* v158: fundo do cartao com um tom suave da cor da afinidade (1 a 5); borda esquerda na mesma cor.
+   "Do dia" vira faixa verde a esquerda (mais o ponto verde antes do titulo); "lido" apaga o cartao por cima. */
+.card[data-id].s1{background:var(--afin1-fundo);border-left-color:var(--afin1)}
+.card[data-id].s2{background:var(--afin2-fundo);border-left-color:var(--afin2)}
+.card[data-id].s3{background:var(--afin3-fundo);border-left-color:var(--afin3)}
+.card[data-id].s4{background:var(--afin4-fundo);border-left-color:var(--afin4)}
+.card[data-id].s5{background:var(--afin5-fundo);border-left-color:var(--afin5)}
+.card.novo[data-id],.prev.prev-novo[data-id]{border-left:6px solid var(--novo)}
+.card.lido[data-id],.prev.lido[data-id],.card.lido[data-id].novo{background:var(--lido-fundo);box-shadow:none;border-color:var(--lido-borda);border-left:4px solid var(--lido-borda)}
+/* v158: contadores das abas. Ficam escondidos (sem ocupar espaco diferente) ate o cedo.js contar o que nao foi lido,
+   para nao aparecer o total e depois o numero certo. O +N vermelho fica por cima do canto da aba, sem empurrar nada. */
+nav.abas-faixa a{position:relative}
+html:not(.contou) nav.abas-faixa a[data-ids] .n,html:not(.contou) nav.abas-faixa a[data-seg] .n{visibility:hidden}
+nav.abas-faixa .n.tudo-lido{background:none;color:var(--lido-tinta);font-weight:700}
+nav.abas-faixa a.ativa .n.tudo-lido{background:none;color:var(--acento)}
+@media (min-width:761px){
+nav.abas-faixa .n.nv,nav.abas-faixa a.ativa .n.nv{position:absolute;top:1px;right:-2px;margin:0;min-width:0;font-size:.62rem;line-height:15px;padding:0 5px;z-index:1}
+}
+@media (max-width:760px){
+nav.abas-faixa a.tem-nv .n.nv{display:inline-block}
+nav.abas-faixa a.tem-nv .n:not(.nv){display:none}
+nav.abas-faixa a:not(.tem-nv) .n:not(.nv){background:var(--cinza2);color:var(--topo-sub)}
+nav.abas-faixa a.ativa:not(.tem-nv) .n:not(.nv){background:var(--acento);color:var(--sobre-acento)}
+}
+nav.abas-faixa .n.vazia{visibility:hidden}
+.prev .prev-acoes{display:flex;justify-content:flex-end;margin-top:8px;padding-top:6px;border-top:1px solid var(--linha)}
+.prev .prev-acoes .ocultar{position:static;width:auto;height:auto;min-height:36px;padding:0 12px;border-radius:10px;opacity:1;border:1px solid transparent;color:var(--sub);font-size:.85rem}
+.prev .prev-acoes .ocultar:hover{border-color:var(--verm);color:var(--verm)}

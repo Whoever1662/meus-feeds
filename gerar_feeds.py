@@ -519,7 +519,12 @@ def registrar_saude(cfg, slug, problema, saude, avisos, novos_alertas, n=None):
     # v157: na Saude das fontes, a secao do site onde a fonte entra (o "grupo" do feeds.yml e "Oportunidades" para quase todas)
     _sec = {"concursos": "Física", "farmacia": "Farmácia", "oportunidades": "Oportunidades", "acompanhando": "Seguindo",
             "posdocs": "Pós-docs", "artigos": "Artigos"}.get(cfg.get("aba") or "", cfg.get("grupo", "Outros"))
-    det.update({"nome": cfg["nome"], "url": endereco_principal(cfg), "grupo": _sec,
+    # v158: feeds que so alimentam outro (concursos-fisica, posdoc-fisica) tambem pela secao certa
+    _sec = {"concursos-fisica": "Física", "posdoc-fisica": "Pós-docs"}.get(cfg.get("arquivo") or "", _sec)
+    # v158: feed de varias paginas nao aponta so para a primeira (ex.: "Pós-doc em Física" para o feed da SBPMat)
+    _n_urls = len(como_lista(cfg.get("urls"))) if not cfg.get("url") else 1
+    det.update({"nome": cfg["nome"], "url": endereco_principal(cfg) if _n_urls <= 1 else "",
+                "n_paginas": _n_urls, "grupo": _sec,
                 "lido": round(agora)})
     if problema:
         det.update({"erro": problema[:200], "erro_q": round(agora)})
@@ -1133,6 +1138,13 @@ def itens_de_rss(conteudo, cfg):
             continue
         titulo = legivel.texto(limpar(BeautifulSoup(legivel.indices_html(_texto_filho(el, "title")), "html.parser").get_text(" ")))  # v157: SiO<sub>2</sub> -> SiO₂
         link = _texto_filho(el, "link")
+        # v158: Google Noticias poe " - Nome do jornal" no fim do titulo (ex.: " - Paraíba dia a dia")
+        if "news.google." in (cfg.get("url") or "") or "news.google." in (link or ""):
+            fonte_gn = _texto_filho(el, "source")
+            if fonte_gn and titulo.endswith(" - " + fonte_gn.strip()):
+                titulo = titulo[: -len(" - " + fonte_gn.strip())].rstrip()
+            else:
+                titulo = re.sub(r"\s+[-–]\s+[^-–]{2,60}$", "", titulo)
         if not link:
             for f in _filhos(el, "link"):
                 if f.get("href") and f.get("rel", "alternate") == "alternate":
@@ -1169,7 +1181,7 @@ def itens_de_rss(conteudo, cfg):
         if any(sem_acento(p) in sem_acento(titulo) for p in como_lista(cfg.get("titulo_nao_contem"))):
             continue
         itens.append({"titulo": titulo, "link": link.strip(), "descricao": descricao[:300],
-                      "data": _data_rss(el)})
+                      "data": _data_rss(el), **({"_gn": True} if "news.google." in (cfg.get("url") or "") + (link or "") else {})})
     return itens[:cfg.get("max_por_pagina", MAX_ITENS)]
 
 
@@ -1574,11 +1586,69 @@ def _rotulo_inst(titulo):
     return m.group(1) if m and m.group(1) in (SITE.get("rotulos_inst") or ()) else ""
 
 
+_MINUSCULAS = {"de", "da", "do", "das", "dos", "e", "a", "o", "as", "os", "ao", "aos", "à", "às", "em", "no", "na",
+               "nos", "nas", "para", "por", "com", "contra", "sobre", "entre", "of", "and", "the", "for", "in"}
+_PROPRIOS = {"brasil": "Brasil", "nordeste": "Nordeste", "amazônia": "Amazônia", "brasileira": "brasileira"}
+
+
+def _sem_corte(titulo):
+    """v158: titulo cortado pela fonte ("... - D...") perde o pedaco solto do fim."""
+    t = re.sub(r"\s+[-–|:]\s+\S{0,3}(\.\.\.|…)\s*$", "", titulo or "")
+    return re.sub(r"\s+\S{1,3}(\.\.\.|…)\s*$", "…", t)
+
+
+def _sem_caixa_alta(titulo):
+    """v158: "CHAMADA CNPq N° 38/2026 - CIÊNCIA, TECNOLOGIA E INOVAÇÃO..." -> "Chamada CNPq N° 38/2026 - Ciência,
+    tecnologia e inovação...". Siglas curtas (CNPq, MCTI, UFPE) ficam como estao."""
+    letras = [c for c in titulo or "" if c.isalpha()]
+    if len(letras) < 25 or sum(c.isupper() for c in letras) / len(letras) < 0.7:
+        return titulo
+    saida, inicio = [], True
+    for tok in re.split(r"(\s+)", titulo):
+        if not tok.strip():
+            saida.append(tok)
+            continue
+        nucleo = re.sub(r"[^\w]", "", tok)
+        sigla = (nucleo and (not nucleo.isupper() or len(nucleo) <= 4 or re.search(r"\d", nucleo))
+                 and nucleo.lower() not in _MINUSCULAS and not (nucleo.isupper() and len(nucleo) <= 4 and
+                                                                re.fullmatch(r"[A-ZÀ-Ú]{2,4}", nucleo) and
+                                                                nucleo.lower() in {"para", "com", "sem", "ano", "dia"}))
+        if sigla:
+            novo = tok
+        else:
+            baixo = tok.lower()
+            novo = _PROPRIOS.get(re.sub(r"[^\w]", "", baixo), None)
+            novo = tok.replace(nucleo, novo) if novo else baixo
+            if inicio:
+                novo = novo[:1].upper() + novo[1:]
+        saida.append(novo)
+        inicio = tok.rstrip().endswith((".", ":", "-", "–"))
+    return "".join(saida)
+
+
 def _com_instituicao(titulo, inst):
     """v151: "Edital nº 010/2026", vindo da pagina da UFS, vira "UFS: Edital nº 010/2026"."""
     if not inst or re.search(r"\b" + re.escape(sem_acento(inst)) + r"\b", sem_acento(titulo)):
         return titulo
     return f"{inst}: {titulo}"
+
+
+_SAUDE_ORGAO = re.compile(r"(?i)\bSES\b|secretaria (?:de estado )?d[ae] sa[uú]de|especialistas? em sa[uú]de|"
+                          r"\bhospital|\bsa[uú]de da fam[ií]lia|agentes? (?:comunit[aá]rios?|de sa[uú]de)")
+_OUTRA_DISCIPLINA = re.compile(
+    r"(?i)(?:licenciatura|bacharelado|curso|professor(?:es)?(?: \w+)?|docentes?) (?:em|de|na [aá]rea de) "
+    r"(?:matem[aá]tica|qu[ií]mica|biologia|ci[eê]ncias biol[oó]gicas|letras|portugu[eê]s|hist[oó]ria|geografia|"
+    r"pedagogia|computa[cç][aã]o|inform[aá]tica|direito|enfermagem|medicina|administra[cç][aã]o|artes|m[uú]sica|"
+    r"educa[cç][aã]o f[ií]sica|filosofia|sociologia)\b")
+
+
+def _fora_de_fisica(titulo):
+    """v158: item que caiu em Fisica > Editais sem ser de Fisica: orgao de saude ou curso de outra disciplina."""
+    t = re.sub(r"^[★☆]{5}\s+", "", titulo or "")
+    sem_ed = re.sub(r"(?i)educa[cç][aã]o f[ií]sica", " ", t)
+    if re.search(r"(?i)f[ií]sic[ao]", sem_ed):
+        return False                 # o titulo cita Fisica: fica
+    return bool(_SAUDE_ORGAO.search(t) or _OUTRA_DISCIPLINA.search(t))
 
 
 def guardar_para_site(cfg, itens, estado):
@@ -1593,6 +1663,8 @@ def guardar_para_site(cfg, itens, estado):
         if it.get("_previsto") or PREVISTO_NO_TITULO.search(re.sub(r"^[★☆]{5}\s+", "", it.get("titulo") or "")):
             continue
         novo_prev = False
+        if cfg.get("aba") == "concursos" and _fora_de_fisica(it.get("titulo") or ""):
+            continue                 # v158: orgao de saude (SES-DF) ou curso de outra disciplina (UESC Matematica)
         if not acompanhando and resumir.encerrado(reg):
             continue                 # Acompanhando: os documentos do concurso nunca saem
         fim, inicio = resumir.prazo(reg), None
@@ -1625,9 +1697,9 @@ def guardar_para_site(cfg, itens, estado):
             continue                 # concurso policial ou militar nao interessa na aba Fisica
         SITE["entradas"].append({
             "aba": aba, "etiqueta": etiqueta, "feed": cfg["nome"], "guid": it["guid"],
-            "titulo": (re.sub(r"^[★☆]{5}\s+", "", it["titulo"]) if novo_prev
+            "titulo": _sem_corte(_sem_caixa_alta(re.sub(r"^[★☆]{5}\s+", "", it["titulo"]) if novo_prev
                        else _com_instituicao(re.sub(r"^\[[^\]]{1,60}\]\s*", "", it.get("_titulo_base") or it["titulo"]),
-                                             it.get("_inst") or _rotulo_inst(it.get("_titulo_base") or it["titulo"]))),
+                                             it.get("_inst") or _rotulo_inst(it.get("_titulo_base") or it["titulo"])))),
             "link": it["link"], "pontos": it["_pontos"], "estrelas": it["_estrelas"],
             "nivel": it["_nivel"], "motivos": it["_motivos"], "ranking_nome": it["_ranking_nome"],
             "fim": fim[0] if fim else None, "inicio": inicio, "registro": reg,
@@ -2006,6 +2078,8 @@ def ler_paginas(cfg):
                 it["_sem_checagem"] = it.get("_sem_checagem") or sub.get("checar") is False
                 # link do Google Noticias nao abre sem navegador; feed de site comum ("resumir_links") abre
                 it["_sem_resumo"] = bool(sub.get("rss")) and not sub.get("resumir_links")
+                if "news.google." in url and not it.get("_gn"):   # v158: leitura guardada de antes, com " - Jornal" no fim
+                    it["titulo"] = re.sub(r"\s+[-–]\s+[^-–]{2,60}$", "", it["titulo"])
                 if rotulo:
                     it["titulo"] = f"[{rotulo}] {it['titulo']}"
             listas.append(achados)
@@ -2024,6 +2098,8 @@ def ler_paginas(cfg):
                     it["_exigir"] = sub.get("exigir")
                     it["_sem_checagem"] = it.get("_sem_checagem") or sub.get("checar") is False
                     it["_sem_resumo"] = bool(sub.get("rss")) and not sub.get("resumir_links")
+                    if "news.google." in url and not it.get("_gn"):
+                        it["titulo"] = re.sub(r"\s+[-–]\s+[^-–]{2,60}$", "", it["titulo"])
                     if rotulo:
                         it["titulo"] = f"[{rotulo}] {it['titulo']}"
                 listas.append(achados)
@@ -2466,7 +2542,8 @@ def main():
         dias = e.get("dias_sem_prazo") or 0
         if not e.get("fim") and dias:
             desde = min(e["visto"], e.get("publicado") or e["visto"])
-            e["expira"] = desde + dias * 86400
+            # v158: noticia antiga que so apareceu hoje (FAPESQ) nao entra ja "saindo hoje": fica 3 dias no minimo
+            e["expira"] = max(desde + dias * 86400, (e.get("visto") or agora_ts) + 3 * 86400)
             if agora_ts > e["expira"]:
                 continue
         restantes.append(e)

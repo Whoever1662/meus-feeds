@@ -15,7 +15,18 @@ import recorrentes as rec_mod
 import resumir
 
 
+def arxiv_antigo(a, meses=2):
+    """v158: arXiv 2607.20234 (julho) que reaparece em dezembro e so uma nova versao: nao e artigo novo."""
+    m = re.search(r"arxiv\.org/(?:abs|pdf)/(\d{2})(\d{2})\.\d{4,5}", a.get("link") or "")
+    if not m:
+        return False
+    hoje_ = datetime.date.today()
+    idade = (hoje_.year - 2000 - int(m.group(1))) * 12 + hoje_.month - int(m.group(2))
+    return idade > meses
+
+
 def _card_artigo(a, novo):
+    novo = novo and not arxiv_antigo(a)
     m = re.match(r"^([★☆]{5})?\s*(.*)$", a.get("titulo", ""))
     titulo = m.group(2)
     quando = f"{a['_dia']:%d/%m/%Y}" if a.get("_dia") else (data_br(a["data"]) if a.get("data") else "")
@@ -53,7 +64,10 @@ def _resumo_artigo(a, corte=280):
     texto = legivel.texto(texto or (a.get("descricao") or "").strip())
     # v157: algumas revistas (Nature) mandam o titulo no lugar do resumo; repetir o titulo nao ajuda
     _so = lambda t: re.sub(r"\W+", "", (t or "").lower())
-    if not texto or _so(texto) == _so(legivel.texto(a.get("titulo") or "")):
+    so_t, so_ti = _so(texto), _so(legivel.texto(a.get("titulo") or ""))
+    # v158: resumo que e so o titulo (ou o titulo + nome da revista/data) tambem sai
+    if not texto or not so_t or so_t == so_ti or so_ti.startswith(so_t) or \
+            (so_ti and so_t.startswith(so_ti) and len(so_t) - len(so_ti) < 90):
         return ""
     if len(texto) <= corte + 80:
         return f"<p class='resumo'>{esc(texto)}</p>"
@@ -141,7 +155,8 @@ def _grafico_grande(serie, un="artigo"):
 
 def _sem_tex(t):
     """Titulo com TeX das revistas em texto legivel (v149: usa legivel.texto, o mesmo do resto do site)."""
-    return re.sub(r"\s+", " ", legivel.texto(t)).strip()
+    t = re.sub(r"\s+", " ", legivel.texto(t)).strip()
+    return re.sub(r"\s+[-–|:]\s+\S{0,3}(\.\.\.|…)$", "", t)      # v158: titulo cortado pela fonte (" - D...")
 
 
 def _semana_html(artigos, serie=None, c2a=0, c30=0, seta="", un="artigo", c7=0):

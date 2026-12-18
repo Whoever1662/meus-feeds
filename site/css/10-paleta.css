@@ -1,13 +1,51 @@
-/* Paleta: todas as cores do site ficam aqui. O claro vem primeiro; o escuro, no bloco prefers-color-scheme:dark.
-   --acento e o terracota principal (paleta B, v157); --ok, --aviso e --erro sao as cores de estado; --notif e o vermelho dos selos +N. */
-.bq-acompanhando{--bq:var(--c-aco)}
-.bq-concursos{--bq:var(--c-con)}
-.bq-artigos{--bq:var(--c-art)}
+/* Paleta (v158): sistema de cores unico, a partir do azul indigo da v156. Todas as cores do site ficam aqui;
+   o resto do CSS so usa estas variaveis. Claro primeiro; escuro no bloco prefers-color-scheme:dark.
+   Significados (um so por cor):
+   --acento   cor principal: botoes, links, aba e pilula ativas, filtros (Fisica e Farmacia usam a mesma)
+   --ouro     destaque: "Destaque", tema forte, estrela; e a mesma familia da afinidade 5
+   --afin1..5 afinidade 1 a 5 (barra, borda esquerda e fundo suave do cartao com --afinN-fundo)
+   --novo     verde: so "do dia" (faixa a esquerda, ponto e selo Novo)
+   --verm/--notif vermelho: so avisos, prazo curto, erro e selo +N
+   --lido-*   cinza: so lido e desativado */
+.bq-acompanhando,.bq-concursos,.bq-artigos,.bq-previstos{--bq:var(--acento)}
 .bq-prazo{--bq:var(--verm)}
-.bq-previstos{--bq:var(--c-prev);background:none}
-:root{--bg:#f7f2ea;--sup:#fffdf9;--tinta:#2a211b;--sub:#6b5d52;--borda:#e7ddd0;--linha:#ebe2d6;--cinza2:#f0e8dd;--acento:#c2410c;--acento2:#fbeadf;--acento3:#f2c3a6;--s3:var(--afin3);--s2:#e3d9cc;--fisica:#1f5f8b;--fisica2:#e4eef6;--farmacia:#4d7c0f;--farmacia2:#eef5e0;--topo:#efe3d3;--topo2:#e8d9c5;--topo-tinta:#3a2416;--topo-sub:#7a5f4a;--topo-borda:#e0cfb8;--raio:12px;--c-con:var(--fisica);--c-far:var(--farmacia);--sombra:0 1px 2px rgba(35,40,56,.05),0 1px 3px rgba(35,40,56,.04);--sombra2:0 4px 14px rgba(35,40,56,.08);--ouro:#c97400;--s5:var(--afin5);--s4:var(--afin4);--s5bg:#fdf0dc;--s4bg:#fef6ea;--dest1:#fdf0dc;--dest2:#fef6ea;--dest-borda:#f1cf98;--dest-tinta:#8a4d00;--verm:#b8382e;--verm2:#fbeae6;--verde:#2f7d48;--verde2:#e3f3e6;--novo:#2f8a4c;--novo2:#e3f3e6;--c-opo:#9d3a6b;--c-art:#c2410c;--azul:#1f5f8b;--azul2:#e4eef6;--c-aco:var(--s5);--c-prev:var(--novo);--ok:var(--verde);--ok2:var(--verde2);--aviso:#8a5a00;--aviso2:#fdf0dc;--aviso3:#f1cf98;--erro:var(--verm);--erro2:var(--verm2);--sobre-acento:#ffffff;--suave:var(--sub);--notif:#c0392b;--notif-tinta:#fff;--afin-vazio:#ece3d6;--afin1:#2563eb;--afin2:#0891b2;--afin3:#9333ea;--afin4:#db2777;--afin5:#d97a00;--lido-tinta:#6e655d;--lido-fundo:#efebe5;--lido-borda:#d6cdc2;--lido-check:#7a7067;--novo-fundo:#f0f8ee;
-/* cores de estado e selos (as do escuro ficam no bloco prefers-color-scheme:dark abaixo) */
---sombra-botao:rgba(35,40,56,.18);--sombra-abas:rgba(35,40,56,.06);--abre-fundo:#fff4d6;--abre-tinta:#7a5200;--abre-borda:#f3d48a;--feito:#1a7f37;--marca-fundo:#fde68a;--salario:#1b5e20;--salario-fundo:#e8f5e9;--salario-borda:#c8e6c9;--provas-tinta:#7a5a12;--obs-tinta:#9a6700;--destaque-tinta:#8a6510;--autorizado:#2b4a9a;--alerta:#b45309;--alertas-fundo:#fff8e1;--alertas-tinta:#5c3d00;--alertas-borda:#f3d48a;--preto:#000;--pulso-fim:rgba(93,242,194,0)}
+.bq-previstos{background:none}
+:root{
+--bg:#f4f5f8;--sup:#fff;--tinta:#232838;--sub:#5f6677;--borda:#e1e4ec;--linha:#e1e4ec;--cinza2:#eceef4;
+--acento:#4c56c9;--acento2:#eceefb;--acento3:#c8ccf3;--sobre-acento:#fff;
+--topo:#eceef6;--topo2:#e4e7f2;--topo-tinta:#2a3050;--topo-sub:#5d6482;--topo-borda:#d8dcea;
+--raio:12px;--sombra:0 1px 2px rgba(35,40,56,.05),0 1px 3px rgba(35,40,56,.04);--sombra2:0 4px 14px rgba(35,40,56,.08);--sombra-botao:rgba(35,40,56,.18);--sombra-abas:rgba(35,40,56,.06);--preto:#000;
+/* afinidade 1 (ceu) a 5 (ambar): cinco matizes bem separados, longe do verde do dia e do cinza do lido */
+--afin1:#1e9bc4;--afin2:#3f63d6;--afin3:#8048d4;--afin4:#c43d92;--afin5:#d4870f;--afin-vazio:#e6e8ef;
+--afin1-fundo:#ddf0f6;--afin2-fundo:#e2e8f9;--afin3-fundo:#ece4f9;--afin4-fundo:#f6e2ef;--afin5-fundo:#f9eddb;
+/* destaque (ambar, familia da afinidade 5) */
+--ouro:#b7791f;--dest1:#fbf4e4;--dest2:#fdf9ef;--dest-borda:#ecd49a;--dest-tinta:#7d5a14;
+/* do dia (verde) */
+--novo:#28704d;--novo2:#e8f4ed;
+/* aviso, erro e +N (vermelho) */
+--verm:#b23a31;--verm2:#fbeeec;--verm3:#f0c4bf;--notif:#b23a31;--notif-tinta:#fff;
+/* lido e desativado (cinza) */
+--lido-tinta:#6b7180;--lido-fundo:#eef0f3;--lido-borda:#d3d6df;--lido-check:#7c8293;
+/* apelidos: nomes antigos apontando para as cores acima (nada de cor nova aqui) */
+--s1:var(--afin1);--s2:var(--afin2);--s3:var(--afin3);--s4:var(--afin4);--s5:var(--afin5);--s4bg:var(--afin4-fundo);--s5bg:var(--dest1);
+--fisica:var(--acento);--fisica2:var(--acento2);--farmacia:var(--acento);--farmacia2:var(--acento2);--azul:var(--acento);--azul2:var(--acento2);
+--c-con:var(--acento);--c-far:var(--acento);--c-art:var(--acento);--c-aco:var(--acento);--c-prev:var(--acento);--c-opo:var(--acento);
+--ok:var(--acento);--ok2:var(--acento2);--verde:var(--acento);--verde2:var(--acento2);--feito:var(--acento);--autorizado:var(--acento);
+--aviso:var(--verm);--aviso2:var(--verm2);--aviso3:var(--verm3);--erro:var(--verm);--erro2:var(--verm2);--alerta:var(--verm);
+--alertas-fundo:var(--verm2);--alertas-tinta:var(--tinta);--alertas-borda:var(--verm3);
+--abre-fundo:var(--acento2);--abre-tinta:var(--acento);--abre-borda:var(--acento3);
+--salario:var(--tinta);--salario-fundo:var(--cinza2);--salario-borda:var(--borda);
+--provas-tinta:var(--dest-tinta);--obs-tinta:var(--dest-tinta);--destaque-tinta:var(--dest-tinta);--marca-fundo:var(--dest1);
+--novo-fundo:var(--sup);--suave:var(--sub);--pulso-fim:rgba(0,0,0,0)}
 @media (prefers-color-scheme:dark){
-:root{--bg:#17130f;--sup:#211b16;--tinta:#f1e9df;--sub:#b8a898;--borda:#3a3028;--linha:#3a3028;--cinza2:#2c241e;--acento:#ff8a57;--acento2:#3a2216;--acento3:#6b3a22;--s3:var(--afin3);--s2:#40362e;--fisica:#7ab8e6;--fisica2:#16242f;--farmacia:#a3d45f;--farmacia2:#1d2614;--topo:#241c15;--topo2:#2c231b;--topo-tinta:#f6ece0;--topo-sub:#c2ad97;--topo-borda:#3a2e24;--ouro:#ffab2e;--s5:var(--afin5);--s4:var(--afin4);--s5bg:#33240f;--s4bg:#2a1f10;--dest1:#33240f;--dest2:#2a1f10;--dest-borda:#6a4a18;--dest-tinta:#ffc96b;--verm:#f08a7e;--verm2:#331b17;--verde:#6fd48f;--verde2:#16301e;--novo:#6fd48f;--novo2:#16301e;--c-opo:#ef8cbf;--c-art:#ff8a57;--azul:#7ab8e6;--azul2:#16242f;--aviso:#ffab2e;--aviso2:#33240f;--aviso3:#6a4a18;--sobre-acento:#17130f;--notif:#d0453d;--afin-vazio:#3a3129;--afin1:#5b8ff9;--afin2:#22c3e6;--afin3:#c084fc;--afin4:#f472b6;--afin5:#ffab2e;--lido-tinta:#8a8078;--lido-fundo:#15110e;--lido-borda:#40362e;--lido-check:#8a8078;--novo-fundo:#1b2a1d;--abre-fundo:#2a2210;--abre-tinta:#fbbf24;--abre-borda:#5a4a22;--feito:#7fc9a8;--marca-fundo:#6b5713;--salario:#86d39a;--salario-fundo:#16261b;--salario-borda:#2d4a35;--provas-tinta:#e3b25c;--obs-tinta:#e3b25c;--destaque-tinta:#e3b25c;--autorizado:#93a9e8;--alerta:#f0a35e;--alertas-fundo:#3a2c08;--alertas-tinta:#fde68a;--alertas-borda:#7a5a12}
+:root{
+--bg:#14161c;--sup:#1b1e26;--tinta:#e6e8ef;--sub:#a3a8b8;--borda:#2c303c;--linha:#2c303c;--cinza2:#232733;
+--acento:#a2a8f5;--acento2:#23264a;--acento3:#3d4280;--sobre-acento:#14161c;
+--topo:#1d2029;--topo2:#22252f;--topo-tinta:#e6e8ef;--topo-sub:#a3a8b8;--topo-borda:#2e3240;
+--afin1:#5cc6e6;--afin2:#8aa2f7;--afin3:#b893f5;--afin4:#ef88c6;--afin5:#f0b04a;--afin-vazio:#30343f;
+--afin1-fundo:#28404c;--afin2-fundo:#313850;--afin3-fundo:#3a354f;--afin4-fundo:#453346;--afin5-fundo:#463b2d;
+--ouro:#e3b25c;--dest1:#2a2416;--dest2:#221e14;--dest-borda:#5a4a22;--dest-tinta:#ecc879;
+--novo:#7fc9a8;--novo2:#18291f;
+--verm:#ef8a80;--verm2:#2e1a1a;--verm3:#5a2c28;--notif:#d0453d;--notif-tinta:#fff;
+--lido-tinta:#7c8293;--lido-fundo:#15171d;--lido-borda:#30343f;--lido-check:#7c8293}
 }

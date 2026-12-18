@@ -69,10 +69,12 @@ def _pagina_saude(det, contagem, atualizado, oficiais=None, rodada=None, cortado
             brutos = [d.get("erro", "")]
         elif parciais:
             brutos = list(parciais)
-        curtos = [_erro_curto(x) for x in brutos if x]
+        curtos = list(dict.fromkeys(_erro_curto(x) for x in brutos if x))   # v158: sem erro repetido (SBF)
         if estado_ == "aviso" and not parciais and d.get("n") == 0:
             curtos = ["a página abriu, mas não trouxe nenhum item"]
         nome = (f"<a href='{esc(d['url'])}'>{esc(nome_)}</a>" if url_segura(d.get("url")) else esc(nome_))
+        if (d.get("n_paginas") or 0) > 1:
+            nome += f" <span class='pts'>({d['n_paginas']} páginas)</span>"
         detalhe = ""
         if curtos:
             detalhe = "<ul class='sd-erros'>" + "".join(f"<li>{esc(c)}</li>" for c in curtos[:4]) + "</ul>"

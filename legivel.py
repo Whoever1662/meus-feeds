@@ -192,6 +192,10 @@ def texto(t):
         t = novo
     if "$" in t:
         t = _DOLAR.sub(_troca, t)
+    if "\\" in t:                          # v158: comandos de texto do LaTeX fora de $...$
+        t = re.sub(r"\\(?:cite[tp]?|ref|eqref|label|footnote)\*?\{[^{}]*\}", "", t)
+        t = re.sub(r"\\(?:textit|textbf|textrm|textsc|texttt|emph|text|mathrm|mathbf|mathit)\{([^{}]*)\}", r"\1", t)
+        t = re.sub(r"\\(?:,|;|!| |quad|qquad)", " ", t)
     t = acentos_latex(t)
     if "\\" in t:                          # comandos soltos fora de $...$ (alguns feeds tiram os $)
         t = re.sub(r"\\(" + "|".join(sorted(_GREGO, key=len, reverse=True)) + r")(?![A-Za-z])",
@@ -200,4 +204,8 @@ def texto(t):
         t = re.sub(r"\{([^{}\s,;]{1,8})\}", r"\1", t)
     if "<" in t:
         t = indices_html(t)
-    return formulas_soltas(t)
+    t = formulas_soltas(t)
+    # v158: "( X = S, Se )" -> "(X = S, Se)"; espacos duplos que o LaTeX deixou
+    t = re.sub(r"\(\s+", "(", t)
+    t = re.sub(r"\s+\)", ")", t)
+    return re.sub(r"[ \t]{2,}", " ", t)

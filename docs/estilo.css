@@ -1171,6 +1171,42 @@ a.botao.sec:hover{background:var(--acento);color:var(--sobre-acento);filter:none
 @media (max-width:760px){.stats.stats3 .stat{flex-basis:0;border-bottom:0;border-right:1px solid var(--linha)}.stats.stats3 .stat:last-child{border-right:0}}
 .busca-topo .limpar-busca{margin-left:8px}
 .busca-topo .salvar-busca,.busca-topo .salvar-busca[hidden]+.limpar-busca{margin-left:auto}
+/* ---- v161: Fisica > Especializacoes (lista curada com marcadores) ----
+   esp-m ok = bate com o filtro (cor principal); fora = neutro (nao e o cinza de lido); aviso = falta confirmar */
+.esp-legenda{font-size:.8rem;color:var(--sub);margin:0 0 14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.esp-grupo{margin:0 0 26px}
+.esp-topo{display:flex;align-items:baseline;gap:8px;margin:0 0 2px}
+.esp-topo h2{font-size:1.05rem;margin:0}
+.esp-topo .qtd{font-size:.8rem;color:var(--sub);background:var(--cinza2);border-radius:999px;padding:1px 8px}
+.esp-grupo>.legenda{margin:0 0 10px}
+.card.esp-card h3{padding-right:0}
+.esp-marcas{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start}
+.esp-m{display:inline-block;font-size:.78rem;font-weight:600;line-height:1.35;padding:2px 9px;border-radius:999px;border:1px solid transparent;white-space:normal;overflow-wrap:anywhere}
+.esp-m.ok{background:var(--acento2);color:var(--acento);border-color:var(--acento3)}
+.esp-m.fora{background:var(--cinza2);color:var(--tinta);border-color:var(--borda)}
+.esp-m.aviso{background:var(--verm2);color:var(--verm);border-color:var(--verm3)}
+.esp-obs{margin:0;font-size:.85rem;color:var(--tinta)}
+.esp-det{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;font-size:.8rem;color:var(--sub)}
+.esp-det dt{font-weight:600;color:var(--sub)}
+.esp-det dd{margin:0;overflow-wrap:anywhere}
+.card.v143.esp-card .card-acoes{flex-wrap:wrap}
+.card.v143.esp-card .esp-abrir{background:var(--acento);color:var(--sobre-acento);border:1px solid var(--acento);font-weight:600;text-decoration:none}
+.card.v143.esp-card .esp-abrir:hover{filter:brightness(1.08)}
+.card.v143.esp-card .card-acoes .esp-conf{min-height:0;padding:0;margin-left:auto;font-size:.78rem;color:var(--sub)}
+.esp-check{background:var(--sup);border:1px solid var(--borda);border-radius:var(--raio);padding:12px 16px;margin:0 0 16px}
+.esp-check h2{font-size:1rem;margin:0 0 6px}
+.esp-check ul{margin:0;padding-left:18px;font-size:.88rem}
+.esp-check li{margin:3px 0}
+.esp-links{margin:0 0 12px}
+details.esp-fora{border:1px solid var(--borda);border-radius:var(--raio);background:var(--sup);padding:10px 14px;margin:0 0 16px}
+details.esp-fora summary{cursor:pointer;font-weight:600;font-size:.92rem}
+details.esp-fora ul{margin:8px 0 0;padding-left:18px;font-size:.85rem;color:var(--sub)}
+details.esp-fora li{margin:4px 0}
+@media (max-width:760px){
+.card.v143.esp-card .card-acoes .esp-conf{margin-left:0;flex-basis:100%}
+.esp-det{grid-template-columns:minmax(0,1fr)}
+.esp-det dd{margin-bottom:4px}
+}
 /* ---- css/60-navegador-antigo.css ---- */
 /* Navegadores antigos (sem aspect-ratio): versao simples, com cores fixas de proposito. */
 @supports not (aspect-ratio:1/1){

@@ -115,12 +115,13 @@ document.addEventListener('keydown',function(e){if(e.key!='/'||e.ctrlKey||e.meta
 (function(){var P={'':'','hoje':'',seguindo:'seguindo/',acompanhando:'seguindo/',fisica:'fisica/','fisica/editais':'fisica/',
   concursos:'fisica/','fisica/concursos':'fisica/','fisica/previstos':'fisica/previstos/',previstos:'fisica/previstos/',
   'fisica/posdocs':'fisica/posdocs/',posdocs:'fisica/posdocs/','pos-docs':'fisica/posdocs/','fisica/posdocs/temas':'fisica/posdocs/temas/',
-  'fisica/oportunidades':'fisica/oportunidades/',oportunidades:'fisica/oportunidades/','fisica/oportunidades/temas':'fisica/oportunidades/temas/',
+  'fisica/oportunidades':'fisica/oportunidades/',oportunidades:'fisica/oportunidades/',
+  'fisica/especializacoes':'fisica/especializacoes/',especializacoes:'fisica/especializacoes/','fisica/oportunidades/temas':'fisica/oportunidades/temas/',
   'fisica/artigos':'fisica/artigos/',artigos:'fisica/artigos/','fisica/artigos/temas':'fisica/artigos/temas/',
   farmacia:'farmacia/','farmacia/editais':'farmacia/','farmacia/previstos':'farmacia/previstos/',calendario:'seguindo/agenda/',feeds:'feeds/',
   'hoje/novidades':'?ir=hoje-novidades','hoje-novidades':'?ir=hoje-novidades','hoje/semana':'?ir=hoje-semana','hoje-semana':'?ir=hoje-semana'},
  ROTA={'hoje:0':'./','acompanhando:0':'seguindo/','concursos:0':'fisica/','concursos:1':'fisica/previstos/','posdocs:0':'fisica/posdocs/',
-  'posdocs:1':'fisica/posdocs/temas/','oportunidades:0':'fisica/oportunidades/','oportunidades:1':'fisica/oportunidades/temas/',
+  'posdocs:1':'fisica/posdocs/temas/','oportunidades:0':'fisica/oportunidades/','oportunidades:1':'fisica/oportunidades/temas/','especializacoes:0':'fisica/especializacoes/',
   'artigos:0':'fisica/artigos/','artigos:1':'fisica/artigos/temas/','farmacia:0':'farmacia/','farmacia:1':'farmacia/previstos/',
   'calendario:0':'seguindo/agenda/','feeds:0':'feeds/'};
  var man=document.querySelector('link[rel=manifest]'),raiz=man?new URL('.',man.href).href:new URL('.',location.href).href;
@@ -143,6 +144,11 @@ document.addEventListener('keydown',function(e){if(e.key!='/'||e.ctrlKey||e.meta
  document.addEventListener('click',function(e){var a=e.target.closest('a[href*="#"]');if(!a||e.defaultPrevented||a.target)return;
   var u=new URL(a.href,location.href);if(u.origin!=location.origin||u.pathname!=location.pathname||u.search!=location.search)return;
   e.preventDefault();rolar(decodeURIComponent(u.hash.slice(1)))});
+ /* v161: a barra de secoes de Fisica tem 6 botoes; no celular a secao aberta fica fora da tela: rola ate ela */
+ function secaoAVista(){var a=document.querySelector('.area-nav a.ativa');if(!a)return;var n=a.parentNode;
+  if(n.scrollWidth<=n.clientWidth)return;var x=a.getBoundingClientRect().left-n.getBoundingClientRect().left;
+  if(x<0||x+a.offsetWidth>n.clientWidth)n.scrollLeft+=x-16}
+ if(document.readyState=='loading')document.addEventListener('DOMContentLoaded',secaoAVista);else secaoAVista();
  /* web app: guarda a ultima versao para abrir sem internet (nada de notificacoes) */
  if('serviceWorker' in navigator&&location.protocol!='file:')window.addEventListener('load',function(){
   navigator.serviceWorker.register(raiz+'sw.js',{scope:raiz}).catch(function(){})})})();

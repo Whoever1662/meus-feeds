@@ -11,7 +11,7 @@
  try{if(sessionStorage.getItem('busca-foco')){sessionStorage.removeItem('busca-foco');inp.focus();
   inp.setSelectionRange(inp.value.length,inp.value.length)}}catch(e){}
  inp.form.onsubmit=function(e){e.preventDefault();var a=res.querySelector('.busca-res h3 a');if(a&&inp.value)a.click()};
- var NOMES={concursos:'Editais de Física',posdocs:'Pós-docs',oportunidades:'Oportunidades',farmacia:'Editais de Farmácia',artigos:'Artigos',
+ var NOMES={concursos:'Editais de Física',posdocs:'Pós-docs',oportunidades:'Oportunidades',especializacoes:'Especializações',farmacia:'Editais de Farmácia',artigos:'Artigos',
   acompanhando:'Seguindo'};
  function grupo(el){var p=el.closest('.painel');if(!p)return null;var aba=p.id.slice(2);
   if(aba=='busca'||aba=='hoje'||aba=='feeds'||aba=='calendario')return null;

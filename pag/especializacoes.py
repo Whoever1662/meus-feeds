@@ -9,7 +9,9 @@ Cores dos marcadores (as mesmas variaveis da paleta, cada uma com um so sentido)
   esp-m aviso   vermelho de aviso: falta confirmar no edital ou prazo curto
 Os nomes de uma parte ficam visiveis nas outras: o paginas.py os compartilha ao importar."""
 import datetime
+import hashlib
 import re
+from urllib.parse import urlsplit
 from pathlib import Path
 
 import yaml
@@ -21,12 +23,19 @@ GRUPOS_ESP = [
      "EAD confirmado na página oficial, carga de 360 h (o mínimo de uma especialização) e dá para terminar em até 6 meses."),
     ("quase", "Quase: falta confirmar o EAD ou a carga horária",
      "360 h e 6 meses, mas a página oficial deixa dúvida sobre atividade presencial ou não diz a carga horária."),
-    ("publicas", "Gratuitas, em instituições públicas",
+    ("publicas", "Gratuitas, em instituições públicas, 100% EAD",
      "Entram por edital, com turma de tempos em tempos. Nenhuma tem inscrição aberta agora; a próxima é acompanhada."),
+    ("publicas_conf", "Gratuitas, em instituições públicas, EAD a confirmar",
+     "O edital fala em polo de apoio presencial ou em encontros possíveis sem dizer se são obrigatórios. "
+     "Leia o edital da próxima turma antes de se inscrever."),
     ("longas", "Particulares mais longas ou acima de 360 h",
      "100% EAD, mas com mais de 360 h ou mais de 6 meses."),
 ]
-_AREA_ESP = {"fisica": "Física", "ciencias": "Ciências", "matematica": "Matemática", "astronomia": "Astronomia"}
+# v162: paginas oficiais lidas pelo feed "Especializacoes - editais oficiais" (texto da pagina)
+FONTES_VIGIA_ESP = ("IFMG (EAD), IFSC, DEaD/UERN, UFRPE EAD, UVA (UAB), UEPA (UAB), UFCA (CEAD), IFFar, "
+                    "IF Sertão PE, UFRB (Ciência é 10!), UNIFAL, Unesp (CDeP3) e UFPA (NITAE)")
+_AREA_ESP = {"fisica": "Física", "ciencias": "Ciências", "matematica": "Matemática", "astronomia": "Astronomia",
+             "quimica": "Química", "correlata": "Área correlata"}
 
 
 def ler_especializacoes(arq=None):
@@ -35,15 +44,24 @@ def ler_especializacoes(arq=None):
         dados = yaml.safe_load(Path(arq or ARQ_ESPECIALIZACOES).read_text(encoding="utf-8")) or {}
     except (OSError, yaml.YAMLError) as exc:
         print(f"[ESPECIALIZACOES] não consegui ler o especializacoes.yml: {exc}")
-        return {"cursos": [], "fora": [], "links": []}
+        return {"cursos": [], "links": []}
     cursos = [c for c in dados.get("cursos") or [] if isinstance(c, dict) and c.get("curso") and url_segura(c.get("url"))
               and igc_ok(c)]
-    return {"cursos": cursos, "fora": [f for f in dados.get("fora") or [] if isinstance(f, dict)],
+    # v163: a lista de cortados saiu do site e do repositorio (fica so no relatorio em PDF)
+    return {"cursos": cursos,
             "links": [l for l in dados.get("links") or [] if isinstance(l, dict) and url_segura(l.get("url"))]}
 
 
+def publica_gratis(c):
+    """Instituicao publica e curso gratuito (custo 0)."""
+    return c.get("tipo") == "publica" and c.get("custo") == 0
+
+
 def igc_ok(c):
-    """Regra do Diego (19/12/2026): so instituicoes com IGC 4 ou 5; IGC 3 so se for conhecida no pais inteiro."""
+    """Regra do Diego (19/12/2026): so instituicoes com IGC 4 ou 5; IGC 3 so se for conhecida no pais inteiro.
+    v162: publica e gratuita entra sem corte de IGC (Diego, 19/12/2026)."""
+    if publica_gratis(c):
+        return True
     igc = c.get("igc") if isinstance(c.get("igc"), dict) else {}
     try:
         nota = int(igc.get("nota"))
@@ -71,7 +89,7 @@ def grupo_esp(c):
     carga, meses = c.get("carga_horaria"), _meses(c)
     cabe = (carga in (None, 360)) and (meses is None or meses[0] <= 6)
     if c.get("tipo") == "publica":
-        return "publicas"
+        return "publicas" if c.get("ead") == "sim" else "publicas_conf"
     if cabe and c.get("ead") == "sim" and carga == 360 and meses:
         return "filtro"
     if cabe:
@@ -105,10 +123,16 @@ def _marcas_esp(c):
     if igc.get("nota") is not None:
         ano = f" ({igc['ano']})" if igc.get("ano") else ""
         dica = f"Índice Geral de Cursos do MEC. Fonte: {igc.get('fonte') or 'não informada'}"
+        dica = dica if igc.get("fonte") else "Índice Geral de Cursos do MEC"
         if int(igc["nota"]) >= 4:
             marcas.append((f"IGC {igc['nota']}{ano}", "ok", dica))
+        elif publica_gratis(c):
+            marcas.append((f"IGC {igc['nota']}{ano}", "fora", dica + ". Pública e gratuita: não passa pelo corte de IGC."))
         else:
-            marcas.append((f"IGC {igc['nota']}{ano} · conhecida no país", "fora", dica))
+            marcas.append((f"IGC {igc['nota']}{ano}", "fora", dica))
+    elif publica_gratis(c):
+        marcas.append(("IGC não exigido · pública", "fora",
+                       igc.get("fonte") or "Pública e gratuita: não passa pelo corte de IGC (IGC não encontrado)."))
     custo = c.get("custo")
     if custo == 0:
         marcas.append(("Gratuito", "ok", c.get("custo_texto") or ""))
@@ -139,95 +163,302 @@ def _marcas_esp(c):
         marcas.append(("EAD a confirmar", "aviso", c.get("ead_nota") or ""))
     tcc = {"sim": "Com TCC", "nao": "Sem TCC", "opcional": "TCC opcional"}.get(c.get("tcc"), "TCC não informado")
     marcas.append((tcc, "fora", "alguns editais só pontuam especialização com TCC"))
-    marcas.append(_inscricao_esp(c) + ("",))
+    if c.get("restricao"):
+        marcas.append((c["restricao"], "aviso", c.get("publico") or ""))
     return marcas
 
 
-def _card_esp(c):
-    marcas = _marcas_esp(c)
-    tipo = "Pública" if c.get("tipo") == "publica" else "Particular"
-    org = " · ".join(x for x in (tipo, c.get("sigla") or "", c.get("uf") or "") if x)
-    url = url_segura(c.get("url"))
-    conf = _data_esp(c.get("conferido"))
-    area = _AREA_ESP.get(c.get("area"), "")
-    resto = " ".join(str(c.get(k) or "") for k in ("instituicao", "publico", "obs", "edital", "custo_texto"))
-    detalhes = []
-    if c.get("publico"):
-        detalhes.append(f"<dt>Quem pode</dt><dd>{esc(c['publico'])}</dd>")
-    if c.get("ead_nota"):
-        detalhes.append(f"<dt>Presença</dt><dd>{esc(c['ead_nota'])}</dd>")
+
+# ---------------------------------------------------------------- v163: cursos da lista viram itens do site
+# Cada curso da lista conferida com inscricao aberta, abrindo ou continua vira uma entrada do site (aba
+# especializacoes), com Seguir, Ocultar, lido, +N, ficha, calendario e feed como os outros itens. Curso com edital
+# encerrado sai da lista (vai para um bloco fechado, "Edital encerrado"), a nao ser que a vigia ou o Google
+# Noticias tragam o edital novo dele: ai os dois viram um cartao so, com o prazo do edital novo.
+_NIVEL_ESP = {5: "total", 4: "alto", 3: "médio", 2: "baixo", 1: "baixo"}
+_TOKENS_ESP = ("fisica", "ciencias", "matematica", "astronomia", "quimica", "natureza", "terra", "oceanica",
+               "computacional", "modelagem", "estatistica", "divulgacao", "10", "tendencias", "metodologias")
+FUSO_ESP = datetime.timezone(datetime.timedelta(hours=-3))
+
+
+def _sa(t):
+    import unicodedata
+    return unicodedata.normalize("NFKD", str(t or "")).encode("ascii", "ignore").decode().lower()
+
+
+def _tokens(t):
+    t = _sa(t).replace("ciencia ", "ciencias ").replace("ciencia,", "ciencias,")
+    return {w for w in _TOKENS_ESP if re.search(r"(?<![a-z0-9])" + re.escape(w) + r"(?![a-z0-9])", t)}
+
+
+def _dominio(url):
+    host = urlsplit(url or "").netloc.lower().removeprefix("www.")
+    partes = host.split(".")
+    if re.search(r"\.[a-z]{2}\.gov\.br$", host):
+        return ".".join(partes[-4:])
+    if re.search(r"\.(?:edu|gov|com|org|net)\.br$", host):
+        return ".".join(partes[-3:])
+    return ".".join(partes[-2:])
+
+
+def id_esp(c):
+    return "esp-" + hashlib.sha1(f"{c.get('url')}|{c.get('curso')}".encode("utf-8")).hexdigest()[:12]
+
+
+def estado_inscricao(c, h=None):
+    """continua | abre | aberta | encerrada | sem_edital."""
+    h = h or hoje()
+    ins = c.get("inscricao")
+    if ins == "continua":
+        return "continua"
+    if isinstance(ins, dict):
+        ini, fim = _data_esp(ins.get("inicio")), _data_esp(ins.get("fim"))
+        if ini and h < ini:
+            return "abre"
+        if fim and h <= fim:
+            return "aberta"
+        if fim:
+            return "encerrada"
+    return "sem_edital"
+
+
+def encaixe_esp(c):
+    """(estrelas 1 a 5, motivos): quanto o curso bate com o filtro do Diego (100% EAD, 360 h, ate 6 meses,
+    gratuito ou barato, Fisica). E a barra de afinidade do cartao."""
+    n, mot = 0, []
+    if c.get("ead") == "sim":
+        n, mot = n + 1, mot + ["100% EAD"]
+    if c.get("carga_horaria") == 360:
+        n, mot = n + 1, mot + ["360 h"]
+    m = _meses(c)
+    if m and m[0] <= 6:
+        n, mot = n + 1, mot + [f"{m[0]} meses"]
+    custo = c.get("custo")
+    if custo == 0:
+        n, mot = n + 1, mot + ["gratuito"]
+    elif isinstance(custo, (int, float)) and custo <= 1500:
+        n, mot = n + 1, mot + ["até R$ 1.500"]
+    if c.get("area") == "fisica":
+        n, mot = n + 1, mot + ["Física"]
+    if c.get("restricao"):
+        n -= 1
+    return max(1, min(5, n)), mot
+
+
+def _ts(d, fim=False):
+    return datetime.datetime(d.year, d.month, d.day, 23 if fim else 12, 59 if fim else 0, tzinfo=FUSO_ESP).timestamp()
+
+
+def _registro_esp(c):
+    inst, sig = c.get("instituicao") or "", c.get("sigla") or ""
+    if sig and _sa(sig.split()[0]) not in _sa(inst):
+        inst = f"{inst} ({sig})" if inst else sig       # v163: a busca acha "faveni", "unyleya"...
+    campos = [("Instituição", inst)]
+    if c.get("uf"):
+        campos.append(("Local", c["uf"]))
+    campos.append(("Tipo", "pública" if c.get("tipo") == "publica" else "particular"))
+    area = _AREA_ESP.get(c.get("area"))
+    if area:
+        campos.append(("Área", area))
+    if c.get("carga_horaria"):
+        campos.append(("Carga horária", f"{int(c['carga_horaria'])} h"))
+    m = _meses(c)
+    if m:
+        campos.append(("Duração", f"{m[0]} meses" if m[0] == m[1] else f"{m[0]} a {m[1]} meses"))
     if c.get("custo_texto"):
-        detalhes.append(f"<dt>Preço</dt><dd>{esc(c['custo_texto'])}</dd>")
-    if c.get("credenciamento"):
-        detalhes.append(f"<dt>MEC</dt><dd>{esc(c['credenciamento'])}</dd>")
+        campos.append(("Preço", c["custo_texto"]))
+    if c.get("ead_nota"):
+        campos.append(("Presença", c["ead_nota"]))
+    tcc = {"sim": "com TCC", "nao": "sem TCC", "opcional": "TCC opcional"}.get(c.get("tcc"))
+    if tcc:
+        campos.append(("TCC", tcc))
+    if c.get("publico"):
+        campos.append(("Quem pode", c["publico"]))
     if (c.get("igc") or {}).get("fonte"):
-        detalhes.append(f"<dt>IGC</dt><dd>{esc(c['igc']['fonte'])}</dd>")
+        campos.append(("IGC", (f"{c['igc']['nota']} · " if c["igc"].get("nota") else "") + c["igc"]["fonte"]))
     if c.get("edital"):
-        detalhes.append(f"<dt>Edital</dt><dd>{esc(c['edital'])}</dd>")
+        campos.append(("Edital", c["edital"]))
     if c.get("previsao"):
-        detalhes.append(f"<dt>Próxima turma</dt><dd>{esc(c['previsao'])}</dd>")
-    return (f"<article class='card v143 esp-card' data-s='0'"
-            + attrs_busca(c["curso"], c.get("sigla") or c.get("instituicao") or "", c.get("uf") or "",
-                          f"especializacao pos-graduacao lato sensu {area} {resto}")
-            + f"><h3><a href='{esc(url)}' target='_blank' rel='noopener'>{esc(c['curso'])}</a></h3>"
-            f"<div class='card-linha'><span class='card-org'>{esc(c.get('instituicao') or '')}</span></div>"
-            "<ul class='esp-marcas'>"
-            + "".join(f"<li class='esp-m {cl}'" + (f" title='{esc(d)}'" if d else "") + f">{esc(t)}</li>"
-                      for t, cl, d in marcas)
-            + "</ul>"
-            + (f"<p class='esp-obs'>{esc(c['obs'])}</p>" if c.get("obs") else "")
-            + ("<dl class='esp-det'>" + "".join(detalhes) + "</dl>" if detalhes else "")
-            + f"<div class='card-acoes'><a class='acao abrir esp-abrir' href='{esc(url)}' target='_blank' rel='noopener'>"
-            f"{'Ver o edital' if c.get('tipo') == 'publica' else 'Página do curso'}</a>"
-            f"<span class='esp-conf'>{esc(org)}" + (f" · conferido em {conf:%d/%m/%Y}" if conf else "") + "</span></div>"
-            "</article>")
+        campos.append(("Próxima turma", c["previsao"]))
+    if c.get("obs"):
+        campos.append(("Observação", c["obs"]))
+    return {"campos": [list(x) for x in campos if x[1]]}
 
 
-def _cards_auto_esp(auto, novos):
-    """Editais achados nas paginas oficiais: cartao sem afinidade (nao ha temas para pontuar), novos primeiro."""
-    ordem = sorted(auto, key=lambda e: (not e.get("novo"), e.get("fim") or 9e12))
-    if not novos:
-        return "".join(_card(e, sem_estrelas=True) for e in ordem)
-    return (f"<div class='divisor novo-div'>Novos hoje · {novos}</div>"
-            + "".join(_card(e, sem_estrelas=True) for e in ordem if e.get("novo"))
-            + ("<div class='divisor ant-div'>Anteriores</div>" + "".join(_card(e, sem_estrelas=True) for e in ordem if not e.get("novo"))
-               if len(ordem) > novos else ""))
+def _casa(auto, c):
+    """O edital achado pela vigia (ou noticia) e deste curso da lista? Mesmo site (ou sigla no titulo, para o
+    Google Noticias) e as palavras do curso batem; titulo sem nome de curso ("UVA abre selecao para oito cursos
+    de especializacao") vale para todos os cursos daquele site."""
+    titulo = auto.get("titulo") or ""
+    if "news.google." in (auto.get("link") or ""):
+        sig = c.get("sigla") or ""
+        if not sig or not re.search(r"(?<![A-Za-z])" + re.escape(sig.split()[0]) + r"(?![A-Za-z])", titulo):
+            return False
+    elif _dominio(auto.get("link")) != _dominio(c.get("url")):
+        return False
+    ta, tc = _tokens(titulo), _tokens(c.get("curso"))
+    if not ta:
+        return "news.google." not in (auto.get("link") or "")
+    return len(ta & tc) >= min(2, len(ta), len(tc))
+
+
+def especializacoes_no_site(entradas, agora=None):
+    """v163: junta a lista conferida com o que a vigia e o Google Noticias trouxeram. Devolve as entradas da
+    aba especializacoes ja fundidas (as outras abas passam como estao)."""
+    h = hoje()
+    cursos = ler_especializacoes()["cursos"]
+    autos = [e for e in entradas if e.get("aba") == "especializacoes"]
+    resto = [e for e in entradas if e.get("aba") != "especializacoes"]
+    novos_editais = {}
+    soltos = []
+    for a in autos:
+        alvos = [c for c in cursos if _casa(a, c)]
+        if not alvos:
+            soltos.append(a)
+            continue
+        for c in alvos:
+            ant = novos_editais.get(id_esp(c))
+            if not ant or ("news.google." in (ant.get("link") or "") and "news.google." not in (a.get("link") or "")):
+                novos_editais[id_esp(c)] = a
+    # dois avisos do mesmo edital (pagina oficial e Google Noticias): fica o da pagina oficial
+    oficiais = [a for a in soltos if "news.google." not in (a.get("link") or "")]
+    finais = []
+    for a in soltos:
+        if "news.google." in (a.get("link") or ""):
+            ta = _tokens(a.get("titulo"))
+            if any(o.get("_inst") and re.search(r"(?<![A-Za-z])" + re.escape(o["_inst"]) + r"(?![A-Za-z])", a.get("titulo") or "")
+                   and len(ta & _tokens(o.get("titulo"))) >= 1 for o in oficiais):
+                continue
+        finais.append(a)
+    lista = []
+    for c in cursos:
+        k = id_esp(c)
+        st = estado_inscricao(c, h)
+        novo_ed = novos_editais.get(k)
+        if st in ("encerrada", "sem_edital") and not novo_ed:
+            continue
+        n, mot = encaixe_esp(c)
+        ins = c.get("inscricao") if isinstance(c.get("inscricao"), dict) else {}
+        ini, fim = _data_esp(ins.get("inicio")), _data_esp(ins.get("fim"))
+        e = {"aba": "especializacoes", "etiqueta": "Lista conferida", "feed": "Especializações - lista conferida",
+             "guid": k, "titulo": c["curso"], "link": url_segura(c.get("url")), "pontos": n, "estrelas": n,
+             "nivel": _NIVEL_ESP[n], "motivos": mot, "ranking_nome": "Encaixe no seu filtro",
+             "fim": _ts(fim, True) if st in ("aberta", "abre") and fim else None,
+             "inicio": _ts(ini) if st == "abre" and ini else None,
+             "registro": _registro_esp(c), "cargos": [], "pci_vagas": "", "pci_formacao": "", "salario_brl": None,
+             "descricao_html": "", "publicado": _ts(_data_esp(c.get("conferido")) or h),
+             "dias_sem_prazo": 0, "continua": st == "continua", "_esp": c, "_inst": c.get("sigla") or ""}
+        if novo_ed:
+            e["edital_novo"] = {"titulo": novo_ed.get("titulo"), "link": novo_ed.get("link"),
+                                "noticia": "news.google." in (novo_ed.get("link") or "")}
+            e["fim"], e["inicio"] = novo_ed.get("fim"), novo_ed.get("inicio")
+            e["registro"]["campos"].insert(0, ["Edital novo", novo_ed.get("titulo") or ""])
+            if url_segura(novo_ed.get("link")):
+                e["registro"]["inscricao"] = [["Ver o edital novo", novo_ed["link"]]]
+            e["continua"] = False
+            if not e["fim"]:
+                e["dias_sem_prazo"] = 7
+        lista.append(e)
+    return resto + lista + finais
+
+
+def encerrados_esp(entradas):
+    """Cursos da lista com edital encerrado e sem edital novo: so o nome e a proxima turma, num bloco fechado."""
+    no_site = {e.get("guid") for e in entradas}
+    h = hoje()
+    return [c for c in ler_especializacoes()["cursos"]
+            if id_esp(c) not in no_site and estado_inscricao(c, h) in ("encerrada", "sem_edital")]
+
+
+def _card_lista_esp(e):
+    """Cartao do curso da lista: o cartao padrao do site (Seguir, Ocultar, lido, ficha, afinidade) com os
+    marcadores de preco, carga, duracao, EAD, TCC e IGC."""
+    c = e["_esp"]
+    marcas = _marcas_esp(c)
+    extra = ("<ul class='esp-marcas'>" + "".join(
+        f"<li class='esp-m {cl}'" + (f" title='{esc(d)}'" if d else "") + f">{esc(t)}</li>" for t, cl, d in marcas)
+        + "</ul>")
+    if e.get("edital_novo"):
+        en = e["edital_novo"]
+        extra += (f"<p class='esp-novo-ed'>{'Notícia' if en.get('noticia') else 'Edital novo'}: "
+                  f"<a href='{esc(url_segura(en.get('link')) or '#')}' target='_blank' rel='noopener'>{esc(en.get('titulo') or '')}</a></p>")
+    html_ = _card(e)
+    i = html_.rfind("<div class='card-acoes'>")
+    return html_[:i] + extra + html_[i:] if i > 0 else html_ + extra
+
+
+def _card_auto(e):
+    """Edital ou noticia sem curso da lista: afinidade estimada pelo titulo (Fisica, EAD, gratuita)."""
+    t = _sa(e.get("titulo"))
+    n = 2 + bool(re.search(r"\bfisica\b", t)) + bool(re.search(r"\bead\b|a distancia|online", t)) \
+        + bool(re.search(r"gratuit|\buab\b", t))
+    e = dict(e, estrelas=min(5, n), pontos=min(5, n), nivel=_NIVEL_ESP[min(5, n)], ranking_nome="Encaixe no seu filtro",
+             motivos=e.get("motivos") or [])
+    return _card(e)
+
 
 
 def _ordem_esp(c):
-    """100% EAD primeiro; depois o mais barato, a menor carga, Fisica antes das outras areas e o mais curto."""
+    """Inscricao aberta (ou abrindo) primeiro, depois sem restricao de publico, 100% EAD, o mais barato,
+    a menor carga, Fisica antes das outras areas e o mais curto."""
     custo, carga = c.get("custo"), c.get("carga_horaria")
-    return (c.get("ead") != "sim", custo if isinstance(custo, (int, float)) else 9e9,
-            carga if isinstance(carga, (int, float)) else 9e9, c.get("area") != "fisica",
+    _, cl = _inscricao_esp(c)
+    aberta = c.get("inscricao") != "continua" and cl in ("ok", "aviso")
+    return (not aberta, bool(c.get("restricao")), c.get("ead") != "sim", c.get("area") != "fisica",
+            custo if isinstance(custo, (int, float)) else 9e9,
+            carga if isinstance(carga, (int, float)) else 9e9,
             (_meses(c) or (99, 99))[0], c.get("curso") or "")
 
 
-def _painel_especializacoes(itens_auto=None, dados=None):
-    """Pagina Fisica > Especializacoes: grupos da lista curada, editais novos das paginas oficiais,
-    checklist antes de se matricular e o que ficou de fora."""
+def _painel_especializacoes(itens=None, dados=None):
+    """Pagina Fisica > Especializacoes (v163): os cursos da lista e os editais novos sao itens do site, com a
+    barra de busca e filtros, Seguir, Ocultar, lido e ficha; grupos pelo filtro do Diego; cursos de edital
+    encerrado num bloco fechado; checklist antes de se matricular."""
     dados = dados if dados is not None else ler_especializacoes()
+    itens = list(itens or [])
+    lista = [e for e in itens if e.get("_esp")]
+    auto = [e for e in itens if not e.get("_esp")]
     por_grupo = {g: [] for g, _, _ in GRUPOS_ESP}
-    for c in dados["cursos"]:
-        por_grupo[grupo_esp(c)].append(c)
+    for e in lista:
+        por_grupo[grupo_esp(e["_esp"])].append(e)
+    etiquetas = []
+    for e in itens:
+        if e["etiqueta"] not in etiquetas:
+            etiquetas.append(e["etiqueta"])
+    novos = sum(1 for e in itens if e.get("novo"))
+    chips = [f"<button class='chip ativo' data-et=''>Todos <span class='n'>{len(itens)}</span></button>"]
+    if novos:
+        chips.append(f"<button class='chip' data-et='novo'>Novos hoje <span class='n'>{novos}</span></button>")
     blocos = []
     for g, nome, explica in GRUPOS_ESP:
-        lst = sorted(por_grupo[g], key=_ordem_esp)
+        lst = sorted(por_grupo[g], key=lambda e: (not e.get("novo"), _ordem_esp(e["_esp"])))
         if not lst:
             continue
-        if g == "publicas" and any(_inscricao_esp(c)[0].startswith("Inscrições abertas") for c in lst):
-            explica = "Entram por edital, com turma de tempos em tempos. Há inscrição aberta agora: veja o marcador de cada uma."
+        if g in ("publicas", "publicas_conf"):
+            explica = ("Entram por edital, com turma de tempos em tempos. Aqui só as de inscrição aberta ou com edital "
+                       "novo; as outras ficam em Edital encerrado, no fim da página.")
         blocos.append(f"<div class='esp-grupo esp-{g}' id='esp-{g}'><div class='esp-topo'><h2>{esc(nome)}</h2>"
                       f"<span class='qtd'>{len(lst)}</span></div><p class='legenda'>{esc(explica)}</p>"
-                      "<div class='lista lista-grade esp-lista'>" + "".join(_card_esp(c) for c in lst) + "</div></div>")
-    auto = list(itens_auto or [])
-    novos = sum(1 for e in auto if e.get("novo"))
-    blocos.append("<div class='esp-grupo esp-auto' id='esp-editais'><div class='esp-topo'><h2>Editais novos nas páginas oficiais</h2>"
+                      "<div class='lista lista-grade esp-lista'>" + "".join(_card_lista_esp(e) for e in lst) + "</div></div>")
+    ordem = sorted(auto, key=lambda e: (not e.get("novo"), e.get("fim") or 9e12))
+    blocos.append("<div class='esp-grupo esp-auto' id='esp-editais'><div class='esp-topo'><h2>Editais e notícias novos</h2>"
                   f"<span class='qtd'>{len(auto)}</span></div>"
-                  "<p class='legenda'>A cada atualização o site lê as páginas de editais do IFMG (EAD), do IFSC, da "
-                  "DEaD/UERN e da UFRPE EAD e traz só seleção de alunos para especialização em ensino de Física, Ciências ou Matemática. "
-                  "Resultado, homologação, convocação e seleção de tutores ficam de fora. Confira no edital se é 100% EAD.</p>"
-                  + ("<div class='lista lista-grade'>" + _cards_auto_esp(auto, novos) + "</div>" if auto
+                  "<p class='legenda'>A cada atualização o site lê as páginas de editais de " + esc(FONTES_VIGIA_ESP) + " "
+                  "e busca no Google Notícias. Entra só seleção de alunos para especialização em ensino de Física, Ciências, "
+                  "Matemática ou área próxima; resultado, homologação, convocação e seleção de tutores ficam de fora. "
+                  "Edital de um curso da lista aparece no cartão do curso. Confira no edital se é 100% EAD.</p>"
+                  + ("<div class='lista lista-grade'>" + "".join(_card_auto(e) for e in ordem) + "</div>" if auto
                      else "<p class='vazio'>Nenhum edital novo agora.</p>") + "</div>")
+    enc = encerrados_esp(itens)
+    fechado = ""
+    if enc:
+        fechado = ("<details class='esp-fora esp-enc'><summary>Edital encerrado: a vigia avisa quando abrir de novo "
+                   f"<span class='qtd'>{len(enc)}</span></summary><ul>"
+                   + "".join(f"<li><a href='{esc(url_segura(c.get('url')) or '#')}' target='_blank' rel='noopener'>"
+                             f"{esc(c['curso'])}</a> · {esc(c.get('sigla') or c.get('instituicao') or '')}"
+                             + (f" · {esc(_inscricao_esp(c)[0])}" if isinstance(c.get('inscricao'), dict) else "")
+                             + (f"<br><small>{esc(c['previsao'])}</small>" if c.get("previsao") else "") + "</li>"
+                             for c in sorted(enc, key=lambda c: (c.get("area") != "fisica", c.get("curso") or "")))
+                   + "</ul></details>")
     checklist = ("<div class='esp-check'><h2>Antes de se matricular</h2><ul>"
                  "<li><b>Credenciamento e IGC:</b> a instituição precisa estar credenciada no MEC para EAD; confira o "
                  "credenciamento e o IGC no <a href='https://emec.mec.gov.br' target='_blank' rel='noopener'>e-MEC</a>.</li>"
@@ -240,16 +471,19 @@ def _painel_especializacoes(itens_auto=None, dados=None):
         links = ("<p class='legenda esp-links'>Onde mais procurar: " + " · ".join(
             f"<a href='{esc(url_segura(l['url']))}' target='_blank' rel='noopener'>{esc(l.get('nome') or l['url'])}</a>"
             for l in dados["links"]) + ".</p>")
-    fora = ""
-    if dados["fora"]:
-        fora = ("<details class='esp-fora'><summary>Conferidos e deixados de fora "
-                f"<span class='qtd'>{len(dados['fora'])}</span></summary><ul>"
-                + "".join(f"<li><b>{esc(f.get('nome') or '')}:</b> {esc(f.get('motivo') or '')}</li>" for f in dados["fora"])
-                + "</ul></details>")
-    legenda = ("<p class='esp-legenda'>Só instituições com IGC 4 ou 5 no MEC (IGC 3 só se conhecida no país). "
-               "<span class='esp-m ok'>azul</span> bate com o seu filtro · "
+    legenda = ("<p class='esp-legenda'>A barra mostra quanto o curso bate com o seu filtro (100% EAD, 360 h, até 6 meses, "
+               "gratuito ou barato, Física). Marcadores: <span class='esp-m ok'>azul</span> bate com o filtro · "
                "<span class='esp-m fora'>cinza</span> fica fora dele ou é só informação · "
-               "<span class='esp-m aviso'>vermelho</span> falta confirmar ou prazo curto</p>")
+               "<span class='esp-m aviso'>vermelho</span> falta confirmar</p>")
+    lista_html = (_ferramentas("especializacoes", itens, etiquetas, chips)
+                  + "<p class='conta-itens' aria-live='polite'></p>" + "".join(blocos)
+                  + "<p class='sem-resultado' hidden>Nada sobrou com esta busca e estes filtros. "
+                    "<button class='acao limpar-filtros'>Limpar busca e filtros</button></p>")
     return ("<section class='painel area-fisica' id='p-especializacoes'>" + _nav_area("especializacoes")
-            + f"<p class='intro'>{INTRO['especializacoes']}</p>" + legenda
-            + "".join(blocos) + checklist + links + fora + "</section>")
+            + f"<p class='intro'>{INTRO['especializacoes']}</p>"
+            # v163: feed RSS proprio da secao (lista conferida, vigia e Google Noticias, ja fundidos)
+            + "<div class='esp-feed'><a class='acao' href='especializacoes.xml'>"
+              f"{_icone('feeds')}Feed RSS: Especializações em Física</a>"
+              "<button class='acao copiar' data-href='especializacoes.xml'>Copiar link</button></div>"
+            + legenda
+            + f"<div class='quadro-lista q-especializacoes'>{lista_html}</div>" + fechado + checklist + links + "</section>")

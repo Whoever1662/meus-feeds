@@ -5,13 +5,16 @@
 # instituição (nada de notícia, blog ou portal de divulgação). O site separa sozinho em grupos:
 #   1. no seu filtro: 100% EAD confirmado, 360 h e até 6 meses (o mínimo legal de especialização é 360 h)
 #   2. quase: 360 h e 6 meses, mas o EAD ou a carga horária ainda precisam ser confirmados
-#   3. gratuitas em instituições públicas (100% EAD ou EAD a confirmar; a próxima turma é acompanhada)
+#   3. gratuitas em instituições públicas, 100% EAD (a próxima turma é acompanhada)
+#   3b. gratuitas em instituições públicas com EAD a confirmar
 #   4. particulares mais longas ou acima de 360 h
-# Curso com encontro, aula, prova ou defesa presencial obrigatória não entra (lista "fora", no fim).
+# Curso com encontro, aula, prova ou defesa presencial obrigatória não entra.
 #
 # Campos de cada curso:
-#   igc             {nota, ano, fonte, nacional}: só entram instituições com IGC 4 ou 5; IGC 3 só se for
-#                   conhecida no país inteiro (nacional: true). Regra do Diego, 19/12/2026.
+#   igc             {nota, ano, fonte, nacional}: particulares com IGC 4 ou 5; IGC 3 se tiver atuação
+#                   nacional (nacional: true). Regra do Diego, 19/12/2026.
+#                   Pública com custo 0 entra sem corte de IGC (Diego, 19/12/2026, v162).
+#   restricao       marcador vermelho quando nem todo graduado pode entrar (ex.: "Só quem dá aula de Ciências")
 #   curso, instituicao, sigla, uf, tipo (publica | particular), area (fisica | ciencias | matematica | astronomia)
 #   custo           total estimado em reais (0 = gratuito; vazio = preço não aparece na página)
 #   custo_texto     o preço como a página mostra (o do Quero Bolsa é com desconto do site: diga isso)
@@ -32,7 +35,7 @@ cursos:
   - curso: "Pós-Graduação EAD em Metodologia do Ensino da Física"
     instituicao: "Faculdade Unyleya"
     sigla: "Unyleya"
-    igc: {nota: 4, ano: "", fonte: "Quero Bolsa (não confirmado no e-MEC, que não abriu daqui)"}
+    igc: {nota: 4, ano: "", fonte: "a página oficial do curso cita IGC 4"}
     uf: DF
     tipo: particular
     area: fisica
@@ -49,66 +52,6 @@ cursos:
     url: "https://unyleya.edu.br/pos-graduacao-ead/curso/metodologia-do-ensino-da-fisica"
     conferido: "2026-12-19"
     obs: "Turmas todo mês. O TCC é opcional, sobe a carga para 420 h e tem custo à parte."
-
-  - curso: "Metodologia do Ensino de Física"
-    instituicao: "Centro Universitário Internacional"
-    sigla: "Uninter"
-    igc: {nota: 4, ano: "2019", fonte: "notícia oficial da Uninter de 13/12/2019; o Quero Bolsa mostra 3 sem ano", nacional: true}
-    uf: PR
-    tipo: particular
-    area: fisica
-    custo:
-    custo_texto: "preço só depois de informar estado, cidade e polo"
-    carga_horaria: 360
-    meses: [6, 6]
-    tcc: opcional
-    ead: nao_claro
-    ead_nota: "A página diz que o curso é integralmente EAD, mas outra parte cita atividades práticas no polo de Curitiba; o FAQ diz que as práticas são no ambiente virtual."
-    publico: "graduados"
-    inscricao: continua
-    url: "https://www.uninter.com/pos-graduacao/a-distancia/metodologia-do-ensino-de-fisica/"
-    conferido: "2026-12-19"
-    obs: "Vale perguntar à Uninter se há alguma atividade presencial obrigatória antes de se matricular."
-
-  - curso: "Física e Robótica na Educação"
-    instituicao: "Centro Universitário Internacional"
-    sigla: "Uninter"
-    igc: {nota: 4, ano: "2019", fonte: "notícia oficial da Uninter de 13/12/2019; o Quero Bolsa mostra 3 sem ano", nacional: true}
-    uf: PR
-    tipo: particular
-    area: fisica
-    custo:
-    custo_texto: "preço só depois de informar estado, cidade e polo"
-    carga_horaria: 360
-    meses: [6, 6]
-    tcc: opcional
-    ead: nao_claro
-    ead_nota: "A página diz 100% EAD, mas também cita atividades práticas no polo de Curitiba."
-    publico: "graduados"
-    inscricao: continua
-    url: "https://www.uninter.com/pos-graduacao/a-distancia/fisica-e-robotica-na-educacao/"
-    conferido: "2026-12-19"
-    obs: "Curso novo, aprovado em novembro de 2025."
-
-  - curso: "Metodologia do Ensino de Ciências Naturais"
-    instituicao: "Centro Universitário Internacional"
-    sigla: "Uninter"
-    igc: {nota: 4, ano: "2019", fonte: "notícia oficial da Uninter de 13/12/2019; o Quero Bolsa mostra 3 sem ano", nacional: true}
-    uf: PR
-    tipo: particular
-    area: ciencias
-    custo:
-    custo_texto: "preço só depois de informar estado, cidade e polo"
-    carga_horaria: 360
-    meses: [6, 6]
-    tcc: opcional
-    ead: nao_claro
-    ead_nota: "Integralmente EAD segundo a página, que também cita atividades práticas no polo."
-    publico: "graduados"
-    inscricao: continua
-    url: "https://www.uninter.com/pos-graduacao/a-distancia/metodologia-do-ensino-de-ciencias-naturais/"
-    conferido: "2026-12-19"
-    obs: ""
 
   - curso: "Metodologia do Ensino de Física (6 meses)"
     instituicao: "Universidade Cruzeiro do Sul (Cruzeiro do Sul Virtual)"
@@ -239,28 +182,652 @@ cursos:
     conferido: "2026-12-19"
     obs: "No Nordeste. Em outras universidades o Ciência é 10! tem encontros presenciais nos polos."
 
-# Conferidos e deixados de fora, com o motivo (aparecem num bloco fechado no fim da página)
-fora:
-  - {nome: "FaSouza (Ensino de Física e Ensino de Ciências)", motivo: "IGC não encontrado, só conceito institucional EAD 4; faculdade pequena (corte por renome: IGC 4 ou 5)"}
-  - {nome: "Uniube, Metodologia do Ensino de Física", motivo: "IGC 4 ou 5 não encontrado (o Quero Bolsa mostra nota 3 sem dizer o indicador); conhecida na região, não no país"}
-  - {nome: "Faculdade São Luís, Ensino de Astronomia", motivo: "IGC não encontrado; faculdade pequena"}
-  - {nome: "Fasul Educacional, Metodologia do Ensino da Física", motivo: "360 h, 100% EAD e R$ 1.393,20 no Pix, mas só conceito institucional 4, sem IGC encontrado"}
-  - {nome: "IF Sudeste MG, Ensino de Matemática e Física", motivo: "pública, mas o IGC não foi encontrado; também está sem edital desde 2025 e o EAD não está claro"}
-  - {nome: "Busca do Quero Bolsa (pós EAD em Física)", motivo: "fora Unopar, Anhanguera, Cruzeiro do Sul e Unyleya, são faculdades pequenas ou marcas que revendem cursos de outra faculdade (FACSM, Uni São Marcos, Unisaberes, Instituto Passo 1, Facuminas, Unialphaville, UniaSP, Faculdade Líbano, Faculeste, Prominas, UniÚnica, IBRA e outras), sem IGC 4 ou 5"}
-  - {nome: "Ciência é 10! na UnB, UFRRJ, UDESC, UNIVASF, UFJF, IFPE e IFRN", motivo: "encontros ou avaliações presenciais obrigatórios no polo, 480 h e cerca de 18 meses; vários exigem ser professor em exercício"}
-  - {nome: "Ciência é 10! na UEL", motivo: "a turma de 2026 foi cancelada pela própria UEL em 20/07/2026; o curso também tem encontros presenciais"}
-  - {nome: "Ciência é 10! na UFU", motivo: "a turma de 2025 não foi ofertada, por baixa procura, e não há edital novo"}
-  - {nome: "Ciência é 10! na UFTM", motivo: "o site da UFTM não abriu daqui para conferir o edital; agregadores falam em encontros presenciais aos sábados"}
-  - {nome: "FURG, Ensino de Matemática a distância", motivo: "a defesa do TCC é presencial e obrigatória"}
-  - {nome: "IFPB Patos e UFRPE, Ensino de Ciências e Matemática", motivo: "atividades presenciais obrigatórias nos polos às sextas ou aos sábados; a UFRPE EAD não tem especialização aberta agora e o site acompanha os editais dela"}
-  - {nome: "UFPA, Ensino de Ciências com ênfase em Física", motivo: "aulas presenciais aos sábados; a última oferta é de 2018"}
-  - {nome: "UNIFAP (Ensino de Física) e IFB (Ciências e Matemática)", motivo: "cursos presenciais"}
-  - {nome: "MNPEF (Mestrado Nacional Profissional em Ensino de Física)", motivo: "é mestrado, com aulas e prova presenciais, só para professor regente de Física"}
-  - {nome: "Descomplica e Gran Faculdade", motivo: "não têm pós em Ensino de Física nem de Ciências"}
-  - {nome: "Faculdade Eficaz", motivo: "a página não mostra o credenciamento do MEC para EAD"}
-  - {nome: "Faculdade Prominas e UniÚnica, Ensino de Física", motivo: "720 h ou sem página oficial do curso; IGC 3 (UniÚnica), sem renome nacional"}
+  # ---------------- v162: mais públicas e gratuitas (Diego, 19/12/2026: sem corte de IGC) ----------------
+  - curso: "Especialização em Ensino de Ciências e Matemática EaD"
+    instituicao: "Instituto Federal Farroupilha, campus Alegrete"
+    sigla: "IFFar"
+    igc: {fonte: "pública e gratuita: não passa pelo corte de IGC (IGC não conferido)"}
+    uf: RS
+    tipo: publica
+    area: ciencias
+    custo: 0
+    custo_texto: "gratuito, sem taxa de inscrição"
+    carga_horaria: 360
+    meses: [12, 12]
+    tcc: nao
+    ead: sim
+    ead_nota: "O edital diz 'Curso 100% EaD' e o PPC de 2024, 'sem necessidade de encontros ou avaliações presenciais'; há aulas síncronas on-line em dia e horário fixos."
+    publico: "licenciados em Física, Biologia, Matemática, Química, Pedagogia e afins; dar aula não é exigido; 40 vagas, por sorteio"
+    inscricao: {inicio: "2026-05-04", fim: "2026-05-25"}
+    edital: "Edital IFFar 125/2026 (processo seletivo 2026/2)"
+    previsao: "A turma começou em agosto de 2026 e o curso não está no edital de 2027/1; a próxima turma não tem data. O site acompanha os editais do IFFar."
+    url: "https://www.iffarroupilha.edu.br/component/k2/attachments/download/57784/a01e401814c8a0f16b93b0e163ea7c4c"
+    conferido: "2026-12-19"
+    obs: "A pública mais perto do seu filtro: 360 h, 12 meses, sem TCC e nada presencial."
 
-# Onde mais procurar (só páginas oficiais)
+  - curso: "Pós-Graduação Lato Sensu em Modelagem Matemática/Estatística na Educação"
+    instituicao: "Universidade Federal de Alfenas (UAB)"
+    sigla: "UNIFAL-MG"
+    igc: {fonte: "pública e gratuita: não passa pelo corte de IGC (IGC não conferido)"}
+    uf: MG
+    tipo: publica
+    area: matematica
+    custo: 0
+    custo_texto: "sem mensalidade; taxa de inscrição de R$ 40"
+    carga_horaria:
+    meses: [18, 18]
+    tcc: sim
+    ead: sim
+    ead_nota: "O edital diz curso inteiramente online, 'não sendo necessária a realização de atividades no Polo'; a defesa do TCC é remota."
+    publico: "graduados em Ciências Exatas e da Terra, Engenharias ou Multidisciplinar (Física serve); dar aula não é exigido; 150 vagas"
+    inscricao: {inicio: "2026-07-23", fim: "2026-08-24"}
+    edital: "Edital PRPPG 09/2026"
+    previsao: "Aulas desde outubro de 2026; a próxima turma depende de nova oferta da UAB. O site acompanha os editais de pós da UNIFAL."
+    url: "https://www.unifal-mg.edu.br/prppg/wp-content/uploads/sites/84/2026/07/Edital-Final-09-2026-1.pdf"
+    conferido: "2026-12-19"
+    obs: "Matemática e Estatística aplicadas ao ensino. O edital não diz a carga horária."
+
+  - curso: "Especialização em Metodologias Aplicadas no Ensino de Ciências e Matemática"
+    instituicao: "Instituto Federal de Alagoas, campus Murici"
+    sigla: "IFAL"
+    igc: {fonte: "pública e gratuita: não passa pelo corte de IGC (IGC não conferido)"}
+    uf: AL
+    tipo: publica
+    area: ciencias
+    custo: 0
+    custo_texto: "o edital não cita taxa nem mensalidade"
+    carga_horaria:
+    meses:
+    tcc: nao_claro
+    ead: sim
+    ead_nota: "Os editais de 2022 e 2025 dizem EAD com encontros síncronos on-line, prioritariamente aos sábados, das 8h às 17h; nenhum fala em encontro presencial."
+    publico: "graduados; 40 vagas divididas entre Biologia, Química, Física e Matemática (10 de Física); seleção por proposta de pesquisa e currículo Lattes"
+    inscricao: {inicio: "2025-08-13", fim: "2025-09-03"}
+    edital: "Edital 09/2025 PRPPI/IFAL"
+    previsao: "Houve turmas em 2022 e 2025; o edital unificado do IFAL costuma sair em agosto."
+    url: "https://exame-api.ifal.edu.br/api/selecoes/4864842/documentos/4891153/download"
+    conferido: "2026-12-19"
+    obs: "No Nordeste. Exige estar on-line aos sábados."
+
+  - curso: "Especialização em Ensino de Ciências, Ciência é 10!"
+    instituicao: "Universidade Federal do Recôncavo da Bahia (UAB)"
+    sigla: "UFRB"
+    igc: {fonte: "pública e gratuita: não passa pelo corte de IGC (IGC não conferido)"}
+    uf: BA
+    tipo: publica
+    area: ciencias
+    custo: 0
+    custo_texto: "gratuito, sem taxa"
+    carga_horaria: 493
+    meses: [18, 18]
+    tcc: sim
+    ead: sim
+    ead_nota: "A página oficial diz que o curso é gratuito e online, no AVA Moodle da UFRB; o edital não cita encontro, prova ou defesa presencial."
+    publico: "só professores graduados que dão aula de Ciências da Natureza na educação básica (comprovação de sala de aula)"
+    restricao: "Só quem dá aula de Ciências"
+    inscricao: {inicio: "2024-12-18", fim: "2025-01-20"}
+    edital: "Edital 01/2024 (vagas remanescentes: Edital 01/2025)"
+    previsao: "A turma de 2025 termina por volta de setembro de 2026; nova turma não anunciada. O site acompanha a página do Ciência é 10! da UFRB."
+    url: "https://ufrb.edu.br/cfp/images/ciencia10/Edital_estudantesC10_2025_docx.pdf"
+    conferido: "2026-12-19"
+    obs: "Um dos poucos Ciência é 10! sem encontro presencial."
+
+  - curso: "Especialização em Educação Matemática"
+    instituicao: "Universidade Estadual Paulista (UAB/CDeP3)"
+    sigla: "Unesp"
+    igc: {fonte: "pública e gratuita: não passa pelo corte de IGC (IGC não conferido)"}
+    uf: SP
+    tipo: publica
+    area: matematica
+    custo: 0
+    custo_texto: "sem mensalidade; taxa de inscrição de R$ 30"
+    carga_horaria:
+    meses:
+    tcc: nao_claro
+    ead: sim
+    ead_nota: "O edital diz que não está prevista atividade presencial em nenhuma etapa do curso; há webconferências síncronas."
+    publico: "professor de Matemática ou Ciências, ou outro profissional da educação básica, com vínculo atual na rede pública de SP e licenciatura em Matemática ou área afim (não confirmei se Física conta como afim); seleção por sorteio"
+    restricao: "Só rede pública de SP"
+    inscricao: {inicio: "2026-07-22", fim: "2026-08-05"}
+    edital: "Edital 004/2026 UAB/CDeP3/Unesp"
+    previsao: "Sorteio em agosto de 2026; a próxima turma não tem data. O site acompanha a página de seleções EAD da Unesp."
+    url: "https://processoseletivo.ead.unesp.br/assets/3b81174f/edital.pdf"
+    conferido: "2026-12-19"
+    obs: "A carga horária e a duração não estão no edital."
+
+  - curso: "Pós-Graduação em Ensino de Matemática e Física (EAD)"
+    instituicao: "Instituto Federal do Sudeste de Minas Gerais, campus Rio Pomba"
+    sigla: "IF Sudeste MG"
+    igc: {fonte: "pública e gratuita: não passa pelo corte de IGC (IGC não encontrado)"}
+    uf: MG
+    tipo: publica
+    area: fisica
+    custo: 0
+    custo_texto: "gratuito (taxa de inscrição de R$ 50)"
+    carga_horaria: 360
+    meses: [12, 18]
+    tcc: nao_claro
+    ead: nao_claro
+    ead_nota: "O edital de 2025 diz EAD, mas não deixa claro se há prova ou encontro presencial."
+    publico: "graduados"
+    inscricao: {inicio: "2025-05-09", fim: "2025-06-09"}
+    edital: "Edital 05/2025"
+    previsao: "Sem edital em 2026; a próxima turma não tem data."
+    url: "https://www.ifsudestemg.edu.br/editais/reitoria/processo-seletivo/2025-2/pos-graduacao/edital-05-2025-processo-seletivo-2025-2-pos-graduacao-ensino-de-matematica-e-fisica/edital-05-2025-pos-graduacao-em-ensino-de-matematica-e-fisica.pdf"
+    conferido: "2026-12-19"
+    obs: "A única pública com Física no nome e 360 h."
+
+  - curso: "Especialização em Ensino de Ciências da Natureza e Matemática"
+    instituicao: "Instituto Federal do Sertão Pernambucano (multicampi)"
+    sigla: "IF Sertão PE"
+    igc: {fonte: "pública e gratuita: não passa pelo corte de IGC (IGC não conferido)"}
+    uf: PE
+    tipo: publica
+    area: ciencias
+    custo: 0
+    custo_texto: "inscrição gratuita"
+    carga_horaria: 390
+    meses:
+    tcc: nao_claro
+    ead: nao_claro
+    ead_nota: "Os editais de 2025 e 2026 falam em encontros virtuais síncronos, mas a resolução 21/2024 (talvez a versão anterior do curso, de 420 h) previa encontros e duas avaliações presenciais obrigatórias por disciplina."
+    publico: "graduados em Física, Biologia, Química, Matemática e afins, com prioridade para quem dá aula; 70 vagas"
+    inscricao: {inicio: "2026-05-04", fim: "2026-05-24"}
+    edital: "Edital 44/2026 (seleção unificada de pós lato sensu)"
+    previsao: "Oferta anual: o próximo edital unificado deve sair entre abril e maio de 2027. O site acompanha a página de editais do IF Sertão PE."
+    url: "https://ifsertaope.edu.br/wp-content/uploads/2026/04/Edital_n°-44_2026_Selecao_Pos_Graduacao_Lato_Sensu-1.pdf"
+    conferido: "2026-12-19"
+    obs: "No Nordeste. Confira o PPC atual sobre provas presenciais."
+
+  - curso: "Ciências para o Ensino Fundamental nos anos finais, Ciências é 10!"
+    instituicao: "Universidade Estadual Vale do Acaraú (UAB/NEaD)"
+    sigla: "UVA"
+    igc: {nota: 3, ano: "", fonte: "Quero Bolsa mostra 'MEC 3', sem dizer o indicador nem o ano; o e-MEC não abriu daqui. Pública e gratuita: não passa pelo corte de IGC."}
+    uf: CE
+    tipo: publica
+    area: ciencias
+    custo: 0
+    custo_texto: "inscrição sem taxa; curso UAB/CAPES"
+    carga_horaria:
+    meses:
+    tcc: nao_claro
+    ead: nao_claro
+    ead_nota: "A notícia oficial diz educação a distância com 31 polos de apoio presencial, sem dizer se há encontro presencial. Um agregador fala só em encontros síncronos remotos às quintas, sextas ou sábados. O edital fica num endereço que não abriu daqui."
+    publico: "segundo um agregador: licenciatura em Matemática, Física, Química, Ciências Naturais ou Pedagogia; 9 vagas por polo para professores da rede pública do município e 21 de ampla concorrência (sem exigir docência)"
+    inscricao: {inicio: "2026-11-27", fim: "2026-12-09"}
+    edital: "Edital 65/2026 NEaD/PROED (8 cursos, 1.350 vagas)"
+    previsao: "Resultado final previsto para 21/12/2026, matrícula de 18 a 20/01/2027 e aulas em fevereiro de 2027. O site acompanha os processos seletivos da UVA."
+    url: "https://www.uva.ce.gov.br/2026/11/30/uva-abre-selecao-para-oito-cursos-de-especializacao-a-distancia-com-1-350-vagas-em-31-polos-no-ceara/"
+    conferido: "2026-12-19"
+    obs: "Polos no Ceará: Trairi, Itarema, Itapajé, Camocim e Viçosa do Ceará. Seleção por ordem de inscrição."
+
+  - curso: "Tendências da Educação Matemática"
+    instituicao: "Universidade Estadual Vale do Acaraú (UAB/NEaD)"
+    sigla: "UVA"
+    igc: {nota: 3, ano: "", fonte: "Quero Bolsa mostra 'MEC 3', sem dizer o indicador nem o ano; o e-MEC não abriu daqui. Pública e gratuita: não passa pelo corte de IGC."}
+    uf: CE
+    tipo: publica
+    area: matematica
+    custo: 0
+    custo_texto: "inscrição sem taxa; curso UAB"
+    carga_horaria:
+    meses:
+    tcc: nao_claro
+    ead: nao_claro
+    ead_nota: "Mesmo edital do Ciências é 10! da UVA; nem a notícia oficial nem o agregador dizem como são os encontros deste curso."
+    publico: "segundo um agregador: licenciatura em Matemática, Física, Química ou Pedagogia; vagas para professores da rede pública do município e de ampla concorrência"
+    inscricao: {inicio: "2026-11-27", fim: "2026-12-09"}
+    edital: "Edital 65/2026 NEaD/PROED"
+    previsao: "Aulas em fevereiro de 2027. O site acompanha os processos seletivos da UVA."
+    url: "https://www.uva.ce.gov.br/2026/11/30/uva-abre-selecao-para-oito-cursos-de-especializacao-a-distancia-com-1-350-vagas-em-31-polos-no-ceara/"
+    conferido: "2026-12-19"
+    obs: "Polos no Ceará: Amontada, Camocim, Tianguá, Santa Quitéria e Itapipoca."
+
+  - curso: "Especialização em Ensino de Ciências, Ciência é 10!"
+    instituicao: "Universidade do Estado do Pará (UAB)"
+    sigla: "UEPA"
+    igc: {fonte: "IGC não encontrado (o Quero Bolsa mostra só o conceito institucional EAD 3, de 2014). Pública e gratuita: não passa pelo corte de IGC."}
+    uf: PA
+    tipo: publica
+    area: ciencias
+    custo: 0
+    custo_texto: "inscrição gratuita; curso UAB/CAPES sem mensalidade"
+    carga_horaria: 480
+    meses:
+    tcc: nao_claro
+    ead: nao_claro
+    ead_nota: "Segundo agregadores, há atividades síncronas e assíncronas (noites e sábados) e atividades presenciais no polo quando previstas no projeto do curso. O PDF do edital não abriu daqui."
+    publico: "graduados que dão aula de Ciências da Natureza na educação básica e moram no Pará; 150 vagas em 5 polos (Canaã dos Carajás, Dom Eliseu, Pacajá, Ponta de Pedras, Tucumã)"
+    restricao: "Só quem dá aula de Ciências, no Pará"
+    inscricao: {inicio: "2026-11-25", fim: "2026-12-09"}
+    edital: "Edital 168/2026 UEPA (especializações EAD UAB/UEPA)"
+    previsao: "Resultado final em 16/12/2026 e aula inaugural prevista para 28/12/2026. O site acompanha os processos seletivos UAB da UEPA."
+    url: "https://prosel.uepa.br/uabpg26/"
+    conferido: "2026-12-19"
+    obs: "O edital tem 4 cursos; só este é da área. Não há Física, Matemática nem Astronomia."
+
+  - curso: "Especialização em Matemática Computacional no Ensino Básico"
+    instituicao: "Universidade Federal do Pará, campus Ananindeua (UAB/NITAE)"
+    sigla: "UFPA"
+    igc: {fonte: "pública e gratuita: não passa pelo corte de IGC (IGC não conferido)"}
+    uf: PA
+    tipo: publica
+    area: matematica
+    custo: 0
+    custo_texto: "gratuito; taxa de inscrição de R$ 75 (isenção para quem está no CadÚnico)"
+    carga_horaria: 360
+    meses: [14, 14]
+    tcc: sim
+    ead: nao_claro
+    ead_nota: "O edital diz EAD 'com possibilidade de encontros presenciais de acordo com a programação das disciplinas', sem dizer se são obrigatórios."
+    publico: "graduados de qualquer área que morem no Brasil; dar aula não é exigido; 150 vagas"
+    inscricao: {inicio: "2025-08-01", fim: "2025-09-01"}
+    edital: "Edital 11/2025 NITAE/UFPA"
+    previsao: "A turma vai até novembro de 2026; nova turma não anunciada. O site acompanha os editais do NITAE/UFPA."
+    url: "https://nitae.ufpa.br/wp-content/uploads/2025/08/EDITAL_11-2025_MATEMATICA_COMPUTACIONAL.pdf"
+    conferido: "2026-12-19"
+    obs: "360 h e aberta a qualquer graduado."
+
+  - curso: "Especialização em Ensino de Ciências da Terra e do Ambiente"
+    instituicao: "Universidade Federal do Pará, campus Ananindeua (UAB)"
+    sigla: "UFPA"
+    igc: {fonte: "pública e gratuita: não passa pelo corte de IGC (IGC não conferido)"}
+    uf: PA
+    tipo: publica
+    area: ciencias
+    custo: 0
+    custo_texto: "gratuito para quem mora no Pará; taxa de inscrição de R$ 80 (isenção para quem está no CadÚnico)"
+    carga_horaria: 360
+    meses: [14, 15]
+    tcc: nao_claro
+    ead: nao_claro
+    ead_nota: "O edital diz EAD 'com possibilidade de encontros presenciais' conforme a programação das disciplinas."
+    publico: "graduados; gratuito para quem mora no Pará"
+    restricao: "Gratuito só para quem mora no Pará"
+    inscricao: {inicio: "2025-02-07", fim: "2025-03-15"}
+    edital: "Edital 02/2025 CANAN/UFPA"
+    previsao: "A turma terminou em junho de 2026; nova turma não anunciada."
+    url: "https://www.aedi.ufpa.br/images/EDITAIS_2025/EDITAL022025UFPACANAN_Prorrog.pdf"
+    conferido: "2026-12-19"
+    obs: "Área vizinha (Ciências da Terra); não confirmei quanto tem de Física."
+
+  - curso: "Especialização em Educação em Ciências e Matemática (EECM)"
+    instituicao: "Universidade Federal do Cariri (CEAD)"
+    sigla: "UFCA"
+    igc: {fonte: "pública e gratuita: não passa pelo corte de IGC (IGC não conferido)"}
+    uf: CE
+    tipo: publica
+    area: ciencias
+    custo: 0
+    custo_texto: "gratuito, sem taxa de inscrição nem mensalidade"
+    carga_horaria:
+    meses: [18, 18]
+    tcc: nao_claro
+    ead: nao_claro
+    ead_nota: "O edital diz que aulas e atividades são a distância, com polos de apoio presencial. O projeto do curso anterior (2023) previa avaliações finais presenciais nos polos."
+    publico: "licenciados, com preferência para Física, Biologia, Química, Ciências Naturais e Matemática; dar aula só conta pontos; 160 vagas"
+    inscricao: {inicio: "2026-05-27", fim: "2026-06-26"}
+    edital: "Edital 09/2026 UFCA"
+    previsao: "Turma de 2026.2 em andamento. O site acompanha os editais do CEAD/UFCA."
+    url: "https://documentos.ufca.edu.br/wp-folder/wp-content/uploads/2026/05/Edital-Final-EECM_assinado.pdf"
+    conferido: "2026-12-19"
+    obs: "No Nordeste. Polos em Brejo Santo, Crato, Icó, Milagres e Russas."
+
+  - curso: "Especialização em Ensino de Ciências, Ciência é 10!"
+    instituicao: "Universidade Federal dos Vales do Jequitinhonha e Mucuri (DEaD)"
+    sigla: "UFVJM"
+    igc: {fonte: "pública e gratuita: não passa pelo corte de IGC (IGC não conferido)"}
+    uf: MG
+    tipo: publica
+    area: ciencias
+    custo: 0
+    custo_texto: "gratuito"
+    carga_horaria: 480
+    meses: [18, 24]
+    tcc: sim
+    ead: nao_claro
+    ead_nota: "A página oficial diz a distância e não cita encontro, prova ou defesa presencial; o projeto do curso não estava legível."
+    publico: "graduados, com prioridade para quem dá aula de Ciências da Natureza (segundo um agregador)"
+    inscricao: {inicio: "2025-02-12", fim: "2025-03-09"}
+    edital: "Edital 03/2025"
+    previsao: "Turma iniciada no 2º semestre de 2025; nova turma não anunciada."
+    url: "https://portal.ufvjm.edu.br/dead/pos-graduacao/ensino-de-ciencias"
+    conferido: "2026-12-19"
+    obs: "150 vagas em 10 polos do norte e nordeste de Minas."
+
+  - curso: "Especialização em Ensino de Ciências, Ciência é 10!"
+    instituicao: "Universidade Federal de Itajubá (CEDUC/UAB)"
+    sigla: "UNIFEI"
+    igc: {fonte: "pública e gratuita: não passa pelo corte de IGC (IGC não conferido)"}
+    uf: MG
+    tipo: publica
+    area: ciencias
+    custo: 0
+    custo_texto: "gratuito (UAB/CAPES)"
+    carga_horaria:
+    meses:
+    tcc: nao_claro
+    ead: nao_claro
+    ead_nota: "O edital oficial de coordenador diz que o curso é a distância; o edital de alunos não foi achado no site da UNIFEI."
+    publico: "professores de Ciências, Física, Química ou Biologia da educação básica, com licenciatura (segundo um agregador)"
+    restricao: "Só quem dá aula de Ciências"
+    inscricao: {inicio: "2026-09-11", fim: "2026-09-28"}
+    edital: "Edital 05/2026 (número e datas só num agregador)"
+    previsao: "Turma de 2026 a 2028."
+    url: "https://ceduc.unifei.edu.br/wp-content/uploads/2026/06/06-Edital-Coordenador_de_Curso-C10-verso-ps-procuradoria-assinado.pdf"
+    conferido: "2026-12-19"
+    obs: "O link é o edital oficial de coordenador, o único documento da UNIFEI sobre esta turma que abriu."
+
+  - curso: "Especialização em Ensino de Ciências, Ciência é 10!"
+    instituicao: "Instituto Federal de Santa Catarina, campus Criciúma (UAB)"
+    sigla: "IFSC"
+    igc: {nota: 4, ano: "2021", fonte: "comunicado do IFSC republicado (melhor instituto federal no IGC)"}
+    uf: SC
+    tipo: publica
+    area: ciencias
+    custo: 0
+    custo_texto: "inscrição gratuita; sem mensalidade"
+    carga_horaria: 480
+    meses: [18, 18]
+    tcc: sim
+    ead: nao_claro
+    ead_nota: "O edital de 2025 fala em aulas síncronas on-line às quartas à noite e polos de apoio presencial, sem descrever encontros; o edital da turma de 2023 previa atividades ou avaliações com presença obrigatória nos polos."
+    publico: "licenciados em Física, Química, Biologia, Pedagogia ou Ciências que estejam dando aula de Ciências; prioridade para a rede pública"
+    restricao: "Só quem dá aula de Ciências"
+    inscricao: {inicio: "2025-05-07", fim: "2025-05-26"}
+    edital: "Edital 08/DEING/2025/2"
+    previsao: "Turmas em 2023 e 2025; uma nova em 2027 é possível, sem confirmação. O site já acompanha os editais do IFSC."
+    url: "https://liferay-balanceador.ifsc.edu.br/documents/d/ingresso/edital_08_ensino_ciencias_2025_2_criciuma"
+    conferido: "2026-12-19"
+    obs: "O trabalho final é feito na própria sala de aula."
+
+  - curso: "Especialização em Ensino de Ciências, Ciência é 10!"
+    instituicao: "Universidade Estadual Paulista (UAB/CDeP3)"
+    sigla: "Unesp"
+    igc: {fonte: "pública e gratuita: não passa pelo corte de IGC (IGC não conferido)"}
+    uf: SP
+    tipo: publica
+    area: ciencias
+    custo: 0
+    custo_texto: "gratuito (UAB); não confirmei se o edital de alunos cobra taxa"
+    carga_horaria:
+    meses:
+    tcc: sim
+    ead: nao_claro
+    ead_nota: "Os editais oficiais de bolsistas descrevem curso EAD com webconferências síncronas e não citam atividade presencial; o edital de alunos não abriu."
+    publico: "professores de Ciências da Natureza com vínculo na rede pública (segundo um agregador); polos em Araraquara, São Paulo e São José dos Campos"
+    restricao: "Só professor da rede pública"
+    inscricao: {inicio: "2025-06-17", fim: "2025-08-08"}
+    edital: "Turma de 2025 (editais oficiais lidos: 004/2025 e 003/2026, de bolsistas)"
+    previsao: "A turma de 2025 está na fase de TCC; nova turma não anunciada. O site acompanha a página de seleções EAD da Unesp."
+    url: "https://processoseletivo.ead.unesp.br/assets/1193f2b3/edital.pdf"
+    conferido: "2026-12-19"
+    obs: "Datas de inscrição só num agregador."
+
+  - curso: "Especialização em Ensino de Ciências, Cultura Oceânica e Sustentabilidade"
+    instituicao: "Universidade Federal de Pernambuco (EAD/UAB)"
+    sigla: "UFPE"
+    igc: {fonte: "pública e gratuita: não passa pelo corte de IGC (IGC não conferido)"}
+    uf: PE
+    tipo: publica
+    area: ciencias
+    custo: 0
+    custo_texto: "o edital não cita taxa; curso UAB"
+    carga_horaria:
+    meses:
+    tcc: nao_claro
+    ead: nao_claro
+    ead_nota: "O edital diz que os cursos têm previsão de atividades presenciais, que podem ser feitas de forma conectada por internet, com encontros síncronos definidos por cada coordenação."
+    publico: "graduados em Física, Biologia, Química, Matemática, Geografia, Pedagogia e afins; professores da rede pública, gestores e público geral; dar aula não é exigido"
+    inscricao: {inicio: "2025-06-06", fim: "2025-07-11"}
+    edital: "Edital de Ingresso 1/2025 e 2/2025 EAD UFPE"
+    previsao: "Turma de 2025.2; nova oferta não anunciada."
+    url: "https://www.ufpe.br/documents/3078644/5957662/Edital+de+Ingresso+2_2025+de+selec%C2%B8a~o+Especializac%C2%B8o~es+EAD.pdf/5efdfe9a-f097-4215-9a22-a21109d9d854"
+    conferido: "2026-12-19"
+    obs: "No Recife e região. Área vizinha (ciências do mar)."
+
+  # ---------------- v163: áreas correlatas e ensino de Ciências, Matemática, Química e Astronomia ----------------
+  - curso: "Metodologia do Ensino de Matemática (6 meses)"
+    instituicao: "Universidade Cruzeiro do Sul (Cruzeiro do Sul Virtual)"
+    sigla: "Cruzeiro do Sul"
+    igc: {nota: 3, ano: "2023", fonte: "relatório da CPA da própria universidade (ano-base 2025)", nacional: true}
+    uf: SP
+    tipo: particular
+    area: matematica
+    custo: 1389.33
+    custo_texto: "R$ 1.389,33 à vista na loja oficial (também há versão de 9 meses por R$ 1.326,15)"
+    carga_horaria:
+    meses: [6, 6]
+    tcc: nao_claro
+    ead: nao_claro
+    ead_nota: "A página diz EAD e não fala de provas nem de encontros presenciais."
+    publico: "qualquer graduado; feito para professores de Matemática e da educação básica"
+    inscricao: continua
+    url: "https://cursos.cruzeirodosulvirtual.com.br/pos-metodologia-do-ensino-de-matematica-6-meses-cruzeiro-do-sul-virtual/p"
+    conferido: "2026-12-19"
+    obs: "A página não diz a carga horária nem se tem TCC."
+
+  - curso: "Metodologia do Ensino de Astronomia (6 meses)"
+    instituicao: "Universidade Cruzeiro do Sul (Cruzeiro do Sul Virtual)"
+    sigla: "Cruzeiro do Sul"
+    igc: {nota: 3, ano: "2023", fonte: "relatório da CPA da própria universidade (ano-base 2025)", nacional: true}
+    uf: SP
+    tipo: particular
+    area: astronomia
+    custo: 1389.33
+    custo_texto: "R$ 1.389,33 à vista na loja oficial (também há versão de 9 meses por R$ 1.326,15)"
+    carga_horaria:
+    meses: [6, 6]
+    tcc: nao_claro
+    ead: nao_claro
+    ead_nota: "A página diz EAD, com ambiente virtual, e não fala de provas presenciais."
+    publico: "qualquer graduado; feito para professores de Ciências, Física e Geografia e educadores de planetários"
+    inscricao: continua
+    url: "https://cursos.cruzeirodosulvirtual.com.br/pos-metodologia-do-ensino-de-astronomia-6-meses-cruzeiro-do-sul-virtual/p"
+    conferido: "2026-12-19"
+    obs: "A página não diz a carga horária nem se tem TCC."
+
+  - curso: "Metodologia do Ensino de Química (6 meses)"
+    instituicao: "Universidade Cruzeiro do Sul (Cruzeiro do Sul Virtual)"
+    sigla: "Cruzeiro do Sul"
+    igc: {nota: 3, ano: "2023", fonte: "relatório da CPA da própria universidade (ano-base 2025)", nacional: true}
+    uf: SP
+    tipo: particular
+    area: quimica
+    custo: 1262.97
+    custo_texto: "R$ 1.262,97 à vista na loja oficial (também há versão de 9 meses por R$ 1.199,79)"
+    carga_horaria:
+    meses: [6, 6]
+    tcc: nao_claro
+    ead: nao_claro
+    ead_nota: "A página diz EAD e não fala de provas presenciais."
+    publico: "qualquer graduado; feito para professores de Química e Ciências"
+    inscricao: continua
+    url: "https://cursos.cruzeirodosulvirtual.com.br/pos-metodologia-do-ensino-de-quimica-6-meses-cruzeiro-do-sul-virtual/p"
+    conferido: "2026-12-19"
+    obs: "A página não diz a carga horária nem se tem TCC."
+
+  - curso: "Pós-Graduação EAD em Ensino de Matemática"
+    instituicao: "Faculdade Venda Nova do Imigrante"
+    sigla: "FAVENI"
+    igc: {nota: 4, ano: "2023", fonte: "Relato Institucional da FAVENI"}
+    uf: ES
+    tipo: particular
+    area: matematica
+    custo: 1597
+    custo_texto: "R$ 1.398 em 20 vezes de R$ 69,90 (promoção da página) mais R$ 199 de matrícula"
+    carga_horaria: 420
+    meses: [6, 18]
+    tcc: nao_claro
+    ead: sim
+    ead_nota: "100% online; o guia oficial da pós diz que as avaliações são no ambiente virtual e que o polo só tem tutoria opcional."
+    publico: "licenciados em Matemática, Educação e áreas afins; graduado em Física pode"
+    inscricao: continua
+    url: "https://faveni.edu.br/curso/ensino-de-matematica/"
+    conferido: "2026-12-19"
+
+  - curso: "Pós-Graduação EAD em Ensino de Química"
+    instituicao: "Faculdade Venda Nova do Imigrante"
+    sigla: "FAVENI"
+    igc: {nota: 4, ano: "2023", fonte: "Relato Institucional da FAVENI"}
+    uf: ES
+    tipo: particular
+    area: quimica
+    custo: 1597
+    custo_texto: "R$ 1.398 em 20 vezes de R$ 69,90 (promoção da página) mais R$ 199 de matrícula"
+    carga_horaria: 520
+    meses: [6, 18]
+    tcc: nao_claro
+    ead: sim
+    ead_nota: "100% online; avaliações no ambiente virtual (guia oficial da pós)."
+    publico: "qualquer graduado"
+    inscricao: continua
+    url: "https://faveni.edu.br/curso/ensino-de-quimica/"
+    conferido: "2026-12-19"
+
+  - curso: "Pós-Graduação EAD em Ensino de Ciências"
+    instituicao: "Faculdade Venda Nova do Imigrante"
+    sigla: "FAVENI"
+    igc: {nota: 4, ano: "2023", fonte: "Relato Institucional da FAVENI"}
+    uf: ES
+    tipo: particular
+    area: ciencias
+    custo: 1597
+    custo_texto: "R$ 1.398 em 20 vezes de R$ 69,90 (promoção da página) mais R$ 199 de matrícula"
+    carga_horaria: 720
+    meses: [6, 18]
+    tcc: nao_claro
+    ead: sim
+    ead_nota: "100% online; avaliações no ambiente virtual (guia oficial da pós)."
+    publico: "qualquer graduado"
+    inscricao: continua
+    url: "https://faveni.edu.br/curso/ensino-de-ciencias/"
+    conferido: "2026-12-19"
+
+  - curso: "Pós-Graduação EAD em Tópicos em Matemática"
+    instituicao: "Faculdade Venda Nova do Imigrante"
+    sigla: "FAVENI"
+    igc: {nota: 4, ano: "2023", fonte: "Relato Institucional da FAVENI"}
+    uf: ES
+    tipo: particular
+    area: matematica
+    custo: 1997
+    custo_texto: "R$ 1.798 à vista ou 20 vezes de R$ 89,90, mais R$ 199 de matrícula"
+    carga_horaria: 750
+    meses: [6, 18]
+    tcc: nao_claro
+    ead: sim
+    ead_nota: "Avaliações no ambiente virtual (guia oficial da pós)."
+    publico: "graduados em Matemática, Estatística, Engenharia e áreas afins; graduado em Física pode"
+    inscricao: continua
+    url: "https://faveni.edu.br/curso/topicos-em-matematica/"
+    conferido: "2026-12-19"
+
+  - curso: "Pós-Graduação EAD em Metodologia do Ensino da Matemática"
+    instituicao: "Faculdade Unyleya"
+    sigla: "Unyleya"
+    igc: {nota: 4, ano: "", fonte: "a página oficial do curso cita IGC 4"}
+    uf: DF
+    tipo: particular
+    area: matematica
+    custo:
+    custo_texto: "preço não aparece na página (só pelo atendimento)"
+    carga_horaria: 360
+    meses: [5, 5]
+    tcc: opcional
+    ead: sim
+    ead_nota: "Curso online; o FAQ da Unyleya diz que só alguns cursos da área de saúde têm etapa presencial."
+    publico: "graduados; feito para professores"
+    inscricao: continua
+    url: "https://unyleya.edu.br/pos-graduacao-ead/curso/metodologia-do-ensino-da-matematica"
+    conferido: "2026-12-19"
+    obs: "Turmas todo mês. O TCC é opcional (60 h, custo à parte)."
+
+  - curso: "Pós-Graduação EAD em Metodologia do Ensino da Química"
+    instituicao: "Faculdade Unyleya"
+    sigla: "Unyleya"
+    igc: {nota: 4, ano: "", fonte: "a página oficial do curso cita IGC 4"}
+    uf: DF
+    tipo: particular
+    area: quimica
+    custo:
+    custo_texto: "preço não aparece na página (só pelo atendimento)"
+    carga_horaria: 360
+    meses: [5, 5]
+    tcc: opcional
+    ead: sim
+    ead_nota: "Curso online; o FAQ da Unyleya diz que só alguns cursos da área de saúde têm etapa presencial."
+    publico: "professores licenciados de várias áreas; licenciado em Física pode"
+    inscricao: continua
+    url: "https://unyleya.edu.br/pos-graduacao-ead/curso/metodologia-do-ensino-da-quimica"
+    conferido: "2026-12-19"
+    obs: "Turmas todo mês. O TCC é opcional."
+
+  - curso: "Pós-Graduação EAD em Estatística Aplicada"
+    instituicao: "Faculdade Unyleya"
+    sigla: "Unyleya"
+    igc: {nota: 4, ano: "", fonte: "a página oficial do curso cita IGC 4"}
+    uf: DF
+    tipo: particular
+    area: correlata
+    custo:
+    custo_texto: "preço não aparece na página (só pelo atendimento)"
+    carga_horaria: 360
+    meses: [6, 6]
+    tcc: opcional
+    ead: sim
+    ead_nota: "Curso online, com videoaulas; o FAQ da Unyleya diz que só alguns cursos da área de saúde têm etapa presencial."
+    publico: "qualquer graduado"
+    inscricao: continua
+    url: "https://unyleya.edu.br/pos-graduacao-ead/curso/estatistica-aplicada"
+    conferido: "2026-12-19"
+    obs: "Área próxima da Física (análise de dados). TCC opcional."
+
+  - curso: "Especialização em Educação Matemática (EaD)"
+    instituicao: "Instituto Federal do Sul de Minas Gerais, campus Inconfidentes"
+    sigla: "IFSULDEMINAS"
+    igc: {fonte: "pública e gratuita: não passa pelo corte de IGC"}
+    uf: MG
+    tipo: publica
+    area: matematica
+    custo: 0
+    custo_texto: "sem mensalidade; taxa de inscrição de R$ 25 (com isenção possível)"
+    carga_horaria: 360
+    meses: [12, 18]
+    tcc: nao_claro
+    ead: sim
+    ead_nota: "O Edital 229/2026 diz que o curso não tem encontros presenciais."
+    publico: "graduados em Matemática, Física ou Ciências (bacharel ou licenciado); dar aula não é exigido; 50 vagas, por sorteio"
+    inscricao: {inicio: "2026-10-06", fim: "2026-12-04"}
+    edital: "Edital 229/2026 (turma 2027/1)"
+    previsao: "Sorteio em 12/01/2027. Houve editais em 2019, 2021, 2023 e 2026."
+    url: "https://portal.ifsuldeminas.edu.br/attachments/article/7679/Edital%20229-2026%20-%20Cursos%20de%20P%C3%B3s-gradua%C3%A7%C3%A3o%20-%20SORTEIO%20-%202027%20-%201%C2%BA%20SEM.pdf"
+    conferido: "2026-12-19"
+    obs: "Física está entre as graduações aceitas desde a primeira chamada."
+
+  - curso: "Especialização em Divulgação Científica"
+    instituicao: "Instituto Federal do Rio de Janeiro, campus Mesquita"
+    sigla: "IFRJ"
+    igc: {fonte: "pública e gratuita: não passa pelo corte de IGC"}
+    uf: RJ
+    tipo: publica
+    area: ciencias
+    custo: 0
+    custo_texto: "gratuito; taxa de inscrição de R$ 20 (com isenção possível), segundo agregadores"
+    carga_horaria: 390
+    meses: [18, 24]
+    tcc: sim
+    ead: nao_claro
+    ead_nota: "Agregadores dizem que é totalmente a distância, com aulas on-line às quartas; a página oficial não abriu daqui."
+    publico: "graduados de qualquer área; graduado em Física pode"
+    inscricao: {inicio: "2026-08-10", fim: "2026-09-11"}
+    edital: "Edital 59/2026 (turma anterior: Edital 27/2025)"
+    previsao: "Edital em agosto de 2025 e de 2026; o próximo deve sair em agosto de 2027."
+    url: "https://www.ifrj.edu.br/cursos-pos-graduacao/lato-sensu/dc"
+    conferido: "2026-12-19"
+    obs: "Confira no edital se não há atividade presencial."
+
+
 links:
   - {nome: "e-MEC: consulta de instituições e cursos credenciados", url: "https://emec.mec.gov.br"}
   - {nome: "Portal de Formação do programa Mais Professores (MEC)", url: "https://www.gov.br/mec/pt-br/mais-professores/portal-formacao"}

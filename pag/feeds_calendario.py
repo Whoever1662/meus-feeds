@@ -16,6 +16,7 @@ import resumir
 
 _DESC_FEED = {"vagas-fisica": "Editais, previstos, pós-docs e bolsas de Física",
               "vagas-farmacia": "Editais e previstos de Farmácia",
+              "especializacoes": "Especializações a distância: a lista conferida e os editais novos",
               "artigos-do-dia": "Os 5 artigos de cada dia e os avisos do sistema"}
 
 
@@ -34,7 +35,7 @@ def _painel_feeds(grupos, sufixo):
             "<p>Assine estes no seu leitor de RSS. Os de vagas trazem o tipo no começo de cada título: "
             "[EDITAL], [PÓS-DOC], [BOLSA], e os previstos trazem a etapa: [ANUNCIADO], [AUTORIZADO], "
             "[BANCA DEFINIDA]... O de artigos também traz os avisos do sistema, com [AVISO], quando "
-            "alguma fonte para ou volta. O arquivo OPML traz os três de uma vez.</p></div>"
+            "alguma fonte para ou volta. O arquivo OPML traz todos de uma vez.</p></div>"
             "<a class='botao' href='feeds.opml' download='meus-feeds.opml'>Baixar todos (OPML)</a></div>"
             + lista(grupos["principais"])
             + "<div class='pg-bloco'><h3>Um item só</h3><p>Cada concurso tem um feed próprio, com os documentos "

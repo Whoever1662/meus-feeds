@@ -56,7 +56,11 @@ def ficha(e, contagem, atualizado):
     fim = e.get("fim")
     topo = (f"<div class='ficha-topo'><a class='voltar' href='../../{rota(_aba_link(e))}'>← {esc(e['etiqueta'])}</a>"
             f"<h1 class='serif'>{esc(titulo)}</h1><div class='linha1'>"
-            + ("<span>Edital de especialização, lido na página oficial</span>" if e.get("aba") == "especializacoes" else
+            + (("<span>Notícia de especialização (Google Notícias): confira no edital se é pública, gratuita e 100% EAD</span>"
+                if "news.google." in (e.get("link") or "") else
+                "<span>Especialização da lista conferida na página oficial</span>" if e.get("_esp") else
+                "<span>Edital de especialização, lido na página oficial</span>")
+               if e.get("aba") == "especializacoes" else
                f"{afinidade(e['estrelas'], mini=True)}"
             + f"<span>{esc(e['ranking_nome'] if (e.get('nivel') or '').strip() else 'Afinidade')} "
               f"{esc(e['nivel'] if (e.get('nivel') or '').strip() else str(e['estrelas']) + ' de 5')}"
@@ -69,7 +73,7 @@ def ficha(e, contagem, atualizado):
             + (selo_item(e) or "<span class='prazo nd'>não identificado</span>") + "</div>"]
     if url_segura(e["link"]):
         rot_pag = {"posdocs": "Abrir a página da vaga", "oportunidades": "Abrir a página da oportunidade",
-                   "especializacoes": "Abrir o edital",
+                   "especializacoes": "Abrir a página do curso" if e.get("_esp") else "Abrir o edital",
                    "artigos": "Abrir o artigo"}.get(e.get("aba"), "Abrir a página do edital")
         lado.append(f"<a class='botao bt-oficial' href='{esc(url_segura(e['link']))}' target='_blank' rel='noopener'>{rot_pag} ↗</a>")
     # v138: so links do proprio orgao, de banca ou de site publico; nunca a URL crua no botao
@@ -153,7 +157,7 @@ def ficha(e, contagem, atualizado):
                 valor_html = "<ul class='docs'>" + "".join(f"<li>{esc(v.strip())}</li>" for v in valor.split(";")) + "</ul>"
             info.append(f"<dt>{esc(rotulo)}</dt><dd>{valor_html}</dd>")
         if info:
-            meio.append(f"<div class='secao'><h2>{'Sobre a oportunidade' if reg.get('op_v') else 'Sobre a vaga'}</h2><dl>"
+            meio.append(f"<div class='secao'><h2>{'Sobre o curso' if e.get('_esp') else 'Sobre a oportunidade' if reg.get('op_v') else 'Sobre a vaga'}</h2><dl>"
                         + "".join(info) + "</dl></div>")
         temas = campos.get("Temas da prova") if e["aba"] in ("concursos", "farmacia", "acompanhando") else None
         if temas:
@@ -162,8 +166,9 @@ def ficha(e, contagem, atualizado):
             if lista:
                 meio.append("<div class='secao'><h2>Temas da prova</h2><ul class='temas'>"
                             + "".join(f"<li>{esc(t)}</li>" for t in lista) + "</ul></div>")
-    meio.append("<p class='legenda'>Extraído automaticamente da página e dos PDFs do edital. "
-                "Confira sempre no edital oficial.</p>")
+    meio.append(("<p class='legenda'>Conferido à mão na página oficial do curso ou no edital. " if e.get("_esp") else
+                 "<p class='legenda'>Extraído automaticamente da página e dos PDFs do edital. ")
+                + "Confira sempre no edital oficial.</p>")
     corpo = (cabecalho("../../", e["aba"], contagem, atualizado) + "<main id='conteudo'>" + topo
              + f"<div class='grade'><div>{''.join(meio)}</div><aside class='lateral'>{''.join(lado)}</aside></div></main>")
     return pagina(titulo, corpo, ["index.js"] if id_seguir(e) else [], raiz="../../")
@@ -210,7 +215,7 @@ _ID_OK = re.compile(r"[A-Za-z0-9_-]{1,80}")
 
 def id_seguir(e):
     """v140: o que se segue de um item: a ficha do concurso ou, em oportunidades e pos-docs, o proprio item."""
-    k = e.get("ficha") or (e.get("guid") if e.get("aba") == "oportunidades" else "")
+    k = e.get("ficha") or (e.get("guid") if e.get("aba") in ("oportunidades", "especializacoes") else "")   # v163
     return k if k and _ID_OK.fullmatch(str(k)) else ""
 
 

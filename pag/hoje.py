@@ -146,7 +146,7 @@ def _nav_area(painel):
     """Barra de secoes das abas Fisica e Farmacia (o JavaScript marca a secao aberta)."""
     secoes, rotulo = (_AREA_FARMACIA, "Farmácia") if painel == "farmacia" else (_AREA_FISICA, "Física")
     return (f"<nav class='area-nav' aria-label='Seções de {rotulo}'>" + "".join(
-        f"<a href='{rota(p, i)}' data-sec='{p}:{i}'{' class=ativa aria-current=page' if (p, i) == _sec_atual(painel) else ''}>{nome}</a>"
+        f"<a href='{rota(p, i)}' data-sec='{p}:{i}'{' class=ativa aria-current=page' if (p, i) == _sec_atual(painel) else ''}>{icone_sec(nome)}{nome}</a>"
         for p, i, nome in secoes) + "</nav>")
 
 

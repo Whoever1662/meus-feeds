@@ -29,9 +29,10 @@ INTRO = {
     "oportunidades": "Bolsas, editais e chamadas (CAPES, CNPq, FAPs do Nordeste, Oportunidades Docentes), FADE e ICTi "
                      "Itaú, e trabalhos extras pagos. Notícias de resultado e chamadas de outras áreas saem pelo filtro "
                      "(veja em O que o filtro tirou). Os pós-docs ficam na seção própria.",
-    "especializacoes": "Especializações a distância em Ensino de Física, Ciências, Matemática e Astronomia, gratuitas ou "
-                       "baratas, conferidas na página oficial de cada instituição, só de instituições com IGC 4 ou 5. "
-                       "Primeiro as que batem com o seu filtro: 100% EAD, 360 h e até 6 meses.",
+    "especializacoes": "Especializações a distância em ensino de Física, Ciências, Matemática, Química e Astronomia "
+                       "e em áreas próximas, que aceitam graduado em Física, conferidas na página oficial de cada "
+                       "instituição. Particulares com IGC 4 ou 5 (ou 3, se de atuação nacional); públicas e gratuitas "
+                       "sem corte de IGC. Primeiro as que batem com o seu filtro: 100% EAD, 360 h e até 6 meses.",
 }
 DATAS = ["Inscrições", "Isenção da taxa", "Data da prova", "Resultado final"]
 EVENTOS = {"Inscrições": ("Fim das inscrições", "insc"), "Isenção da taxa": ("Fim do pedido de isenção", "isen"),
@@ -126,6 +127,11 @@ def selo_item(e):
             return (f"<span class='prazo andamento' title='Inscrições encerradas. Próxima etapa: {esc(prox[1])}, "
                     f"{data_br(prox[0])}'>em andamento · {esc(prox[1][:40])} {quando}</span>")
         return "<span class='prazo andamento'>em andamento · aguardando resultado</span>"
+    if e.get("continua"):           # v163: especializacao de matricula continua (Unyleya, FAVENI...): nunca sai
+        conf = ((e.get("_esp") or {}).get("conferido") or "")
+        conf = f" · conferida {conf[8:10]}/{conf[5:7]}" if re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(conf)) else ""
+        return (f"<span class='prazo abre' title='Matrícula aberta o ano todo. Se a página do curso sair do ar, o cartão "
+                f"ganha o selo link fora do ar.'>matrícula contínua{conf}</span>")
     if e.get("fim") and e.get("inicio") and dia_de(e["inicio"]) > hoje():
         # ainda nao abriu (dado oficial do PCI)
         return (f"<span class='prazo abre' title='inscrições de {data_br(e['inicio'])} a {data_br(e['fim'])}'>"
@@ -220,6 +226,26 @@ _IC = {"hoje": "<circle cx='12' cy='12' r='4'/><path d='M12 2v2M12 20v2M4.9 4.9l
        "farmacia": "<rect x='3' y='8.5' width='18' height='7' rx='3.5' transform='rotate(-45 12 12)'/><path d='M9.5 9.5l5 5'/>",
        "calendario": "<rect x='3.5' y='5' width='17' height='15.5' rx='2.5'/><path d='M3.5 10h17M8 3v4M16 3v4'/>",
        "feeds": "<path d='M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14'/><circle cx='6' cy='18' r='1.6'/>"}
+
+
+# v163: icones das sub-abas (barra de secoes de Fisica e Farmacia, Lista | Agenda, Artigos | Temas), no mesmo
+# traco dos icones das abas; SVG embutido (a politica de seguranca do site so aceita 'self')
+_IC_SEC = {"Editais": "<path d='M7 3h7l4 4v14H7z'/><path d='M14 3v4h4M9.5 12h6M9.5 15.5h6'/>",
+           "Previstos": "<circle cx='12' cy='12' r='8.5'/><path d='M12 7.5V12l3 2'/>",
+           "Pós-docs": "<path d='M2.5 9.5L12 5l9.5 4.5L12 14z'/><path d='M6.5 11.5V16c1.8 1.6 3.6 2.3 5.5 2.3s3.7-.7 5.5-2.3v-4.5M21.5 9.5v5'/>",
+           "Oportunidades": "<circle cx='12' cy='12' r='8.5'/><circle cx='12' cy='12' r='4.5'/><circle cx='12' cy='12' r='.8'/>",
+           "Especializações": "<path d='M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z'/><path d='M12 6v13.5'/>",
+           "Artigos": "<rect x='4.5' y='3.5' width='15' height='17' rx='2'/><path d='M8 8h8M8 11.5h8M8 15h5'/>",
+           "Temas": "<path d='M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3-8.7 8.7z'/><circle cx='8' cy='8' r='1.3'/>",
+           "Lista": "<path d='M9 6.5h11M9 12h11M9 17.5h11'/><circle cx='4.8' cy='6.5' r='.9'/><circle cx='4.8' cy='12' r='.9'/><circle cx='4.8' cy='17.5' r='.9'/>",
+           "Agenda": _IC["calendario"]}
+
+
+def icone_sec(nome):
+    """Icone pequeno de uma sub-aba, pelo nome (Editais, Previstos, Pos-docs...); nome sem icone: nada."""
+    d = _IC_SEC.get(re.sub(r"<[^>]+>|\s*\d+\s*$", "", nome or "").strip())
+    return (f"<svg class='ic-sec' viewBox='0 0 24 24' aria-hidden='true' fill='none' stroke='currentColor' stroke-width='1.8' "
+            f"stroke-linecap='round' stroke-linejoin='round'>{d}</svg>") if d else ""
 
 
 def _icone(aba):

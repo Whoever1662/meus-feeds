@@ -119,6 +119,10 @@ previstos_auto:
       - {nome: "Gran", url: "https://blog.grancursosonline.com.br/feed/", paginas: 10,
          categoria: "educacao|professor|universidade|instituto federal",
          busca: "https://blog.grancursosonline.com.br/feed/?s={q}"}
+      # v163: Conecta Professores (notícias de concurso de professor; peso de portal especializado)
+      # sem Prova Nacional Docente (não é concurso) e sem rede municipal
+      - {nome: "Conecta Professores", url: "https://conectaprofessores.com/category/concursos-professor/feed/", paginas: 2,
+         nao_titulo: "prova nacional docente|\\bpnd\\b|prefeitura|municip|secretaria (?:municipal )?de educacao d[oe] (?:recife|salvador|fortaleza|joao pessoa|natal|maceio|aracaju|teresina|sao luis)\\b"}
       - {tipo: google_noticias, buscas: ['concurso (professor OR professores OR docente) (autorizado OR "comissão formada" OR "banca definida" OR "edital publicado")',
                                          'concurso ("instituto federal" OR universidade) professor efetivo',
                                          'concurso professor (Seduc OR "rede estadual") (Bahia OR Pernambuco OR Ceará OR Maranhão OR Piauí OR Paraíba)',
@@ -161,6 +165,7 @@ previstos_auto:
 feeds_juntos:
   vagas-fisica: {nome: "Vagas de Física", abas: [concursos, oportunidades, especializacoes]}   # v161: [ESPECIALIZAÇÃO] = edital novo de especialização
   vagas-farmacia: {nome: "Vagas de Farmácia", abas: [farmacia]}
+  especializacoes: {nome: "Especializações em Física", abas: [especializacoes]}   # v163: lista conferida + editais novos
 
 feeds:
 
@@ -351,7 +356,8 @@ feeds:
 
   # ==================== Especializações (v161) ====================
   # Física > Especializações: editais NOVOS de especialização a distância em ensino de Física, Ciências e
-  # Matemática, lidos só de páginas oficiais (nada de Google Notícias, blog ou portal de divulgação).
+  # Matemática, lidos de páginas oficiais. v162: mais UVA, UEPA e outras públicas; a busca do Google Notícias
+  # (Diego, 19/12/2026) é um feed à parte, logo abaixo, com etiqueta própria e filtro anti-lixo.
   # Entra só seleção de alunos; resultado, homologação, convocação, tutor, mediador e professor formador saem.
   # A lista curada (preço, carga horária, duração, EAD, TCC) fica em especializacoes.yml, ao lado deste arquivo.
   - nome: "Especializações - editais oficiais"
@@ -365,7 +371,7 @@ feeds:
          exigir: ["selecao de alunos", "selecao de estudantes", "selecao de discentes", "alunos para o curso",
                   "cursistas", "processo seletivo discente"]}
       - {url: "https://www.ifsc.edu.br/en/editais-com-inscricoes-abertas", rotulo: "IFSC", item: "a",
-         titulo_regex: &esp_area '^(?!.*\b(?:resultad\w*|homologa\w*|convoca\w*|aprovad\w*|classifica\w*|tutor\w*|mediador\w*|regentes?|formador\w*|orientador\w*|coordenador\w*|bolsistas?|retifica\w*|recursos?|gabarito|matricula\w*|cronograma|inscritos|heteroidentifica\w*|cancela\w*)\b).*(?:ensino de (?:fisica|ciencias|matematica|astronomia)|ciencias da natureza|ciencias naturais|ciencias e matematica|matematica e fisica|educacao em ciencias|\beecm\b|ciencias? e (?:10|dez)\b)',
+         titulo_regex: &esp_area '^(?!.*\b(?:resultad\w*|homologa\w*|convoca\w*|aprovad\w*|classifica\w*|tutor\w*|mediador\w*|regentes?|formador\w*|orientador\w*|coordenador\w*|bolsistas?|retifica\w*|recursos?|gabarito|matricula\w*|cronograma|inscritos|heteroidentifica\w*|cancela\w*)\b).*(?:ensino de (?:fisica|ciencias|matematica|astronomia)|ciencias da natureza|ciencias naturais|ciencias e matematica|matematica e fisica|educacao em ciencias|\beecm\b|ciencias? e (?:10|dez)\b|educacao matematica|modelagem (?:em )?matematica|matematica computacional|ensino de quimica|educacao cientifica|divulgacao cientifica|robotica educacional|\bsteam\b|estatistica)',
          checar: false}
       - {url: "https://dead.uern.br/feed/", rotulo: "UERN", rss: true, dias_max: 120, titulo_regex: *esp_area,
          checar: false, resumir_links: true}
@@ -373,10 +379,34 @@ feeds:
       - {url: "https://www.ead.ufrpe.br/pt-br/editais/ingresso-estudantes", rotulo: "UFRPE", item: "a",
          titulo_regex: *esp_area, checar: false}
       - {url: "https://www.ead.ufrpe.br/ead-editais", rotulo: "UFRPE", item: "a", titulo_regex: *esp_area, checar: false}
+      # v162 (Diego, 19/12/2026): UVA e UEPA, mais as páginas oficiais das públicas da lista curada.
+      # Título sem o nome do curso (ex.: "UVA abre seleção para oito cursos de especialização a distância"):
+      # o filtro &esp_geral só pede especialização, e o sistema abre a página para conferir a área.
+      - {url: "https://www.uva.ce.gov.br/category/processo-seletivo/feed/", rotulo: "UVA", rss: true, dias_max: 120,
+         titulo_regex: &esp_geral '^(?!.*\b(?:resultad\w*|homologa\w*|convoca\w*|aprovad\w*|classifica\w*|tutor\w*|mediador\w*|formador\w*|orientador\w*|coordenador\w*|professor\w*|docentes?|bolsistas?|tecnic\w*|nivel medio|cadastro de reserva|retifica\w*|recursos?|gabarito|matricula\w*|cronograma|inscritos|heteroidentifica\w*|cancela\w*|mestrado|doutorado|stricto|aluno especial|transferencia\w*)\b).*(?:especializa\w*|lato sensu)',
+         resumir_links: true}
+      - {url: "https://prosel.uepa.br/category/processos-seletivos-uab-modalidade-a-distancia/feed/", rotulo: "UEPA",
+         rss: true, dias_max: 180, titulo_regex: *esp_geral, resumir_links: true}
+      - {url: "https://www.iffarroupilha.edu.br/editais?format=feed", rotulo: "IFFar", rss: true, dias_max: 120,
+         titulo_regex: *esp_geral, resumir_links: true}
+      - {url: "https://nitae.ufpa.br/feed/", rotulo: "UFPA", rss: true, dias_max: 120, titulo_regex: *esp_geral,
+         resumir_links: true}
+      - {url: "https://ifsertaope.edu.br/editais/", rotulo: "IF Sertão PE", item: "a", titulo_regex: *esp_geral}
+      - {url: "https://www.ufca.edu.br/cursos/educacao-a-distancia/centro-de-educacao-a-distancia/editais-e-selecoes/",
+         rotulo: "UFCA", item: "a", titulo_regex: *esp_area, checar: false}
+      - {url: "https://www.ufrb.edu.br/cfp/ciencia10", rotulo: "UFRB", item: "a", titulo_regex: *esp_area, checar: false}
+      - {url: "https://www.unifal-mg.edu.br/prppg/editais-de-pos-graduacao/", rotulo: "UNIFAL", item: "a",
+         titulo_regex: '^(?=.*\b20(?:2[6-9]|3\d)\b)(?=.*lato sensu)(?!.*\b(?:resultad\w*|homologa\w*|convoca\w*|tutor\w*|retifica\w*|recursos?|matricula\w*)\b).*(?:ensino de (?:fisica|ciencias|matematica)|educacao matematica|modelagem (?:em )?matematica|ciencias? e (?:10|dez)\b)',
+         checar: false}
+      - {url: "https://processoseletivo.ead.unesp.br/", rotulo: "Unesp", item: "a",
+         titulo_regex: '^(?=.*\bcursistas?\b)(?=.*(?:educacao matematica|ensino de (?:fisica|ciencias|matematica|astronomia)|ciencias? e (?:10|dez)\b))',
+         checar: false}
     rotulo_e_instituicao: true
     verificar_conteudo:
       termos: ["ensino de fisica", "ensino de ciencias", "ensino de matematica", "ensino de astronomia",
-               "ciencias da natureza", "ciencias e matematica", "ciencia e 10", "ciencias e 10"]
+               "ciencias da natureza", "ciencias e matematica", "ciencia e 10", "ciencias e 10",
+               "educacao em ciencias", "educacao matematica", "modelagem matematica", "matematica computacional",
+               "ensino de quimica", "educacao cientifica", "divulgacao cientifica", "robotica educacional", "estatistica"]
     max_pdfs: 2
     resumir: true           # le as datas de inscricao do edital
     descartar_encerrados: true
@@ -384,6 +414,23 @@ feeds:
     etiqueta: "Edital oficial"
     ranking: criterios      # sem pontos por tema: so serve para o item ir para o site
     arquivo: "especializacoes-editais"
+
+  # v162 (Diego, 19/12/2026): busca no Google Notícias por especializações, com filtro anti-lixo no título.
+  # Entra só título com especialização + área (ensino de Física, Ciências, Matemática, Ciência é 10!) + sinal
+  # de pública ou gratuita (UAB, CAPES, federal, estadual, IF, UF..., gratuita). Sai resultado, aula inaugural,
+  # formatura, tutor, evento, educação física e faculdade particular. A etiqueta "Notícia" avisa para conferir no edital.
+  - nome: "Especializações - Google Notícias"
+    grupo: "Especializações"
+    url: "https://news.google.com/rss/search?hl=pt-BR&gl=BR&ceid=BR:pt-419&q=%28especializa%C3%A7%C3%A3o%20OR%20%22p%C3%B3s-gradua%C3%A7%C3%A3o%22%29%20%28%22ensino%20de%20f%C3%ADsica%22%20OR%20%22ensino%20de%20ci%C3%AAncias%22%20OR%20%22Ci%C3%AAncia%20%C3%A9%2010%22%20OR%20%22ensino%20de%20matem%C3%A1tica%22%20OR%20%22educa%C3%A7%C3%A3o%20matem%C3%A1tica%22%20OR%20%22ci%C3%AAncias%20da%20natureza%22%20OR%20%22ensino%20de%20qu%C3%ADmica%22%20OR%20%22ensino%20de%20astronomia%22%20OR%20%22divulga%C3%A7%C3%A3o%20cient%C3%ADfica%22%20OR%20%22educa%C3%A7%C3%A3o%20cient%C3%ADfica%22%20OR%20%22rob%C3%B3tica%20educacional%22%29%20%28EAD%20OR%20%22a%20dist%C3%A2ncia%22%29%20%28inscri%C3%A7%C3%B5es%20OR%20edital%20OR%20sele%C3%A7%C3%A3o%29%20when%3A60d"
+    urls:
+      - {url: "https://news.google.com/rss/search?hl=pt-BR&gl=BR&ceid=BR:pt-419&q=%28especializa%C3%A7%C3%A3o%20OR%20%22p%C3%B3s-gradua%C3%A7%C3%A3o%22%29%20%28%22ensino%20de%20f%C3%ADsica%22%20OR%20%22ensino%20de%20ci%C3%AAncias%22%20OR%20%22Ci%C3%AAncia%20%C3%A9%2010%22%20OR%20%22ensino%20de%20matem%C3%A1tica%22%20OR%20%22educa%C3%A7%C3%A3o%20matem%C3%A1tica%22%20OR%20%22ci%C3%AAncias%20da%20natureza%22%20OR%20%22ensino%20de%20qu%C3%ADmica%22%20OR%20%22ensino%20de%20astronomia%22%20OR%20%22divulga%C3%A7%C3%A3o%20cient%C3%ADfica%22%20OR%20%22educa%C3%A7%C3%A3o%20cient%C3%ADfica%22%20OR%20%22rob%C3%B3tica%20educacional%22%29%20%28EAD%20OR%20%22a%20dist%C3%A2ncia%22%29%20%28inscri%C3%A7%C3%B5es%20OR%20edital%20OR%20sele%C3%A7%C3%A3o%29%20when%3A60d",
+         rotulo: "Google Notícias", rss: true, checar: false, dias_max: 60,
+         titulo_regex: '^(?!.*\b(?:resultad\w*|homologa\w*|convoca\w*|aprovad\w*|classifica\w*|tutor\w*|mediador\w*|formador\w*|orientador\w*|coordenador\w*|bolsistas?|retifica\w*|gabarito|inscritos|aula inaugural|inaugura\w*|formatura|colacao|certificad\w*|formand\w*|concluint\w*|conclu[ei]\w*|defesa|palestra\w*|webinar\w*|live|seminario|congresso|evento|premi\w*|educacao fisica|faculdade\w*|centro universitario|uninter|unopar|anhanguera|estacio|cruzeiro do sul|faveni|unyleya|descomplica|gran|pitagoras|unip|uniasselvi|unicesumar|unifael|fael|prominas|ucam|facuminas|uniube|unicid|unisa|unifor|unifacvest|unifatecie)\b)(?=.*(?:especializa\w*|pos-?graduacao|pos graduacao|lato sensu))(?=.*(?:ensino de (?:fisica|ciencias|matematica|astronomia|quimica)|ciencias da natureza|ciencias naturais|educacao em ciencias|educacao matematica|educacao cientifica|divulgacao cientifica|robotica educacional|ciencias? e (?:10|dez)\b|\bfisica\b|\bmatematica\b|\bastronomia\b|\bestatistica\b))(?=.*(?:gratuit\w*|\buab\b|\bcapes\b|federal|estadual|instituto federal|\bif[a-z]{1,6}\b|\buf[a-z]{1,5}\b|\bue[a-z]{1,4}\b|\bunifei\b|\bunifal\b|\bunesp\b|\busp\b|\bunicamp\b|\bunb\b|universidade publica))'}
+    resumir: true
+    aba: especializacoes
+    etiqueta: "Notícia: conferir o edital"
+    ranking: criterios
+    arquivo: "especializacoes-noticias"
 
   # ==================== Oportunidades Docentes ====================
   # Entram: concursos e seleções de professor (superior, EBTT, substituto,

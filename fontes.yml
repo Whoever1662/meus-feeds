@@ -134,6 +134,20 @@ feeds:
         nao_contem: ["prefeitura", "municipa", "municipio", "consórcio", "vereadores", "semed", "educação física"]
         ano_atual_ou_seguinte: false
         checar: false
+      # v163 (Diego, 19/12/2026): Conecta Professores, categoria Concursos Professor (feed RSS do WordPress).
+      # Site de notícias: só entra concurso ou seleção de professor do Nordeste ou nacional; sai resultado,
+      # gabarito, local de prova, Prova Nacional Docente, cursinho, apostila e rede municipal. O sistema abre
+      # cada notícia e só fica a que tiver vaga de Física (verificar_conteudo do criterios.yml).
+      - url: "https://conectaprofessores.com/category/concursos-professor/feed/"
+        rotulo: "Conecta Professores"
+        rss: true
+        resumir_links: true
+        dias_max: 60
+        abrangencia: nordeste_ou_nacional
+        contem: []
+        nao_contem: ["prefeitura", "municipa", "municipio", "consórcio", "vereadores", "semed", "educação física"]
+        titulo_regex: '^(?!.*\b(?:resultad\w*|gabarito\w*|homologa\w*|convoca\w*|aprovad\w*|classifica\w*|notas?|recursos?|local de prova|locais de prova|cartao de confirmacao|horario|prova nacional docente|pnd|cursinho\w*|preparatori\w*|apostila\w*|simulado\w*|dicas?|prefeitura\w*|municip\w*|camara|consorcio|semed|profissionais de apoio|cuidador\w*|merendeir\w*|educacao fisica)\b)(?!.*secretaria (?:municipal )?de educacao d[oe] (?:recife|salvador|fortaleza|joao pessoa|natal|maceio|aracaju|teresina|sao luis|caruaru|petrolina|jaboatao|olinda|paulista|campina grande|feira de santana|mossoro|juazeiro|sobral|imperatriz)\b)(?=.*\b(?:concursos?|selecao|processo seletivo|substitut\w*|temporari\w*|vagas?|edital)\b)'
+        ano_atual_ou_seguinte: false
     # regras das páginas oficiais (as do DOU por estado estão no bloco acima)
     item: "a"
     contexto: auto

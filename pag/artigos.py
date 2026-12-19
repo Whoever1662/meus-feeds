@@ -292,7 +292,7 @@ def _subpaginas(paginas_):
     todas = atual is None
     atual = atual or 0
     botoes = "".join(f"<a class='pag{' ativa' if i == atual else ''}' href='{rota(aba, i)}'"
-                     f"{' aria-current=page' if i == atual else ''}>{rot}</a>"
+                     f"{' aria-current=page' if i == atual else ''}>{icone_sec(rot.split('<')[0])}{rot}</a>"
                      for i, (rot, _) in enumerate(paginas_))
     corpo = "".join(f"<div class='subpagina{' ativa' if i == atual else ''}' data-p='{i}'>{html_}</div>"
                     for i, (_, html_) in enumerate(paginas_)
@@ -351,7 +351,8 @@ def _painel_artigos(artigos, recorrentes=None):
         if d is None:
             nome = "Sem data"
         elif destaque:
-            nome = ("Os 5 de hoje" if d >= dia_hoje else "Os 5 mais recentes") + f" · {d:%d/%m}"
+            # v163: o titulo diz quantos sao de fato (versao nova de arXiv antigo nao conta)
+            nome = (f"Os {len(lote)} de hoje" if d >= dia_hoje else f"Os {len(lote)} mais recentes") + f" · {d:%d/%m}"
         else:
             nome = f"{DIAS_SEMANA[d.weekday()].capitalize()}, {d.day} de {MESES[d.month - 1]}"
         if d and i and dias[i - 1][0] == d and lote[0].get("data"):   # raro: 2 lotes no mesmo dia (rodada atrasada)

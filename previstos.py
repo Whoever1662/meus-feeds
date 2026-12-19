@@ -816,7 +816,8 @@ def _descobrir(config, estado, baixar, regiao_ok, manuais, cliente_pci, avisar, 
 _OFICIAL = (".gov.br", ".leg.br", ".jus.br", ".mp.br", ".edu.br", ".def.br", "agenciabrasil.ebc.com.br")
 _ESPECIALIZADO = {"grancursosonline.com.br", "estrategia.com", "estrategiaconcursos.com.br", "qconcursos.com",
                   "jcconcursos.com.br", "direcaoconcursos.com.br", "novaconcursos.com.br", "pciconcursos.com.br",
-                  "acheconcursos.com.br", "concursosnobrasil.com", "focusconcursos.com.br"}
+                  "acheconcursos.com.br", "concursosnobrasil.com", "focusconcursos.com.br",
+                  "conectaprofessores.com"}   # v163
 _JORNAIS = {"globo.com", "uol.com.br", "estadao.com.br", "correiobraziliense.com.br", "metropoles.com",
             "cnnbrasil.com.br", "poder360.com.br", "exame.com", "folhape.com.br", "diariodepernambuco.com.br",
             "ne10.uol.com.br", "opovo.com.br", "verdesmares.com.br", "atarde.com.br", "correio24horas.com.br",
@@ -967,10 +968,13 @@ def _texto_html(html):
 def _blog_lista(fonte, baixar, dias=30):
     """Posts recentes de um feed RSS de blog: [{t, l, d, f}].
 
-    fonte: {nome, url, categoria (regex opcional sobre as <category> do post), paginas (opcional)}.
+    fonte: {nome, url, categoria (regex opcional sobre as <category> do post), paginas (opcional),
+            nao_titulo (regex opcional: post cujo titulo casa fica de fora)}.
     O Gran so tem o feed geral (os de categoria devolvem HTML): ali "categoria" filtra os posts."""
     nome = str(fonte.get("nome") or "")
     filtro = re.compile(_sem_acento(fonte["categoria"])) if fonte.get("categoria") else None
+    # v163: "nao_titulo" (regex sobre o titulo sem acento, minusculo): ex.: Prova Nacional Docente no Conecta
+    fora_t = re.compile(_sem_acento(fonte["nao_titulo"])) if fonte.get("nao_titulo") else None
     limite = time.time() - dias * 86400
     saida, vistos = [], set()
     for pag in range(1, int(fonte.get("paginas") or 1) + 1):
@@ -991,6 +995,8 @@ def _blog_lista(fonte, baixar, dias=30):
             vistos.add(link)
             novos += 1
             if filtro and not any(filtro.search(_sem_acento(c.text or "")) for c in it.iter("category")):
+                continue
+            if fora_t and fora_t.search(_sem_acento(titulo).lower()):
                 continue
             try:
                 quando = parsedate_to_datetime(it.findtext("pubDate") or "").timestamp()

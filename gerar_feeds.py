@@ -177,7 +177,10 @@ _NORDESTE = re.compile(r"nordeste|alagoas|bahia|baian|ceara|cearense|maranh|para
                        r"joao pessoa|teresina|natal\b|aracaju|maceio|campina grande|caruaru|petrolina|juazeiro|"
                        r"feira de santana|mossoro|vitoria da conquista|imperatriz|garanhuns|sobral|crato|"
                        r"\bufpe\b|\bufrpe\b|\bufba\b|\bufc\b|\bufpb\b|\bufcg\b|\bufrn\b|\bufal\b|"
-                       r"\bufs\b|\bufpi\b|\bufma\b|\bunivasf\b|\bufape\b")
+                       r"\bufs\b|\bufpi\b|\bufma\b|\bunivasf\b|\bufape\b|"
+                       # v163: sigla de orgao estadual com a UF ("Seduc-CE", "SEC/BA") e UF entre parenteses ("(PE)")
+                       r"\b(?:seduc|seduce|sedu|sec|see|seec|sead|sesa|sefaz|detran|tce|tj|dpe|pm|pc)[-/ ](?:al|ba|ce|ma|pb|pe|pi|rn|se)\b|"
+                       r"\((?:al|ba|ce|ma|pb|pe|pi|rn|se)\)")
 
 
 def abrange_nordeste_ou_nacional(t):
@@ -1218,18 +1221,23 @@ def _tem_tema(texto_n, termos):
     return False
 
 
+def _arxiv_velho(link, meses_max=2):
+    """arXiv com numero de mais de 2 meses atras (2607.x em dezembro): versao nova de artigo antigo."""
+    m = re.search(r"arxiv\.org/(?:abs|pdf)/(\d{2})(\d{2})\.\d+", link or "")
+    if not m:
+        return False
+    hoje = datetime.datetime.utcnow()
+    return (hoje.year % 100 - int(m.group(1))) * 12 + hoje.month - int(m.group(2)) > meses_max
+
+
 def artigo_de_rss(el, titulo, link, bruto, cfg):
     """Item de revista: so entra se o titulo ou o abstract tocar nos temas."""
     # v159: o arXiv repete no RSS as versoes revistas de artigos antigos ("Announce Type: replace");
     # um artigo de julho nao e novidade de hoje. So entram os anuncios novos e de ate 2 meses.
     if re.search(r"Announce Type:\s*replace", bruto or "", flags=re.I):
         return None
-    m = re.search(r"arxiv\.org/abs/(\d{2})(\d{2})\.\d+", link or "")
-    if m:
-        hoje = datetime.datetime.utcnow()
-        meses = (hoje.year % 100 - int(m.group(1))) * 12 + hoje.month - int(m.group(2))
-        if meses > 2:
-            return None
+    if _arxiv_velho(link):
+        return None
     autores = [limpar("".join(f.itertext())) for f in _filhos(el, "creator")]
     for a in _filhos(el, "author"):
         nome = _texto_filho(a, "name") or "".join(a.itertext())
@@ -1650,7 +1658,8 @@ def _sem_caixa_alta(titulo):
         sigla = (nucleo and (not nucleo.isupper() or len(nucleo) <= 4 or re.search(r"\d", nucleo))
                  and nucleo.lower() not in _MINUSCULAS and not (nucleo.isupper() and len(nucleo) <= 4 and
                                                                 re.fullmatch(r"[A-ZÀ-Ú]{2,4}", nucleo) and
-                                                                nucleo.lower() in {"para", "com", "sem", "ano", "dia"}))
+                                                                nucleo.lower() in {"para", "com", "sem", "ano", "dia", "lato", "pela", "pelo", "ou", "um", "uma", "que",
+                                                                                    "mais", "novo", "nova", "fase", "etapa", "via"}))  # v162: "LATO sensu"
         if sigla:
             novo = tok
         else:
@@ -1985,6 +1994,11 @@ def artigos_do_dia(cfg, itens, estado):
         noite or (dados["ultima_vez"] and agora - dados["ultima_vez"] > 30 * 3600)
         # feed ainda vazio (primeira vez): publica ja, para nao esperar ate a noite
         or not dados["publicados"])
+    # v163: versao nova de arXiv antigo que entrou na fila antes do filtro da v159 (ou por outra fonte) sai da
+    # fila antes de escolher os 5 do dia; senao o site esconde o artigo e o dia fica com menos de 5
+    for link in [k for k, v in dados["fila"].items() if _arxiv_velho(v.get("link") or k)]:
+        dados["vistos"][link] = agora
+        del dados["fila"][link]
     if hora_de_publicar and dados["fila"]:
         maximo = cfg.get("max_por_dia", 5)
         # maior pontuacao primeiro; empate: o mais recente
@@ -2205,7 +2219,8 @@ def ler_paginas(cfg):
 #   feeds_juntos:
 #     vagas: {nome: "Vagas de Física e Farmácia", abas: [concursos, oportunidades, farmacia]}
 FEEDS_JUNTOS_PADRAO = {"vagas-fisica": {"nome": "Vagas de Física", "abas": ["concursos", "oportunidades", "especializacoes"]},
-                       "vagas-farmacia": {"nome": "Vagas de Farmácia", "abas": ["farmacia"]}}
+                       "vagas-farmacia": {"nome": "Vagas de Farmácia", "abas": ["farmacia"]},
+                       "especializacoes": {"nome": "Especializações em Física", "abas": ["especializacoes"]}}   # v163
 ROTULO_TIPO = {"edital": "EDITAL", "previsto": "PREVISTO", "posdoc": "PÓS-DOC", "bolsa": "BOLSA",
                "oportunidade": "OPORTUNIDADE", "especializacao": "ESPECIALIZAÇÃO"}
 AREA_DA_ABA = {"concursos": "Física", "oportunidades": "Física", "especializacoes": "Física", "farmacia": "Farmácia"}
@@ -2237,6 +2252,15 @@ def _titulo_previsto(t):
     return resto
 
 
+def _desc_esp(e):
+    """v163: texto do item de especializacao da lista no feed: os campos da ficha."""
+    linhas = [f"<li><b>{escape(str(r))}:</b> {escape(str(v))}</li>" for r, v in (e.get("registro") or {}).get("campos") or []]
+    en = e.get("edital_novo") or {}
+    topo = (f"<p><b>Edital novo:</b> <a href={quoteattr(en.get('link') or '')}>{escape(en.get('titulo') or '')}</a></p>"
+            if en else "")
+    return topo + ("<ul>" + "".join(linhas) + "</ul>" if linhas else "")
+
+
 def escrever_feeds_juntos(estado, base, juntos=None):
     """v138: um feed com as vagas de varias abas, cada item com [EDITAL], [PÓS-DOC]... e, v140, os previstos
     com a etapa do funil ([ANUNCIADO], [AUTORIZADO], [BANCA DEFINIDA], [CARGOS LIBERADOS], [EDITAL PUBLICADO])."""
@@ -2252,13 +2276,18 @@ def escrever_feeds_juntos(estado, base, juntos=None):
         for e in sorted((e for e in SITE["entradas"] if e["aba"] in abas), key=lambda e: -(e.get("visto") or 0)):
             if e["guid"] in vistos:
                 continue
+            # v163: curso da lista conferida so entra no feed de vagas com inscricao aberta ou edital novo; matricula
+            # continua (Unyleya, FAVENI...) fica no feed proprio de Especializacoes, para nao lotar o de vagas
+            if e.get("_esp") and slug.startswith("vagas") and (e.get("continua") or not (e.get("fim") or e.get("edital_novo"))):
+                continue
             vistos.add(e["guid"])
             estrela = "" if e["aba"] == "especializacoes" else "★" * e["estrelas"] + "☆" * (5 - e["estrelas"])
             area = f" · {AREA_DA_ABA.get(e['aba'], '')}" if varias else ""
-            itens.append({"titulo": re.sub(r"\s+", " ", f"[{ROTULO_TIPO[tipo_do_item(e)]}] {estrela} {e['titulo']} · {e['etiqueta']}{area}"),
+            rot = e.get("_inst") if e.get("_esp") and e.get("_inst") else e["etiqueta"]   # v163: curso da lista leva a sigla
+            itens.append({"titulo": re.sub(r"\s+", " ", f"[{ROTULO_TIPO[tipo_do_item(e)]}] {estrela} {e['titulo']} · {rot}{area}"),
                           "link": e["link"], "guid": e["guid"], "data": e.get("visto") or None, "descricao": "",
                           # v161: edital de especializacao nao tem afinidade: sai a linha "Afinidade muito baixa (0 pontos)"
-                          "descricao_html": (re.sub(r"^\s*<p><b>[^<]*</b> \(-?\d+ pontos\).*?</p>", "", e.get("descricao_html") or "",
+                          "descricao_html": _desc_esp(e) if e.get("_esp") else (re.sub(r"^\s*<p><b>[^<]*</b> \(-?\d+ pontos\).*?</p>", "", e.get("descricao_html") or "",
                                                     count=1, flags=re.S) if e["aba"] == "especializacoes"
                                              else e.get("descricao_html") or "")})
         for aba in abas:
@@ -2595,11 +2624,19 @@ def main():
     visto = estado.setdefault("_visto_site", {})
     agora_ts = time.time()
     ja_visto = agora_ts - 21 * 3600      # "visto ha pouco, mas nao e novo" (1a rodada e itens antigos)
+    # v163: a lista conferida de especializacoes vira itens do site, fundida com os editais da vigia e do Google
+    try:
+        SITE["entradas"] = paginas.especializacoes_no_site(SITE["entradas"])
+    except Exception as exc:                      # noqa: BLE001 - a lista nunca derruba o site
+        print(f"[ESPECIALIZACOES] falhou ao montar a lista: {exc}")
+    esp_primeira = not estado.get("_esp_lista")
+    estado["_esp_lista"] = 1
     marcar_presentes(SITE["entradas"])
     for e in SITE["entradas"]:
         quando = visto.get(e["guid"])
         if quando is None:
-            quando = ja_visto if primeira else agora_ts
+            # v163: na primeira rodada com a lista, os cursos dela nao entram como "novos hoje"
+            quando = ja_visto if (primeira or (esp_primeira and e.get("_esp"))) else agora_ts
         elif quando == 0:
             quando = ja_visto            # versao anterior guardava 0: o relogio comeca agora
         visto[e["guid"]] = quando

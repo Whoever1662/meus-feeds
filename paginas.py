@@ -51,7 +51,7 @@ def _abas_seguindo(atual):
     """v150: abas Lista | Agenda no topo de Seguindo (no mesmo desenho de Artigos | Temas)."""
     return ("<nav class='paginas-abas' aria-label='Subpáginas de Seguindo'>" + "".join(
         f"<a class='pag{' ativa' if i == atual else ''}' href='{rota('acompanhando', i)}'"
-        f"{' aria-current=page' if i == atual else ''}>{nome}</a>"
+        f"{' aria-current=page' if i == atual else ''}>{icone_sec(nome)}{nome}</a>"
         for i, nome in enumerate(("Lista", "Agenda"))) + "</nav>")
 
 
@@ -78,7 +78,10 @@ def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="",
                 if e.get("novo"):
                     novos.append(g)
         return ids, novos
-    contagem["_ids"] = {"concursos": _ids(por_aba["concursos"] + por_aba["oportunidades"] + por_aba["posdocs"]),
+    # v163: Especializacoes entram no numero de Fisica so com edital novo (vigia, Google Noticias ou edital novo de um
+    # curso da lista); os cursos de matricula continua da lista nao, para o numero nao pular de uma vez
+    _esp_conta = [e for e in por_aba.get("especializacoes") or [] if not e.get("_esp") or e.get("edital_novo")]
+    contagem["_ids"] = {"concursos": _ids(por_aba["concursos"] + por_aba["oportunidades"] + por_aba["posdocs"] + _esp_conta),
                         "farmacia": _ids(por_aba.get("farmacia") or [])}
     # v156: o numero da aba Hoje (itens novos) tambem desconta os ja lidos
     # v161: os editais de especializacao nao aparecem no Hoje, entao nao entram no numero dele
@@ -182,8 +185,10 @@ def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="",
     # (oportunidades e pos-docs seguidos e as datas dos proximos dias), sem baixar as outras paginas
     h0 = hoje()
     t_itens = "".join(f"<i data-f='{esc(id_seguir(e))}' data-nome='{esc(e['titulo'])}' data-tipo='{aba}' "
-                      f"data-fim='{int(e.get('fim') or 0)}' data-s='{int(e.get('estrelas') or 0)}'></i>"
-                      for aba in ("posdocs", "oportunidades") for e in por_aba[aba] if id_seguir(e) and not e.get("ficha"))
+                      f"data-fim='{int(e.get('fim') or 0)}' data-s='{int(e.get('estrelas') or 0)}'"
+                      f"{' data-c=1' if e.get('continua') else ''}></i>"
+                      for aba in ("posdocs", "oportunidades", "especializacoes") for e in por_aba.get(aba, [])
+                      if id_seguir(e) and not e.get("ficha"))
     t_ev = "".join(f"<i data-f='{esc(id_seguir(e))}' data-d='{(d - h0).days}'></i>"
                    for d, _, _, e in eventos if id_seguir(e) and 0 <= (d - h0).days < DIAS_NO_CALENDARIO)
     dados = (f"<template id='t-itens'>{t_itens}</template><template id='t-ev'>{t_ev}</template>")

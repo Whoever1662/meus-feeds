@@ -203,8 +203,21 @@ def _juntar_etapas(listas):
     for x in juntas:
         if x[2] == "resumo" and any(y[2] in ("cronograma", "documento") and abs(y[0] - x[0]) < 86400 for y in juntas):
             continue
+        # v163: no dia de uma etapa escrita na configuracao, vale o nome dela ("Resultado da prova objetiva", nao
+        # o "Prova" que a leitura de um comunicado achou no mesmo dia)
+        if x[2] != "secret" and any(y[2] == "secret" and abs(y[0] - x[0]) < 86400 for y in juntas):
+            continue
         limpas.append(x)
-    return limpas[:documentos.MAX_ETAPAS]
+    # v163: com muitas etapas, cortar no comeco deixava de fora as que ainda vem (SEDUC-CE: 41 datas no cronograma,
+    # e o resultado de 22/12 da configuracao sumia; o Seguindo dizia "etapas ja passaram"). Ficam todas as que
+    # vem e, no espaco que sobra, as mais recentes das que ja passaram.
+    if len(limpas) > documentos.MAX_ETAPAS:
+        corte = time.time() - 86400
+        futuras = [x for x in limpas if x[0] >= corte]
+        passadas = [x for x in limpas if x[0] < corte]
+        sobra = max(0, documentos.MAX_ETAPAS - len(futuras))
+        limpas = (passadas[-sobra:] if sobra else []) + futuras[:documentos.MAX_ETAPAS]
+    return limpas
 
 
 def _aprofundar(f, estado, orcamento, baixar, log):
@@ -482,9 +495,22 @@ def atualizar(entradas, estado, cliente_pci=None, log=print, baixar=None, agora=
     ESTADO_SEGUINDO.update({"regras": len(seguindo), "fixos": len(fixos), "sem": sem})
 
     # revisao: primeiro as fixas, depois as que nunca foram abertas, depois as mais antigas
+    def rapido(k, f):
+        """v163: revista todo dia a ficha fixa e tambem a de concurso em andamento (lista em_andamento ou com
+        etapa nos ultimos 10 ou proximos 30 dias): quem segue so no navegador nao fica dias sem o comunicado novo
+        (SEDUC-CE ficou de 17 a 19/12 sem os comunicados 358 e 360)."""
+        if f.get("fixo") or f.get("andamento_cfg"):
+            return True
+        if k not in listados:
+            return False
+        try:
+            return any(agora - 10 * 86400 <= t <= agora + 30 * 86400 for t, _, _ in _etapas_da_ficha(f))
+        except Exception:                    # noqa: BLE001 - so decide a frequencia
+            return False
+
     def precisa(k, f):
         listado = k in listados
-        prazo = (REVER_SEGUIDO_DIAS if f.get("fixo") else REVER_LISTADO_DIAS if listado else REVER_FORA_DIAS) * 86400
+        prazo = (REVER_SEGUIDO_DIAS if rapido(k, f) else REVER_LISTADO_DIAS if listado else REVER_FORA_DIAS) * 86400
         if agora - f.get("q", 0) < prazo:
             return False
         if not listado and not f.get("fixo"):
@@ -493,7 +519,7 @@ def atualizar(entradas, estado, cliente_pci=None, log=print, baixar=None, agora=
                 return False             # concurso que ja terminou: a ficha fica como esta
         return True
     fila = sorted(((k, f) for k, f in fichas.items() if precisa(k, f)),
-                  key=lambda kf: (not kf[1].get("fixo"), kf[1].get("q", 0), -(kf[0] in listados)))
+                  key=lambda kf: (not kf[1].get("fixo"), not rapido(*kf), kf[1].get("q", 0), -(kf[0] in listados)))
     revistas = 0
     for k, f in fila:
         if orcamento["ler"] <= 0:

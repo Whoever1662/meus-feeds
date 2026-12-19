@@ -81,11 +81,11 @@ function avisoFeed(id,tipo){var v=document.getElementById('aviso-feed');if(v)v.r
  function itens(){var r=[],agora=Date.now()/1000;if(!TI)return r;lerS().forEach(function(id){if(!/^[A-Za-z0-9_-]+$/.test(id)||ficha(id))return;
    var c=TI.content.querySelector('i[data-f="'+id+'"]');if(!c)return;
    var fim=+c.dataset.fim,d=fim?Math.round((fim-agora)/86400):null;
-   r.push({id:id,nome:c.dataset.nome,s:+c.dataset.s||0,tipo:c.dataset.tipo=='posdocs'?'Pós-doc':'Oportunidade',
-    prazo:d===null?'sem prazo informado':d<0?'prazo encerrado':d==0?'fecha hoje':d==1?'fecha amanhã':'fecha em '+d+' dias'})});return r}
+   r.push({id:id,nome:c.dataset.nome,s:+c.dataset.s||0,tipo:c.dataset.tipo=='posdocs'?'Pós-doc':c.dataset.tipo=='especializacoes'?'Especialização':'Oportunidade',k:c.dataset.tipo,
+    prazo:d===null?(c.dataset.c?'matrícula contínua':'sem prazo informado'):d<0?'prazo encerrado':d==0?'fecha hoje':d==1?'fecha amanhã':'fecha em '+d+' dias'})});return r}
  function montarItens(){var box=pa&&pa.querySelector('.seguidos-itens');if(!box)return 0;var ul=box.querySelector('ul'),its=itens();
   ul.innerHTML='';its.forEach(function(it){var li=document.createElement('li'),a=document.createElement('a');a.href='e/'+it.id+'/';
-   li.dataset.tipo=it.tipo=='Pós-doc'?'posdocs':'oportunidades';
+   li.dataset.tipo=it.k=='posdocs'||it.k=='especializacoes'?it.k:'oportunidades';
    a.className='si-tit';a.textContent=it.nome;li.appendChild(a);if(it.s){var af=document.createElement('span');af.className='afin a'+it.s+' mini';af.title='afinidade '+it.s+' de 5';for(var q=0;q<5;q++){var ib=document.createElement('i');if(q<it.s)ib.className='ok';af.appendChild(ib)}li.appendChild(af)}var s=document.createElement('span');s.className='pts';
    s.textContent=it.tipo+' · '+it.prazo;li.appendChild(s);var bs=document.createElement('span');bs.className='si-botoes';
    var sb=document.createElement('button');sb.className='seguir';sb.dataset.f=it.id;sb.dataset.t='o';bs.appendChild(sb);
@@ -94,7 +94,7 @@ function avisoFeed(id,tipo){var v=document.getElementById('aviso-feed');if(v)v.r
  // v140: sub-abas por tipo na aba Seguindo, no estilo das secoes de Fisica e Farmacia
  var tipoAt='';
  function tipos(){var nav=pa&&pa.querySelector('.seg-nav');if(!nav)return;var nomes=[['concursos','Física'],['farmacia','Farmácia'],
-   ['oportunidades','Oportunidades'],['posdocs','Pós-docs']],n={};
+   ['oportunidades','Oportunidades'],['posdocs','Pós-docs'],['especializacoes','Especializações']],n={};
   pa.querySelectorAll('.subaba').forEach(function(b){var k=b.dataset.aba||'concursos';n[k]=(n[k]||0)+1});
   pa.querySelectorAll('.seguidos-itens li').forEach(function(li){n[li.dataset.tipo]=(n[li.dataset.tipo]||0)+1});
   nav.innerHTML='';var tipos_=nomes.filter(function(x){return n[x[0]]}).length;if(tipos_>1){var at=document.createElement('a');at.href='seguindo/';at.dataset.tipo='todos';at.textContent='Todos ';var ct=document.createElement('span');ct.className='n';ct.textContent=nomes.reduce(function(s,x){return s+(n[x[0]]||0)},0);at.appendChild(ct);at.onclick=function(e){e.preventDefault();verTipo('todos')};nav.appendChild(at);n.todos=1}nomes.forEach(function(x){if(!n[x[0]])return;var a=document.createElement('a');a.href='seguindo/';

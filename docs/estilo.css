@@ -1207,6 +1207,21 @@ details.esp-fora li{margin:4px 0}
 .esp-det{grid-template-columns:minmax(0,1fr)}
 .esp-det dd{margin-bottom:4px}
 }
+
+/* v163: icones das sub-abas (barra de secoes, Lista | Agenda, Artigos | Temas); currentColor segue o tema */
+.ic-sec{width:15px;height:15px;flex:none;vertical-align:-3px;margin-right:6px;opacity:.85}
+.paginas-abas .pag .ic-sec{margin-right:0}
+.area-nav a{display:inline-flex;align-items:center}
+.area-nav a.ativa .ic-sec,.paginas-abas .pag.ativa .ic-sec{opacity:1}
+/* v163: Especializacoes com o cartao padrao do site */
+.esp-lista .card .esp-marcas,.esp-auto .card .esp-marcas{margin:8px 0 2px}
+.esp-novo-ed{margin:6px 0 0;font-size:.85rem;color:var(--tinta)}
+.esp-novo-ed a{font-weight:600}
+details.esp-enc li small{color:var(--sub)}
+.prazo.abre{white-space:nowrap}
+.esp-feed{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 10px}
+.esp-feed .acao{display:inline-flex;align-items:center;gap:6px}
+.esp-feed .ic{width:16px;height:16px}
 /* ---- css/60-navegador-antigo.css ---- */
 /* Navegadores antigos (sem aspect-ratio): versao simples, com cores fixas de proposito. */
 @supports not (aspect-ratio:1/1){

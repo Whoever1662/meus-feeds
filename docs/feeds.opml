@@ -5,6 +5,7 @@
     <outline text="Meus feeds" title="Meus feeds">
       <outline type="rss" text="Meus feeds · Vagas de Física" title="Meus feeds · Vagas de Física" xmlUrl="https://whoever1662.github.io/meus-feeds/vagas-fisica.xml?v=3" htmlUrl="https://whoever1662.github.io/meus-feeds/fisica/"/>
       <outline type="rss" text="Meus feeds · Vagas de Farmácia" title="Meus feeds · Vagas de Farmácia" xmlUrl="https://whoever1662.github.io/meus-feeds/vagas-farmacia.xml?v=3" htmlUrl="https://whoever1662.github.io/meus-feeds/farmacia/"/>
+      <outline type="rss" text="Meus feeds · Especializações em Física" title="Meus feeds · Especializações em Física" xmlUrl="https://whoever1662.github.io/meus-feeds/especializacoes.xml?v=3" htmlUrl="https://whoever1662.github.io/meus-feeds/fisica/especializacoes/"/>
     </outline>
     <outline text="Artigos" title="Artigos">
       <outline type="rss" text="Artigos do dia" title="Artigos do dia" xmlUrl="https://whoever1662.github.io/meus-feeds/artigos-do-dia.xml?v=3" htmlUrl="http://feeds.aps.org/rss/recent/prl.xml"/>

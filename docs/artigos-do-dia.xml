@@ -3,7 +3,7 @@
 <title>Artigos do dia</title>
 <link>http://feeds.aps.org/rss/recent/prl.xml</link>
 <description>Feed gerado de http://feeds.aps.org/rss/recent/prl.xml</description>
-<lastBuildDate>Fri, 18 Dec 2026 23:49:23 GMT</lastBuildDate>
+<lastBuildDate>Sat, 19 Dec 2026 03:58:26 GMT</lastBuildDate>
 <item>
 <title>[AVISO] Voltou a funcionar: INCT NeuroComp - Oportunidades</title>
 <link>https://inctneurocomp.substack.com/feed</link>
@@ -17,6 +17,51 @@
 <guid isPermaLink="false">aviso-c4e2dd4abc55ec8a</guid>
 <pubDate>Thu, 17 Dec 2026 21:54:37 GMT</pubDate>
 <description>INCT NeuroComp - Oportunidades: 6 execuções seguidas sem dados; erro ao acessar a página (https://inctneurocomp.substack.com/feed: 403 Client Error: Forbidden for url: https://inctneurocomp.substack.com/feed). Página: https://inctneurocomp.substack.com/feed</description>
+</item>
+<item>
+<title>★★★★☆ 1. [arXiv mes-hall] A nanoscale all-magnonic stochastic multiplier</title>
+<link>https://arxiv.org/abs/2604.19356</link>
+<guid isPermaLink="false">250182da05530164</guid>
+<pubDate>Sat, 19 Dec 2026 03:58:25 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;1º de 5 do dia&lt;/b&gt; · afinidade boa (29 pontos) · grupo seguido, magnon, magnonic, spin wave, yttrium iron garnet&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Mengying Guo, Zhenyu Zhou, Denys Slobodianiuk, Roman Verba, Kristýna Davídková, Xudong Jing, Yueqi Wang, Björn Heinz, Yiheng Rao, Carsten Dubs, Caihua Wan, Xiufeng Han e mais 3&lt;/p&gt;
+&lt;p&gt;Random numbers underpin cryptography and Monte Carlo simulation. In stochastic computing, the fraction of ones in a random bitstream encodes a numerical value, and a single AND gate can multiply two such values when the input streams are independent. Here we realize a nanoscale all-magnonic stochastic multiplier. We demonstrate a magnonic random number generator in yttrium iron garnet, where thermal fluctuations near a bistable excitation threshold determine whether a spin-wave pulse is emitted in each cycle. The raw electrical bitstreams meet the reported pass-rate criteria for all 15 NIST SP 800-22 tests without post-processing. In the multiplier, random spin-wave pulses originate in the 800-nm-wide input branches of a Y-shaped waveguide. The pulses propagate along the branches and meet at the junction. Coincident pulses activate the magnonic AND gate beyond the junction. Brillouin light scattering resolves the gate response for individual bits and distinguishes all four input combinations. Across 110 combinations of input trigger powers, the measured probability of AND-gate activation agrees with the product of the two input probabilities, demonstrating stochastic multiplication with propagating magnons.&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;arXiv cond-mat.mes-hall (preprint, sem revisão por pares)&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>★★★★☆ 2. [PRB] Erratum: From continuum excitations to sharp magnons via transverse magnetic field in the spin-1/2 Ising-like triangular lattice antiferromagnet Na₂BaCo(PO₄)₂ [Phys. Rev. B 112, 104413 (2025)]</title>
+<link>http://link.aps.org/doi/10.1103/2k19-13z3</link>
+<guid isPermaLink="false">fdf54ef7a9f8ab84</guid>
+<pubDate>Sat, 19 Dec 2026 03:58:24 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;2º de 5 do dia&lt;/b&gt; · afinidade boa (28 pontos) · magnon, antiferromagnet, antiferromagnet + magnon&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Leonie Woodland, Ryutaro Okuma, J. Ross Stewart, Christian Balz, Radu Coldea&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;A revista não divulga o abstract fora do site; abra o link.&lt;/i&gt;&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;Physical Review B&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>★★★★☆ 3. [arXiv mtrl-sci] Orbital-Altermagnetic Sliding Multiferroics for Nonvolatile Orbitronics</title>
+<link>https://arxiv.org/abs/2612.25757</link>
+<guid isPermaLink="false">2a2b6935c95f93ac</guid>
+<pubDate>Sat, 19 Dec 2026 03:58:23 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;3º de 5 do dia&lt;/b&gt; · afinidade boa (28 pontos) · altermagnet, orbitronic, orbital Hall&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Jianhua Wang, Shibo Fang, Qiang Li, Yuliang Liu, Yue Li, Xiaodong Zhou, Wenhong Wang, Yee Sin Ang&lt;/p&gt;
+&lt;p&gt;Sliding multiferroics offer a promising platform for fast, energy-efficient, and nonvolatile electrical control of magnetism through electric-polarization switching driven by low-barrier interlayer sliding. Extending this concept to orbital altermagnetism would bring the same advantages to orbitronics. Here, we propose the concept of orbital-altermagnetic sliding multiferroicity, in which sliding ferroelectricity controls momentum-dependent orbital polarization. First-principles calculations demonstrate this concept in bilayer CuCl₂, where ferroelectric switching reverses the in-plane orbital altermagnetism while preserving the out-of-plane one. The orbital Hall conductivity follows the same rule: its component with in-plane orbital polarization changes sign upon switching, whereas its component with out-of-plane orbital polarization is unchanged. These results point to nonvolatile orbitronic memories based on sliding ferroelectrics.&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;arXiv cond-mat.mtrl-sci (preprint, sem revisão por pares)&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>★★★★☆ 4. [arXiv mtrl-sci] Spin and Phonon Angular Momentum Transport from Magnon-Phonon Coupling in a g-wave Altermagnet</title>
+<link>https://arxiv.org/abs/2607.06792</link>
+<guid isPermaLink="false">fdbe053b652edc36</guid>
+<pubDate>Sat, 19 Dec 2026 03:58:22 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;4º de 5 do dia&lt;/b&gt; · afinidade boa (25 pontos) · altermagnet, magnon&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Philipp Rieger, Markus Wei{\ss}enhofer, Sergiy Mankovsky, Peter M. Oppeneer&lt;/p&gt;
+&lt;p&gt;In bulk g-wave altermagnets, transverse spin transport polarized along the N\'eel vector is absent without spin-orbit coupling: symmetry forbids the spin-splitter effect, and the magnon spin Berry curvature vanishes. We show that relativistic magnon-phonon coupling enables such transport. Focusing on the prototypical altermagnet CrSb, we use first-principles methods to calculate the hybridized magnon-polarons across the complete Brillouin zone. The coupling imprints the g-wave symmetry of the magnetic state onto the phonon angular momentum (PAM), whose net value vanishes. An unconventional splitter current of in-plane PAM, which reverses with the N\'eel vector, and an intrinsic spin Nernst effect arise from the hybridization. Both vanish without spin-lattice coupling, whereas the thermal Hall effect vanishes by symmetry. Our results identify magnon-phonon coupling as a route to zero-field spin and PAM transport in compensated magnets.&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;arXiv cond-mat.mtrl-sci (preprint, sem revisão por pares)&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>★★★★☆ 5. [arXiv mes-hall] Trapping and lensing of magnons from real-space quantum geometry</title>
+<link>https://arxiv.org/abs/2612.29366</link>
+<guid isPermaLink="false">043ecbd7b89b6f07</guid>
+<pubDate>Sat, 19 Dec 2026 03:58:21 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;5º de 5 do dia&lt;/b&gt; · afinidade boa (24 pontos) · magnon, spin wave, geometr + magnon&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Giandomenico Palumbo&lt;/p&gt;
+&lt;p&gt;We show that the real-space symplectic quantum metric of magnons governs trapping and lensing in a collinear ferromagnet. A smooth rotation of the anisotropy axes induces this metric without tilting any spin. At the band minimum its trace generates a potential whose sign depends on the dispersion of the pairing partner. In linear spin-wave theory on a square lattice, we show that rotating even a single axis binds a magnon for orthogonal neighboring axes, but never for parallel ones. The symplectic quantum metric is also responsible for the deflection of magnon beams, and this deflection measures the coupling that sets the binding energy. Our results show how real-space quantum geometry shapes magnon dynamics.&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;arXiv cond-mat.mes-hall (preprint, sem revisão por pares)&lt;/i&gt;&lt;/p&gt;</description>
 </item>
 <item>
 <title>★★★★★ 1. [arXiv mes-hall] Curvature-controlled skyrmion motion in modulated nanotubes</title>

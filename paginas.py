@@ -27,7 +27,8 @@ import resumir
 import importlib as _imp
 
 _PARTES = tuple(_imp.import_module("pag." + _n) for _n in
-                ("base", "cartoes", "hoje", "artigos", "previstos", "feeds_calendario", "saude_arquivo", "amostra"))
+                ("base", "cartoes", "hoje", "artigos", "previstos", "feeds_calendario", "saude_arquivo", "amostra",
+                 "especializacoes"))
 
 
 def _compartilhar(*extras):
@@ -80,7 +81,8 @@ def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="",
     contagem["_ids"] = {"concursos": _ids(por_aba["concursos"] + por_aba["oportunidades"] + por_aba["posdocs"]),
                         "farmacia": _ids(por_aba.get("farmacia") or [])}
     # v156: o numero da aba Hoje (itens novos) tambem desconta os ja lidos
-    _nov = [e for aba in por_aba for e in por_aba[aba] if e.get("novo")]
+    # v161: os editais de especializacao nao aparecem no Hoje, entao nao entram no numero dele
+    _nov = [e for aba in por_aba if aba != "especializacoes" for e in por_aba[aba] if e.get("novo")]
     contagem["_ids"]["hoje"] = (_ids(_nov)[0], [])
     # v156: novidades dos concursos (avisos e documentos novos), por ficha; o navegador soma so as dos que voce segue
     contagem["_seg"] = {k: f.get("novidades") or [] for k, f in (fichas or {}).items()
@@ -161,6 +163,8 @@ def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="",
                 "trabalhos extras (pós-docs e concursos não entram)."))
         if aba in ("concursos", "farmacia"):
             return _painel_itens(aba, por_aba[aba], _previstos_adiados(previstos, aba))
+        if aba == "especializacoes":          # v161: lista curada + editais novos das paginas oficiais
+            return _painel_especializacoes(por_aba.get("especializacoes"))
         if aba == "artigos":
             return _painel_artigos(artigos, recorrentes)
         if aba == "feeds":
@@ -185,7 +189,8 @@ def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="",
     dados = (f"<template id='t-itens'>{t_itens}</template><template id='t-ev'>{t_ev}</template>")
     t_fichas = f"<template id='t-fichas' data-src='fichas.html' data-fixos='{esc(','.join(fixos))}'></template>"
     titulos = {"hoje": "Meus feeds", "acompanhando": "Seguindo", "concursos": "Física", "posdocs": "Pós-docs · Física",
-               "oportunidades": "Oportunidades · Física", "artigos": "Artigos · Física", "farmacia": "Farmácia", "feeds": "Feeds RSS"}
+               "oportunidades": "Oportunidades · Física", "especializacoes": "Especializações · Física",
+               "artigos": "Artigos · Física", "farmacia": "Farmácia", "feeds": "Feeds RSS"}
     sub = {("acompanhando", 1): "Agenda", ("concursos", 1): "Previstos", ("farmacia", 1): "Previstos", ("posdocs", 1): "Temas",
            ("oportunidades", 1): "Temas", ("artigos", 1): "Temas"}
     gravadas = set()
@@ -204,7 +209,7 @@ def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="",
                                   "navegador e precisa de JavaScript ligado. Sem ele, as seções Física e Farmácia "
                                   "funcionam normalmente.</p></noscript><p class='vazio seguidos-vazio so-js'>", 1)
         html_ = (cabecalho("", _GRUPO_ABA.get(aba, aba), contagem, atualizado) + "<main id='conteudo'>" + corpo
-                 + (legenda if aba != "feeds" and (aba, pag) != ("acompanhando", 1) and not previstos_pag else "") + extra + "</main>")
+                 + (legenda if aba not in ("feeds", "especializacoes") and (aba, pag) != ("acompanhando", 1) and not previstos_pag else "") + extra + "</main>")
         titulo = " · ".join(x for x in (sub.get((aba, pag)), titulos.get(aba)) if x)
         titulo = titulo if aba == "hoje" else titulo + " · Meus feeds"
         destino = saida / caminho if caminho else saida
@@ -214,7 +219,7 @@ def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="",
     # pagina de busca: os resultados e, escondido, todo o conteudo do site (que a busca procura)
     _GER.update(aba=None, pag=None)
     todos = ""
-    for a in ("acompanhando", "concursos", "posdocs", "oportunidades", "farmacia", "artigos"):
+    for a in ("acompanhando", "concursos", "posdocs", "oportunidades", "especializacoes", "farmacia", "artigos"):
         _GER.update(aba=a, pag=None)
         todos += painel(a)
     _GER.update(aba=None, pag=None)

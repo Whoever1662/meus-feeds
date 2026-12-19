@@ -17,7 +17,7 @@ import resumir
 
 FUSO = datetime.timezone(datetime.timedelta(hours=-3))
 ABAS = [("hoje", "Hoje"), ("acompanhando", "Seguindo"), ("concursos", "Física"), ("farmacia", "Farmácia"),
-        ("oportunidades", "Oportunidades"), ("artigos", "Artigos"), ("feeds", "Feeds")]
+        ("oportunidades", "Oportunidades"), ("especializacoes", "Especializações"), ("artigos", "Artigos"), ("feeds", "Feeds")]
 SECOES = ("acompanhando", "concursos", "farmacia", "oportunidades")     # abas com itens (e secoes do Hoje)
 INTRO = {
     "acompanhando": "O que você segue. Toque em ☆ Seguir num edital, numa oportunidade ou num pós-doc: ele aparece "
@@ -26,8 +26,12 @@ INTRO = {
     "concursos": "Editais de concursos para professor de Física abertos agora. Os filtros separam por instituição.",
     "posdocs": "Vagas de pós-doutorado no Brasil e no exterior.",
     "farmacia": "Concursos e vagas para Farmácia, mais as seleções da FADE na área de saúde.",
-    "oportunidades": "Bolsas, editais e chamadas (CAPES, CNPq, Oportunidades Docentes), FADE e ICTi Itaú, "
-                     "e trabalhos extras pagos. Os pós-docs ficam na seção própria.",
+    "oportunidades": "Bolsas, editais e chamadas (CAPES, CNPq, FAPs do Nordeste, Oportunidades Docentes), FADE e ICTi "
+                     "Itaú, e trabalhos extras pagos. Notícias de resultado e chamadas de outras áreas saem pelo filtro "
+                     "(veja em O que o filtro tirou). Os pós-docs ficam na seção própria.",
+    "especializacoes": "Especializações a distância em Ensino de Física, Ciências, Matemática e Astronomia, gratuitas ou "
+                       "baratas, conferidas na página oficial de cada instituição, só de instituições com IGC 4 ou 5. "
+                       "Primeiro as que batem com o seu filtro: 100% EAD, 360 h e até 6 meses.",
 }
 DATAS = ["Inscrições", "Isenção da taxa", "Data da prova", "Resultado final"]
 EVENTOS = {"Inscrições": ("Fim das inscrições", "insc"), "Isenção da taxa": ("Fim do pedido de isenção", "isen"),
@@ -187,10 +191,11 @@ ROTAS = {("hoje", 0): "", ("acompanhando", 0): "seguindo/",
          ("concursos", 0): "fisica/", ("concursos", 1): "fisica/previstos/",
          ("posdocs", 0): "fisica/posdocs/", ("posdocs", 1): "fisica/posdocs/temas/",
          ("oportunidades", 0): "fisica/oportunidades/", ("oportunidades", 1): "fisica/oportunidades/temas/",
+         ("especializacoes", 0): "fisica/especializacoes/",
          ("artigos", 0): "fisica/artigos/", ("artigos", 1): "fisica/artigos/temas/",
          ("farmacia", 0): "farmacia/", ("farmacia", 1): "farmacia/previstos/",
          ("acompanhando", 1): "seguindo/agenda/", ("feeds", 0): "feeds/", ("busca", 0): "busca/"}
-_GRUPO_ABA = {"oportunidades": "concursos", "posdocs": "concursos", "artigos": "concursos"}
+_GRUPO_ABA = {"oportunidades": "concursos", "posdocs": "concursos", "artigos": "concursos", "especializacoes": "concursos"}
 # pagina sendo gravada agora (escrever_site muda): a subpagina aberta e a secao marcada saem prontas no HTML
 _GER = {"aba": None, "pag": None}
 
@@ -224,11 +229,11 @@ def _icone(aba):
 
 def cabecalho(raiz, ativa, contagem, atualizado):
     # v158: ficha de oportunidade, pos-doc, artigo ou previsto acende a aba Fisica
-    ativa = "concursos" if ativa in ("oportunidades", "artigos", "posdocs", "previstos") else ativa
+    ativa = "concursos" if ativa in ("oportunidades", "artigos", "posdocs", "previstos", "especializacoes") else ativa
     inicio = raiz or "./"        # v144: a pagina inicial e a pasta (sem /index.html no endereco)
     links = []
     for aba, nome in ABAS:
-        if aba in ("oportunidades", "artigos", "feeds"):   # v136: secoes da aba Fisica; v151: Feeds vira o botao Feed RSS do topo
+        if aba in ("oportunidades", "especializacoes", "artigos", "feeds"):   # v161: Especializacoes tambem e secao de Fisica; v136: secoes da aba Fisica; v151: Feeds vira o botao Feed RSS do topo
             continue
         n = contagem.get(aba)
         if aba == "concursos":

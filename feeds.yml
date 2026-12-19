@@ -63,6 +63,18 @@ versao_feeds: 3
 ocultar: []
 
 
+# v161: limpeza de Física > Oportunidades (bolsas, editais, chamadas; os pós-docs não passam por aqui).
+# Olha só o título, sem acento e em minúsculas. O que sai aparece na página "O que o filtro tirou".
+#   noticia:         notícia de resultado, conquista, evento: não é chamada aberta
+#   fora_do_perfil:  assunto de outra área
+#   salvo_se:        termos de Física e exatas que seguram o item mesmo com assunto de fora
+# Para deixar um item voltar, tire o termo daqui (ou ponha um termo em salvo_se).
+filtro_oportunidades:
+  noticia: '\b(conquist\w*|lidera\w*|aprovac\w*|aprovad[oa]s?|contemplad\w*|selecionad\w*|resultados?|homologa\w*|vencedor\w*|premiad\w*|recebem? apoio|sao apoiad\w*|assinam?|assinatura|celebra\w*|entrega\w*|cerimonia|posse|visita\w*|reuniao|palestra\w*|webinar\w*|live|workshop|congresso|simposio|seminario|escola de (?:verao|inverno)|summer school|inaugura\w*|lista de inscritos|prestacao de contas|school on)\b|^ escola:'
+  fora_do_perfil: '\b(feminicidio|violencias? de genero|museus?|biodivers\w*|ecologia\w*|clima\w*|ct-hidro|hidric\w*|agro\w*|agricultur\w*|pecuar\w*|veterinar\w*|saude|sus|enfermag\w*|odontolog\w*|humanidades|ciencias humanas|ciencias sociais|patrimonio|turismo|esporte\w*|libras|indigena\w*|quilombol\w*|seguranca publica|seguranca alimentar|empresas?|startups?|empreendedor\w*|chico mendes)\b'
+  salvo_se: '\b(fisica|materiais|quantic\w*|nanotec\w*|nanocienc\w*|magnet\w*|optic\w*|fotonic\w*|semicondut\w*|spintron\w*|exatas|todas as areas)\b'
+
+
 # Critérios do ranking (estrelas), temas dos artigos, fontes e filtros dos feeds
 # marcados "completar": ficam em criterios.yml e fontes.yml, ao lado deste arquivo.
 
@@ -147,7 +159,7 @@ previstos_auto:
 # Para juntar Fisica e Farmacia num feed so, troque as duas linhas por:
 #   vagas: {nome: "Vagas de Física e Farmácia", abas: [concursos, oportunidades, farmacia]}
 feeds_juntos:
-  vagas-fisica: {nome: "Vagas de Física", abas: [concursos, oportunidades]}
+  vagas-fisica: {nome: "Vagas de Física", abas: [concursos, oportunidades, especializacoes]}   # v161: [ESPECIALIZAÇÃO] = edital novo de especialização
   vagas-farmacia: {nome: "Vagas de Farmácia", abas: [farmacia]}
 
 feeds:
@@ -336,6 +348,42 @@ feeds:
     etiqueta: "FAP"
     ranking: criterios
     arquivo: "faps-nordeste"
+
+  # ==================== Especializações (v161) ====================
+  # Física > Especializações: editais NOVOS de especialização a distância em ensino de Física, Ciências e
+  # Matemática, lidos só de páginas oficiais (nada de Google Notícias, blog ou portal de divulgação).
+  # Entra só seleção de alunos; resultado, homologação, convocação, tutor, mediador e professor formador saem.
+  # A lista curada (preço, carga horária, duração, EAD, TCC) fica em especializacoes.yml, ao lado deste arquivo.
+  - nome: "Especializações - editais oficiais"
+    grupo: "Especializações"
+    url: "https://www.ifmg.edu.br/portal/educacao-a-distancia/editais-ead"
+    urls:
+      # IFMG: o link diz só "Edital 974-2026"; o sistema abre a página do edital e confere o curso
+      - {url: "https://www.ifmg.edu.br/portal/educacao-a-distancia/editais-ead", rotulo: "IFMG",
+         item: "a[href*='/editais-ead/edital-']",
+         titulo_regex: '^edital (?:n[o°]\.?\s*)?\d{2,4}\s*[-/]\s*20(?:2[6-9]|3\d)\b',
+         exigir: ["selecao de alunos", "selecao de estudantes", "selecao de discentes", "alunos para o curso",
+                  "cursistas", "processo seletivo discente"]}
+      - {url: "https://www.ifsc.edu.br/en/editais-com-inscricoes-abertas", rotulo: "IFSC", item: "a",
+         titulo_regex: &esp_area '^(?!.*\b(?:resultad\w*|homologa\w*|convoca\w*|aprovad\w*|classifica\w*|tutor\w*|mediador\w*|regentes?|formador\w*|orientador\w*|coordenador\w*|bolsistas?|retifica\w*|recursos?|gabarito|matricula\w*|cronograma|inscritos|heteroidentifica\w*|cancela\w*)\b).*(?:ensino de (?:fisica|ciencias|matematica|astronomia)|ciencias da natureza|ciencias naturais|ciencias e matematica|matematica e fisica|educacao em ciencias|\beecm\b|ciencias? e (?:10|dez)\b)',
+         checar: false}
+      - {url: "https://dead.uern.br/feed/", rotulo: "UERN", rss: true, dias_max: 120, titulo_regex: *esp_area,
+         checar: false, resumir_links: true}
+      # UFRPE EAD (UAEADTec): seleção de estudantes e lista de todos os editais
+      - {url: "https://www.ead.ufrpe.br/pt-br/editais/ingresso-estudantes", rotulo: "UFRPE", item: "a",
+         titulo_regex: *esp_area, checar: false}
+      - {url: "https://www.ead.ufrpe.br/ead-editais", rotulo: "UFRPE", item: "a", titulo_regex: *esp_area, checar: false}
+    rotulo_e_instituicao: true
+    verificar_conteudo:
+      termos: ["ensino de fisica", "ensino de ciencias", "ensino de matematica", "ensino de astronomia",
+               "ciencias da natureza", "ciencias e matematica", "ciencia e 10", "ciencias e 10"]
+    max_pdfs: 2
+    resumir: true           # le as datas de inscricao do edital
+    descartar_encerrados: true
+    aba: especializacoes
+    etiqueta: "Edital oficial"
+    ranking: criterios      # sem pontos por tema: so serve para o item ir para o site
+    arquivo: "especializacoes-editais"
 
   # ==================== Oportunidades Docentes ====================
   # Entram: concursos e seleções de professor (superior, EBTT, substituto,

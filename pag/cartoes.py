@@ -55,10 +55,12 @@ def ficha(e, contagem, atualizado):
     titulo = e["titulo"]
     fim = e.get("fim")
     topo = (f"<div class='ficha-topo'><a class='voltar' href='../../{rota(_aba_link(e))}'>← {esc(e['etiqueta'])}</a>"
-            f"<h1 class='serif'>{esc(titulo)}</h1><div class='linha1'>{afinidade(e['estrelas'], mini=True)}"
+            f"<h1 class='serif'>{esc(titulo)}</h1><div class='linha1'>"
+            + ("<span>Edital de especialização, lido na página oficial</span>" if e.get("aba") == "especializacoes" else
+               f"{afinidade(e['estrelas'], mini=True)}"
             + f"<span>{esc(e['ranking_nome'] if (e.get('nivel') or '').strip() else 'Afinidade')} "
               f"{esc(e['nivel'] if (e.get('nivel') or '').strip() else str(e['estrelas']) + ' de 5')}"
-            + (f" · {e['pontos']} pontos" if (e.get('pontos') or 0) > 0 else "") + "</span>"
+            + (f" · {e['pontos']} pontos" if (e.get('pontos') or 0) > 0 else "") + "</span>")
             + ("<span class='destaque'>DESTAQUE · 5 ESTRELAS</span>" if e["estrelas"] == 5 else "")
             + ("<span class='selo-novo'>NOVO HOJE</span>" if e.get("novo") else "") + "</div></div>")
 
@@ -67,6 +69,7 @@ def ficha(e, contagem, atualizado):
             + (selo_item(e) or "<span class='prazo nd'>não identificado</span>") + "</div>"]
     if url_segura(e["link"]):
         rot_pag = {"posdocs": "Abrir a página da vaga", "oportunidades": "Abrir a página da oportunidade",
+                   "especializacoes": "Abrir o edital",
                    "artigos": "Abrir o artigo"}.get(e.get("aba"), "Abrir a página do edital")
         lado.append(f"<a class='botao bt-oficial' href='{esc(url_segura(e['link']))}' target='_blank' rel='noopener'>{rot_pag} ↗</a>")
     # v138: so links do proprio orgao, de banca ou de site publico; nunca a URL crua no botao

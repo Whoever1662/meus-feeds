@@ -1,0 +1,266 @@
+# Física > Especializações (v161)
+#
+# Lista curada de especializações lato sensu a distância (EAD) em Ensino de Física, Ciências,
+# Ciências da Natureza, Matemática e Astronomia. Cada curso foi conferido na página oficial da
+# instituição (nada de notícia, blog ou portal de divulgação). O site separa sozinho em grupos:
+#   1. no seu filtro: 100% EAD confirmado, 360 h e até 6 meses (o mínimo legal de especialização é 360 h)
+#   2. quase: 360 h e 6 meses, mas o EAD ou a carga horária ainda precisam ser confirmados
+#   3. gratuitas em instituições públicas (100% EAD ou EAD a confirmar; a próxima turma é acompanhada)
+#   4. particulares mais longas ou acima de 360 h
+# Curso com encontro, aula, prova ou defesa presencial obrigatória não entra (lista "fora", no fim).
+#
+# Campos de cada curso:
+#   igc             {nota, ano, fonte, nacional}: só entram instituições com IGC 4 ou 5; IGC 3 só se for
+#                   conhecida no país inteiro (nacional: true). Regra do Diego, 19/12/2026.
+#   curso, instituicao, sigla, uf, tipo (publica | particular), area (fisica | ciencias | matematica | astronomia)
+#   custo           total estimado em reais (0 = gratuito; vazio = preço não aparece na página)
+#   custo_texto     o preço como a página mostra (o do Quero Bolsa é com desconto do site: diga isso)
+#   custo_marca     texto do marcador de preço, quando "R$ N no total" não serve (ex.: a partir de)
+#   carga_horaria   horas (vazio = não informada)
+#   meses           [mínimo, máximo] (vazio = não informado)
+#   tcc             sim | nao | opcional | nao_claro
+#   ead             sim | nao_claro      ead_nota: a frase da página ou do edital sobre presença
+#   publico         quem pode se inscrever
+#   inscricao       continua | {inicio: AAAA-MM-DD, fim: AAAA-MM-DD} | sem_edital
+#   previsao        texto curto sobre a próxima turma (cursos com edital)
+#   url             página oficial conferida;  conferido: AAAA-MM-DD;  obs: observação curta
+# Para tirar um curso, apague o bloco; para mudar o grupo, corrija ead, carga_horaria ou meses.
+
+cursos:
+
+  # ---------------- particulares, matrícula contínua ----------------
+  - curso: "Pós-Graduação EAD em Metodologia do Ensino da Física"
+    instituicao: "Faculdade Unyleya"
+    sigla: "Unyleya"
+    igc: {nota: 4, ano: "", fonte: "Quero Bolsa (não confirmado no e-MEC, que não abriu daqui)"}
+    uf: DF
+    tipo: particular
+    area: fisica
+    custo:
+    custo_texto: "preço não aparece na página (só por formulário ou WhatsApp)"
+    carga_horaria: 360
+    meses: [5, 5]
+    tcc: opcional
+    ead: sim
+    ead_nota: "Formação online; o FAQ diz que só alguns cursos da área de saúde têm etapa presencial, e este não está entre eles."
+    publico: "graduados"
+    inscricao: continua
+    credenciamento: "recredenciada para EAD pela Portaria MEC 542/2026 (segundo a página)"
+    url: "https://unyleya.edu.br/pos-graduacao-ead/curso/metodologia-do-ensino-da-fisica"
+    conferido: "2026-12-19"
+    obs: "Turmas todo mês. O TCC é opcional, sobe a carga para 420 h e tem custo à parte."
+
+  - curso: "Metodologia do Ensino de Física"
+    instituicao: "Centro Universitário Internacional"
+    sigla: "Uninter"
+    igc: {nota: 4, ano: "2019", fonte: "notícia oficial da Uninter de 13/12/2019; o Quero Bolsa mostra 3 sem ano", nacional: true}
+    uf: PR
+    tipo: particular
+    area: fisica
+    custo:
+    custo_texto: "preço só depois de informar estado, cidade e polo"
+    carga_horaria: 360
+    meses: [6, 6]
+    tcc: opcional
+    ead: nao_claro
+    ead_nota: "A página diz que o curso é integralmente EAD, mas outra parte cita atividades práticas no polo de Curitiba; o FAQ diz que as práticas são no ambiente virtual."
+    publico: "graduados"
+    inscricao: continua
+    url: "https://www.uninter.com/pos-graduacao/a-distancia/metodologia-do-ensino-de-fisica/"
+    conferido: "2026-12-19"
+    obs: "Vale perguntar à Uninter se há alguma atividade presencial obrigatória antes de se matricular."
+
+  - curso: "Física e Robótica na Educação"
+    instituicao: "Centro Universitário Internacional"
+    sigla: "Uninter"
+    igc: {nota: 4, ano: "2019", fonte: "notícia oficial da Uninter de 13/12/2019; o Quero Bolsa mostra 3 sem ano", nacional: true}
+    uf: PR
+    tipo: particular
+    area: fisica
+    custo:
+    custo_texto: "preço só depois de informar estado, cidade e polo"
+    carga_horaria: 360
+    meses: [6, 6]
+    tcc: opcional
+    ead: nao_claro
+    ead_nota: "A página diz 100% EAD, mas também cita atividades práticas no polo de Curitiba."
+    publico: "graduados"
+    inscricao: continua
+    url: "https://www.uninter.com/pos-graduacao/a-distancia/fisica-e-robotica-na-educacao/"
+    conferido: "2026-12-19"
+    obs: "Curso novo, aprovado em novembro de 2025."
+
+  - curso: "Metodologia do Ensino de Ciências Naturais"
+    instituicao: "Centro Universitário Internacional"
+    sigla: "Uninter"
+    igc: {nota: 4, ano: "2019", fonte: "notícia oficial da Uninter de 13/12/2019; o Quero Bolsa mostra 3 sem ano", nacional: true}
+    uf: PR
+    tipo: particular
+    area: ciencias
+    custo:
+    custo_texto: "preço só depois de informar estado, cidade e polo"
+    carga_horaria: 360
+    meses: [6, 6]
+    tcc: opcional
+    ead: nao_claro
+    ead_nota: "Integralmente EAD segundo a página, que também cita atividades práticas no polo."
+    publico: "graduados"
+    inscricao: continua
+    url: "https://www.uninter.com/pos-graduacao/a-distancia/metodologia-do-ensino-de-ciencias-naturais/"
+    conferido: "2026-12-19"
+    obs: ""
+
+  - curso: "Metodologia do Ensino de Física (6 meses)"
+    instituicao: "Universidade Cruzeiro do Sul (Cruzeiro do Sul Virtual)"
+    sigla: "Cruzeiro do Sul"
+    igc: {nota: 3, ano: "2023", fonte: "relatório da própria universidade (2022 e 2023)", nacional: true}
+    uf: SP
+    tipo: particular
+    area: fisica
+    custo:
+    custo_texto: "preço não aparece na página (só formulário)"
+    carga_horaria:
+    meses: [6, 6]
+    tcc: nao_claro
+    ead: nao_claro
+    ead_nota: "A página diz só pós EAD e não fala de provas no polo."
+    publico: "graduados"
+    inscricao: continua
+    credenciamento: "recredenciamento EAD pela Portaria 987/2021 (página da universidade)"
+    url: "https://cursos.cruzeirodosulvirtual.com.br/pos-metodologia-do-ensino-de-fisica-6-meses-cruzeiro-do-sul-virtual/p"
+    conferido: "2026-12-19"
+    obs: "Carga horária e preço não aparecem na página. Há uma versão de 9 meses."
+
+  - curso: "Pós-Graduação EAD em Ensino de Física"
+    instituicao: "Faculdade Venda Nova do Imigrante"
+    sigla: "FAVENI"
+    igc: {nota: 4, ano: "2023", fonte: "relato institucional da FAVENI, nov/2025"}
+    uf: ES
+    tipo: particular
+    area: fisica
+    custo: 1597
+    custo_texto: "R$ 1.398 (preço promocional) em até 20x de R$ 69,90, mais R$ 199 de matrícula"
+    carga_horaria: 420
+    meses: [6, 18]
+    tcc: nao_claro
+    ead: sim
+    ead_nota: "A página diz 100% online e não cita prova nem encontro presencial."
+    publico: "graduados"
+    inscricao: continua
+    url: "https://faveni.edu.br/curso/ensino-de-fisica/"
+    conferido: "2026-12-19"
+    obs: "420 h, acima das 360 h, mas dá para fazer em 6 meses."
+
+  - curso: "Metodologias e Práticas para o Ensino de Física"
+    instituicao: "Universidade Norte do Paraná e Anhanguera (grupo Cogna, o mesmo curso nas duas marcas)"
+    sigla: "Unopar / Anhanguera"
+    igc: {nota: 3, ano: "", fonte: "Quero Bolsa (não confirmado no e-MEC)", nacional: true}
+    uf: PR
+    tipo: particular
+    area: fisica
+    custo: 2414
+    custo_marca: "A partir de R$ 2.414 no total"
+    custo_texto: "opção de 6 meses: 18x de R$ 134,10 (preço a partir de, na página oficial); no Quero Bolsa 18x de R$ 89,25 com desconto do site, cerca de R$ 1.607 no total"
+    carga_horaria: 400
+    meses: [6, 6]
+    tcc: opcional
+    ead: nao_claro
+    ead_nota: "A página marca a versão presencial como indisponível e não cita prova nem encontro presencial, mas não diz como é a avaliação."
+    publico: "graduados"
+    inscricao: continua
+    url: "https://www.unopar.com.br/curso/pos-graduacao/metodologias-e-praticas-para-o-ensino-de-fisica/"
+    conferido: "2026-12-19"
+    obs: "400 h. Há versões de 4 e 10 meses. O TCC é um serviço extra pago."
+
+  # ---------------- públicas e gratuitas, por edital ----------------
+  - curso: "Especialização em Ensino de Ciências e Matemática (área de Física)"
+    instituicao: "Instituto Federal de Minas Gerais, campus Bambuí (UAB)"
+    sigla: "IFMG"
+    igc: {nota: 4, ano: "2022", fonte: "notícia oficial do IFMG, abr/2024"}
+    uf: MG
+    tipo: publica
+    area: ciencias
+    custo: 0
+    custo_texto: "gratuito"
+    carga_horaria: 420
+    meses:
+    tcc: sim
+    ead: sim
+    ead_nota: "O edital diz que não é exigido comparecimento presencial ao IFMG nem aos polos; pode haver encontros por videoconferência."
+    publico: "graduados de qualquer área, por sorteio; 25 vagas na área de Física"
+    inscricao: {inicio: "2026-09-04", fim: "2026-10-04"}
+    edital: "Edital 974/2026"
+    previsao: "A próxima turma ainda não tem edital; o site acompanha a página de editais EAD do IFMG."
+    url: "https://www.ifmg.edu.br/portal/educacao-a-distancia/editais-ead/edital-974-2026/sei_2868628_edital_974_2026.pdf"
+    conferido: "2026-12-19"
+    obs: "A gratuita que mais se aproxima do seu filtro: 100% EAD e aberta a qualquer graduado (360 h de disciplinas mais 60 h de TCC)."
+
+  - curso: "Especialização em Ensino de Ciências e Matemática (área de Física)"
+    instituicao: "Instituto Federal de Santa Catarina, campus Florianópolis-Centro"
+    sigla: "IFSC"
+    igc: {nota: 4, ano: "2021", fonte: "comunicado do IFSC republicado (melhor instituto federal no IGC)"}
+    uf: SC
+    tipo: publica
+    area: ciencias
+    custo: 0
+    custo_texto: "gratuito, sem taxa de inscrição"
+    carga_horaria: 450
+    meses: [18, 18]
+    tcc: sim
+    ead: sim
+    ead_nota: "A distância, com aulas síncronas on-line obrigatórias às terças, das 18h30 às 22h30; nada presencial."
+    publico: "graduados; dar aula não é obrigatório, mas pontua; 40 vagas na área de Física"
+    inscricao: {inicio: "2026-10-01", fim: "2026-10-20"}
+    edital: "Edital 13/DEING/2027-1"
+    previsao: "Turma começa em 16/02/2027; a próxima seleção não tem data."
+    url: "https://www.ifsc.edu.br/documents/d/ingresso/edital_13_ensino_ciencias_matematica_ead__2027_1_floripa_centro-1"
+    conferido: "2026-12-19"
+    obs: "Exige estar on-line toda terça à noite."
+
+  - curso: "Especialização em Ensino de Ciências, Ciências é 10!"
+    instituicao: "Universidade do Estado do Rio Grande do Norte (DEaD)"
+    sigla: "UERN"
+    igc: {nota: 4, ano: "", fonte: "relatório PPA 2025 da UERN (fev/2026)"}
+    uf: RN
+    tipo: publica
+    area: ciencias
+    custo:
+    custo_texto: "custo não informado no edital"
+    carga_horaria: 480
+    meses: [18, 18]
+    tcc: sim
+    ead: nao_claro
+    ead_nota: "O edital diz EAD com polos de apoio presencial e não fala em encontros obrigatórios."
+    publico: "70% das vagas para professores da rede pública; licenciado sem docência disputa a ampla concorrência (25 vagas)"
+    inscricao: {inicio: "2026-09-29", fim: "2026-10-13"}
+    edital: "Edital 132/2026 DEAD/FUERN"
+    previsao: "Aprovados convocados em dezembro de 2026; a próxima turma não tem data. O site acompanha os editais da DEaD/UERN."
+    url: "https://dead.uern.br/wp-content/uploads/2026/09/03-Edital-no132.2026-discentes-ciencia-e-10-concluido.pdf"
+    conferido: "2026-12-19"
+    obs: "No Nordeste. Em outras universidades o Ciência é 10! tem encontros presenciais nos polos."
+
+# Conferidos e deixados de fora, com o motivo (aparecem num bloco fechado no fim da página)
+fora:
+  - {nome: "FaSouza (Ensino de Física e Ensino de Ciências)", motivo: "IGC não encontrado, só conceito institucional EAD 4; faculdade pequena (corte por renome: IGC 4 ou 5)"}
+  - {nome: "Uniube, Metodologia do Ensino de Física", motivo: "IGC 4 ou 5 não encontrado (o Quero Bolsa mostra nota 3 sem dizer o indicador); conhecida na região, não no país"}
+  - {nome: "Faculdade São Luís, Ensino de Astronomia", motivo: "IGC não encontrado; faculdade pequena"}
+  - {nome: "Fasul Educacional, Metodologia do Ensino da Física", motivo: "360 h, 100% EAD e R$ 1.393,20 no Pix, mas só conceito institucional 4, sem IGC encontrado"}
+  - {nome: "IF Sudeste MG, Ensino de Matemática e Física", motivo: "pública, mas o IGC não foi encontrado; também está sem edital desde 2025 e o EAD não está claro"}
+  - {nome: "Busca do Quero Bolsa (pós EAD em Física)", motivo: "fora Unopar, Anhanguera, Cruzeiro do Sul e Unyleya, são faculdades pequenas ou marcas que revendem cursos de outra faculdade (FACSM, Uni São Marcos, Unisaberes, Instituto Passo 1, Facuminas, Unialphaville, UniaSP, Faculdade Líbano, Faculeste, Prominas, UniÚnica, IBRA e outras), sem IGC 4 ou 5"}
+  - {nome: "Ciência é 10! na UnB, UFRRJ, UDESC, UNIVASF, UFJF, IFPE e IFRN", motivo: "encontros ou avaliações presenciais obrigatórios no polo, 480 h e cerca de 18 meses; vários exigem ser professor em exercício"}
+  - {nome: "Ciência é 10! na UEL", motivo: "a turma de 2026 foi cancelada pela própria UEL em 20/07/2026; o curso também tem encontros presenciais"}
+  - {nome: "Ciência é 10! na UFU", motivo: "a turma de 2025 não foi ofertada, por baixa procura, e não há edital novo"}
+  - {nome: "Ciência é 10! na UFTM", motivo: "o site da UFTM não abriu daqui para conferir o edital; agregadores falam em encontros presenciais aos sábados"}
+  - {nome: "FURG, Ensino de Matemática a distância", motivo: "a defesa do TCC é presencial e obrigatória"}
+  - {nome: "IFPB Patos e UFRPE, Ensino de Ciências e Matemática", motivo: "atividades presenciais obrigatórias nos polos às sextas ou aos sábados; a UFRPE EAD não tem especialização aberta agora e o site acompanha os editais dela"}
+  - {nome: "UFPA, Ensino de Ciências com ênfase em Física", motivo: "aulas presenciais aos sábados; a última oferta é de 2018"}
+  - {nome: "UNIFAP (Ensino de Física) e IFB (Ciências e Matemática)", motivo: "cursos presenciais"}
+  - {nome: "MNPEF (Mestrado Nacional Profissional em Ensino de Física)", motivo: "é mestrado, com aulas e prova presenciais, só para professor regente de Física"}
+  - {nome: "Descomplica e Gran Faculdade", motivo: "não têm pós em Ensino de Física nem de Ciências"}
+  - {nome: "Faculdade Eficaz", motivo: "a página não mostra o credenciamento do MEC para EAD"}
+  - {nome: "Faculdade Prominas e UniÚnica, Ensino de Física", motivo: "720 h ou sem página oficial do curso; IGC 3 (UniÚnica), sem renome nacional"}
+
+# Onde mais procurar (só páginas oficiais)
+links:
+  - {nome: "e-MEC: consulta de instituições e cursos credenciados", url: "https://emec.mec.gov.br"}
+  - {nome: "Portal de Formação do programa Mais Professores (MEC)", url: "https://www.gov.br/mec/pt-br/mais-professores/portal-formacao"}

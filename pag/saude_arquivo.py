@@ -155,7 +155,9 @@ def _pagina_cortados(cortados, contagem, atualizado):
              "<a class='voltar' href='saude/'>← Saúde das fontes</a><h1>O que o filtro tirou</h1>"
              "<p class='intro'>Itens que as fontes trouxeram mas não entraram no site nem nos feeds: "
              "\"sem tema seu\" quando nenhum dos seus temas apareceu (afinidade 1), \"post antigo\" quando o endereço "
-             "mostra um mês velho. Se algo bom aparecer aqui, vale ajustar os termos daquela fonte em criterios.yml.</p></div>"
+             "mostra um mês velho. Em Oportunidades (v161), \"notícia, não é chamada aberta\" (resultado, conquista, "
+             "evento) e \"assunto fora do seu perfil\" (outra área). Se algo bom aparecer aqui, vale ajustar os termos "
+             "daquela fonte em criterios.yml, ou o bloco filtro_oportunidades do feeds.yml.</p></div>"
              + ("".join(blocos) or "<p class='legenda'>Nada foi tirado nos últimos dias.</p>") + "</main>")
     return pagina("O que o filtro tirou · Meus feeds", corpo, aqui="cortados/")
 

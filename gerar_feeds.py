@@ -1689,6 +1689,26 @@ def _fora_de_fisica(titulo):
     return bool(_SAUDE_ORGAO.search(t) or _OUTRA_DISCIPLINA.search(t))
 
 
+# v161: limpeza de Fisica > Oportunidades. As regras ficam no feeds.yml (bloco filtro_oportunidades):
+#   noticia        noticia de resultado/conquista/evento (nao e chamada aberta)
+#   fora_do_perfil assunto de outra area (feminicidio, clima, museus, biodiversidade...)
+#   salvo_se       termos de Fisica/exatas que seguram o item mesmo com assunto de fora
+FILTRO_OPORT = {}
+
+
+def lixo_de_oportunidade(titulo):
+    """Motivo para tirar a oportunidade do site e do feed (texto curto) ou None. So olha o titulo."""
+    if not FILTRO_OPORT:
+        return None
+    t = " " + sem_acento(re.sub(r"^(?:[★☆]{5}\s+)?(?:\[[^\]]{1,60}\]\s*)?", "", titulo or "")).lower() + " "
+    if FILTRO_OPORT.get("noticia") and FILTRO_OPORT["noticia"].search(t):
+        return "notícia, não é chamada aberta"
+    salvo = FILTRO_OPORT.get("salvo_se")
+    if FILTRO_OPORT.get("fora_do_perfil") and FILTRO_OPORT["fora_do_perfil"].search(t) and not (salvo and salvo.search(t)):
+        return "assunto fora do seu perfil"
+    return None
+
+
 def guardar_para_site(cfg, itens, estado):
     """Separa os itens pontuados para as abas do site (sem os encerrados)."""
     cache = estado.get("_resumos", {})
@@ -1735,6 +1755,11 @@ def guardar_para_site(cfg, itens, estado):
         aba, etiqueta = _aba_do_item(cfg, it)
         if not novo_prev and _edital_velho(it.get("_titulo_base") or it["titulo"]):
             continue                 # v151: "Edital 32/2024" em dezembro de 2026: documento de concurso antigo
+        if aba == "oportunidades" and not recorrentes.e_posdoc({"etiqueta": etiqueta, "titulo": it.get("_titulo_base") or it["titulo"]}):
+            motivo = lixo_de_oportunidade(it.get("_titulo_base") or it["titulo"])
+            if motivo:
+                _anotar_corte(cfg, it, motivo)     # v161: aparece em "O que o filtro tirou"
+                continue
         if aba == "concursos" and RESIDENCIA.search(titulo_n):
             continue                 # selecao de residentes nao e concurso de professor de Fisica
         if aba == "concursos" and not novo_prev and previstos.policial_ou_militar(titulo_n):
@@ -2179,17 +2204,19 @@ def ler_paginas(cfg):
 # no feeds.yml:
 #   feeds_juntos:
 #     vagas: {nome: "Vagas de Física e Farmácia", abas: [concursos, oportunidades, farmacia]}
-FEEDS_JUNTOS_PADRAO = {"vagas-fisica": {"nome": "Vagas de Física", "abas": ["concursos", "oportunidades"]},
+FEEDS_JUNTOS_PADRAO = {"vagas-fisica": {"nome": "Vagas de Física", "abas": ["concursos", "oportunidades", "especializacoes"]},
                        "vagas-farmacia": {"nome": "Vagas de Farmácia", "abas": ["farmacia"]}}
 ROTULO_TIPO = {"edital": "EDITAL", "previsto": "PREVISTO", "posdoc": "PÓS-DOC", "bolsa": "BOLSA",
-               "oportunidade": "OPORTUNIDADE"}
-AREA_DA_ABA = {"concursos": "Física", "oportunidades": "Física", "farmacia": "Farmácia"}
+               "oportunidade": "OPORTUNIDADE", "especializacao": "ESPECIALIZAÇÃO"}
+AREA_DA_ABA = {"concursos": "Física", "oportunidades": "Física", "especializacoes": "Física", "farmacia": "Farmácia"}
 _POSDOC = re.compile(r"pos[ -]?doc|postdoc|post-doc|pos[ -]?doutor|postdoctoral|research fellow|research associate")
 _BOLSA = re.compile(r"\bbolsas?\b|fellowship|scholarship|grant\b")
 
 
 def tipo_do_item(e):
     """Tipo do item para o prefixo do titulo no feed juntado."""
+    if e.get("aba") == "especializacoes":         # v161: edital de especializacao (pagina oficial)
+        return "especializacao"
     if e.get("aba") == "oportunidades":
         t = sem_acento(f"{e.get('titulo') or ''} {e.get('etiqueta') or ''}").lower()
         return "posdoc" if _POSDOC.search(t) else "bolsa" if _BOLSA.search(t) else "oportunidade"
@@ -2218,7 +2245,7 @@ def escrever_feeds_juntos(estado, base, juntos=None):
     for slug, regra in juntos.items():
         if not isinstance(regra, dict) or not re.fullmatch(r"[a-z0-9-]+", str(slug)):
             continue
-        abas = [a for a in regra.get("abas") or [] if a in paginas.SECOES]
+        abas = [a for a in regra.get("abas") or [] if a in paginas.SECOES + ("especializacoes",)]   # v161
         areas = {AREA_DA_ABA.get(a, a) for a in abas}
         varias = len(areas) > 1
         itens, vistos = [], set()
@@ -2226,11 +2253,14 @@ def escrever_feeds_juntos(estado, base, juntos=None):
             if e["guid"] in vistos:
                 continue
             vistos.add(e["guid"])
-            estrela = "★" * e["estrelas"] + "☆" * (5 - e["estrelas"])
+            estrela = "" if e["aba"] == "especializacoes" else "★" * e["estrelas"] + "☆" * (5 - e["estrelas"])
             area = f" · {AREA_DA_ABA.get(e['aba'], '')}" if varias else ""
-            itens.append({"titulo": f"[{ROTULO_TIPO[tipo_do_item(e)]}] {estrela} {e['titulo']} · {e['etiqueta']}{area}",
+            itens.append({"titulo": re.sub(r"\s+", " ", f"[{ROTULO_TIPO[tipo_do_item(e)]}] {estrela} {e['titulo']} · {e['etiqueta']}{area}"),
                           "link": e["link"], "guid": e["guid"], "data": e.get("visto") or None, "descricao": "",
-                          "descricao_html": e.get("descricao_html") or ""})
+                          # v161: edital de especializacao nao tem afinidade: sai a linha "Afinidade muito baixa (0 pontos)"
+                          "descricao_html": (re.sub(r"^\s*<p><b>[^<]*</b> \(-?\d+ pontos\).*?</p>", "", e.get("descricao_html") or "",
+                                                    count=1, flags=re.S) if e["aba"] == "especializacoes"
+                                             else e.get("descricao_html") or "")})
         for aba in abas:
             if aba not in ABAS_COM_PREVISTOS:
                 continue
@@ -2354,6 +2384,10 @@ def main():
     SITE["rotulos_inst"] = {str(e.get("rotulo")) for c in config.get("feeds") or [] for e in como_lista(c.get("urls"))
                             if isinstance(e, dict) and e.get("rotulo_e_instituicao") and e.get("rotulo")}
     SITE["ocultar"] = [str(t) for t in config.get("ocultar") or []]
+    FILTRO_OPORT.clear()                                 # v161: lixo das oportunidades
+    for chave, valor in (config.get("filtro_oportunidades") or {}).items():
+        if chave in ("noticia", "fora_do_perfil", "salvo_se") and valor:
+            FILTRO_OPORT[chave] = re.compile(str(valor))
     # v157: filtros de cargo do PCI ja no comeco (servem tambem quando o PCI nao responde)
     for c in config.get("feeds") or []:
         for e in como_lista(c.get("urls")):

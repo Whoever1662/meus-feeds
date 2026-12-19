@@ -137,9 +137,9 @@ _NOME_HOJE = {"concursos": "Editais de Física", "posdocs": "Pós-docs", "oportu
 # v139: uma secao por tipo, como antes: Editais (com Previstos), Pos-docs, Oportunidades e Artigos.
 # Pos-docs, Oportunidades e Artigos tem cada um a sua subpagina de Temas. Farmacia: Editais e Previstos.
 _AREA_FISICA = [("concursos", 0, "Editais"), ("concursos", 1, "Previstos"), ("posdocs", 0, "Pós-docs"),
-                ("oportunidades", 0, "Oportunidades"), ("artigos", 0, "Artigos")]
+                ("oportunidades", 0, "Oportunidades"), ("especializacoes", 0, "Especializações"), ("artigos", 0, "Artigos")]
 _AREA_FARMACIA = [("farmacia", 0, "Editais"), ("farmacia", 1, "Previstos")]
-PAINEIS_FISICA = ("concursos", "posdocs", "oportunidades", "artigos")
+PAINEIS_FISICA = ("concursos", "posdocs", "oportunidades", "especializacoes", "artigos")
 
 
 def _nav_area(painel):

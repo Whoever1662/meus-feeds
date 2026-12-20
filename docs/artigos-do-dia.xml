@@ -3,7 +3,7 @@
 <title>Artigos do dia</title>
 <link>http://feeds.aps.org/rss/recent/prl.xml</link>
 <description>Feed gerado de http://feeds.aps.org/rss/recent/prl.xml</description>
-<lastBuildDate>Sat, 19 Dec 2026 23:45:28 GMT</lastBuildDate>
+<lastBuildDate>Sun, 20 Dec 2026 03:59:19 GMT</lastBuildDate>
 <item>
 <title>[AVISO] Voltou a funcionar: INCT NeuroComp - Oportunidades</title>
 <link>https://inctneurocomp.substack.com/feed</link>
@@ -17,6 +17,51 @@
 <guid isPermaLink="false">aviso-c4e2dd4abc55ec8a</guid>
 <pubDate>Thu, 17 Dec 2026 21:54:37 GMT</pubDate>
 <description>INCT NeuroComp - Oportunidades: 6 execuções seguidas sem dados; erro ao acessar a página (https://inctneurocomp.substack.com/feed: 403 Client Error: Forbidden for url: https://inctneurocomp.substack.com/feed). Página: https://inctneurocomp.substack.com/feed</description>
+</item>
+<item>
+<title>★★★★☆ 1. [PRB] Spin-dependent scattering in d-wave altermagnets</title>
+<link>http://link.aps.org/doi/10.1103/9fv4-8d36</link>
+<guid isPermaLink="false">bba522ababc69135</guid>
+<pubDate>Sun, 20 Dec 2026 03:59:18 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;1º de 5 do dia&lt;/b&gt; · afinidade boa (23 pontos) · altermagnet, magnon&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Ran He, Chen Zhang, Hui-Xiong Deng&lt;/p&gt;
+&lt;p&gt;Here we develop a microscopic spin-dependent scattering model to investigate how dissipation modifies the spin-splitter effect (SSE) in d-wave altermagnets. Starting from a tight-binding model, we derive matrix elements for defect, phonon, and magnon scattering, from which we calculate Bloch-state…&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;Physical Review B&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>★★★★☆ 2. [Nature] Electron ‘ripples’ used to image altermagnetism</title>
+<link>https://www.nature.com/articles/d41586-026-03687-8</link>
+<guid isPermaLink="false">30e7b4c4fd2e170f</guid>
+<pubDate>Sun, 20 Dec 2026 03:59:17 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;2º de 5 do dia&lt;/b&gt; · afinidade boa (23 pontos) · altermagnet&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Moritz M. Hirschmann&lt;/p&gt;
+&lt;p&gt;The magnetic structure of altermagnets, the unusual qualities of which make them attractive for controlling electrons, have been imaged with atomic-scale resolution.&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;Nature&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>★★★★☆ 3. [Nature] Evidence for quadruple spin-texture locking in a 2D d -wave altermagnet</title>
+<link>https://www.nature.com/articles/s41586-026-11382-x</link>
+<guid isPermaLink="false">b72cb19ad1238ca8</guid>
+<pubDate>Sun, 20 Dec 2026 03:59:16 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;3º de 5 do dia&lt;/b&gt; · afinidade boa (23 pontos) · altermagnet&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Dan Mu, Bei Jiang, Qingchen Duan, Xingkai Cheng, Zulin Xu, Yusen Xiao, Xinru Han, Xinyu Liang, Zhaokun Luo, Ryan L. Kong, Qiheng Wang, Yudong Hu e mais 8&lt;/p&gt;
+&lt;p&gt;Spin-resolved microscopy demonstrates four interconnected forms of spin-texture locking in the d-wave altermagnet RbV2Se2O, showing new interactions between magnetic order and electronic structure.&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;Nature&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>★★★★☆ 4. [arXiv mtrl-sci] Disorder-induced altermagnetism in quantum paramagnets</title>
+<link>https://arxiv.org/abs/2612.27353</link>
+<guid isPermaLink="false">d4e1f56a9fdaeeab</guid>
+<pubDate>Sun, 20 Dec 2026 03:59:15 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;4º de 5 do dia&lt;/b&gt; · afinidade boa (22 pontos) · altermagnet, magnon&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Urban F. P. Seifert, Matthias Vojta&lt;/p&gt;
+&lt;p&gt;Altermagnets are collinearly ordered magnets with vanishing total moment which feature chirality-split magnons as well as spin-split electronic bands, thanks to their low symmetry. Here we demonstrate that altermagnetism can be induced in certain quantum paramagnets by the presence of non-magnetic defects. We consider a model of coupled dimers of spins 1/2 on a bilayer checkerboard lattice, with Heisenberg couplings obeying altermagnetic symmetries. This model has a gapped quantum paramagnetic phase, and we show that introducing magnetic vacancies renders this phase altermagnetic. We use field-theoretic techniques to determine the magnetic texture induced by a single vacancy, and we utilize an inhomogeneous bond-operator approach to study the induced order and its excitations as function of the defect concentration. We predict that percent-level defects are sufficient to produce bulk signatures of altermagnetism.&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;arXiv cond-mat.mtrl-sci (preprint, sem revisão por pares)&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>★★★★☆ 5. [arXiv mtrl-sci] All-Electrical Band-Edge-Driven Altermagnetic Spin Switching</title>
+<link>https://arxiv.org/abs/2612.25828</link>
+<guid isPermaLink="false">45b508455fad9460</guid>
+<pubDate>Sun, 20 Dec 2026 03:59:14 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;5º de 5 do dia&lt;/b&gt; · afinidade boa (22 pontos) · altermagnet, spintronic&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Huanhuan Yang, Xiao Jiang, Lili Xu, Shibo Fang, Pin Ho, Haiyu Meng, Guoqing Chang, Yee Sin Ang&lt;/p&gt;
+&lt;p&gt;Electrical control of spin is a central goal for low-power spintronic devices. Here, we introduce the concept of band-edge-driven spin-switching altermagnetism, in which the conduction band (CB) and valence band (VB) edges carry opposite altermagnetic spin textures, enabling spin switching by electrostatic gating without reversing the N\'eel vector. A four-band orbital-hybridization model establishes the conditions for this band-edge spin contrast, which is realized in the V₂Se₂O-Cr₂Se₂O altermagnetic van der Waals superlattice. Using first-principles calculations, we show that interfacial charge transfer reconstructs the band-edge orbital hybridization, thus establishing oppositely spin-split CB and VB edges, a feature absent in the parent compounds. Electrostatic gating selectively populates these spin-contrasting edges, reversing the spin polarization of the current along a given crystal axis. We further demonstrate pronounced anisotropic third-order spin transport governed by band and quantum geometry. These results establish band-edge-driven spin switching as a viable route to electrically programmable spin transport in altermagnets, opening a path toward low-power all-electrical altermagnetic spintronics.&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;arXiv cond-mat.mtrl-sci (preprint, sem revisão por pares)&lt;/i&gt;&lt;/p&gt;</description>
 </item>
 <item>
 <title>★★★★☆ 1. [arXiv mes-hall] A nanoscale all-magnonic stochastic multiplier</title>

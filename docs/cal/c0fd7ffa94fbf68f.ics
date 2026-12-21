@@ -9,8 +9,32 @@ X-WR-TIMEZONE:America/Sao_Paulo
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
+UID:c0fd7ffa94fbf68f-20261211-res@meus-feeds
+DTSTAMP:20261221T210034Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:Data da homologação da folha de pagamento · Docentes Magistério
+  Superior - Efetivo Edital Nº 32/2024 – Concurso Público de Provas e T
+ ítulos para Professor do Magistério Superior Publicado em 11/11/2026
+DESCRIPTION:Concurso · https://whoever1662.github.io/meus-feeds/./#seguind
+ o
+URL:https://whoever1662.github.io/meus-feeds/./#seguindo
+END:VEVENT
+BEGIN:VEVENT
+UID:c0fd7ffa94fbf68f-20261218-res@meus-feeds
+DTSTAMP:20261221T210034Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:Homologação das inscrições · Docentes Magistério Superior - E
+ fetivo Edital Nº 32/2024 – Concurso Público de Provas e Títulos para 
+ Professor do Magistério Superior Publicado em 11/11/2026
+DESCRIPTION:Concurso · https://whoever1662.github.io/meus-feeds/./#seguind
+ o
+URL:https://whoever1662.github.io/meus-feeds/./#seguindo
+END:VEVENT
+BEGIN:VEVENT
 UID:c0fd7ffa94fbf68f-20270122-insc@meus-feeds
-DTSTAMP:20261221T175828Z
+DTSTAMP:20261221T210034Z
 DTSTART;VALUE=DATE:20270122
 DTEND;VALUE=DATE:20270123
 SUMMARY:Fim das inscrições · Docentes Magistério Superior - Efetivo Edi

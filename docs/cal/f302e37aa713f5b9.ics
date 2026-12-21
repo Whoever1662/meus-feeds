@@ -1,0 +1,32 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//meus-feeds//calendario//PT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:UFCA: Concurso Público para Professor do Magistério Superior
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:f302e37aa713f5b9-20261214-isen@meus-feeds
+DTSTAMP:20261221T000115Z
+DTSTART;VALUE=DATE:20261214
+DTEND;VALUE=DATE:20261215
+SUMMARY:Fim do pedido de isenção · UFCA: Concurso Público para Professo
+ r do Magistério Superior
+DESCRIPTION:Docentes · https://whoever1662.github.io/meus-feeds/e/f302e37a
+ a713f5b9/
+URL:https://whoever1662.github.io/meus-feeds/e/f302e37aa713f5b9/
+END:VEVENT
+BEGIN:VEVENT
+UID:f302e37aa713f5b9-20261230-insc@meus-feeds
+DTSTAMP:20261221T000115Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:Fim das inscrições · UFCA: Concurso Público para Professor do M
+ agistério Superior
+DESCRIPTION:Docentes · https://whoever1662.github.io/meus-feeds/e/f302e37a
+ a713f5b9/
+URL:https://whoever1662.github.io/meus-feeds/e/f302e37aa713f5b9/
+END:VEVENT
+END:VCALENDAR

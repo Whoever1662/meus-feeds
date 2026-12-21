@@ -3,7 +3,7 @@
 <title>Artigos do dia</title>
 <link>http://feeds.aps.org/rss/recent/prl.xml</link>
 <description>Feed gerado de http://feeds.aps.org/rss/recent/prl.xml</description>
-<lastBuildDate>Sun, 20 Dec 2026 23:58:16 GMT</lastBuildDate>
+<lastBuildDate>Mon, 21 Dec 2026 04:14:48 GMT</lastBuildDate>
 <item>
 <title>[AVISO] Voltou a funcionar: INCT NeuroComp - Oportunidades</title>
 <link>https://inctneurocomp.substack.com/feed</link>
@@ -17,6 +17,51 @@
 <guid isPermaLink="false">aviso-c4e2dd4abc55ec8a</guid>
 <pubDate>Thu, 17 Dec 2026 21:54:37 GMT</pubDate>
 <description>INCT NeuroComp - Oportunidades: 6 execuções seguidas sem dados; erro ao acessar a página (https://inctneurocomp.substack.com/feed: 403 Client Error: Forbidden for url: https://inctneurocomp.substack.com/feed). Página: https://inctneurocomp.substack.com/feed</description>
+</item>
+<item>
+<title>★★★★☆ 1. [arXiv mtrl-sci] Activating Hidden Odd-Parity Magnons with Coherent Phonons</title>
+<link>https://arxiv.org/abs/2612.26543</link>
+<guid isPermaLink="false">ef4390250e911b40</guid>
+<pubDate>Mon, 21 Dec 2026 04:14:47 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;1º de 5 do dia&lt;/b&gt; · afinidade boa (22 pontos) · magnon, antiferromagnet, Dzyaloshinskii, spin current, antiferromagnet + magnon&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Xiaonong Shen, Dingkun Shi, Cheng Tang, Wei Ren&lt;/p&gt;
+&lt;p&gt;We reveal how coherent polar phonons activate hidden odd-parity magnons in collinear spin-degenerate antiferromagnets. In our spin-phonon model, periodic ligand motion bends superexchange paths, breaking combined inversion and time-reversal symmetry and inducing a dynamical Dzyaloshinskii--Moriya interaction. This interaction produces p-wave magnon spin splitting that reverses with the phonon displacement. As a result, the oscillating spin texture drives a transverse ac spin current without a temperature gradient, providing a dynamical readout of the activated magnons. Rotating the pump polarization reorients the texture and thereby steers the current. Finally, first-principles calculations identify two infrared phonons in bulk K2NiF4 that induce the predicted odd-parity splitting. These findings establish a route to activate, control, and probe odd-parity magnons through coherent lattice motion.&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;arXiv cond-mat.mtrl-sci (preprint, sem revisão por pares)&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>★★★★☆ 2. [PRB] Giant diffusion and ballistic thermal motion of racetrack skyrmions</title>
+<link>http://link.aps.org/doi/10.1103/rwmj-9v1p</link>
+<guid isPermaLink="false">61d1a760fcfd9496</guid>
+<pubDate>Mon, 21 Dec 2026 04:14:46 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;2º de 5 do dia&lt;/b&gt; · afinidade boa (22 pontos) · skyrmion, neuromorphic + spin, neuromorphic + magnet&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Fernando A. F. Santana, Raí M. Menezes, Clécio C. de Souza Silva&lt;/p&gt;
+&lt;p&gt;Magnetic skyrmions are nanoscale, topologically stable spin textures with proposed applications in racetrack memory and neuromorphic computing, both of which rely on confined geometries. Yet the stochastic dynamics of skyrmions under confinement remain poorly understood. Here, we show that lateral c…&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;Physical Review B&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>★★★★☆ 3. [Commun. Phys.] Perfect spin nonreciprocity in gated superconducting altermagnetic heterostructures</title>
+<link>https://www.nature.com/articles/s42005-026-02981-1</link>
+<guid isPermaLink="false">6527ccc273596fc2</guid>
+<pubDate>Mon, 21 Dec 2026 04:14:45 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;3º de 5 do dia&lt;/b&gt; · afinidade boa (21 pontos) · altermagnet&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Pei-Hao Fu, Jun-Feng Liu, Luca Chirolli, Jorge Cayao&lt;/p&gt;
+&lt;p&gt;Perfect spin nonreciprocity in gated superconducting altermagnetic heterostructures&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;Communications Physics&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>★★★★☆ 4. [APL] Giant enhancement in spin-to-charge conversion in Bi2Se3/NiFe heterostructure via interface engineering</title>
+<link>https://doi.org/10.1063/5.0361002</link>
+<guid isPermaLink="false">bf48efdf6bd91c74</guid>
+<pubDate>Mon, 21 Dec 2026 04:14:44 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;4º de 5 do dia&lt;/b&gt; · afinidade boa (21 pontos) · ferromagnetic resonance, Gilbert damping, spintronic, spin current, spin pumping, spin Hall&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Sourav Rajat Subhra Maitra, Poulami Manna, Ravi Prakash Singh, Chandrasekhar Murapaka, Arabinda Haldar&lt;/p&gt;
+&lt;p&gt;Topological insulators provide a promising platform for spintronic applications owing to their spin-momentum-locked surface states and efficient spin-to-charge conversion. Among these, Bi2Se3 has been the subject of intensive investigation due to its large bulk bandgap and single Dirac cone band structure. However, spin-to-charge conversion strongly depends on the quality of the topological insulator/ferromagnet interface. Here, we investigate spin transport and spin-to-charge conversion in sputter-deposited Bi2Se3/Ti/NiFe heterostructures at room temperature. The topological insulator layer is deposited on a CMOS-compatible silicon substrate. Low-temperature magnetoresistance measurements are conducted to establish the existence of a surface conducting channel in the deposited topological insulator layer. Pure spin current was injected into the Bi2Se3 layer through the titanium spacer layer via spin pumping induced by the spin precession in microwave-driven ferromagnetic resonance of the ferromagnetic film. Spin pumping studies are carried out by varying the thickness of the Bi2Se3 layer. The Bi2Se3 thickness dependence of the Gilbert damping reveals a pronounced ∼55% enhancement at a thickness of 4 nm, consistent with the hybridization of the top and bottom surface states of the topological insulator layer. The spin Hall angle—a parameter that quantifies the spin-to-charge conversion efficiency—exhibits an approximately one-order-of-magnitude enhancement upon insertion of the Ti spacer compared with Bi2Se3/NiFe heterostructures without the spacer. The significant enhancement of the spin Hall angle is attributed to Ti, which inhibits interdiffusion between the Bi2Se3 and NiFe layers, thereby protecting the topological surface states. Our findings highlight titanium spacers' role in topological spintronics applications.&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;Applied Physics Letters&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>★★★★☆ 5. [PRB] Néel-vector-controlled edge-channel switching in altermagnet–topological insulator heterostructures</title>
+<link>http://link.aps.org/doi/10.1103/bjdf-rtk2</link>
+<guid isPermaLink="false">dca4a3bdb7a8eeed</guid>
+<pubDate>Mon, 21 Dec 2026 04:14:43 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;5º de 5 do dia&lt;/b&gt; · afinidade boa (20 pontos) · altermagnet&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Kai Shao, Kun Luo&lt;/p&gt;
+&lt;p&gt;In heterostructures composed of a d-wave altermagnet and a two-dimensional topological insulator described by the Bernevig-Hughes-Zhang model, the altermagnetic proximity effect imprints the momentum-alternating spin splitting of the altermagnet onto the topological-insulator subsystem, driving a …&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;Physical Review B&lt;/i&gt;&lt;/p&gt;</description>
 </item>
 <item>
 <title>★★★★☆ 1. [PRB] Spin-dependent scattering in d-wave altermagnets</title>

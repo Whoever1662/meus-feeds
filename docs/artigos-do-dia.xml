@@ -3,7 +3,7 @@
 <title>Artigos do dia</title>
 <link>http://feeds.aps.org/rss/recent/prl.xml</link>
 <description>Feed gerado de http://feeds.aps.org/rss/recent/prl.xml</description>
-<lastBuildDate>Mon, 21 Dec 2026 23:52:54 GMT</lastBuildDate>
+<lastBuildDate>Tue, 22 Dec 2026 04:06:55 GMT</lastBuildDate>
 <item>
 <title>[AVISO] Voltou a funcionar: INCT NeuroComp - Oportunidades</title>
 <link>https://inctneurocomp.substack.com/feed</link>
@@ -17,6 +17,51 @@
 <guid isPermaLink="false">aviso-c4e2dd4abc55ec8a</guid>
 <pubDate>Thu, 17 Dec 2026 21:54:37 GMT</pubDate>
 <description>INCT NeuroComp - Oportunidades: 6 execuções seguidas sem dados; erro ao acessar a página (https://inctneurocomp.substack.com/feed: 403 Client Error: Forbidden for url: https://inctneurocomp.substack.com/feed). Página: https://inctneurocomp.substack.com/feed</description>
+</item>
+<item>
+<title>★★★★☆ 1. [arXiv mtrl-sci] Chiral Altermagnetism in V1/3NbS2</title>
+<link>https://arxiv.org/abs/2612.29710</link>
+<guid isPermaLink="false">f8e75c5e0d3c93c5</guid>
+<pubDate>Tue, 22 Dec 2026 04:06:54 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;1º de 5 do dia&lt;/b&gt; · afinidade boa (25 pontos) · altermagnet, Dzyaloshinskii, orbital Hall&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Yun Chen, Kesong Yang&lt;/p&gt;
+&lt;p&gt;Chiral altermagnetism introduces crystal handedness as an additional degree of freedom for controlling altermagnetic properties. Magnetic intercalated transition-metal dichalcogenides, T_1/3MX_2, offer a promising platform for realizing chiral altermagnetism. However, their chiral crystal symmetry also permits the Dzyaloshinskii--Moriya interaction (DMI), leading to competition between collinear altermagnetism and helimagnetism. Here, we reveal that a sixfold basal-plane magnetic anisotropy in T_1/3MX_2 plays a decisive role in this competition, suppressing helimagnetism and stabilizing collinear altermagnetism when the DMI is sufficiently weak, as exemplified by V_1/3NbS_2. We further investigate the chirality dependence of electronic and magneto-optical responses, including the anomalous, spin, and orbital Hall conductivities, the Rashba--Edelstein effect, and the Kerr and Faraday effects. Our results reveal distinct responses upon the reversal of crystal handedness, establishing crystal chirality as an effective control parameter for altermagnetic functionalities.&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;arXiv cond-mat.mtrl-sci (preprint, sem revisão por pares)&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>★★★★☆ 2. [J. Phys. D] Tunnel magnetoresistance effect with a Cr-doped RuO₂ (110) altermagnet</title>
+<link>https://doi.org/10.1088/1361-6463/aec96a</link>
+<guid isPermaLink="false">9542449375352ff5</guid>
+<pubDate>Tue, 22 Dec 2026 04:06:53 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;2º de 5 do dia&lt;/b&gt; · afinidade boa (23 pontos) · altermagnet, antiferromagnet&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Katsuhiro Tanaka, Takuya Nomoto, Ryotaro Arita&lt;/p&gt;
+&lt;p&gt;Antiferromagnets can have a finite spin-polarization in the momentum space when their magnetic structure breaks the macroscopic time-reversal symmetry. This spin-polarization can produce a spin-polarized electric current even in antiferromagnets with vanishingly small net magnetization, which supports the antiferromagnetic tunnel magnetoresistance (TMR) effect. In this paper, using first-principles calculations, we study the TMR effect with a doped altermagnet Ru 1 − x Cr x O 2 with (110) orientation, whose collinear antiferromagnetic structure breaks the time-reversal symmetry macroscopically. The momentum-dependent spin-polarization combined with the (110) crystal orientation makes the electric current spin-polarized through bulk Ru 1 − x Cr x O 2 (110) . We further calculate the TMR effect in the Ru 1 − x Cr x O 2 (110) / TiO₂ (110) / Ru 1 − x Cr x O 2 (110) tunnel junction and show that a finite TMR effect emerges. Based on the analysis of the tunneling transport, the TMR effect is attributed to the spin polarized tunneling transport with momentum dependence and the interfacial magnetic structures, as well as the spin-polarized electric current in a bulk form of Ru 1 − x Cr x O 2 (110) .&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;Journal of Physics D: Applied Physics&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>★★★★☆ 3. [arXiv mtrl-sci] Orbital-Order-Driven Altermagnetism with Tunable Spin Transport and Floquet-Engineered Odd-Parity Symmetries</title>
+<link>https://arxiv.org/abs/2612.30081</link>
+<guid isPermaLink="false">d14aadf7fcde652d</guid>
+<pubDate>Tue, 22 Dec 2026 04:06:52 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;3º de 5 do dia&lt;/b&gt; · afinidade boa (22 pontos) · altermagnet, spintronic&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Shantanu Pathak, Saswata Bhattacharya&lt;/p&gt;
+&lt;p&gt;Altermagnetism offers a route to spin-polarized electronic states in compensated collinear magnets, with potential for spintronic applications. Here, we investigate orbital-order-driven altermagnetism across two-dimensional honeycomb magnets spanning d¹-d⁷ electronic configurations, excluding d³ and d⁶. The resulting monoclinic phases host pronounced nonrelativistic spin splitting, reaching 219 meV, and exhibit diverse even-parity altermagnetic symmetries, predominantly d-wave, with a distinct g-wave contribution in TiGeS₃. We further demonstrate that these electronic states support substantial spin-dependent transport, with high spin polarization and large spin-splitter angles, highlighting their potential for charge-to-spin conversion. Going beyond the equilibrium altermagnetic phases, we employ Floquet engineering with circularly polarized light to transform the even-parity response into an odd-parity response. In particular, the driven systems exhibit p- and f-wave contributions to the total spin splitting, with odd-parity components dominating over the even-parity contributions. Our results establish orbital ordering as a route to altermagnetism across a broad range of electronic configurations and identify light-driven parity conversion as a means of extending its symmetry and spin-transport functionality.&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;arXiv cond-mat.mtrl-sci (preprint, sem revisão por pares)&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>★★★★☆ 4. [PRB] Evaluating the structural basis for polar altermagnet candidate Ca₃(Ru,Ti)₂O₇</title>
+<link>http://link.aps.org/doi/10.1103/nb59-vxyy</link>
+<guid isPermaLink="false">2e9bdf3e25a9b151</guid>
+<pubDate>Tue, 22 Dec 2026 04:06:51 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;4º de 5 do dia&lt;/b&gt; · afinidade boa (20 pontos) · altermagnet&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Akash Saha, Yihuang Xiong, Vladimir A. Stoica, Subin Mali, Aaron Pearre, Saugata Sarker, Huaiyu Wang, Yufei Zhao, Evguenia Karapetrova, Yu Wang, Jadupati Nag, Zachary W. Hazenstab e mais 6&lt;/p&gt;
+&lt;p&gt;Polar altermagnets offer a promising platform for tunable multiferroicity, enabling electric field or strain control of momentum-dependent spin splitting without reorienting the Néel vector. Recent theoretical studies have identified numerous candidate altermagnets, often driven by subtle structural distortions. Here, the authors use synchrotron x-ray diffraction to investigate such a theoretically predicted structural transition in Ca 3 (Ru,Ti) 2 O 7 . Although the anticipated diffraction signatures of the predicted phase are absent, quantitative diffraction simulations constrain the symmetry-breaking distortion amplitude, challenging the theoretical predictions and demonstrating the broader value of null diffraction results in probing emergent quantum phases.&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;Physical Review B&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>★★★★☆ 5. [PRB] Edge and corner states in distorted square-lattice altermagnets</title>
+<link>http://link.aps.org/doi/10.1103/55d5-8w86</link>
+<guid isPermaLink="false">d071b8cb22629f65</guid>
+<pubDate>Tue, 22 Dec 2026 04:06:50 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;5º de 5 do dia&lt;/b&gt; · afinidade boa (20 pontos) · altermagnet&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Yun-Lei Sun, En-Jia Ye, Sun-De Wang, Yi-Qiang Lin&lt;/p&gt;
+&lt;p&gt;Altermagnets combine compensated magnetic order with momentum-dependent spin splitting, offering a setting for topological boundary phenomena without net magnetization. Motivated by layered square-lattice oxychalcogenides, we investigate a phenomenological tight-binding model with C-type monolayer…&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;Physical Review B&lt;/i&gt;&lt;/p&gt;</description>
 </item>
 <item>
 <title>★★★★☆ 1. [arXiv mtrl-sci] Activating Hidden Odd-Parity Magnons with Coherent Phonons</title>

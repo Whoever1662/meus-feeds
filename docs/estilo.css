@@ -1249,6 +1249,9 @@ details.esp-enc li small{color:var(--sub)}
 .hoje-topo p{margin-bottom:6px}
 .atalho,.atalho span,.atalho b,.bq-topo h2,.marcar-bloco{white-space:nowrap}
 .atalho{width:auto;min-width:0;flex:0 0 auto}
+/* v166: no Hoje, a linha do edital novo fica so com afinidade, titulo e prazo (o bloco ja diz que e Fisica) */
+#p-hoje .bq-concursos .card.compacto .meta .tag,#p-hoje .bq-farmacia .card.compacto .meta .tag{display:none}
+#p-hoje .card.compacto[hidden],#p-hoje .bloco.bq[hidden]{display:none}
 /* ---- css/60-navegador-antigo.css ---- */
 /* Navegadores antigos (sem aspect-ratio): versao simples, com cores fixas de proposito. */
 @supports not (aspect-ratio:1/1){

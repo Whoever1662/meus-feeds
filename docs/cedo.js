@@ -71,7 +71,10 @@
   H.classList.add('contou');
  }
  /* v164: +N vermelho em cada secao da barra de Fisica e Farmacia com itens novos ainda nao lidos */
- function secoes(){document.querySelectorAll('nav.area-nav a[data-nv]').forEach(function(a){
+ function secoes(){document.querySelectorAll('#p-hoje .atalho[data-nv]').forEach(function(a){var k=0;
+   a.getAttribute('data-nv').split(' ').forEach(function(i){if(ok(i)&&!L[i])k++});var x=a.querySelector('i');
+   if(k){if(!x){x=document.createElement('i');a.appendChild(x)}x.textContent='+'+k}else if(x)x.parentNode.removeChild(x)});   /* v166 */
+ document.querySelectorAll('nav.area-nav a[data-nv]').forEach(function(a){
   var k=0;a.getAttribute('data-nv').split(' ').forEach(function(i){if(ok(i)&&!L[i])k++});
   var sv=a.querySelector('.nv-sec');a.classList.toggle('tem-nv',!!k);
   if(k){if(!sv){sv=document.createElement('span');sv.className='nv-sec';a.appendChild(sv)}sv.textContent='+'+k;
@@ -113,10 +116,10 @@
  }
  /* filtros e busca mudam o que esta a vista: refaz o texto do botao */
  ['input','change','click'].forEach(function(t){document.addEventListener(t,function(){if(bar)setTimeout(botao,0)})});
- function ler(id){if(!ok(id)||L[id])return;L[id]=dia;salvar();pintarTudo();contar()}
- function alternar(id){if(!ok(id))return;if(L[id])delete L[id];else L[id]=dia;salvar();pintarTudo();contar()}
+ function ler(id){if(!ok(id)||L[id])return;L[id]=dia;salvar();pintarTudo();contar();if(window.marcarBlocos)marcarBlocos()}
+ function alternar(id){if(!ok(id))return;if(L[id])delete L[id];else L[id]=dia;salvar();pintarTudo();contar();if(window.marcarBlocos)marcarBlocos()}
  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button.lido-b');if(!b)return;
-  e.preventDefault();e.stopPropagation();var c=b.closest('[data-id]');if(c)alternar(c.getAttribute('data-id'))},true);
+  e.preventDefault();e.stopPropagation();var bq=b.closest('#p-hoje .bloco.bq');if(bq)bq._mexeu=true;var c=b.closest('[data-id]');if(c)alternar(c.getAttribute('data-id'))},true);
  /* v157: marcar como lido ao rolar. Um cartao conta como lido quando ficou na tela (60% dele, ou 60% da tela
     se for maior que ela) por 1,5 s e depois saiu por cima. Cartao escondido por filtro, busca ou Ocultar nao conta.
     Liga e desliga no seletor ao lado de "Marcar tudo como lido" (guardado em localStorage 'rolar'). */
@@ -144,18 +147,23 @@
  if(ob)ob.observe(H,{childList:true,subtree:true});
  /* v165: botao "Marcar lidos" em cada bloco do Hoje (Editais, Pos-docs, Oportunidades, Artigos do dia...) e em cada
     dia da pagina de Artigos. Marca so o que esta a vista dentro do bloco; vira "Desfazer" ate a pagina mudar. */
- var BLOCOS=[['#p-hoje .bloco.bq:not(.hoje-semana)','.bq-topo'],['.dia-artigos','.dia-topo']];
+ var L0=JSON.parse(JSON.stringify(L)),BLOCOS=[['#p-hoje .bloco.bq:not(.hoje-semana)','.bq-topo'],['.dia-artigos','.dia-topo']];
  function blocos(){BLOCOS.forEach(function(r){document.querySelectorAll(r[0]).forEach(function(bl){
    var cab=bl.querySelector(r[1]);if(!cab)return;var b=cab.querySelector('.marcar-bloco');
+   var hoje=!!bl.closest('#p-hoje');
    if(!b){b=document.createElement('button');b.type='button';b.className='marcar-bloco';cab.appendChild(b);
     b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();
-     if(b._antes){L=b._antes;b._antes=null}else{b._antes=JSON.parse(JSON.stringify(L));
+     bl._mexeu=true;if(b._antes){L=b._antes;b._antes=null}else{b._antes=JSON.parse(JSON.stringify(L));
       bl.querySelectorAll('[data-id]').forEach(function(el){var i=el.getAttribute('data-id');if(ok(i)&&!O[i]&&visivel(el)&&!L[i])L[i]=dia})}
      salvar();pintarTudo();contar();blocos()})}
-   var falta=0;bl.querySelectorAll('[data-id]').forEach(function(el){var i=el.getAttribute('data-id');if(ok(i)&&!O[i]&&!L[i]&&visivel(el))falta++});
+   var falta=0;bl.querySelectorAll('[data-id]').forEach(function(el){var i=el.getAttribute('data-id');
+    if(hoje&&ok(i)&&L0[i]&&!b._antes){el.hidden=true;return}   /* v166: lido antes desta visita sai do bloco de novos */
+    if(ok(i)&&!O[i]&&!L[i]&&visivel(el))falta++});
+   var np=cab.querySelector('.funil-passo');if(np&&hoje){np.textContent=falta;np.classList.toggle('zero',!falta)}
+   if(hoje)bl.hidden=!falta&&!b._antes&&!bl._mexeu;   /* bloco todo lido some do Hoje */
    b.hidden=!b._antes&&!falta;b.textContent=b._antes?'\u21b6 Desfazer':'\u2713 Marcar lidos'})})}
  window.marcarBlocos=blocos;
- document.addEventListener('click',function(){setTimeout(blocos,0)});
+ document.addEventListener('click',function(e){var bl=e.target.closest&&e.target.closest('#p-hoje .bloco.bq');if(bl)bl._mexeu=true;setTimeout(blocos,0)});
  document.addEventListener('DOMContentLoaded',function(){if(ob)ob.disconnect();pronto=true;pintarTudo();secoes();botao();blocos()});
  /* modo lista e ocultos: so nas paginas que tem o index.js (ele tira este estilo quando assume) */
  var eu=document.currentScript,oc=Object.keys(O).filter(ok),comIndex=!!(eu&&/[?&]o=1/.test(eu.src));

@@ -612,6 +612,6 @@ details.esp-fora li{margin:4px 0}
 .esp-novo-ed a{font-weight:600}
 details.esp-enc li small{color:var(--sub)}
 .prazo.abre{white-space:nowrap}
-.esp-feed{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 10px}
-.esp-feed .acao{display:inline-flex;align-items:center;gap:6px}
-.esp-feed .ic{width:16px;height:16px}
+/* v164: +N vermelho nas secoes da barra de Fisica e Farmacia com itens novos nao lidos */
+.area-nav a .nv-sec{display:inline-block;margin-left:6px;background:var(--notif);color:var(--notif-tinta);font-weight:700;font-size:.68rem;line-height:16px;padding:0 6px;border-radius:999px}
+.area-nav a.ativa .nv-sec{box-shadow:0 0 0 1.5px var(--sup)}

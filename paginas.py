@@ -83,6 +83,31 @@ def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="",
     _esp_conta = [e for e in por_aba.get("especializacoes") or [] if not e.get("_esp") or e.get("edital_novo")]
     contagem["_ids"] = {"concursos": _ids(por_aba["concursos"] + por_aba["oportunidades"] + por_aba["posdocs"] + _esp_conta),
                         "farmacia": _ids(por_aba.get("farmacia") or [])}
+    # v164: +N vermelho em cada secao da barra de Fisica e Farmacia (Editais, Previstos, Pos-docs...): os ids dos itens
+    # novos de cada uma; o cedo.js conta so os que nao foram lidos e apaga o +N quando todos forem
+    def _nv(ids):
+        return [i for i in dict.fromkeys(str(x) for x in ids) if i and len(i) < 400 and not re.search(r"[\s'\"\\<>]", i)]
+    def _prev_nv(aba):
+        return _nv("p" + hashlib.sha1(norm(x["nome"]).encode()).hexdigest()[:10] for x in previstos or []
+                   if (x.get("aba") or "concursos") == aba and not x.get("saiu") and not x.get("observacao")
+                   and _prev_novo(x))
+    _art_nv = []
+    try:
+        _lotes = [(d, [a for a in l if not arxiv_antigo(a)]) for d, l in lotes_de_artigos(artigos or [])]
+        _lotes = [(d, l) for d, l in _lotes if l]
+        if _lotes and _lotes[0][0] and _lotes[0][0] >= hoje():
+            _art_nv = _nv("a:" + (a.get("link") or "")[-80:] for a in _lotes[0][1])
+    except Exception:            # o +N de Artigos nunca derruba o site
+        _art_nv = []
+    _GER["sec_nv"] = {
+        "concursos:0": _nv(e["guid"] for e in por_aba["concursos"] if e.get("novo")),
+        "concursos:1": _prev_nv("concursos"),
+        "posdocs:0": _nv(e["guid"] for e in por_aba["posdocs"] if e.get("novo")),
+        "oportunidades:0": _nv(e["guid"] for e in por_aba["oportunidades"] if e.get("novo")),
+        "especializacoes:0": _nv(e["guid"] for e in por_aba.get("especializacoes") or [] if e.get("novo")),
+        "artigos:0": _art_nv,
+        "farmacia:0": _nv(e["guid"] for e in por_aba.get("farmacia") or [] if e.get("novo")),
+        "farmacia:1": _prev_nv("farmacia")}
     # v156: o numero da aba Hoje (itens novos) tambem desconta os ja lidos
     # v161: os editais de especializacao nao aparecem no Hoje, entao nao entram no numero dele
     _nov = [e for aba in por_aba if aba != "especializacoes" for e in por_aba[aba] if e.get("novo")]

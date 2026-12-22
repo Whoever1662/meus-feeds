@@ -32,7 +32,7 @@ INTRO = {
     "especializacoes": "Especializações a distância em ensino de Física, Ciências, Matemática, Química e Astronomia "
                        "e em áreas próximas, que aceitam graduado em Física, conferidas na página oficial de cada "
                        "instituição. Particulares com IGC 4 ou 5 (ou 3, se de atuação nacional); públicas e gratuitas "
-                       "sem corte de IGC. Primeiro as que batem com o seu filtro: 100% EAD, 360 h e até 6 meses.",
+                       "sem corte de IGC. Numa lista só, da maior afinidade para a menor: no topo as que mais batem com o seu filtro.",
 }
 DATAS = ["Inscrições", "Isenção da taxa", "Data da prova", "Resultado final"]
 EVENTOS = {"Inscrições": ("Fim das inscrições", "insc"), "Isenção da taxa": ("Fim do pedido de isenção", "isen"),

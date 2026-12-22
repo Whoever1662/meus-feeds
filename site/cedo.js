@@ -9,6 +9,8 @@
      Editais, Previstos, Pos-docs, Oportunidades, Artigos). Marca so os itens da pagina aberta que estao a vista (v157:
      respeita filtros, busca e ocultos); depois vira
      "Desfazer". Nao aparece em Seguindo nem nas paginas de Temas.
+   - v164: cada secao da barra de Fisica e Farmacia (Editais, Previstos, Pos-docs...) ganha o +N vermelho dos seus
+     itens novos nao lidos (data-nv); some quando todos forem lidos.
    - Aba Seguindo: +N com os avisos e documentos novos (ultimos 14 dias) dos concursos seguidos; some quando
      a ficha do concurso e aberta em Seguindo.
    - Lista compacta e itens ocultados ja chegam certos, sem trocar depois que a pagina aparece.
@@ -64,9 +66,17 @@
    var sv=a.querySelector('.n.nv');a.classList.toggle('seg-nv',!!k);a.classList.toggle('tem-nv',!!k);
    if(k){if(!sv){sv=document.createElement('span');sv.className='n nv';a.appendChild(sv)}sv.textContent='+'+k}
    else if(sv)sv.parentNode.removeChild(sv)});
+  secoes();
   botao();
   H.classList.add('contou');
  }
+ /* v164: +N vermelho em cada secao da barra de Fisica e Farmacia com itens novos ainda nao lidos */
+ function secoes(){document.querySelectorAll('nav.area-nav a[data-nv]').forEach(function(a){
+  var k=0;a.getAttribute('data-nv').split(' ').forEach(function(i){if(ok(i)&&!L[i])k++});
+  var sv=a.querySelector('.nv-sec');a.classList.toggle('tem-nv',!!k);
+  if(k){if(!sv){sv=document.createElement('span');sv.className='nv-sec';a.appendChild(sv)}sv.textContent='+'+k;
+   sv.title=k+(k>1?' novos n\u00e3o lidos':' novo n\u00e3o lido')}
+  else if(sv)sv.parentNode.removeChild(sv)})}
  function seg(a){var S={};(a.getAttribute('data-seg')||'').split(';').forEach(function(p){var j=p.indexOf(':');
   if(j>0)S[p.slice(0,j)]=p.slice(j+1).split(',').filter(ok)});return S}
  function seguidos(a){var l=[];try{l=JSON.parse(localStorage.getItem('seguidos')||'[]')||[]}catch(e){}
@@ -132,7 +142,7 @@
   if(n.nodeType!==1)return;if(n.hasAttribute('data-id'))pintar(n);
   if(n.querySelectorAll)n.querySelectorAll('[data-id]').forEach(pintar)})})});
  if(ob)ob.observe(H,{childList:true,subtree:true});
- document.addEventListener('DOMContentLoaded',function(){if(ob)ob.disconnect();pronto=true;pintarTudo();botao()});
+ document.addEventListener('DOMContentLoaded',function(){if(ob)ob.disconnect();pronto=true;pintarTudo();secoes();botao()});
  /* modo lista e ocultos: so nas paginas que tem o index.js (ele tira este estilo quando assume) */
  var eu=document.currentScript,oc=Object.keys(O).filter(ok),comIndex=!!(eu&&/[?&]o=1/.test(eu.src));
  if(comIndex&&modo=='lista')H.classList.add('modo-lista');

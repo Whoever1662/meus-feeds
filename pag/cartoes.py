@@ -726,7 +726,7 @@ _NOME_TIPO = {"efetivo": "Efetivo", "substituto": "Substituto", "visitante": "Vi
               "bolsa": "Bolsa"}
 
 
-def _ferramentas(aba, itens, etiquetas, chips):
+def _ferramentas(aba, itens, etiquetas, chips, ordem_padrao="novos"):
     """v143 (L2, B6, L4): busca da secao, botao Filtros, ordem e modo lista numa linha que fica presa no topo;
     os chips rapidos (Todos, Novos hoje) logo abaixo; os filtros que se somam num painel."""
     textos = [" ".join([e.get("titulo") or "", *_orgao_local(e)]) for e in itens]
@@ -769,8 +769,10 @@ def _ferramentas(aba, itens, etiquetas, chips):
             "autocomplete='off'>"
             f"<button class='acao abrir-filtros' aria-expanded='false' aria-controls='f-{aba}'>Filtros "
             "<span class='nf'></span></button>"
-            "<select class='ordem' aria-label='Ordenar'><option value='novos'>Novos, depois afinidade</option>"
-            "<option value='pts'>Só por afinidade</option><option value='prazo'>Prazo mais próximo</option></select>"
+            "<select class='ordem' aria-label='Ordenar'>"
+            + "".join(f"<option value='{v}'" + (" selected" if v == ordem_padrao else "") + f">{t}</option>"   # v164
+                      for v, t in (("novos", "Novos, depois afinidade"), ("pts", "Só por afinidade"),
+                                   ("prazo", "Prazo mais próximo"))) + "</select>"
             "<button class='acao modo' aria-pressed='false' title='Trocar entre cartões e lista compacta'>☰ Ver em lista</button>"
             f"</div><div class='chips-rapidos'>{''.join(chips)}</div>"
             f"<div class='filtros' id='f-{aba}'>{filtros}</div>")

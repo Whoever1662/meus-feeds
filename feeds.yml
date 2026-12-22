@@ -165,7 +165,6 @@ previstos_auto:
 feeds_juntos:
   vagas-fisica: {nome: "Vagas de Física", abas: [concursos, oportunidades, especializacoes]}   # v161: [ESPECIALIZAÇÃO] = edital novo de especialização
   vagas-farmacia: {nome: "Vagas de Farmácia", abas: [farmacia]}
-  especializacoes: {nome: "Especializações em Física", abas: [especializacoes]}   # v163: lista conferida + editais novos
 
 feeds:
 

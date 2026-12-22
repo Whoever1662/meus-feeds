@@ -386,12 +386,18 @@ def _card_lista_esp(e):
     return html_[:i] + extra + html_[i:] if i > 0 else html_ + extra
 
 
-def _card_auto(e):
-    """Edital ou noticia sem curso da lista: afinidade estimada pelo titulo (Fisica, EAD, gratuita)."""
+def _pts_auto(e):
+    """Afinidade estimada pelo titulo de um edital ou noticia sem curso da lista (Fisica, EAD, gratuita)."""
     t = _sa(e.get("titulo"))
     n = 2 + bool(re.search(r"\bfisica\b", t)) + bool(re.search(r"\bead\b|a distancia|online", t)) \
         + bool(re.search(r"gratuit|\buab\b", t))
-    e = dict(e, estrelas=min(5, n), pontos=min(5, n), nivel=_NIVEL_ESP[min(5, n)], ranking_nome="Encaixe no seu filtro",
+    return min(5, n)
+
+
+def _card_auto(e):
+    """Edital ou noticia sem curso da lista: afinidade estimada pelo titulo (Fisica, EAD, gratuita)."""
+    n = _pts_auto(e)
+    e = dict(e, estrelas=n, pontos=n, nivel=_NIVEL_ESP[n], ranking_nome="Encaixe no seu filtro",
              motivos=e.get("motivos") or [])
     return _card(e)
 
@@ -417,9 +423,6 @@ def _painel_especializacoes(itens=None, dados=None):
     itens = list(itens or [])
     lista = [e for e in itens if e.get("_esp")]
     auto = [e for e in itens if not e.get("_esp")]
-    por_grupo = {g: [] for g, _, _ in GRUPOS_ESP}
-    for e in lista:
-        por_grupo[grupo_esp(e["_esp"])].append(e)
     etiquetas = []
     for e in itens:
         if e["etiqueta"] not in etiquetas:
@@ -428,26 +431,16 @@ def _painel_especializacoes(itens=None, dados=None):
     chips = [f"<button class='chip ativo' data-et=''>Todos <span class='n'>{len(itens)}</span></button>"]
     if novos:
         chips.append(f"<button class='chip' data-et='novo'>Novos hoje <span class='n'>{novos}</span></button>")
-    blocos = []
-    for g, nome, explica in GRUPOS_ESP:
-        lst = sorted(por_grupo[g], key=lambda e: (not e.get("novo"), _ordem_esp(e["_esp"])))
-        if not lst:
-            continue
-        if g in ("publicas", "publicas_conf"):
-            explica = ("Entram por edital, com turma de tempos em tempos. Aqui só as de inscrição aberta ou com edital "
-                       "novo; as outras ficam em Edital encerrado, no fim da página.")
-        blocos.append(f"<div class='esp-grupo esp-{g}' id='esp-{g}'><div class='esp-topo'><h2>{esc(nome)}</h2>"
-                      f"<span class='qtd'>{len(lst)}</span></div><p class='legenda'>{esc(explica)}</p>"
-                      "<div class='lista lista-grade esp-lista'>" + "".join(_card_lista_esp(e) for e in lst) + "</div></div>")
-    ordem = sorted(auto, key=lambda e: (not e.get("novo"), e.get("fim") or 9e12))
-    blocos.append("<div class='esp-grupo esp-auto' id='esp-editais'><div class='esp-topo'><h2>Editais e notícias novos</h2>"
-                  f"<span class='qtd'>{len(auto)}</span></div>"
-                  "<p class='legenda'>A cada atualização o site lê as páginas de editais de " + esc(FONTES_VIGIA_ESP) + " "
-                  "e busca no Google Notícias. Entra só seleção de alunos para especialização em ensino de Física, Ciências, "
-                  "Matemática ou área próxima; resultado, homologação, convocação e seleção de tutores ficam de fora. "
-                  "Edital de um curso da lista aparece no cartão do curso. Confira no edital se é 100% EAD.</p>"
-                  + ("<div class='lista lista-grade'>" + "".join(_card_auto(e) for e in ordem) + "</div>" if auto
-                     else "<p class='vazio'>Nenhum edital novo agora.</p>") + "</div>")
+    # v164: lista unica, sem divisao em grupos, da maior afinidade para a menor (pedido do Diego). Com os grupos,
+    # a busca e os filtros so pegavam o primeiro grupo (o script le uma lista por pagina).
+    def _chave(e):
+        if e.get("_esp"):
+            return (-(e.get("pontos") or 0), not e.get("novo"), 0, _ordem_esp(e["_esp"]), 0)
+        return (-_pts_auto(e), not e.get("novo"), 1, (), e.get("fim") or 9e12)
+    ordenados = sorted(lista + auto, key=_chave)
+    blocos = [("<div class='lista lista-grade esp-lista'>"
+               + "".join(_card_lista_esp(e) if e.get("_esp") else _card_auto(e) for e in ordenados) + "</div>")
+              if ordenados else "<p class='vazio'>Nenhuma especialização agora.</p>"]
     enc = encerrados_esp(itens)
     fechado = ""
     if enc:
@@ -474,16 +467,17 @@ def _painel_especializacoes(itens=None, dados=None):
     legenda = ("<p class='esp-legenda'>A barra mostra quanto o curso bate com o seu filtro (100% EAD, 360 h, até 6 meses, "
                "gratuito ou barato, Física). Marcadores: <span class='esp-m ok'>azul</span> bate com o filtro · "
                "<span class='esp-m fora'>cinza</span> fica fora dele ou é só informação · "
-               "<span class='esp-m aviso'>vermelho</span> falta confirmar</p>")
-    lista_html = (_ferramentas("especializacoes", itens, etiquetas, chips)
+               "<span class='esp-m aviso'>vermelho</span> falta confirmar</p>"
+               + "<p class='legenda esp-vigia'>Os cursos da lista conferida vêm com preço, carga e duração checados na "
+                 "página oficial. As públicas gratuitas entram por edital, com turma de tempos em tempos: aqui só as de "
+                 "inscrição aberta ou com edital novo; as outras ficam em Edital encerrado, no fim da página. Os editais "
+                 "novos vêm das páginas de " + esc(FONTES_VIGIA_ESP) + " e do Google Notícias (resultado, convocação e "
+                 "seleção de tutores ficam de fora); confira no edital se é 100% EAD.</p>")
+    lista_html = (_ferramentas("especializacoes", itens, etiquetas, chips, ordem_padrao="pts")
                   + "<p class='conta-itens' aria-live='polite'></p>" + "".join(blocos)
                   + "<p class='sem-resultado' hidden>Nada sobrou com esta busca e estes filtros. "
                     "<button class='acao limpar-filtros'>Limpar busca e filtros</button></p>")
     return ("<section class='painel area-fisica' id='p-especializacoes'>" + _nav_area("especializacoes")
             + f"<p class='intro'>{INTRO['especializacoes']}</p>"
-            # v163: feed RSS proprio da secao (lista conferida, vigia e Google Noticias, ja fundidos)
-            + "<div class='esp-feed'><a class='acao' href='especializacoes.xml'>"
-              f"{_icone('feeds')}Feed RSS: Especializações em Física</a>"
-              "<button class='acao copiar' data-href='especializacoes.xml'>Copiar link</button></div>"
             + legenda
             + f"<div class='quadro-lista q-especializacoes'>{lista_html}</div>" + fechado + checklist + links + "</section>")

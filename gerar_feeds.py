@@ -2219,8 +2219,7 @@ def ler_paginas(cfg):
 #   feeds_juntos:
 #     vagas: {nome: "Vagas de Física e Farmácia", abas: [concursos, oportunidades, farmacia]}
 FEEDS_JUNTOS_PADRAO = {"vagas-fisica": {"nome": "Vagas de Física", "abas": ["concursos", "oportunidades", "especializacoes"]},
-                       "vagas-farmacia": {"nome": "Vagas de Farmácia", "abas": ["farmacia"]},
-                       "especializacoes": {"nome": "Especializações em Física", "abas": ["especializacoes"]}}   # v163
+                       "vagas-farmacia": {"nome": "Vagas de Farmácia", "abas": ["farmacia"]}}
 ROTULO_TIPO = {"edital": "EDITAL", "previsto": "PREVISTO", "posdoc": "PÓS-DOC", "bolsa": "BOLSA",
                "oportunidade": "OPORTUNIDADE", "especializacao": "ESPECIALIZAÇÃO"}
 AREA_DA_ABA = {"concursos": "Física", "oportunidades": "Física", "especializacoes": "Física", "farmacia": "Farmácia"}
@@ -2276,10 +2275,7 @@ def escrever_feeds_juntos(estado, base, juntos=None):
         for e in sorted((e for e in SITE["entradas"] if e["aba"] in abas), key=lambda e: -(e.get("visto") or 0)):
             if e["guid"] in vistos:
                 continue
-            # v163: curso da lista conferida so entra no feed de vagas com inscricao aberta ou edital novo; matricula
-            # continua (Unyleya, FAVENI...) fica no feed proprio de Especializacoes, para nao lotar o de vagas
-            if e.get("_esp") and slug.startswith("vagas") and (e.get("continua") or not (e.get("fim") or e.get("edital_novo"))):
-                continue
+            # v164: todas as especializacoes (lista conferida e editais) entram no feed Vagas de Fisica
             vistos.add(e["guid"])
             estrela = "" if e["aba"] == "especializacoes" else "★" * e["estrelas"] + "☆" * (5 - e["estrelas"])
             area = f" · {AREA_DA_ABA.get(e['aba'], '')}" if varias else ""
@@ -2319,7 +2315,7 @@ ABAS_COM_PREVISTOS = ("concursos", "farmacia")
 
 
 # v142: feeds que deixaram de existir (avisos.xml, aba-*.xml): os avisos vao para o feed de artigos
-FEEDS_RETIRADOS = ("avisos.xml", "aba-*.xml")
+FEEDS_RETIRADOS = ("avisos.xml", "aba-*.xml", "especializacoes.xml")   # v164: feed proprio de especializacoes saiu
 
 
 def apagar_feeds_retirados(estado):

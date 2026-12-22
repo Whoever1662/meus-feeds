@@ -1,0 +1,33 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//meus-feeds//calendario//PT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Unicamp - SP abre concursos para professor doutor com salário
+ s de até 
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:c0763122a58592f9-20261223-insc@meus-feeds
+DTSTAMP:20261222T110536Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:Início das inscrições · Unicamp - SP abre concursos para profes
+ sor doutor com salários de até R$ 16\,9 mil
+DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/c0763122a
+ 58592f9/
+URL:https://whoever1662.github.io/meus-feeds/e/c0763122a58592f9/
+END:VEVENT
+BEGIN:VEVENT
+UID:c0763122a58592f9-20270126-insc@meus-feeds
+DTSTAMP:20261222T110536Z
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270127
+SUMMARY:Fim das inscrições · Unicamp - SP abre concursos para professor 
+ doutor com salários de até R$ 16\,9 mil
+DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/c0763122a
+ 58592f9/
+URL:https://whoever1662.github.io/meus-feeds/e/c0763122a58592f9/
+END:VEVENT
+END:VCALENDAR

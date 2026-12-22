@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//meus-feeds//calendario//PT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Technical University of Denmark (DTU): Postdoc in Nanoscale Qu
+ antum Im
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:99784c41a3285769-20270124-insc@meus-feeds
+DTSTAMP:20261222T110536Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:Fim das inscrições · Technical University of Denmark (DTU): Post
+ doc in Nanoscale Quantum Imaging with Scanning NV Magnetometry - DTU Energ
+ y
+DESCRIPTION:Pós-doc exterior · https://whoever1662.github.io/meus-feeds/e
+ /99784c41a3285769/
+URL:https://whoever1662.github.io/meus-feeds/e/99784c41a3285769/
+END:VEVENT
+END:VCALENDAR

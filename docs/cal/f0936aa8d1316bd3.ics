@@ -10,46 +10,46 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:f0936aa8d1316bd3-20261208-insc@meus-feeds
-DTSTAMP:20261222T040715Z
+DTSTAMP:20261222T110536Z
 DTSTART;VALUE=DATE:20261208
 DTEND;VALUE=DATE:20261209
 SUMMARY:Início das inscrições · UERR - RR abre seleção para professor
  es temporários em diversas áreas e cidades
-DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/f0936aa8d
- 1316bd3/
-URL:https://whoever1662.github.io/meus-feeds/e/f0936aa8d1316bd3/
+DESCRIPTION:Concurso · https://whoever1662.github.io/meus-feeds/./#seguind
+ o
+URL:https://whoever1662.github.io/meus-feeds/./#seguindo
 END:VEVENT
 BEGIN:VEVENT
 UID:f0936aa8d1316bd3-20261217-isen@meus-feeds
-DTSTAMP:20261222T040715Z
+DTSTAMP:20261222T110536Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
 SUMMARY:Fim do pedido de isenção · UERR - RR abre seleção para profess
  ores temporários em diversas áreas e cidades
-DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/f0936aa8d
- 1316bd3/
-URL:https://whoever1662.github.io/meus-feeds/e/f0936aa8d1316bd3/
+DESCRIPTION:Concurso · https://whoever1662.github.io/meus-feeds/./#seguind
+ o
+URL:https://whoever1662.github.io/meus-feeds/./#seguindo
 END:VEVENT
 BEGIN:VEVENT
 UID:f0936aa8d1316bd3-20261224-insc@meus-feeds
-DTSTAMP:20261222T040715Z
+DTSTAMP:20261222T110536Z
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
 SUMMARY:Fim das inscrições · UERR - RR abre seleção para professores t
  emporários em diversas áreas e cidades
-DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/f0936aa8d
- 1316bd3/
-URL:https://whoever1662.github.io/meus-feeds/e/f0936aa8d1316bd3/
+DESCRIPTION:Concurso · https://whoever1662.github.io/meus-feeds/./#seguind
+ o
+URL:https://whoever1662.github.io/meus-feeds/./#seguindo
 END:VEVENT
 BEGIN:VEVENT
 UID:f0936aa8d1316bd3-20270204-prova@meus-feeds
-DTSTAMP:20261222T040715Z
+DTSTAMP:20261222T110536Z
 DTSTART;VALUE=DATE:20270204
 DTEND;VALUE=DATE:20270205
 SUMMARY:Prova · UERR - RR abre seleção para professores temporários em 
  diversas áreas e cidades
-DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/f0936aa8d
- 1316bd3/
-URL:https://whoever1662.github.io/meus-feeds/e/f0936aa8d1316bd3/
+DESCRIPTION:Concurso · https://whoever1662.github.io/meus-feeds/./#seguind
+ o
+URL:https://whoever1662.github.io/meus-feeds/./#seguindo
 END:VEVENT
 END:VCALENDAR

@@ -142,7 +142,21 @@
   if(n.nodeType!==1)return;if(n.hasAttribute('data-id'))pintar(n);
   if(n.querySelectorAll)n.querySelectorAll('[data-id]').forEach(pintar)})})});
  if(ob)ob.observe(H,{childList:true,subtree:true});
- document.addEventListener('DOMContentLoaded',function(){if(ob)ob.disconnect();pronto=true;pintarTudo();secoes();botao()});
+ /* v165: botao "Marcar lidos" em cada bloco do Hoje (Editais, Pos-docs, Oportunidades, Artigos do dia...) e em cada
+    dia da pagina de Artigos. Marca so o que esta a vista dentro do bloco; vira "Desfazer" ate a pagina mudar. */
+ var BLOCOS=[['#p-hoje .bloco.bq:not(.hoje-semana)','.bq-topo'],['.dia-artigos','.dia-topo']];
+ function blocos(){BLOCOS.forEach(function(r){document.querySelectorAll(r[0]).forEach(function(bl){
+   var cab=bl.querySelector(r[1]);if(!cab)return;var b=cab.querySelector('.marcar-bloco');
+   if(!b){b=document.createElement('button');b.type='button';b.className='marcar-bloco';cab.appendChild(b);
+    b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();
+     if(b._antes){L=b._antes;b._antes=null}else{b._antes=JSON.parse(JSON.stringify(L));
+      bl.querySelectorAll('[data-id]').forEach(function(el){var i=el.getAttribute('data-id');if(ok(i)&&!O[i]&&visivel(el)&&!L[i])L[i]=dia})}
+     salvar();pintarTudo();contar();blocos()})}
+   var falta=0;bl.querySelectorAll('[data-id]').forEach(function(el){var i=el.getAttribute('data-id');if(ok(i)&&!O[i]&&!L[i]&&visivel(el))falta++});
+   b.hidden=!b._antes&&!falta;b.textContent=b._antes?'\u21b6 Desfazer':'\u2713 Marcar lidos'})})}
+ window.marcarBlocos=blocos;
+ document.addEventListener('click',function(){setTimeout(blocos,0)});
+ document.addEventListener('DOMContentLoaded',function(){if(ob)ob.disconnect();pronto=true;pintarTudo();secoes();botao();blocos()});
  /* modo lista e ocultos: so nas paginas que tem o index.js (ele tira este estilo quando assume) */
  var eu=document.currentScript,oc=Object.keys(O).filter(ok),comIndex=!!(eu&&/[?&]o=1/.test(eu.src));
  if(comIndex&&modo=='lista')H.classList.add('modo-lista');

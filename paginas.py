@@ -173,7 +173,7 @@ def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="",
     def painel(aba):
         """HTML de um painel, para a subpagina em _GER (todas, quando _GER['pag'] e None)."""
         if aba == "hoje":
-            return _painel_hoje(por_aba, artigos, eventos, contagem, previstos).replace("</div>", "</div>" + stats, 1)
+            return _painel_hoje(por_aba, artigos, eventos, contagem, previstos)   # v165: sem a fileira de 3 numeros
         if aba == "acompanhando":
             # v150: Seguindo tem duas subpaginas: a lista e a Agenda (o antigo Calendario)
             if _GER["pag"] == 1:

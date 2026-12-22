@@ -26,9 +26,9 @@ def _painel_hoje(por_aba, artigos, eventos, contagem, previstos=None):
     novos_total = sum(1 for e in unicos if e.get("novo"))
     partes = [f"<section class='painel' id='p-hoje'><div class='hoje-topo'>"
               f"<h1 class='serif'>{DIAS_SEMANA[h.weekday()].capitalize()}, {h.day} de {MESES[h.month - 1]}</h1>"
-              f"<p>{novos_total} ite{'ns' if novos_total != 1 else 'm'} novo{'s' if novos_total != 1 else ''} "
-              "desde a última atualização. Primeiro o que você segue e os prazos da semana, depois "
-              "Física e Farmácia, cada uma com as suas novidades, e, por último, os artigos do dia.</p></div>"]
+              + (f"<p>{novos_total} ite{'ns' if novos_total != 1 else 'm'} novo{'s' if novos_total != 1 else ''} "
+                 "desde a última atualização.</p></div>" if novos_total else
+                 "<p>Nada novo desde a última atualização.</p></div>")]   # v165: uma linha so
 
     # 1. Seguindo
     seg = ""
@@ -38,11 +38,11 @@ def _painel_hoje(por_aba, artigos, eventos, contagem, previstos=None):
                + _cab_bloco(_NOME_HOJE["acompanhando"], len(docs), "documentos novos desde a última atualização",
                             "<a href='seguindo/'>ver →</a>")
                + "<div class='lista-compacta'>" + "".join(_card_compacto(e) for e in docs) + "</div></div>")
+    # v165: um titulo so ("Seguindo" + quantos + link); a area some enquanto voce nao segue nada
     partes.append(_area_hoje("acompanhando area-seguindo", "Seguindo",
-                  "<div class='hoje-seguindo'><div class='bq-cab'><span class='seg-resumo'></span>"
-                  "<a href='seguindo/'>ver em Seguindo →</a></div><ul><li class='seg-vazio'>Você ainda não segue "
-                  "nada. Toque em ☆ Seguir num edital, numa oportunidade ou num pós-doc e ele aparece aqui, com a "
-                  "próxima data.</li></ul></div>" + seg))
+                  "<div class='hoje-seguindo'><ul><li class='seg-vazio'>Você ainda não segue "
+                  "nada.</li></ul></div>" + seg,
+                  "<span class='seg-resumo'></span><a href='seguindo/'>abrir Seguindo →</a>"))
 
     partes.append("<div class='area area-buscas' id='hoje-buscas' hidden><h2 class='area-tit'><span></span>Minhas buscas</h2>"
                   "<ul class='minhas-buscas'></ul></div>")
@@ -79,12 +79,12 @@ def _painel_hoje(por_aba, artigos, eventos, contagem, previstos=None):
         f"<div class='linha' data-f='{esc(id_seguir(e) or '')}' hidden>{afinidade(e['estrelas'], mini=True)}"
         f"<a href='e/{e['guid']}/'>{esc(e['titulo'])}</a>{selo_prazo(e['fim'], 'até')}</div>"
         for e in semana if id_seguir(e))
-    partes.append(_area_hoje("semana", "Esta semana",
+    # v165: sem o cabecalho repetido; a area so aparece quando algo seguido fecha nesta semana
+    partes.append(_area_hoje("semana", "Fecham em 7 dias",
         "<div class='bloco bq bq-prazo hoje-semana' id='hoje-semana'>"
-        + _cab_bloco("Fecham nos próximos 7 dias", 0, "inscrições do que você segue que terminam nesta semana",
-                     "<a href='seguindo/agenda/'>agenda →</a>")
         + "<div class='linhas' hidden>" + linhas + "</div>"
-        "<div class='nada semana-vazia'>Nada do que você segue termina nos próximos 7 dias.</div></div>"))
+        "<div class='nada semana-vazia'>Nada do que você segue termina nos próximos 7 dias.</div></div>",
+        "<a href='seguindo/agenda/'>agenda →</a>"))
 
     # 4. As areas, cada secao num atalho do mesmo formato
     def n_prev(aba):
@@ -92,8 +92,9 @@ def _painel_hoje(por_aba, artigos, eventos, contagem, previstos=None):
                    and not x.get("observacao"))
 
     def atalho(href, pag, nome, n, novos, legenda):
-        return (f"<a class='atalho' href='{rota(href, pag)}'><b>{n}</b><span>{esc(nome)}</span>"
-                + (f"<i>{novos} novo{'s' if novos != 1 else ''}</i>" if novos else f"<small>{esc(legenda)}</small>")
+        # v165: atalho numa linha so ("Editais 28 · 3 novos"), todos lado a lado
+        return (f"<a class='atalho' href='{rota(href, pag)}' title='{esc(legenda)}'><span>{esc(nome)}</span><b>{n}</b>"
+                + (f"<i>+{novos}</i>" if novos else "")
                 + "</a>")
 
     def conta(aba):
@@ -113,7 +114,7 @@ def _painel_hoje(por_aba, artigos, eventos, contagem, previstos=None):
 
     def novidades(area, html_):
         ident = " id='hoje-novidades'" if area == alvo else ""
-        return (f"<div class='hoje-nov'{ident}><h3 class='hoje-nov-tit'>Novidades</h3>"
+        return (f"<div class='hoje-nov'{ident}>"          # v165: sem o titulo "Novidades" (cada bloco ja diz)
                 + (html_ or "<div class='nada'>Nada novo desde a última atualização.</div>") + "</div>")
     partes.append(_area_hoje("fisica", "Física", "<div class='atalhos'>" + "".join(fis) + "</div>"
                              + novidades("fisica", nov_fis)))
@@ -127,8 +128,9 @@ def _painel_hoje(por_aba, artigos, eventos, contagem, previstos=None):
     return "".join(partes)
 
 
-def _area_hoje(classe, nome, conteudo):
-    return (f"<div class='area area-{classe}' id='hoje-{classe.split()[0]}'><h2 class='area-tit'><span></span>{nome}</h2>{conteudo}</div>")
+def _area_hoje(classe, nome, conteudo, link=""):
+    return (f"<div class='area area-{classe}' id='hoje-{classe.split()[0]}'><h2 class='area-tit'><span></span>{nome}"
+            + (f"<span class='area-links'>{link}</span>" if link else "") + f"</h2>{conteudo}</div>")
 
 
 _NOME_HOJE = {"concursos": "Editais de Física", "posdocs": "Pós-docs", "oportunidades": "Oportunidades",
@@ -164,6 +166,7 @@ def _sec_atual(painel):
 
 
 def _cab_bloco(nome, n, explica, link=""):
-    """v136: cabecalho de bloco do Hoje no desenho das colunas do funil (numero na bolinha e explicacao)."""
-    return (f"<div class='bloco-topo bq-topo'><span class='funil-passo{' zero' if str(n) == '0' else ''}'>{n}</span>"
-            f"<div><h2>{esc(nome)}</h2><small>{esc(explica)}</small></div>{link}</div>")
+    """v165: cabecalho de bloco do Hoje numa linha: nome, quantos e o link (a explicacao fica no title).
+    O cedo.js poe ao lado o botao "Marcar lidos" do bloco."""
+    return (f"<div class='bloco-topo bq-topo' title='{esc(explica)}'><div><h2>{esc(nome)}"
+            f"<span class='funil-passo{' zero' if str(n) == '0' else ''}'>{n}</span></h2></div>{link}</div>")

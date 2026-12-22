@@ -1411,6 +1411,7 @@ def reaproveitar(cfg, slug, estado):
         pontuar_itens(itens, cfg["ranking"], cfg.get("ranking_nome", "Afinidade"))
         itens = cortar_afinidade(cfg, itens)
         guardar_para_site(cfg, itens, estado)
+        itens = [i for i in itens if not i.get("_lixo")]   # v165
         (SAIDA / f"{slug}.xml").write_text(xml_seguro(montar_rss(cfg, itens, estado.setdefault(slug, {}))),
                                            encoding="utf-8")
 
@@ -1698,6 +1699,39 @@ def _fora_de_fisica(titulo):
     return bool(_SAUDE_ORGAO.search(t) or _OUTRA_DISCIPLINA.search(t))
 
 
+# v165: lixo em Fisica > Editais que o titulo nao entrega: so o resumo diz que e Medicina, ensino fundamental,
+# militar, tecnico-administrativo ou bolsista de projeto. Se o titulo ou o resumo citam Fisica, o item fica.
+_LIXO_FIS = [
+    (re.compile(r"(?i)\b(?:medicina|enfermagem|odontologia|fisioterapia|nutri[cç][aã]o|farm[aá]cia)\b|centro de ci[eê]ncias da sa[uú]de"),
+     "vagas de outra área (saúde)"),
+    (re.compile(r"(?i)ensino fundamental|n[ií]veis? (?:m[eé]dio|t[eé]cnico)|ensino m[eé]dio|t[eé]cnicos?[- ]administrativ|"
+                r"diferentes [aá]reas profissionais|agentes? universit[aá]rios?"),
+     "cargos de nível médio/técnico, não de professor"),
+    (re.compile(r"(?i)comando da (?:marinha|aeron[aá]utica|ex[eé]rcito)|\bmilitar(?:es)? da ativa"), "concurso militar"),
+    (re.compile(r"(?i)professor(?:es)? bolsistas?|bolsa de r\$ ?\d+ por hora"), "bolsa de projeto, não é concurso"),
+]
+_PROFESSOR = re.compile(r"(?i)professor|docente|magist[eé]rio")
+
+
+def _lixo_de_fisica(titulo, reg=None):
+    """Motivo (texto curto) para tirar um item de Fisica > Editais, ou None."""
+    t = re.sub(r"^(?:[★☆]{5}\s+)?(?:\[[^\]]{1,60}\]\s*)?", "", titulo or "")
+    campos = dict((reg or {}).get("campos") or []) if isinstance(reg, dict) else {}
+    resumo = " ".join(str(campos.get(k) or "") for k in ("Do que se trata", "Cargo e vagas", "Titulação exigida"))
+    tudo = re.sub(r"(?i)educa[cç][aã]o f[ií]sica", " ", t + " " + resumo)
+    if re.search(r"(?i)f[ií]sic[ao]", tudo):
+        return None
+    cargo = str(campos.get("Cargo e vagas") or "")
+    for rx, motivo in _LIXO_FIS:
+        # saude: so pelo titulo ou pelo cargo (concurso de varias areas cita Medicina no meio do resumo)
+        if rx.search(t + " " + cargo if motivo.startswith("vagas de outra") else t + " " + resumo):
+            # nivel medio/tecnico so derruba quando nao ha vaga de professor no titulo
+            if motivo.startswith("cargos de nível") and _PROFESSOR.search(t):
+                continue
+            return motivo
+    return None
+
+
 # v161: limpeza de Fisica > Oportunidades. As regras ficam no feeds.yml (bloco filtro_oportunidades):
 #   noticia        noticia de resultado/conquista/evento (nao e chamada aberta)
 #   fora_do_perfil assunto de outra area (feminicidio, clima, museus, biodiversidade...)
@@ -1738,6 +1772,12 @@ def guardar_para_site(cfg, itens, estado):
             continue                 # v159: "CRF Roraima ... - Click Sergipe": o nome do jornal nao conta como estado
         if cfg.get("aba") == "concursos" and _fora_de_fisica(it.get("titulo") or ""):
             continue                 # v158: orgao de saude (SES-DF) ou curso de outra disciplina (UESC Matematica)
+        if cfg.get("aba") == "concursos":
+            motivo = _lixo_de_fisica(it.get("_titulo_base") or it.get("titulo") or "", reg)
+            if motivo:
+                _anotar_corte(cfg, it, motivo)     # v165: aparece em "O que o filtro tirou"
+                it["_lixo"] = True                 # v165: sai tambem do feed (ver chamadas de guardar_para_site)
+                continue
         if not acompanhando and resumir.encerrado(reg):
             continue                 # Acompanhando: os documentos do concurso nunca saem
         fim, inicio = resumir.prazo(reg), None
@@ -1923,6 +1963,7 @@ def montar_juntado(cfg, estado):
         pontuar_itens(itens, cfg["ranking"], cfg.get("ranking_nome", "Afinidade"))
         itens = cortar_afinidade(cfg, itens)
         guardar_para_site(cfg, itens, estado)
+        itens = [i for i in itens if not i.get("_lixo")]   # v165
     estado_feed = estado.setdefault(slug, {})
     (SAIDA / f"{slug}.xml").write_text(xml_seguro(montar_rss(cfg, itens, estado_feed)), encoding="utf-8")
     atuais = {it["guid"] for it in itens if it["guid"]}
@@ -2558,6 +2599,7 @@ def main():
                 itens = cortar_afinidade(cfg, itens)
                 if not cfg.get("oculto"):
                     guardar_para_site(cfg, itens, estado)
+                    itens = [i for i in itens if not i.get("_lixo")]   # v165
             except Exception as exc:  # ranking nunca derruba o feed
                 print(f"[RANKING] falhou em {cfg['nome']}: {exc}")
         estado_feed = estado.setdefault(slug, {})

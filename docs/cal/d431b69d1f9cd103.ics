@@ -10,89 +10,90 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:d431b69d1f9cd103-20261218-insc@meus-feeds
-DTSTAMP:20261222T135341Z
+DTSTAMP:20261222T142300Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:Inscrições (início) · Processo seletivo Comando da Marinha 2026
   - Instrução Almirante Graça - DOU de 21/12/2026 50 vagas · ensino fun
  damental · inscrições até 14/01/2027 Inscrições ainda não começara
  m
-DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/d431b69d1
- f9cd103/
-URL:https://whoever1662.github.io/meus-feeds/e/d431b69d1f9cd103/
+DESCRIPTION:Concurso · https://whoever1662.github.io/meus-feeds/./#seguind
+ o
+URL:https://whoever1662.github.io/meus-feeds/./#seguindo
 END:VEVENT
 BEGIN:VEVENT
 UID:d431b69d1f9cd103-20270105-insc@meus-feeds
-DTSTAMP:20261222T135341Z
+DTSTAMP:20261222T142300Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 SUMMARY:Inscrições · Processo seletivo Comando da Marinha 2026 - Instru
  ção Almirante Graça - DOU de 21/12/2026 50 vagas · ensino fundamental 
  · inscrições até 14/01/2027 Inscrições ainda não começaram
-DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/d431b69d1
- f9cd103/
-URL:https://whoever1662.github.io/meus-feeds/e/d431b69d1f9cd103/
+DESCRIPTION:Concurso · https://whoever1662.github.io/meus-feeds/./#seguind
+ o
+URL:https://whoever1662.github.io/meus-feeds/./#seguindo
 END:VEVENT
 BEGIN:VEVENT
 UID:d431b69d1f9cd103-20270114-insc@meus-feeds
-DTSTAMP:20261222T135341Z
+DTSTAMP:20261222T142300Z
 DTSTART;VALUE=DATE:20270114
 DTEND;VALUE=DATE:20270115
-SUMMARY:Fim das inscrições · Processo seletivo Comando da Marinha 2026 -
-  Instrução Almirante Graça - DOU de 21/12/2026 50 vagas · ensino funda
- mental · inscrições até 14/01/2027 Inscrições ainda não começaram
-DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/d431b69d1
- f9cd103/
-URL:https://whoever1662.github.io/meus-feeds/e/d431b69d1f9cd103/
+SUMMARY:Vaga · nível superior · inscrições · Processo seletivo Comand
+ o da Marinha 2026 - Instrução Almirante Graça - DOU de 21/12/2026 50 va
+ gas · ensino fundamental · inscrições até 14/01/2027 Inscrições ain
+ da não começaram
+DESCRIPTION:Concurso · https://whoever1662.github.io/meus-feeds/./#seguind
+ o
+URL:https://whoever1662.github.io/meus-feeds/./#seguindo
 END:VEVENT
 BEGIN:VEVENT
 UID:d431b69d1f9cd103-20270115-insc@meus-feeds
-DTSTAMP:20261222T135341Z
+DTSTAMP:20261222T142300Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Início das inscrições · Processo seletivo Comando da Marinha 20
  26 - Instrução Almirante Graça - DOU de 21/12/2026 50 vagas · ensino f
  undamental · inscrições até 14/01/2027 Inscrições ainda não começa
  ram
-DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/d431b69d1
- f9cd103/
-URL:https://whoever1662.github.io/meus-feeds/e/d431b69d1f9cd103/
+DESCRIPTION:Concurso · https://whoever1662.github.io/meus-feeds/./#seguind
+ o
+URL:https://whoever1662.github.io/meus-feeds/./#seguindo
 END:VEVENT
 BEGIN:VEVENT
 UID:d431b69d1f9cd103-20270307-prova@meus-feeds
-DTSTAMP:20261222T135341Z
+DTSTAMP:20261222T142300Z
 DTSTART;VALUE=DATE:20270307
 DTEND;VALUE=DATE:20270308
 SUMMARY:Data prevista da prova · Processo seletivo Comando da Marinha 2026
   - Instrução Almirante Graça - DOU de 21/12/2026 50 vagas · ensino fun
  damental · inscrições até 14/01/2027 Inscrições ainda não começara
  m
-DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/d431b69d1
- f9cd103/
-URL:https://whoever1662.github.io/meus-feeds/e/d431b69d1f9cd103/
+DESCRIPTION:Concurso · https://whoever1662.github.io/meus-feeds/./#seguind
+ o
+URL:https://whoever1662.github.io/meus-feeds/./#seguindo
 END:VEVENT
 BEGIN:VEVENT
 UID:d431b69d1f9cd103-20270308-prova@meus-feeds
-DTSTAMP:20261222T135341Z
+DTSTAMP:20261222T142300Z
 DTSTART;VALUE=DATE:20270308
 DTEND;VALUE=DATE:20270309
 SUMMARY:Prova · Processo seletivo Comando da Marinha 2026 - Instrução Al
  mirante Graça - DOU de 21/12/2026 50 vagas · ensino fundamental · inscr
  ições até 14/01/2027 Inscrições ainda não começaram
-DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/d431b69d1
- f9cd103/
-URL:https://whoever1662.github.io/meus-feeds/e/d431b69d1f9cd103/
+DESCRIPTION:Concurso · https://whoever1662.github.io/meus-feeds/./#seguind
+ o
+URL:https://whoever1662.github.io/meus-feeds/./#seguindo
 END:VEVENT
 BEGIN:VEVENT
 UID:d431b69d1f9cd103-20270326-etapa@meus-feeds
-DTSTAMP:20261222T135341Z
+DTSTAMP:20261222T142300Z
 DTSTART;VALUE=DATE:20270326
 DTEND;VALUE=DATE:20270327
 SUMMARY:Recursos · Processo seletivo Comando da Marinha 2026 - Instrução
   Almirante Graça - DOU de 21/12/2026 50 vagas · ensino fundamental · in
  scrições até 14/01/2027 Inscrições ainda não começaram
-DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/d431b69d1
- f9cd103/
-URL:https://whoever1662.github.io/meus-feeds/e/d431b69d1f9cd103/
+DESCRIPTION:Concurso · https://whoever1662.github.io/meus-feeds/./#seguind
+ o
+URL:https://whoever1662.github.io/meus-feeds/./#seguindo
 END:VEVENT
 END:VCALENDAR

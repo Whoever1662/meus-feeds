@@ -1222,6 +1222,33 @@ details.esp-enc li small{color:var(--sub)}
 /* v164: +N vermelho nas secoes da barra de Fisica e Farmacia com itens novos nao lidos */
 .area-nav a .nv-sec{display:inline-block;margin-left:6px;background:var(--notif);color:var(--notif-tinta);font-weight:700;font-size:.68rem;line-height:16px;padding:0 6px;border-radius:999px}
 .area-nav a.ativa .nv-sec{box-shadow:0 0 0 1.5px var(--sup)}
+/* v165: Hoje mais simples. Areas vazias somem (Seguindo sem nada seguido, prazos da semana sem nada);
+   cada area tem um titulo so, com o link na mesma linha; atalhos numa fileira de pilulas; cabecalho de bloco
+   numa linha (nome, quantos, link e o botao Marcar lidos). */
+#p-hoje .area-seguindo:has(.seg-vazio),#p-hoje .area-semana:has(.linhas[hidden]){display:none}
+.area-tit .area-links{margin-left:auto;display:flex;gap:12px;align-items:center;text-transform:none;letter-spacing:0;font-weight:600;font-size:.84rem}
+#p-hoje>.area>.area-tit span.area-links,#p-hoje>.area>.area-tit .area-links span{width:auto;height:auto;border-radius:0;background:none}
+#p-hoje .area-tit .seg-resumo{color:var(--sub);font-weight:500}
+.atalhos{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.atalho{flex-direction:row;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;box-shadow:none}
+.atalho b{font-size:.95rem;line-height:1.2;color:var(--sub)}
+.atalho span{font-weight:650}
+.atalho i{background:var(--notif);color:var(--notif-tinta);border:0;padding:0 7px;font-size:.72rem;line-height:1.6}
+@media (max-width:560px){.atalhos>.atalho:last-child:nth-child(odd){grid-column:auto}}
+.bq-topo,#p-hoje .bq-topo{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding-left:0;margin:0 0 10px}
+.bq-topo>div{flex:1 1 auto;min-width:0}
+.bq-topo h2{display:flex;align-items:center;gap:8px}
+.bq-topo .funil-passo,.bq .bq-topo .funil-passo{position:static;margin:0}
+.bq-topo>a,.bq-topo .bq-links{display:inline;margin:0;white-space:nowrap}
+.marcar-bloco{font:inherit;font-size:.8rem;font-weight:600;padding:4px 11px;border:1px solid var(--borda);border-radius:999px;background:var(--sup);color:var(--tinta);cursor:pointer;white-space:nowrap}
+.marcar-bloco:hover{border-color:var(--acento);color:var(--acento)}
+.marcar-bloco[hidden]{display:none}
+.dia-topo{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.dia-topo .marcar-bloco{margin-left:auto}
+.hoje-nov{margin-top:6px}
+.hoje-topo p{margin-bottom:6px}
+.atalho,.atalho span,.atalho b,.bq-topo h2,.marcar-bloco{white-space:nowrap}
+.atalho{width:auto;min-width:0;flex:0 0 auto}
 /* ---- css/60-navegador-antigo.css ---- */
 /* Navegadores antigos (sem aspect-ratio): versao simples, com cores fixas de proposito. */
 @supports not (aspect-ratio:1/1){

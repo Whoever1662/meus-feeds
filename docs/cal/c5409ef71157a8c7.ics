@@ -3,8 +3,7 @@ VERSION:2.0
 PRODID:-//meus-feeds//calendario//PT
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:IFPR abre vagas para Especialização em Ensino de Ciências e
-  Matemática
+X-WR-CALNAME:Bolsista Doutor [Arquiteturas Híbridas Quantum\; HPC\; IA]
 X-WR-TIMEZONE:America/Sao_Paulo
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H

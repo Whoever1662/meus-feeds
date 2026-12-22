@@ -93,7 +93,10 @@ def _painel_hoje(por_aba, artigos, eventos, contagem, previstos=None):
 
     def atalho(href, pag, nome, n, novos, legenda):
         # v165: atalho numa linha so ("Editais 28 · 3 novos"), todos lado a lado
-        return (f"<a class='atalho' href='{rota(href, pag)}' title='{esc(legenda)}'><span>{esc(nome)}</span><b>{n}</b>"
+        # v166: data-nv com os ids dos novos: o cedo.js tira o +N vermelho conforme eles sao lidos
+        ids = [e["guid"] for e in por_aba.get(href) or [] if e.get("novo")] if novos and pag == 0 else []
+        return (f"<a class='atalho' href='{rota(href, pag)}' title='{esc(legenda)}'"
+                + (f" data-nv='{esc(' '.join(ids))}'" if ids else "") + f"><span>{esc(nome)}</span><b>{n}</b>"
                 + (f"<i>+{novos}</i>" if novos else "")
                 + "</a>")
 

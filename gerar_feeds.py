@@ -1699,6 +1699,22 @@ def _fora_de_fisica(titulo):
     return bool(_SAUDE_ORGAO.search(t) or _OUTRA_DISCIPLINA.search(t))
 
 
+# v166: itens velhos que chegavam como "novo hoje". O Google Noticias poe na noticia a data em que a reindexou
+# (concurso do IFB de 2019 apareceu como novo em 22/12/2026) e o link dele nao abre, entao nao ha resumo nem prazo
+# para conferir. E pagina monitorada devolve edital antigo ("Edital 30/2024") como se fosse novo.
+def _noticia_antiga(it, aba, fim, reg):
+    """Motivo (texto curto) para tirar o item do site e do feed, ou None."""
+    hoje_ano = datetime.date.today().year
+    em_aberto = bool(fim) and fim[0] > time.time()
+    titulo = re.sub(r"^(?:[★☆]{5}\s+)?(?:\[[^\]]{1,60}\]\s*)?", "", it.get("_titulo_base") or it.get("titulo") or "")
+    anos = [int(a) for a in re.findall(r"(?<!\d)(20\d\d)(?!\d)", titulo)]
+    if anos and max(anos) < hoje_ano and not em_aberto:
+        return f"título de {max(anos)}, sem inscrição aberta"
+    if aba in ("concursos", "farmacia") and not fim and not reg and "news.google." in (it.get("link") or ""):
+        return "notícia sem prazo nem resumo (a data do Google pode ser de anos atrás)"
+    return None
+
+
 # v165: lixo em Fisica > Editais que o titulo nao entrega: so o resumo diz que e Medicina, ensino fundamental,
 # militar, tecnico-administrativo ou bolsista de projeto. Se o titulo ou o resumo citam Fisica, o item fica.
 _LIXO_FIS = [
@@ -1802,6 +1818,11 @@ def guardar_para_site(cfg, itens, estado):
                 datetime.datetime.fromtimestamp(fim[0], datetime.timezone(datetime.timedelta(hours=-3))).date() < hoje_br:
             continue                 # no site, prazo vencido sai na hora (o feed da 1 dia de folga)
         aba, etiqueta = _aba_do_item(cfg, it)
+        motivo = None if novo_prev else _noticia_antiga(it, aba, fim, reg)
+        if motivo:
+            _anotar_corte(cfg, it, motivo)     # v166: aparece em "O que o filtro tirou"
+            it["_lixo"] = True                 # e sai tambem do feed
+            continue
         if not novo_prev and _edital_velho(it.get("_titulo_base") or it["titulo"]):
             continue                 # v151: "Edital 32/2024" em dezembro de 2026: documento de concurso antigo
         if aba == "oportunidades" and not recorrentes.e_posdoc({"etiqueta": etiqueta, "titulo": it.get("_titulo_base") or it["titulo"]}):

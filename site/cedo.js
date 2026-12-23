@@ -25,7 +25,7 @@
  try{O=JSON.parse(localStorage.getItem('ocultos')||'{}')||{}}catch(e){O={}}
  try{modo=localStorage.getItem('modo')||''}catch(e){}
  function salvar(){for(var k in L)if(dia-L[k]>150)delete L[k];
-  try{localStorage.setItem('lidos',JSON.stringify(L))}catch(e){}}
+  try{var t=JSON.stringify(L);localStorage.setItem('lidos',t);if(typeof assin!='undefined')assin=t}catch(e){}}
  /* ids validos: os dos editais (hex), os dos previstos (p...) e os dos artigos (a:<link>) */
  function ok(i){return !!i&&i.length<400&&!/['"\\\s<>]/.test(i)}
  function estilo(id,css){var s=document.getElementById(id);
@@ -156,7 +156,7 @@
      bl._mexeu=true;if(b._antes){L=b._antes;b._antes=null}else{b._antes=JSON.parse(JSON.stringify(L));
       bl.querySelectorAll('[data-id]').forEach(function(el){var i=el.getAttribute('data-id');if(ok(i)&&!O[i]&&visivel(el)&&!L[i])L[i]=dia})}
      salvar();pintarTudo();contar();blocos()})}
-   var falta=0;bl.querySelectorAll('[data-id]').forEach(function(el){var i=el.getAttribute('data-id');
+   if(hoje)bl.hidden=false;var falta=0;bl.querySelectorAll('[data-id]').forEach(function(el){var i=el.getAttribute('data-id');
     if(hoje&&ok(i)&&L0[i]&&!b._antes){el.hidden=true;return}   /* v166: lido antes desta visita sai do bloco de novos */
     if(ok(i)&&!O[i]&&!L[i]&&visivel(el))falta++});
    var np=cab.querySelector('.funil-passo');if(np&&hoje){np.textContent=falta;np.classList.toggle('zero',!falta)}
@@ -173,6 +173,15 @@
  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
   var c=a.closest('[data-id]');if(c)ler(c.getAttribute('data-id'))},true);
  /* voltar pelo botao do navegador (pagina guardada): refaz as contas */
- window.addEventListener('pageshow',function(e){if(e.persisted){try{L=JSON.parse(localStorage.getItem('lidos')||'{}')||{}}catch(x){}
-  antes=null;pintarTudo();contar()}});
+ /* v167: lido sincronizado entre paginas e abas. O navegador guarda a pagina ao sair (voltar/avancar) e outras abas
+    mudam os lidos: ao voltar a esta pagina, ao ela ficar visivel de novo ou quando outra aba grava, rele tudo
+    e refaz bolinhas, abas, +N das secoes e pilulas, numeros dos blocos do Hoje e o botao Marcar tudo. */
+ var assin=JSON.stringify(L);
+ function refazer(){var novo;try{novo=localStorage.getItem('lidos')||'{}'}catch(x){return}
+  if(novo===assin)return;assin=novo;try{L=JSON.parse(novo)||{}}catch(x){L={}}
+  antes=null;pintarTudo();contar();secoes();if(window.marcarBlocos)marcarBlocos();if(bar)botao()}
+ window.addEventListener('pageshow',function(e){if(e.persisted)assin='';refazer()});
+ window.addEventListener('storage',function(e){if(!e.key||e.key==='lidos')refazer()});
+ document.addEventListener('visibilitychange',function(){if(!document.hidden)refazer()});
+ window.addEventListener('focus',refazer);
 })();

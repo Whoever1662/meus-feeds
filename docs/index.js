@@ -35,13 +35,13 @@ function botao(cls,txt,href){var c=document.createElement(href?'a':'button');c.c
 function avisoFeed(id,tipo){var v=document.getElementById('aviso-feed');if(v)v.remove();v=document.createElement('div');
  v.id='aviso-feed';v.className='aviso-feed';v.setAttribute('role','status');
  var p=document.createElement('p'),b=document.createElement('b');b.textContent='Seguindo neste aparelho. ';p.appendChild(b);
- p.appendChild(document.createTextNode(tipo=='o'?'Ele entrou em Seguindo e na Agenda. Quer as datas no Google Agenda? '+
+ p.appendChild(document.createTextNode(tipo=='p'?'Ele entrou em Seguindo. Quando o edital sair, ele aparece em Editais.':tipo=='o'?'Ele entrou em Seguindo e na Agenda. Quer as datas no Google Agenda? '+
   'Este item tem um calendário próprio.':'Ele entrou em Seguindo e na Agenda. Este concurso tem feed RSS e calendário próprios, '+
   'para o seu leitor e para o Google Agenda.'));v.appendChild(p);
  var bs=document.createElement('div');bs.className='aviso-botoes';
- if(tipo!='o'){var c=botao('copiar','Copiar feed');c.dataset.href='concurso/'+id+'.xml';bs.appendChild(c)}
- bs.appendChild(botao('gcal','Google Agenda',id));
- var k=botao('copiar','Copiar link');k.dataset.href='cal/'+id+'.ics';bs.appendChild(k);
+ if(tipo!='o'&&tipo!='p'){var c=botao('copiar','Copiar feed');c.dataset.href='concurso/'+id+'.xml';bs.appendChild(c)}
+ if(tipo!='p'){bs.appendChild(botao('gcal','Google Agenda',id));
+ var k=botao('copiar','Copiar link');k.dataset.href='cal/'+id+'.ics';bs.appendChild(k)}
  var x=botao('fechar','Fechar');x.onclick=function(){v.remove()};bs.appendChild(x);
  v.appendChild(bs);document.body.appendChild(v);setTimeout(function(){if(v.isConnected)v.remove()},20000)}
 (function(){var t=document.getElementById('t-fichas'),pa=document.getElementById('p-acompanhando');
@@ -70,7 +70,7 @@ function avisoFeed(id,tipo){var v=document.getElementById('aviso-feed');if(v)v.r
     else s.textContent='sem próxima etapa com data';li.appendChild(s);
     if(f.dataset.alerta){var w=document.createElement('span');w.className='hoje-alerta';w.textContent='⚠ '+f.dataset.alerta;li.appendChild(w)}
     ul.appendChild(li)});
-  itens().forEach(function(it){n++;var li=document.createElement('li'),a=document.createElement('a');a.href='e/'+it.id+'/';
+  itens().forEach(function(it){n++;var li=document.createElement('li'),a=document.createElement('a');a.href=it.href||'e/'+it.id+'/';
    a.textContent=it.nome;li.appendChild(a);var s=document.createElement('span');s.className='pts';s.textContent=it.tipo+' \u00b7 '+it.prazo;
    li.appendChild(s);ul.appendChild(li)});
   var rz=h.querySelector('.seg-resumo');if(rz)rz.textContent=n?(n==1?'1 item seguido':n+' itens seguidos'):'';
@@ -81,11 +81,11 @@ function avisoFeed(id,tipo){var v=document.getElementById('aviso-feed');if(v)v.r
  function itens(){var r=[],agora=Date.now()/1000;if(!TI)return r;lerS().forEach(function(id){if(!/^[A-Za-z0-9_-]+$/.test(id)||ficha(id))return;
    var c=TI.content.querySelector('i[data-f="'+id+'"]');if(!c)return;
    var fim=+c.dataset.fim,d=fim?Math.round((fim-agora)/86400):null;
-   r.push({id:id,nome:c.dataset.nome,s:+c.dataset.s||0,tipo:c.dataset.tipo=='posdocs'?'Pós-doc':c.dataset.tipo=='especializacoes'?'Especialização':'Oportunidade',k:c.dataset.tipo,
-    prazo:d===null?(c.dataset.c?'matrícula contínua':'sem prazo informado'):d<0?'prazo encerrado':d==0?'fecha hoje':d==1?'fecha amanhã':'fecha em '+d+' dias'})});return r}
+   r.push({id:id,nome:c.dataset.nome,s:+c.dataset.s||0,href:c.dataset.href||'',tipo:c.dataset.tipo=='posdocs'?'Pós-doc':c.dataset.tipo=='especializacoes'?'Especialização':c.dataset.tipo=='previstos'?'Previsto':'Oportunidade',k:c.dataset.tipo,
+    prazo:c.dataset.tipo=='previstos'?(c.dataset.sit||'sem edital ainda'):d===null?(c.dataset.c?'matrícula contínua':'sem prazo informado'):d<0?'prazo encerrado':d==0?'fecha hoje':d==1?'fecha amanhã':'fecha em '+d+' dias'})});return r}
  function montarItens(){var box=pa&&pa.querySelector('.seguidos-itens');if(!box)return 0;var ul=box.querySelector('ul'),its=itens();
-  ul.innerHTML='';its.forEach(function(it){var li=document.createElement('li'),a=document.createElement('a');a.href='e/'+it.id+'/';
-   li.dataset.tipo=it.k=='posdocs'||it.k=='especializacoes'?it.k:'oportunidades';
+  ul.innerHTML='';its.forEach(function(it){var li=document.createElement('li'),a=document.createElement('a');a.href=it.href||'e/'+it.id+'/';
+   li.dataset.tipo=it.k=='posdocs'||it.k=='especializacoes'||it.k=='previstos'?it.k:'oportunidades';
    a.className='si-tit';a.textContent=it.nome;li.appendChild(a);if(it.s){var af=document.createElement('span');af.className='afin a'+it.s+' mini';af.title='afinidade '+it.s+' de 5';for(var q=0;q<5;q++){var ib=document.createElement('i');if(q<it.s)ib.className='ok';af.appendChild(ib)}li.appendChild(af)}var s=document.createElement('span');s.className='pts';
    s.textContent=it.tipo+' · '+it.prazo;li.appendChild(s);var bs=document.createElement('span');bs.className='si-botoes';
    var sb=document.createElement('button');sb.className='seguir';sb.dataset.f=it.id;sb.dataset.t='o';bs.appendChild(sb);
@@ -94,7 +94,7 @@ function avisoFeed(id,tipo){var v=document.getElementById('aviso-feed');if(v)v.r
  // v140: sub-abas por tipo na aba Seguindo, no estilo das secoes de Fisica e Farmacia
  var tipoAt='';
  function tipos(){var nav=pa&&pa.querySelector('.seg-nav');if(!nav)return;var nomes=[['concursos','Física'],['farmacia','Farmácia'],
-   ['oportunidades','Oportunidades'],['posdocs','Pós-docs'],['especializacoes','Especializações']],n={};
+   ['oportunidades','Oportunidades'],['posdocs','Pós-docs'],['especializacoes','Especializações'],['previstos','Previstos']],n={};
   pa.querySelectorAll('.subaba').forEach(function(b){var k=b.dataset.aba||'concursos';n[k]=(n[k]||0)+1});
   pa.querySelectorAll('.seguidos-itens li').forEach(function(li){n[li.dataset.tipo]=(n[li.dataset.tipo]||0)+1});
   nav.innerHTML='';var tipos_=nomes.filter(function(x){return n[x[0]]}).length;if(tipos_>1){var at=document.createElement('a');at.href='seguindo/';at.dataset.tipo='todos';at.textContent='Todos ';var ct=document.createElement('span');ct.className='n';ct.textContent=nomes.reduce(function(s,x){return s+(n[x[0]]||0)},0);at.appendChild(ct);at.onclick=function(e){e.preventDefault();verTipo('todos')};nav.appendChild(at);n.todos=1}nomes.forEach(function(x){if(!n[x[0]])return;var a=document.createElement('a');a.href='seguindo/';

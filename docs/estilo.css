@@ -1272,6 +1272,19 @@ nav.abas-faixa a.ativa .n{background:var(--tinta);color:var(--bg)}
 .hoje-topo p{margin-bottom:6px}
 #p-hoje .bq-concursos .card.compacto .meta .tag,#p-hoje .bq-farmacia .card.compacto .meta .tag{display:none}
 @media (min-width:761px){.bt-rss{margin-left:auto}}
+/* ===== v168: menos altura e menos cliques =====
+   Cartao sem o botao Abrir (o titulo abre a ficha). No computador, Seguir e Ocultar vao para a direita do cartao,
+   em coluna, e o cartao perde uma linha; no celular continuam embaixo. Textos de aviso alinhados a esquerda. */
+.card.v143 h3 a:hover{text-decoration:underline}
+@media (min-width:561px){
+html:not(.modo-lista) .card.v143{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;row-gap:4px;align-items:start;padding:11px 14px}
+html:not(.modo-lista) .card.v143>*{grid-column:1}
+html:not(.modo-lista) .card.v143>.card-acoes{grid-column:2;grid-row:1/span 4;align-self:center;flex-direction:column;align-items:stretch;gap:6px;padding:0;margin:0}
+html:not(.modo-lista) .card.v143 .card-acoes>*{min-height:32px;justify-content:center;margin:0}
+}
+.vazio,.funil-vazio,.sem-resultado{text-align:left}
+.busca-topo .salvar-busca{border:1px solid var(--borda);border-radius:8px;padding:5px 12px}
+.busca-topo .salvar-busca:disabled{opacity:.55;cursor:default}
 /* ---- css/60-navegador-antigo.css ---- */
 /* Navegadores antigos (sem aspect-ratio): versao simples, com cores fixas de proposito. */
 @supports not (aspect-ratio:1/1){

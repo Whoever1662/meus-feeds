@@ -54,7 +54,7 @@
    if(window.botoesSeguir)botoesSeguir();if(window.pintarLidos)pintarLidos(box);
    var lb=lerB(),k=-1;lb.forEach(function(b,i){if(b.q==txt)k=i});
    if(k>=0){var ids=[];lista.forEach(function(G){G.l.forEach(function(r){ids.push(r.id)})});lb[k].v=ids;gravarB(lb)}
-   var sv=res.querySelector('.salvar-busca'),ja=k>=0;sv.hidden=!total;sv.disabled=ja;sv.textContent=ja?'Busca salva ✓':'Salvar esta busca';
+   var sv=res.querySelector('.salvar-busca'),ja=k>=0;sv.hidden=false;sv.disabled=ja||!total;sv.textContent=ja?'Busca salva ✓':'Salvar esta busca';
    document.body.classList.add('buscando');if(!opc.manterRolagem)window.scrollTo(0,0)})()}
  /* B7: o termo vai para o endereco; a primeira tecla cria uma entrada no historico (Voltar desfaz a busca) */
  function urlQ(txt){var u=new URL(location.href);if((u.searchParams.get('q')||'')==txt)return;

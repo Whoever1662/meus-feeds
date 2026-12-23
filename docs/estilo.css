@@ -1,10 +1,13 @@
 /* ---- css/10-paleta.css ---- */
-/* Paleta (v158): sistema de cores unico, a partir do azul indigo da v156. Todas as cores do site ficam aqui;
-   o resto do CSS so usa estas variaveis. Claro primeiro; escuro no bloco prefers-color-scheme:dark.
+/* Paleta (v167): visual limpo no modelo do Domingo de Prova: fundo branco, texto quase preto, cinza para o
+   secundario, bordas finas, um azul so para links e ativos, botao principal preto, sem sombras.
+   TODAS as cores do site ficam aqui; o resto do CSS so usa estas variaveis. Para mudar o visual do site,
+   mude so este arquivo. Claro primeiro; escuro no bloco prefers-color-scheme:dark.
    Significados (um so por cor):
-   --acento   cor principal: botoes, links, aba e pilula ativas, filtros (Fisica e Farmacia usam a mesma)
+   --acento   azul: links, aba e pilula ativas, filtros
+   --botao    botao principal (preto no claro, branco no escuro): Feed RSS, Abrir
    --ouro     destaque: "Destaque", tema forte, estrela; e a mesma familia da afinidade 5
-   --afin1..5 afinidade 1 a 5 (barra, borda esquerda e fundo suave do cartao com --afinN-fundo)
+   --afin1..5 afinidade 1 a 5 (barra e borda esquerda do cartao; o fundo do cartao fica neutro)
    --novo     verde: so "do dia" (faixa a esquerda, ponto e selo Novo)
    --verm/--notif vermelho: so avisos, prazo curto, erro e selo +N
    --lido-*   cinza: so lido e desativado */
@@ -12,13 +15,13 @@
 .bq-prazo{--bq:var(--verm)}
 .bq-previstos{background:none}
 :root{
---bg:#f4f5f8;--sup:#fff;--tinta:#232838;--sub:#5f6677;--borda:#e1e4ec;--linha:#e1e4ec;--cinza2:#eceef4;
---acento:#4c56c9;--acento2:#eceefb;--acento3:#c8ccf3;--sobre-acento:#fff;
---topo:#eceef6;--topo2:#e4e7f2;--topo-tinta:#2a3050;--topo-sub:#5d6482;--topo-borda:#d8dcea;
---raio:12px;--sombra:0 1px 2px rgba(35,40,56,.05),0 1px 3px rgba(35,40,56,.04);--sombra2:0 4px 14px rgba(35,40,56,.08);--sombra-botao:rgba(35,40,56,.18);--sombra-abas:rgba(35,40,56,.06);--preto:#000;
+--bg:#fff;--sup:#fff;--tinta:#111827;--sub:#5b6472;--borda:#e5e7eb;--linha:#eceef1;--cinza2:#f5f6f8;--fonte:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--botao:#111827;--sobre-botao:#fff;
+--acento:#1f4fd8;--acento2:#eef3ff;--acento3:#c7d6fb;--sobre-acento:#fff;
+--topo:#fff;--topo2:#f5f6f8;--topo-tinta:#111827;--topo-sub:#5b6472;--topo-borda:#e5e7eb;--topo-bt:var(--botao);--topo-bt-tinta:var(--sobre-botao);
+--raio:10px;--sombra:none;--sombra2:0 4px 14px rgba(17,24,39,.08);--sombra-botao:rgba(35,40,56,.18);--sombra-abas:rgba(35,40,56,.06);--preto:#000;
 /* afinidade 1 (ceu) a 5 (ambar): cinco matizes bem separados, longe do verde do dia e do cinza do lido */
 --afin1:#1e9bc4;--afin2:#3f63d6;--afin3:#8048d4;--afin4:#c43d92;--afin5:#d4870f;--afin-vazio:#e6e8ef;
---afin1-fundo:#ddf0f6;--afin2-fundo:#e2e8f9;--afin3-fundo:#ece4f9;--afin4-fundo:#f6e2ef;--afin5-fundo:#f9eddb;
+--afin1-fundo:var(--sup);--afin2-fundo:var(--sup);--afin3-fundo:var(--sup);--afin4-fundo:var(--sup);--afin5-fundo:var(--sup);
 /* destaque (ambar, familia da afinidade 5) */
 --ouro:#b7791f;--dest1:#fbf4e4;--dest2:#fdf9ef;--dest-borda:#ecd49a;--dest-tinta:#7d5a14;
 /* do dia (verde) */
@@ -26,7 +29,7 @@
 /* aviso, erro e +N (vermelho) */
 --verm:#b23a31;--verm2:#fbeeec;--verm3:#f0c4bf;--notif:#b23a31;--notif-tinta:#fff;
 /* lido e desativado (cinza) */
---lido-tinta:#6b7180;--lido-fundo:#eef0f3;--lido-borda:#d3d6df;--lido-check:#7c8293;
+--lido-tinta:#6b7280;--lido-fundo:#f6f7f9;--lido-borda:#dfe2e7;--lido-check:#8a919e;
 /* apelidos: nomes antigos apontando para as cores acima (nada de cor nova aqui) */
 --s1:var(--afin1);--s2:var(--afin2);--s3:var(--afin3);--s4:var(--afin4);--s5:var(--afin5);--s4bg:var(--afin4-fundo);--s5bg:var(--dest1);
 --fisica:var(--acento);--fisica2:var(--acento2);--farmacia:var(--acento);--farmacia2:var(--acento2);--azul:var(--acento);--azul2:var(--acento2);
@@ -40,15 +43,15 @@
 --novo-fundo:var(--sup);--suave:var(--sub);--pulso-fim:rgba(0,0,0,0)}
 @media (prefers-color-scheme:dark){
 :root{
---bg:#14161c;--sup:#1b1e26;--tinta:#e6e8ef;--sub:#a3a8b8;--borda:#2c303c;--linha:#2c303c;--cinza2:#232733;
---acento:#a2a8f5;--acento2:#23264a;--acento3:#3d4280;--sobre-acento:#14161c;
---topo:#1d2029;--topo2:#22252f;--topo-tinta:#e6e8ef;--topo-sub:#a3a8b8;--topo-borda:#2e3240;
+--bg:#101217;--sup:#161920;--tinta:#eceef2;--sub:#a1a8b5;--borda:#2a2e37;--linha:#23262e;--cinza2:#1d2028;--botao:#eceef2;--sobre-botao:#101217;
+--acento:#8fb0ff;--acento2:#1a2440;--acento3:#33467a;--sobre-acento:#101217;
+--topo:#101217;--topo2:#161920;--topo-tinta:#eceef2;--topo-sub:#a1a8b5;--topo-borda:#2a2e37;
 --afin1:#5cc6e6;--afin2:#8aa2f7;--afin3:#b893f5;--afin4:#ef88c6;--afin5:#f0b04a;--afin-vazio:#30343f;
---afin1-fundo:#28404c;--afin2-fundo:#313850;--afin3-fundo:#3a354f;--afin4-fundo:#453346;--afin5-fundo:#463b2d;
+--afin1-fundo:var(--sup);--afin2-fundo:var(--sup);--afin3-fundo:var(--sup);--afin4-fundo:var(--sup);--afin5-fundo:var(--sup);
 --ouro:#e3b25c;--dest1:#2a2416;--dest2:#221e14;--dest-borda:#5a4a22;--dest-tinta:#ecc879;
 --novo:#7fc9a8;--novo2:#18291f;
 --verm:#ef8a80;--verm2:#2e1a1a;--verm3:#5a2c28;--notif:#d0453d;--notif-tinta:#fff;
---lido-tinta:#7c8293;--lido-fundo:#15171d;--lido-borda:#30343f;--lido-check:#7c8293}
+--lido-tinta:#7d8492;--lido-fundo:#13151a;--lido-borda:#2a2e37;--lido-check:#7d8492}
 }
 /* ---- css/20-base.css ---- */
 /* Base: corpo da pagina, topo, barra de abas, busca, botoes e transicao entre paginas. */
@@ -1222,36 +1225,53 @@ details.esp-enc li small{color:var(--sub)}
 /* v164: +N vermelho nas secoes da barra de Fisica e Farmacia com itens novos nao lidos */
 .area-nav a .nv-sec{display:inline-block;margin-left:6px;background:var(--notif);color:var(--notif-tinta);font-weight:700;font-size:.68rem;line-height:16px;padding:0 6px;border-radius:999px}
 .area-nav a.ativa .nv-sec{box-shadow:0 0 0 1.5px var(--sup)}
-/* v165: Hoje mais simples. Areas vazias somem (Seguindo sem nada seguido, prazos da semana sem nada);
-   cada area tem um titulo so, com o link na mesma linha; atalhos numa fileira de pilulas; cabecalho de bloco
-   numa linha (nome, quantos, link e o botao Marcar lidos). */
+/* ===== v167: visual limpo (modelo Domingo de Prova) =====
+   As cores vem todas do 10-paleta.css. Este bloco so arruma forma: letra, topo, abas, cartoes e o Hoje.
+   Hoje (v165/v166): areas vazias somem; um titulo por area com o link na mesma linha; atalhos em pilulas;
+   cabecalho de bloco numa linha com o botao "Marcar lidos" (posto pelo cedo.js). */
+body{font-family:var(--fonte);background:var(--bg)}
+.serif,.marca b,.hoje-topo h1{font-family:var(--fonte)}
+h1,h2,h3{letter-spacing:-.015em}
+.marca small:not(.q-cel){display:none}
+.bt-rss{border-radius:8px;font-weight:600;box-shadow:none}
+nav.abas-faixa a.ativa{color:var(--tinta);box-shadow:inset 0 -2px 0 var(--tinta)}
+nav.abas-faixa a.ativa .n{background:var(--tinta);color:var(--bg)}
+.hoje-topo h1{font-size:2rem;font-weight:800;letter-spacing:-.03em;line-height:1.15}
+@media (max-width:560px){.hoje-topo h1{font-size:1.5rem}}
+/* cartoes: brancos, borda fina, afinidade numa faixa fina a esquerda, sem sombra */
+.lista>.card,.lista-grade>.card,.card.v143,.card.compacto{box-shadow:none;border:1px solid var(--borda);border-left-width:3px;border-radius:var(--raio)}
+.card.v143 h3{font-weight:700}
+.card.v143 .card-acoes{border-top:0;padding-top:4px}
+.card.v143 .card-acoes a.abrir{background:var(--botao);color:var(--sobre-botao);border-radius:8px;box-shadow:none}
+.card.v143 .card-acoes a.abrir::after{content:none}
+.card.v143 .card-acoes button.seguir,.card.v143 .card-acoes .ocultar{border:1px solid var(--borda);border-radius:8px;background:var(--sup);color:var(--tinta)}
+.card.lido,.card.lido[data-id]{background:var(--lido-fundo)}
+/* Hoje */
 #p-hoje .area-seguindo:has(.seg-vazio),#p-hoje .area-semana:has(.linhas[hidden]){display:none}
+#p-hoje .card.compacto[hidden],#p-hoje .bloco.bq[hidden],.marcar-bloco[hidden]{display:none}
 .area-tit .area-links{margin-left:auto;display:flex;gap:12px;align-items:center;text-transform:none;letter-spacing:0;font-weight:600;font-size:.84rem}
 #p-hoje>.area>.area-tit span.area-links,#p-hoje>.area>.area-tit .area-links span{width:auto;height:auto;border-radius:0;background:none}
 #p-hoje .area-tit .seg-resumo{color:var(--sub);font-weight:500}
 .atalhos{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.atalho{flex-direction:row;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;box-shadow:none}
+.atalho{flex:0 0 auto;width:auto;min-width:0;flex-direction:row;align-items:center;gap:7px;padding:7px 14px;border-radius:8px;box-shadow:none}
 .atalho b{font-size:.95rem;line-height:1.2;color:var(--sub)}
 .atalho span{font-weight:650}
-.atalho i{background:var(--notif);color:var(--notif-tinta);border:0;padding:0 7px;font-size:.72rem;line-height:1.6}
+.atalho i{background:var(--notif);color:var(--notif-tinta);border:0;padding:0 7px;font-size:.72rem;line-height:1.6;border-radius:999px}
 @media (max-width:560px){.atalhos>.atalho:last-child:nth-child(odd){grid-column:auto}}
+.atalho,.atalho span,.atalho b,.bq-topo h2,.marcar-bloco{white-space:nowrap}
 .bq-topo,#p-hoje .bq-topo{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding-left:0;margin:0 0 10px}
 .bq-topo>div{flex:1 1 auto;min-width:0}
 .bq-topo h2{display:flex;align-items:center;gap:8px}
 .bq-topo .funil-passo,.bq .bq-topo .funil-passo{position:static;margin:0}
 .bq-topo>a,.bq-topo .bq-links{display:inline;margin:0;white-space:nowrap}
-.marcar-bloco{font:inherit;font-size:.8rem;font-weight:600;padding:4px 11px;border:1px solid var(--borda);border-radius:999px;background:var(--sup);color:var(--tinta);cursor:pointer;white-space:nowrap}
-.marcar-bloco:hover{border-color:var(--acento);color:var(--acento)}
-.marcar-bloco[hidden]{display:none}
+.marcar-bloco{font:inherit;font-size:.8rem;font-weight:600;padding:4px 11px;border:1px solid var(--borda);border-radius:8px;background:var(--sup);color:var(--tinta);cursor:pointer}
+.marcar-bloco:hover{border-color:var(--tinta)}
 .dia-topo{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
 .dia-topo .marcar-bloco{margin-left:auto}
 .hoje-nov{margin-top:6px}
 .hoje-topo p{margin-bottom:6px}
-.atalho,.atalho span,.atalho b,.bq-topo h2,.marcar-bloco{white-space:nowrap}
-.atalho{width:auto;min-width:0;flex:0 0 auto}
-/* v166: no Hoje, a linha do edital novo fica so com afinidade, titulo e prazo (o bloco ja diz que e Fisica) */
 #p-hoje .bq-concursos .card.compacto .meta .tag,#p-hoje .bq-farmacia .card.compacto .meta .tag{display:none}
-#p-hoje .card.compacto[hidden],#p-hoje .bloco.bq[hidden]{display:none}
+@media (min-width:761px){.bt-rss{margin-left:auto}}
 /* ---- css/60-navegador-antigo.css ---- */
 /* Navegadores antigos (sem aspect-ratio): versao simples, com cores fixas de proposito. */
 @supports not (aspect-ratio:1/1){

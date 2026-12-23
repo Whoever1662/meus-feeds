@@ -10,7 +10,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:2a1ffa6cf0516f72-20270114-insc@meus-feeds
-DTSTAMP:20261223T161512Z
+DTSTAMP:20261223T180208Z
 DTSTART;VALUE=DATE:20270114
 DTEND;VALUE=DATE:20270115
 SUMMARY:Vagas · ensino fundamental · inscrições · Concurso Comando da 
@@ -23,7 +23,7 @@ URL:https://whoever1662.github.io/meus-feeds/./#seguindo
 END:VEVENT
 BEGIN:VEVENT
 UID:2a1ffa6cf0516f72-20270125-insc@meus-feeds
-DTSTAMP:20261223T161512Z
+DTSTAMP:20261223T180208Z
 DTSTART;VALUE=DATE:20270125
 DTEND;VALUE=DATE:20270126
 SUMMARY:Inscrições · Concurso Comando da Marinha 2026 - Serviço de Sele
@@ -36,7 +36,7 @@ URL:https://whoever1662.github.io/meus-feeds/./#seguindo
 END:VEVENT
 BEGIN:VEVENT
 UID:2a1ffa6cf0516f72-20270129-isen@meus-feeds
-DTSTAMP:20261223T161512Z
+DTSTAMP:20261223T180208Z
 DTSTART;VALUE=DATE:20270129
 DTEND;VALUE=DATE:20270130
 SUMMARY:Pedido de isenção · Concurso Comando da Marinha 2026 - Serviço 
@@ -49,7 +49,7 @@ URL:https://whoever1662.github.io/meus-feeds/./#seguindo
 END:VEVENT
 BEGIN:VEVENT
 UID:2a1ffa6cf0516f72-20270203-insc@meus-feeds
-DTSTAMP:20261223T161512Z
+DTSTAMP:20261223T180208Z
 DTSTART;VALUE=DATE:20270203
 DTEND;VALUE=DATE:20270204
 SUMMARY:Inscrições · Concurso Comando da Marinha 2026 - Serviço de Sele
@@ -62,7 +62,7 @@ URL:https://whoever1662.github.io/meus-feeds/./#seguindo
 END:VEVENT
 BEGIN:VEVENT
 UID:2a1ffa6cf0516f72-20270211-isen@meus-feeds
-DTSTAMP:20261223T161512Z
+DTSTAMP:20261223T180208Z
 DTSTART;VALUE=DATE:20270211
 DTEND;VALUE=DATE:20270212
 SUMMARY:Divulgação das solicitações de isenções · Concurso Comando d
@@ -75,7 +75,7 @@ URL:https://whoever1662.github.io/meus-feeds/./#seguindo
 END:VEVENT
 BEGIN:VEVENT
 UID:2a1ffa6cf0516f72-20270216-isen@meus-feeds
-DTSTAMP:20261223T161512Z
+DTSTAMP:20261223T180208Z
 DTSTART;VALUE=DATE:20270216
 DTEND;VALUE=DATE:20270217
 SUMMARY:Recurso das isenções · Concurso Comando da Marinha 2026 - Servi
@@ -88,7 +88,7 @@ URL:https://whoever1662.github.io/meus-feeds/./#seguindo
 END:VEVENT
 BEGIN:VEVENT
 UID:2a1ffa6cf0516f72-20270224-insc@meus-feeds
-DTSTAMP:20261223T161512Z
+DTSTAMP:20261223T180208Z
 DTSTART;VALUE=DATE:20270224
 DTEND;VALUE=DATE:20270225
 SUMMARY:Inscrições · Concurso Comando da Marinha 2026 - Serviço de Sele
@@ -101,7 +101,7 @@ URL:https://whoever1662.github.io/meus-feeds/./#seguindo
 END:VEVENT
 BEGIN:VEVENT
 UID:2a1ffa6cf0516f72-20270225-insc@meus-feeds
-DTSTAMP:20261223T161512Z
+DTSTAMP:20261223T180208Z
 DTSTART;VALUE=DATE:20270225
 DTEND;VALUE=DATE:20270226
 SUMMARY:Inscrições · Concurso Comando da Marinha 2026 - Serviço de Sele
@@ -114,7 +114,7 @@ URL:https://whoever1662.github.io/meus-feeds/./#seguindo
 END:VEVENT
 BEGIN:VEVENT
 UID:2a1ffa6cf0516f72-20270303-insc@meus-feeds
-DTSTAMP:20261223T161512Z
+DTSTAMP:20261223T180208Z
 DTSTART;VALUE=DATE:20270303
 DTEND;VALUE=DATE:20270304
 SUMMARY:Data limite para pagamento da taxa de inscrição · Concurso Coman
@@ -127,7 +127,7 @@ URL:https://whoever1662.github.io/meus-feeds/./#seguindo
 END:VEVENT
 BEGIN:VEVENT
 UID:2a1ffa6cf0516f72-20270425-prova@meus-feeds
-DTSTAMP:20261223T161512Z
+DTSTAMP:20261223T180208Z
 DTSTART;VALUE=DATE:20270425
 DTEND;VALUE=DATE:20270426
 SUMMARY:Prova · Concurso Comando da Marinha 2026 - Serviço de Seleção d
@@ -140,7 +140,7 @@ URL:https://whoever1662.github.io/meus-feeds/./#seguindo
 END:VEVENT
 BEGIN:VEVENT
 UID:2a1ffa6cf0516f72-20270427-prova@meus-feeds
-DTSTAMP:20261223T161512Z
+DTSTAMP:20261223T180208Z
 DTSTART;VALUE=DATE:20270427
 DTEND;VALUE=DATE:20270428
 SUMMARY:Prova · Concurso Comando da Marinha 2026 - Serviço de Seleção d
@@ -153,7 +153,7 @@ URL:https://whoever1662.github.io/meus-feeds/./#seguindo
 END:VEVENT
 BEGIN:VEVENT
 UID:2a1ffa6cf0516f72-20270614-res@meus-feeds
-DTSTAMP:20261223T161512Z
+DTSTAMP:20261223T180208Z
 DTSTART;VALUE=DATE:20270614
 DTEND;VALUE=DATE:20270615
 SUMMARY:Resultado (início) · Concurso Comando da Marinha 2026 - Serviço 
@@ -166,7 +166,7 @@ URL:https://whoever1662.github.io/meus-feeds/./#seguindo
 END:VEVENT
 BEGIN:VEVENT
 UID:2a1ffa6cf0516f72-20270702-res@meus-feeds
-DTSTAMP:20261223T161512Z
+DTSTAMP:20261223T180208Z
 DTSTART;VALUE=DATE:20270702
 DTEND;VALUE=DATE:20270703
 SUMMARY:Resultado (fim) · Concurso Comando da Marinha 2026 - Serviço de S
@@ -179,7 +179,7 @@ URL:https://whoever1662.github.io/meus-feeds/./#seguindo
 END:VEVENT
 BEGIN:VEVENT
 UID:2a1ffa6cf0516f72-20270705-etapa@meus-feeds
-DTSTAMP:20261223T161512Z
+DTSTAMP:20261223T180208Z
 DTSTART;VALUE=DATE:20270705
 DTEND;VALUE=DATE:20270706
 SUMMARY:Entrega de Documentos para VD (início) · Concurso Comando da Mari
@@ -192,7 +192,7 @@ URL:https://whoever1662.github.io/meus-feeds/./#seguindo
 END:VEVENT
 BEGIN:VEVENT
 UID:2a1ffa6cf0516f72-20270719-etapa@meus-feeds
-DTSTAMP:20261223T161512Z
+DTSTAMP:20261223T180208Z
 DTSTART;VALUE=DATE:20270719
 DTEND;VALUE=DATE:20270720
 SUMMARY:Entrega de documentos para o PVDC-IND e PVDC-QUI (início) · Concu
@@ -205,7 +205,7 @@ URL:https://whoever1662.github.io/meus-feeds/./#seguindo
 END:VEVENT
 BEGIN:VEVENT
 UID:2a1ffa6cf0516f72-20270813-etapa@meus-feeds
-DTSTAMP:20261223T161512Z
+DTSTAMP:20261223T180208Z
 DTSTART;VALUE=DATE:20270813
 DTEND;VALUE=DATE:20270814
 SUMMARY:Entrega de documentos para o PVDC-IND e PVDC-QUI (fim) · Concurso 
@@ -218,7 +218,7 @@ URL:https://whoever1662.github.io/meus-feeds/./#seguindo
 END:VEVENT
 BEGIN:VEVENT
 UID:2a1ffa6cf0516f72-20270920-res@meus-feeds
-DTSTAMP:20261223T161512Z
+DTSTAMP:20261223T180208Z
 DTSTART;VALUE=DATE:20270920
 DTEND;VALUE=DATE:20270921
 SUMMARY:Divulgação do resultado definitivo da VD (início) · Concurso Co
@@ -231,7 +231,7 @@ URL:https://whoever1662.github.io/meus-feeds/./#seguindo
 END:VEVENT
 BEGIN:VEVENT
 UID:2a1ffa6cf0516f72-20270924-res@meus-feeds
-DTSTAMP:20261223T161512Z
+DTSTAMP:20261223T180208Z
 DTSTART;VALUE=DATE:20270924
 DTEND;VALUE=DATE:20270925
 SUMMARY:Divulgação do resultado definitivo da VD (fim) · Concurso Comand
@@ -244,7 +244,7 @@ URL:https://whoever1662.github.io/meus-feeds/./#seguindo
 END:VEVENT
 BEGIN:VEVENT
 UID:2a1ffa6cf0516f72-20271008-etapa@meus-feeds
-DTSTAMP:20261223T161512Z
+DTSTAMP:20261223T180208Z
 DTSTART;VALUE=DATE:20271008
 DTEND;VALUE=DATE:20271009
 SUMMARY:Entrega de Documentos para VD (fim) · Concurso Comando da Marinha 
@@ -257,7 +257,7 @@ URL:https://whoever1662.github.io/meus-feeds/./#seguindo
 END:VEVENT
 BEGIN:VEVENT
 UID:2a1ffa6cf0516f72-20271013-res@meus-feeds
-DTSTAMP:20261223T161512Z
+DTSTAMP:20261223T180208Z
 DTSTART;VALUE=DATE:20271013
 DTEND;VALUE=DATE:20271014
 SUMMARY:Divulgação do resultado definitivo dos PCAd (início) · Concurso

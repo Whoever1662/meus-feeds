@@ -43,6 +43,11 @@ def _prev_novo(x):
     return bool(x.get("nasceu")) and time.time() - x["nasceu"] < DIAS_PREV_NOVO * 86400
 
 
+def id_previsto(x):
+    """v168: id do previsto (o mesmo de antes: 'p' + 10 digitos do sha1 do nome normalizado)."""
+    return "p" + hashlib.sha1(norm(x["nome"]).encode()).hexdigest()[:10]
+
+
 def _cartao_previsto(x, rotulo_aba=""):
     etapa = _ETAPA_FUNIL.get(x["situacao"], 0)
     rot, cls = _SITUACAO.get(x["situacao"], ("Previsto", "an"))
@@ -90,7 +95,7 @@ def _cartao_previsto(x, rotulo_aba=""):
                           f"{esc(f.get('f') or 'fonte')}</a>" for f in fontes)
         linhas.append(f"<div class='prev-rodape'>{n} notícia{'s' if n != 1 else ''} · Fontes: {links}</div>")
     return (f"<article class='prev prev-{cls}{' prev-novo' if novo else ''}' data-s='{esc(x['situacao'])}' "
-            f"data-id='p{hashlib.sha1(norm(x['nome']).encode()).hexdigest()[:10]}'"
+            f"data-id='{id_previsto(x)}' id='{id_previsto(x)}'"
             + attrs_busca(x["nome"], _TIPO.get(x.get("tipo"), x.get("tipo") or ""), "",
                           " ".join(str(x.get(k) or "") for k in ("resumo", "exigencia", "quando", "area_ok")), "", "-")
             + ">"
@@ -99,7 +104,10 @@ def _cartao_previsto(x, rotulo_aba=""):
             + ("<span class='selo-novo'>NOVO</span>" if novo else "") + "</div>"
             f"<h3>{esc(x['nome'])}</h3>" + "".join(linhas)
             # v158: Ocultar tambem nos previstos (o mesmo do cartao de edital)
-            + "<div class='card-acoes prev-acoes'><button class='ocultar' aria-label='Ocultar este item neste navegador' "
+            # v168: Seguir tambem nos previstos (entra em Seguindo; quando o edital sai, ele aparece em Editais)
+            + f"<div class='card-acoes prev-acoes'><button class='seguir' data-f='{id_previsto(x)}' data-t='p' aria-pressed='false' "
+              "title='Seguir: o previsto aparece em Seguindo'>☆ Seguir</button>"
+              "<button class='ocultar' aria-label='Ocultar este item neste navegador' "
               "title='Tirar este item do site (neste navegador)'>✕ Ocultar</button></div></article>")
 
 

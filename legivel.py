@@ -192,6 +192,9 @@ def texto(t):
         t = novo
     if "$" in t:
         t = _DOLAR.sub(_troca, t)
+        # v168: "$" sem par (resumo cortado no meio da formula): converte o resto e tira o cifrao
+        if t.count("$") == 1:
+            t = re.sub(r"\$(?!\s)([^$]{1,200})$", lambda m: _formula(m.group(1)), t)
     if "\\" in t:                          # v158: comandos de texto do LaTeX fora de $...$
         t = re.sub(r"\\(?:cite[tp]?|ref|eqref|label|footnote)\*?\{[^{}]*\}", "", t)
         t = re.sub(r"\\(?:textit|textbf|textrm|textsc|texttt|emph|text|mathrm|mathbf|mathit)\{([^{}]*)\}", r"\1", t)
@@ -205,6 +208,13 @@ def texto(t):
     if "<" in t:
         t = indices_html(t)
     t = formulas_soltas(t)
+    # v168: indice solto fora de $...$ ("T_1/3MX_2", "Mn^{2+}"): vira subscrito/sobrescrito de verdade
+    if "_" in t or "^" in t:
+        def _ind(m, tab):
+            g = m.group(1)
+            return "".join(tab.get(c, c) for c in g) if all(c in tab or c == "/" for c in g) else m.group(0)
+        t = re.sub(r"(?<=[A-Za-z0-9)\]])_\{?([0-9]{1,3}(?:/[0-9]{1,3})?|[0-9+\-]{1,3})\}?", lambda m: _ind(m, _BAIXO), t)
+        t = re.sub(r"(?<=[A-Za-z0-9)\]])\^\{?([0-9+\-−]{1,3})\}?", lambda m: _ind(m, {**_ALTO, "−": "⁻"}), t)
     # v158: "( X = S, Se )" -> "(X = S, Se)"; espacos duplos que o LaTeX deixou
     t = re.sub(r"\(\s+", "(", t)
     t = re.sub(r"\s+\)", ")", t)

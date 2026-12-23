@@ -214,6 +214,11 @@ def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="",
                       f"{' data-c=1' if e.get('continua') else ''}></i>"
                       for aba in ("posdocs", "oportunidades", "especializacoes") for e in por_aba.get(aba, [])
                       if id_seguir(e) and not e.get("ficha"))
+    # v168: previstos seguidos (sem ficha: o link leva ao cartao na pagina de Previstos)
+    t_itens += "".join(f"<i data-f='{id_previsto(x)}' data-nome='{esc(x['nome'])}' data-tipo='previstos' data-fim='0' "
+                       f"data-s='0' data-sit='{esc(x.get('situacao') or '')}' "
+                       f"data-href='{rota(x.get('aba') or 'concursos', 1)}#{id_previsto(x)}'></i>"
+                       for x in previstos or [] if x.get("nome") and not x.get("saiu"))
     t_ev = "".join(f"<i data-f='{esc(id_seguir(e))}' data-d='{(d - h0).days}'></i>"
                    for d, _, _, e in eventos if id_seguir(e) and 0 <= (d - h0).days < DIAS_NO_CALENDARIO)
     dados = (f"<template id='t-itens'>{t_itens}</template><template id='t-ev'>{t_ev}</template>")
@@ -255,7 +260,7 @@ def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="",
     _GER.update(aba=None, pag=None)
     busca_html = (cabecalho("", "", contagem, atualizado) + "<main id='conteudo'>"
                   "<section class='painel ativo' id='p-busca'><div class='busca-topo'><h2>Resultados</h2>"
-                  "<span class='qtd'></span><button class='acao salvar-busca' hidden>Salvar esta busca</button>"
+                  "<span class='qtd'></span><button class='acao salvar-busca' disabled>Salvar esta busca</button>"
                   "<button class='acao limpar-busca'>Limpar busca ✕</button></div>"
                   "<p class='legenda busca-dica'>Dica: \"frase exata\", -palavra para excluir, uf:pe, prazo:15 "
                   "(fecha em até 15 dias), af:4 (afinidade 4 ou 5). Enter abre o primeiro resultado.</p>"

@@ -94,6 +94,9 @@ def ficha(e, contagem, atualizado):
     if sid:
         lado.append(f"<button class='botao sec seguir' data-f='{esc(sid)}'" + ("" if e.get("ficha") else " data-t='o'")
                     + " aria-pressed='false' title='Seguir: o item aparece em Seguindo e na Agenda'>☆ Seguir</button>")
+        # v168: Copiar link do edital direto na ficha (o index.js, que esta pagina carrega, cuida do botao)
+        if url_segura(e.get("link")):
+            lado.append(f"<button class='botao sec copiar' data-href='{esc(url_segura(e['link']))}'>Copiar link do edital</button>")
     lado.append("</div>")
     if e.get("provas"):
         lado.append("<div class='secao' id='provas'><h2>Provas anteriores (PCI)</h2><ul class='provas-ficha'>"
@@ -424,7 +427,8 @@ def _card(e, sem_estrelas=False):
             + (f"<p class='motivos' tabindex='0' title='Toque para ver todos os motivos'>{esc(' · '.join(e['motivos']))}</p>"
                if e.get("motivos") else "")
             + _tambem_em(e)
-            + f"<div class='card-acoes'><a class='acao abrir' href='e/{e['guid']}/'>Abrir</a>{seguir}"
+            # v168: sem o botao Abrir (o titulo ja abre a ficha); Seguir e Ocultar ficam numa linha curta
+            + f"<div class='card-acoes'>{seguir}"
               "<button class='ocultar' aria-label='Ocultar este item neste navegador' "
               "title='Tirar este item do site (neste navegador)'>✕ Ocultar</button></div>"
             + "</div>")

@@ -3,7 +3,7 @@
 <title>Artigos do dia</title>
 <link>http://feeds.aps.org/rss/recent/prl.xml</link>
 <description>Feed gerado de http://feeds.aps.org/rss/recent/prl.xml</description>
-<lastBuildDate>Tue, 22 Dec 2026 23:52:45 GMT</lastBuildDate>
+<lastBuildDate>Wed, 23 Dec 2026 04:10:11 GMT</lastBuildDate>
 <item>
 <title>[AVISO] Voltou a funcionar: INCT NeuroComp - Oportunidades</title>
 <link>https://inctneurocomp.substack.com/feed</link>
@@ -17,6 +17,51 @@
 <guid isPermaLink="false">aviso-c4e2dd4abc55ec8a</guid>
 <pubDate>Thu, 17 Dec 2026 21:54:37 GMT</pubDate>
 <description>INCT NeuroComp - Oportunidades: 6 execuções seguidas sem dados; erro ao acessar a página (https://inctneurocomp.substack.com/feed: 403 Client Error: Forbidden for url: https://inctneurocomp.substack.com/feed). Página: https://inctneurocomp.substack.com/feed</description>
+</item>
+<item>
+<title>★★★★★ 1. [arXiv mes-hall] Emergence of ultrashort nanoscale spin-wave fronts in antiferromagnets</title>
+<link>https://arxiv.org/abs/2612.31787</link>
+<guid isPermaLink="false">ce92bc0997ba77f3</guid>
+<pubDate>Wed, 23 Dec 2026 04:10:10 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;1º de 5 do dia&lt;/b&gt; · afinidade alta (40 pontos) · grupo seguido, magnon, magnonic, spin wave, antiferromagnet, spintronic&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; P. K. Kim, J. Groefsema, M. B. Strugatsky, S. V. Yagupov, B. A. Ivanov, A. V. Kimel, D. Afanasiev&lt;/p&gt;
+&lt;p&gt;Whether spintronics and magnonics can reach terabit-per-second (Tb/s) data processing rates hinges, in part, on our understanding of how picosecond spin-wave pulses propagate through magnetic media. Antiferromagnets are particularly promising platforms in this regard because their spin-wave dispersion can become nearly linear over a broad frequency range. Consequently, different spectral components of an ultrashort spin-wave pulse can propagate with nearly identical group velocities, preserving the pulse duration and amplitude over macroscopic distances. Yet, how ultrashort broadband spin-wave pulses evolve when propagating over long distances remains largely unexplored. Here, we investigate the propagation of optically generated coherent ultrashort spin pulses in antiferromagnetic FeBO₃ over distances exceeding 15 μm and show that the wavepacket separates into two distinct contributions: a dispersive progressively broadening low-frequency tail and a nearly nondispersive high-frequency front that propagates with little change in shape. The latter forms a highly localized pulse with a duration of approximately 5 ps and a spatial extent below 100 nm, propagating at about 14 km/s with an estimated peak power exceeding 6 mW. Just as ultrashort optical pulses laid the foundations for nonlinear photonics, picosecond spin pulses could open new frontiers in nonlinear magnonics, paving the way for novel approaches to wave-based computing.&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;arXiv cond-mat.mes-hall (preprint, sem revisão por pares)&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>★★★★☆ 2. [Nat. Commun.] Realization of the ruby lattice antiferromagnet in layered transition-metal fluorides</title>
+<link>https://www.nature.com/articles/s41467-026-79771-4</link>
+<guid isPermaLink="false">11f04bac82ada3cf</guid>
+<pubDate>Wed, 23 Dec 2026 04:10:09 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;2º de 5 do dia&lt;/b&gt; · afinidade boa (24 pontos) · antiferromagnet, fluoride + antiferromagnet&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Harald O. Jeschke, Daniel Guterding, Pratyay Ghosh&lt;/p&gt;
+&lt;p&gt;Frustrated magnets provide fertile ground for unconventional magnetic and topological orders, but discovering materials that realize such physics remains challenging. Here, the authors identify the layered fluorides CsBaFe3F12 and CsBaCr3F12 as realizations of the frustrated ruby-lattice antiferromagnet, establishing a new materials platform for exploring competing magnetic interactions and complex magnetic orders.&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;Nature Communications&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>★★★★☆ 3. [PRB] Erratum: Unconventional superconductivity of an altermagnetic metal: Polarized BCS and inhomogeneous FFLO states [Phys. Rev. B 112 , 184501 (2025)]</title>
+<link>http://link.aps.org/doi/10.1103/z1nw-fs2b</link>
+<guid isPermaLink="false">4890aab70a32a56e</guid>
+<pubDate>Wed, 23 Dec 2026 04:10:08 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;3º de 5 do dia&lt;/b&gt; · afinidade boa (20 pontos) · altermagnet&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Hui Hu, Zhao Liu, Xia-Ji Liu&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;A revista não divulga o abstract fora do site; abra o link.&lt;/i&gt;&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;Physical Review B&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>★★★☆☆ 4. [arXiv mtrl-sci] Planar-Chiral d-Wave Altermagnetism</title>
+<link>https://arxiv.org/abs/2612.34905</link>
+<guid isPermaLink="false">50022789424ecf12</guid>
+<pubDate>Wed, 23 Dec 2026 04:10:07 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;4º de 5 do dia&lt;/b&gt; · afinidade média (19 pontos) · altermagnet&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Yifan Li, Yixuan Che, Haifeng Lv, Xiaojun Wu, Jinlong Yang&lt;/p&gt;
+&lt;p&gt;The fourfold spin-group symmetry of d-wave altermagnet enforces alternating signs of the nonrelativistic spin splitting but does not fix the nodal directions. We show that planar chirality removes the additional symmetries that pin the nodes to high-symmetry directions, allowing the two d-wave harmonics to mix. A two-dimensional (2D) eight-band tight-binding model for the plane perpendicular to the fourfold axis exhibits curved spin-degeneracy lines and four symmetry-related configurations labeled by planar handedness χ and exchange configuration η. Reversing the handedness reflects the nodal texture, whereas time reversal changes the sign of the splitting without altering its zeros. First-principles calculations identify a 2D phenalenyl-based covalent network, PLY4-TOP, as a candidate planar-chiral altermagnet. The electron-doped network exhibits chirality-dependent spin transport, with the four states distinguished by their longitudinal and transverse spin conductivities. Planar chirality thus controls the geometry of the spin splitting separately from its overall sign reversal.&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;arXiv cond-mat.mtrl-sci (preprint, sem revisão por pares)&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>★★★☆☆ 5. [npj Quantum Mater.] Hidden memory above the Néel temperature programs antiferromagnetic order in Cr₂O₃</title>
+<link>https://www.nature.com/articles/s41535-026-00972-7</link>
+<guid isPermaLink="false">973f42e703c60106</guid>
+<pubDate>Wed, 23 Dec 2026 04:10:06 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;5º de 5 do dia&lt;/b&gt; · afinidade média (18 pontos) · grupo seguido, antiferromagnet&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Josiah Keagy, Sumukh Mahesh, Wei-Cheng Liao, Jing Shi&lt;/p&gt;
+&lt;p&gt;Hidden memory above the Néel temperature programs antiferromagnetic order in Cr₂O₃&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;npj Quantum Materials&lt;/i&gt;&lt;/p&gt;</description>
 </item>
 <item>
 <title>★★★★☆ 1. [arXiv mtrl-sci] Chiral Altermagnetism in V1/3NbS2</title>

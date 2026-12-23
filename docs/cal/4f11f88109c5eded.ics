@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//meus-feeds//calendario//PT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Helmholtz Association of German Research Centres: Postdoc (f/m
+ /d) / Co
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:4f11f88109c5eded-20270201-insc@meus-feeds
+DTSTAMP:20261223T041040Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Fim das inscrições · Helmholtz Association of German Research Ce
+ ntres: Postdoc (f/m/d) / Computational Physicist (f/m/d) - Thermal transpo
+ rt / Completed PhD in the fiel...
+DESCRIPTION:Pós-doc exterior · https://whoever1662.github.io/meus-feeds/e
+ /4f11f88109c5eded/
+URL:https://whoever1662.github.io/meus-feeds/e/4f11f88109c5eded/
+END:VEVENT
+END:VCALENDAR

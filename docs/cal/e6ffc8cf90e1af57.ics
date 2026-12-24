@@ -3,7 +3,8 @@ VERSION:2.0
 PRODID:-//meus-feeds//calendario//PT
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:Especialização em Ensino de Ciências\, Ciência é 10!
+X-WR-CALNAME:UFR: Concurso Público para Professores do Magistério Superio
+ r
 X-WR-TIMEZONE:America/Sao_Paulo
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H

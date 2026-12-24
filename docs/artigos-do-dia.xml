@@ -3,7 +3,7 @@
 <title>Artigos do dia</title>
 <link>http://feeds.aps.org/rss/recent/prl.xml</link>
 <description>Feed gerado de http://feeds.aps.org/rss/recent/prl.xml</description>
-<lastBuildDate>Wed, 23 Dec 2026 23:52:57 GMT</lastBuildDate>
+<lastBuildDate>Thu, 24 Dec 2026 04:10:25 GMT</lastBuildDate>
 <item>
 <title>[AVISO] Voltou a funcionar: INCT NeuroComp - Oportunidades</title>
 <link>https://inctneurocomp.substack.com/feed</link>
@@ -17,6 +17,50 @@
 <guid isPermaLink="false">aviso-c4e2dd4abc55ec8a</guid>
 <pubDate>Thu, 17 Dec 2026 21:54:37 GMT</pubDate>
 <description>INCT NeuroComp - Oportunidades: 6 execuções seguidas sem dados; erro ao acessar a página (https://inctneurocomp.substack.com/feed: 403 Client Error: Forbidden for url: https://inctneurocomp.substack.com/feed). Página: https://inctneurocomp.substack.com/feed</description>
+</item>
+<item>
+<title>★★★★★ 1. [arXiv mes-hall] Chiral Resonant Phase Control of Bragg Bandgaps in a Reconfigurable Magnonic Crystal</title>
+<link>https://arxiv.org/abs/2612.36343</link>
+<guid isPermaLink="false">82fc4ef5e8611f12</guid>
+<pubDate>Thu, 24 Dec 2026 04:10:24 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;1º de 5 do dia&lt;/b&gt; · afinidade alta (32 pontos) · grupo seguido, magnon, magnonic, spin wave, YIG, yttrium iron garnet&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Jiahui Bi, Weizhi Yan, Yifan Wang, Zhihui Yang, Rui Xiong, Kevin G. Fripp, Andrey V. Shytov, Volodymyr V. Kruglyak, Sebastiaan van Dijken, Huajun Qin&lt;/p&gt;
+&lt;p&gt;We realize a reconfigurable magnonic crystal in which local Fabry-Perot resonances control both the strengths and spectral positions of collective Bragg bandgaps. A periodic array of ferromagnetic nanostripes on a continuous yttrium-iron-garnet (YIG) film acts as an array of resonant spin-wave scatterers. The rapid variation of the single-resonator scattering phase near a Fabry-Perot resonance modifies the conventional Bragg condition, leading to anomalous bandgap trajectories and bandgap reordering. Chiral coupling of the resonator to counterpropagating spin waves leads to a direction-dependent phase winding and associated nonreciprocity of the band structure. Experiments, micromagnetic simulations, and transfer-matrix calculations quantitatively account for these effects through a generalized Bragg relation. By combining nanostripes with different switching fields, we achieve magnetically controlled reconfiguration of the effective lattice period and band structure. Our results establish chiral resonant phase engineering as a route to reconfigurable and nonreciprocal magnonic crystals.&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;arXiv cond-mat.mes-hall (preprint, sem revisão por pares)&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>★★★★☆ 2. [JMMM] Hybrid characterization of magnon–magnon coupling with an indirect anticrossing gap in synthetic antiferromagnets</title>
+<link>https://www.sciencedirect.com/science/article/pii/S0304885326010693?dgcid=rss_sd_all</link>
+<guid isPermaLink="false">9803105268a5b2bb</guid>
+<pubDate>Thu, 24 Dec 2026 04:10:23 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;2º de 5 do dia&lt;/b&gt; · afinidade boa (28 pontos) · magnon, antiferromagnet, antiferromagnet + magnon&lt;/p&gt;&lt;p&gt;1 February 2027 Source: Journal of Magnetism and Magnetic Materials, Volume 663 Author(s): Bo Hu, Wei He, Zhouzhou Sun, Jie Lu&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;Journal of Magnetism and Magnetic Materials&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>★★★★☆ 3. [arXiv mtrl-sci] Altermagnetic Canalization of Light</title>
+<link>https://arxiv.org/abs/2612.36268</link>
+<guid isPermaLink="false">388d386a60cc805e</guid>
+<pubDate>Thu, 24 Dec 2026 04:10:22 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;3º de 5 do dia&lt;/b&gt; · afinidade boa (22 pontos) · altermagnet, ferrimagnet&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Haiyu Meng, Jingming Wang, Huanhuan Yang, Zhengting Wu, Jianfeng Chen, Cheng-Wei Qiu, Yee Sin Ang&lt;/p&gt;
+&lt;p&gt;A waveguide confines light to its own real-space structure. Canalization lifts this spatial constraint by guiding light using momentum-space structure, where band geometry steers the beam, enabling light to be guided at any position in the bulk. Here we show that an altermagnetic photonic crystal exhibits altermagnetic canalization, in which light of opposite helicities is canalized along two orthogonal directions. This helicity-contrasting canalization arises from an altermagnetic steep-flat band: (i) the band is steep along one direction, along which light propagates; (ii) it is nearly flat along the orthogonal direction, which suppresses transverse spreading, so that light is canalized; and (iii) altermagnetic symmetry rotates the steep-flat orientation by 90° between opposite helicities --- the two helicities are thus canalized along orthogonal directions. Full-wave simulations of a gyromagnetic Lieb photonic crystal at microwave frequencies confirm both the altermagnetic steep-flat band and the altermagnetic canalization. As each helicity is canalized toward its own pair of edges, the transverse position and handedness of an excitation source can be extracted via a cross-strip readout, leading to pattern recognition and helicity-resolved imaging. Unbalancing the two bias fields further turns the crystal into a photonic ferrimagnet, in which only one helicity is canalized. These findings bring altermagnetic order into flat-band photonics and suggest C₄T symmetry as a general route to helicity- and spin-contrasting canalization in other altermagnetic wave systems.&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;arXiv cond-mat.mtrl-sci (preprint, sem revisão por pares)&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>★★★★☆ 4. [arXiv mtrl-sci] Revisiting the Proposed Monoclinic Symmetry of alfa-Fe2O3 (hematite): Assessment of Its Magnetic Structures and Implications for Altermagnetism</title>
+<link>https://arxiv.org/abs/2612.36519</link>
+<guid isPermaLink="false">fdad203eff77ed8f</guid>
+<pubDate>Thu, 24 Dec 2026 04:10:21 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;4º de 5 do dia&lt;/b&gt; · afinidade boa (22 pontos) · altermagnet, antiferromagnet&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; A. Martinelli, D. Peddis, S. Slimani&lt;/p&gt;
+&lt;p&gt;Previous studies have claimed the existence of a monoclinic structural distortion in alfa-Fe2O3 (hematite) at ambient conditions, based on microstructural analyses of high-resolution synchrotron X-ray powder diffraction data. In the present work, high-purity synthetic alfa-Fe2O3 was analysed at room temperature using high-resolution synchrotron X-ray powder diffraction and pair distribution function analysis. Both methods consistently confirm that alfa-Fe2O3 adopts a trigonal crystal structure, providing no experimental evidence for the previously proposed monoclinic distortion. Based on these findings and previously reported neutron diffraction results, the magnetic structures above and below the Morin transition are reassessed using symmetry analysis. The antiferromagnetic and weakly ferromagnetic structures are described by distinct magnetic irreducible representations and magnetic space groups. Furthermore, both magnetic structures belong to symmetry classes compatible with altermagnetism.&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;arXiv cond-mat.mtrl-sci (preprint, sem revisão por pares)&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>★★★★☆ 5. [arXiv mtrl-sci] Two-Dimensional Altermagnetism and Intertwined Orders in the Layered V2Se2O Family</title>
+<link>https://arxiv.org/abs/2612.36694</link>
+<guid isPermaLink="false">080708927d50dfc8</guid>
+<pubDate>Thu, 24 Dec 2026 04:10:20 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;5º de 5 do dia&lt;/b&gt; · afinidade boa (22 pontos) · altermagnet, antiferromagnet&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Xingkai Cheng, Junwei Liu&lt;/p&gt;
+&lt;p&gt;Identified as the momentum-space characteristic of altermagnets, crystal-symmetry-paired spin-momentum locking (CSML) provides a unified framework to understand novel responses in this unconventional spin-splitting antiferromagnets by revealing the corresponding microscopic mechanisms. Simultaneously, the CSML-governed features serve as the experimental fingerprint identifying altermagnetism. Recently, a series of scanning tunneling microscopy (STM) studies of the intercalated V2Se2O family has unified these concepts within a single microscopic framework by simultaneously resolving CSML signatures in both real and momentum space. Here we discuss how these developments provide a systematic approach to identifying altermagnetism through complementary dual-space measurements, combining real-space imaging of the C-paired sublattices with momentum-space scattering signatures governed by CSML. Together, these observations establish two-dimensional altermagnetism in the V2Se2O family. We further explore how the interplay of CSML with interlayer magnetic order, quasi-one-dimensional electronic structures and density-wave orders gives rise to novel phenomena in the V2Se2O family.&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;arXiv cond-mat.mtrl-sci (preprint, sem revisão por pares)&lt;/i&gt;&lt;/p&gt;</description>
 </item>
 <item>
 <title>★★★★★ 1. [arXiv mes-hall] Emergence of ultrashort nanoscale spin-wave fronts in antiferromagnets</title>

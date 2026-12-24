@@ -346,6 +346,10 @@ feeds:
       - direito
       - marketing
   oportunidades-docentes:
+    # v169: abre a pagina de cada post e so fica o que cita vaga de Fisica no texto inteiro (pagina e PDFs);
+    # o que sai aparece em "O que o filtro tirou"
+    verificar_conteudo:
+      fisica: true
     # v148: itens de afinidade 1 (nenhum tema seu) saem do site e do feed; ponha 1 para voltar
     estrelas_minimas: 2
     link_mais_antigo_dias: 180
@@ -377,6 +381,11 @@ feeds:
       - banco de questões
       - formador
   pci-farmacia:
+    # v169: noticia e pagina lidas inteiras; so fica o que cita Farmacia no texto (os do servico do PCI ja vem pelo cargo)
+    verificar_conteudo:
+      termos:
+      - farmácia
+      - farmacêutic
     ranking:
     - motivo: farmacêutico (nível superior)
       pontos: 6

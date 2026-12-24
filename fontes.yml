@@ -19,6 +19,17 @@ nordeste: &nordeste
 feeds:
   concursos-fisica:
     urls:
+      # v169 (Diego, 24/12/2026): Professor Superior lista concursos de professor com o link do edital (PDF ou
+      # página oficial). O texto do link é o endereço; o título vem do negrito de cima. Cada edital é aberto e lido
+      # inteiro (página e PDF): só fica o que cita Física (Farmácia, no feed de Farmácia).
+      - &prof_superior
+        url: "https://professorsuperior.com.br/"
+        rotulo: "Professor Superior"
+        item: "a[href^='http']"
+        link_nao_contem: ["professorsuperior.com.br", "instagram.", "facebook.", "whatsapp.", "wa.me", "youtube.",
+                          "youtu.be", "t.me/", "hotmart.", "kiwify.", "linktr.ee", "elementor", "wordpress.org"]
+        contexto: bloco               # o negrito e a linha de vagas (ex.: "40 Docentes") entram nos filtros
+        ano_atual_ou_seguinte: false  # o título não traz o ano; a leitura do edital decide
       - &dou_estado
         url: "https://valorfinal.com.br/concursos/estado/ac"
         rotulo: "AC"
@@ -126,14 +137,13 @@ feeds:
       - {<<: *pci_fisica, url: "https://www.pciconcursos.com.br/vagas/professor-fisica"}
       - {<<: *pci_fisica, url: "https://www.pciconcursos.com.br/vagas/professor-adjunto-fisica"}
       - {<<: *pci_fisica, url: "https://www.pciconcursos.com.br/vagas/professor-visitante-fisica"}
-      # Google Notícias (o link só abre no navegador: sem checagem e sem resumo)
+      # Google Notícias (v169: o endereço do jornal é descoberto e a notícia é lida inteira; só fica se citar Física)
       - url: "https://news.google.com/rss/search?hl=pt-BR&gl=BR&ceid=BR:pt-419&q=%22concurso%20p%C3%BAblico%22%20%28%22professor%20de%20f%C3%ADsica%22%20OR%20%28%28professor%20OR%20docente%20OR%20%22t%C3%A9cnico%20de%20laborat%C3%B3rio%22%20OR%20%22assistente%20em%20laborat%C3%B3rio%22%29%20f%C3%ADsica%29%29%20%28edital%20OR%20aberto%20OR%20inscri%C3%A7%C3%B5es%29%20-%22educa%C3%A7%C3%A3o%20f%C3%ADsica%22%20-prefeitura%20-municipal%20-municipais%20-cons%C3%B3rcio%20-vereadores%20-semed%20-%22secretaria%20municipal%22"
         rotulo: "Notícias"
         rss: true
         contem: []
         nao_contem: ["prefeitura", "municipa", "municipio", "consórcio", "vereadores", "semed", "educação física"]
         ano_atual_ou_seguinte: false
-        checar: false
       # v163 (Diego, 19/12/2026): Conecta Professores, categoria Concursos Professor (feed RSS do WordPress).
       # Site de notícias: só entra concurso ou seleção de professor do Nordeste ou nacional; sai resultado,
       # gabarito, local de prova, Prova Nacional Docente, cursinho, apostila e rede municipal. O sistema abre
@@ -180,6 +190,7 @@ feeds:
 
   pci-farmacia:
     urls:
+      - {<<: *prof_superior}       # v169: o mesmo site; aqui fica só o que cita Farmácia na página ou no PDF
       # PCI pelo serviço oficial: cargo exato de Farmácia, Nordeste ou abrangência
       # nacional, sem órgãos municipais; já com datas oficiais. Reserva: a página.
       - pci:

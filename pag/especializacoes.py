@@ -433,13 +433,27 @@ def _painel_especializacoes(itens=None, dados=None):
         chips.append(f"<button class='chip' data-et='novo'>Novos hoje <span class='n'>{novos}</span></button>")
     # v164: lista unica, sem divisao em grupos, da maior afinidade para a menor (pedido do Diego). Com os grupos,
     # a busca e os filtros so pegavam o primeiro grupo (o script le uma lista por pagina).
+    # v169 (pedido do Diego): o que e novo vem primeiro, para nao ficar embaixo dos cursos fixos da lista.
+    # Ordem: novos de hoje; editais e noticias que a vigia achou; os cursos da lista conferida. Dentro de cada
+    # grupo, da maior afinidade para a menor. Continua uma lista so (a busca e os filtros leem uma lista).
+    def _grupo(e):
+        return 0 if e.get("novo") else (1 if not e.get("_esp") else 2)
+
     def _chave(e):
         if e.get("_esp"):
-            return (-(e.get("pontos") or 0), not e.get("novo"), 0, _ordem_esp(e["_esp"]), 0)
-        return (-_pts_auto(e), not e.get("novo"), 1, (), e.get("fim") or 9e12)
+            return (_grupo(e), -(e.get("pontos") or 0), _ordem_esp(e["_esp"]), 0)
+        return (_grupo(e), -_pts_auto(e), (), e.get("fim") or 9e12)
     ordenados = sorted(lista + auto, key=_chave)
-    blocos = [("<div class='lista lista-grade esp-lista'>"
-               + "".join(_card_lista_esp(e) if e.get("_esp") else _card_auto(e) for e in ordenados) + "</div>")
+    _NOMES_G = {0: ("divisor novo-div", "Novos hoje"), 1: ("divisor esp-div", "Editais e notícias achados pela vigia"),
+                2: ("divisor ant-div", "Cursos da lista conferida")}
+    partes, atual = [], None
+    for e in ordenados:
+        g = _grupo(e)
+        if g != atual:
+            atual = g
+            partes.append(f"<div class='{_NOMES_G[g][0]}'>{_NOMES_G[g][1]}</div>")
+        partes.append(_card_lista_esp(e) if e.get("_esp") else _card_auto(e))
+    blocos = [("<div class='lista lista-grade esp-lista'>" + "".join(partes) + "</div>")
               if ordenados else "<p class='vazio'>Nenhuma especialização agora.</p>"]
     enc = encerrados_esp(itens)
     fechado = ""
@@ -473,7 +487,7 @@ def _painel_especializacoes(itens=None, dados=None):
                  "inscrição aberta ou com edital novo; as outras ficam em Edital encerrado, no fim da página. Os editais "
                  "novos vêm das páginas de " + esc(FONTES_VIGIA_ESP) + " e do Google Notícias (resultado, convocação e "
                  "seleção de tutores ficam de fora); confira no edital se é 100% EAD.</p>")
-    lista_html = (_ferramentas("especializacoes", itens, etiquetas, chips, ordem_padrao="pts")
+    lista_html = (_ferramentas("especializacoes", itens, etiquetas, chips, ordem_padrao="novos")
                   + "<p class='conta-itens' aria-live='polite'></p>" + "".join(blocos)
                   + "<p class='sem-resultado' hidden>Nada sobrou com esta busca e estes filtros. "
                     "<button class='acao limpar-filtros'>Limpar busca e filtros</button></p>")

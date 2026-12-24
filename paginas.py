@@ -28,7 +28,7 @@ import importlib as _imp
 
 _PARTES = tuple(_imp.import_module("pag." + _n) for _n in
                 ("base", "cartoes", "hoje", "artigos", "previstos", "feeds_calendario", "saude_arquivo", "amostra",
-                 "especializacoes"))
+                 "especializacoes", "estudos"))
 
 
 def _compartilhar(*extras):
@@ -191,6 +191,8 @@ def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="",
                 "trabalhos extras (pós-docs e concursos não entram)."))
         if aba in ("concursos", "farmacia"):
             return _painel_itens(aba, por_aba[aba], _previstos_adiados(previstos, aba))
+        if aba == "estudos":                  # v169: aulas e notas de aula (estudos.yml)
+            return _painel_estudos()
         if aba == "especializacoes":          # v161: lista curada + editais novos das paginas oficiais
             return _painel_especializacoes(por_aba.get("especializacoes"))
         if aba == "artigos":
@@ -224,7 +226,7 @@ def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="",
     dados = (f"<template id='t-itens'>{t_itens}</template><template id='t-ev'>{t_ev}</template>")
     t_fichas = f"<template id='t-fichas' data-src='fichas.html' data-fixos='{esc(','.join(fixos))}'></template>"
     titulos = {"hoje": "Meus feeds", "acompanhando": "Seguindo", "concursos": "Física", "posdocs": "Pós-docs · Física",
-               "oportunidades": "Oportunidades · Física", "especializacoes": "Especializações · Física",
+               "oportunidades": "Oportunidades · Física", "especializacoes": "Especializações · Física", "estudos": "Estudos · Física",
                "artigos": "Artigos · Física", "farmacia": "Farmácia", "feeds": "Feeds RSS"}
     sub = {("acompanhando", 1): "Agenda", ("concursos", 1): "Previstos", ("farmacia", 1): "Previstos", ("posdocs", 1): "Temas",
            ("oportunidades", 1): "Temas", ("artigos", 1): "Temas"}
@@ -244,7 +246,7 @@ def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="",
                                   "navegador e precisa de JavaScript ligado. Sem ele, as seções Física e Farmácia "
                                   "funcionam normalmente.</p></noscript><p class='vazio seguidos-vazio so-js'>", 1)
         html_ = (cabecalho("", _GRUPO_ABA.get(aba, aba), contagem, atualizado) + "<main id='conteudo'>" + corpo
-                 + (legenda if aba not in ("feeds", "especializacoes") and (aba, pag) != ("acompanhando", 1) and not previstos_pag else "") + extra + "</main>")
+                 + (legenda if aba not in ("feeds", "especializacoes", "estudos") and (aba, pag) != ("acompanhando", 1) and not previstos_pag else "") + extra + "</main>")
         titulo = " · ".join(x for x in (sub.get((aba, pag)), titulos.get(aba)) if x)
         titulo = titulo if aba == "hoje" else titulo + " · Meus feeds"
         destino = saida / caminho if caminho else saida

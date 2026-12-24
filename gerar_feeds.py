@@ -37,6 +37,7 @@ import preparo
 import previstos
 import ajustes
 import legivel
+import google_noticias
 import links
 import repetidos
 import recorrentes
@@ -296,6 +297,11 @@ def extrair_itens(html, cfg):
             titulo = re.sub(r"^(?:baixar(?: o)? arquivo(?: de| do| da)?|download(?: do arquivo)?)\s*[:\-–]?\s*", "", titulo, flags=re.I)
         if not titulo:
             titulo = limpar((el_link or bloco).get_text(" "))
+        if re.match(r"https?://|www\.", titulo or ""):
+            # v169: link cujo texto e o proprio endereco (Professor Superior): o titulo e o negrito/titulo de antes
+            anterior = (el_link or bloco).find_previous(["h1", "h2", "h3", "h4", "h5", "h6", "strong", "b"])
+            achado = limpar(anterior.get_text(" ")) if anterior else ""
+            titulo = achado if len(achado) >= 6 and not re.match(r"https?://", achado) else ""
         if TITULO_GENERICO_RE.match(sem_acento(titulo)):
             # botao "Download EDITAL", "Saiba mais"...: usa o titulo escrito antes do botao
             anterior = (el_link or bloco).find_previous(["h1", "h2", "h3", "h4", "h5", "h6"])
@@ -1772,6 +1778,7 @@ def guardar_para_site(cfg, itens, estado):
     """Separa os itens pontuados para as abas do site (sem os encerrados)."""
     cache = estado.get("_resumos", {})
     acompanhando = cfg.get("aba") == "acompanhando"
+    livre = bool(cfg.get("sem_filtro"))   # v169: fonte sem filtro nenhum (FACEPE, pedido do Diego)
     for it in itens:
         reg = cache.get(it["link"])
         if "_pontos" not in it:
@@ -1780,7 +1787,7 @@ def guardar_para_site(cfg, itens, estado):
         if it.get("_previsto") or PREVISTO_NO_TITULO.search(re.sub(r"^[★☆]{5}\s+", "", it.get("titulo") or "")):
             continue
         novo_prev = False
-        if noticia_velha(it):
+        if not livre and noticia_velha(it):
             continue                 # v159: noticia de 2019 da busca do Google Noticias (Farmacia)
         if cfg.get("abrangencia") == "nordeste_ou_nacional" and "news.google." in (it.get("link") or "") and \
                 not abrange_nordeste_ou_nacional(sem_acento(re.sub(r"\s+[-–]\s+[^-–]{2,60}$", "",
@@ -1794,7 +1801,7 @@ def guardar_para_site(cfg, itens, estado):
                 _anotar_corte(cfg, it, motivo)     # v165: aparece em "O que o filtro tirou"
                 it["_lixo"] = True                 # v165: sai tambem do feed (ver chamadas de guardar_para_site)
                 continue
-        if not acompanhando and resumir.encerrado(reg):
+        if not acompanhando and not livre and resumir.encerrado(reg):
             continue                 # Acompanhando: os documentos do concurso nunca saem
         fim, inicio = resumir.prazo(reg), None
         oficial = datas_oficiais_pci(it.get("link"), it.get("titulo"), estado)
@@ -1809,23 +1816,23 @@ def guardar_para_site(cfg, itens, estado):
             inicio, fim = fim[0], None
         fim = fim or prazo_no_texto(f"{it.get('titulo', '')} {it.get('descricao', '')}", it.get("data"))
         titulo_n = sem_acento(it.get("_titulo_base") or it["titulo"])
-        if not acompanhando and not novo_prev and (FECHADO_NO_TITULO.search(titulo_n) or NAO_E_EDITAL.search(titulo_n)):
+        if not acompanhando and not novo_prev and not livre and (FECHADO_NO_TITULO.search(titulo_n) or NAO_E_EDITAL.search(titulo_n)):
             continue                 # encerrado, documento de edital antigo ou noticia de cursinho
-        if any(sem_acento(t) in titulo_n for t in SITE.get("ocultar", [])):
+        if not livre and any(sem_acento(t) in titulo_n for t in SITE.get("ocultar", [])):
             continue                 # lista "ocultar" do feeds.yml
         hoje_br = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3))).date()
-        if not acompanhando and fim and \
+        if not acompanhando and not livre and fim and \
                 datetime.datetime.fromtimestamp(fim[0], datetime.timezone(datetime.timedelta(hours=-3))).date() < hoje_br:
             continue                 # no site, prazo vencido sai na hora (o feed da 1 dia de folga)
         aba, etiqueta = _aba_do_item(cfg, it)
-        motivo = None if novo_prev else _noticia_antiga(it, aba, fim, reg)
+        motivo = None if (novo_prev or livre) else _noticia_antiga(it, aba, fim, reg)
         if motivo:
             _anotar_corte(cfg, it, motivo)     # v166: aparece em "O que o filtro tirou"
             it["_lixo"] = True                 # e sai tambem do feed
             continue
-        if not novo_prev and _edital_velho(it.get("_titulo_base") or it["titulo"]):
+        if not novo_prev and not livre and _edital_velho(it.get("_titulo_base") or it["titulo"]):
             continue                 # v151: "Edital 32/2024" em dezembro de 2026: documento de concurso antigo
-        if aba == "oportunidades" and not recorrentes.e_posdoc({"etiqueta": etiqueta, "titulo": it.get("_titulo_base") or it["titulo"]}):
+        if aba == "oportunidades" and not livre and not recorrentes.e_posdoc({"etiqueta": etiqueta, "titulo": it.get("_titulo_base") or it["titulo"]}):
             motivo = lixo_de_oportunidade(it.get("_titulo_base") or it["titulo"])
             if motivo:
                 _anotar_corte(cfg, it, motivo)     # v161: aparece em "O que o filtro tirou"
@@ -1850,7 +1857,7 @@ def guardar_para_site(cfg, itens, estado):
             "descricao_html": it.get("descricao_html"), "publicado": it.get("data"),
             # sem prazo: sai em 1 semana; Acompanhando: nunca sai
             # v159: feed de lista oficial de editais abertos (FAPs do NE): fica enquanto a fonte listar
-            "dias_sem_prazo": 0 if (acompanhando or cfg.get("fica_enquanto_listado")) else DIAS_SEM_PRAZO})
+            "dias_sem_prazo": 0 if (acompanhando or cfg.get("fica_enquanto_listado") or livre) else DIAS_SEM_PRAZO})
 
 
 def pontuar_itens(itens, criterios, nome="Afinidade"):
@@ -1922,6 +1929,8 @@ def cortar_afinidade(cfg, itens):
       estrelas_minimas: 2       tira os itens de afinidade 1 (nenhum tema seu apareceu)
       link_mais_antigo_dias: 180  tira posts cujo endereco traz um mes velho (/2025/11/)
     Itens de autores ou concursos seguidos nao passam por aqui (so feeds com ranking)."""
+    if cfg.get("sem_filtro"):
+        return itens                 # v169: fonte sem filtro (FACEPE)
     minimo = int(cfg.get("estrelas_minimas") or 1)
     dias = cfg.get("link_mais_antigo_dias")
     hoje_ = datetime.date.today()
@@ -2052,7 +2061,11 @@ def artigos_do_dia(cfg, itens, estado):
     hoje = ref.date().isoformat()
     noite = agora_br.hour >= 22 or agora_br.hour < 6
     # se a execucao da noite nao acontecer, a primeira depois de 30 h publica
-    hora_de_publicar = dados["ultimo_dia"] != hoje and (
+    # v169 (Diego, 24/12/2026): sabado e domingo nao sai lote; o que chega no fim de semana fica na fila e
+    # disputa com os de segunda as mesmas 5 vagas. A rodada das 22h-23h59 conta como a do dia seguinte.
+    dia_pub = (agora_br + datetime.timedelta(hours=2)).date()
+    fim_de_semana = dia_pub.weekday() >= 5
+    hora_de_publicar = not fim_de_semana and dados["ultimo_dia"] != hoje and (
         noite or (dados["ultima_vez"] and agora - dados["ultima_vez"] > 30 * 3600)
         # feed ainda vazio (primeira vez): publica ja, para nao esperar ate a noite
         or not dados["publicados"])
@@ -2490,6 +2503,7 @@ def main():
 
     ESTADO_ATUAL["estado"] = estado
     condicional.carregar(estado)         # v137: ETag/Last-Modified das paginas (pedidos condicionais)
+    google_noticias.carregar(estado)     # v169: enderecos de verdade das noticias do Google Noticias
     try:
         CAMBIO["reais"] = cambio.taxas(estado)
     except Exception as exc:
@@ -2571,7 +2585,18 @@ def main():
             continue
         if cfg.get("verificar_conteudo") and itens:
             try:
+                antes_v = itens
+                if cfg.get("aba_por_etiqueta"):
+                    # v169: so o que vai para Editais (concurso) passa pela leitura da pagina; pos-doc e bolsa nao
+                    for it in itens:
+                        if _aba_do_item(cfg, it)[0] != cfg.get("aba"):
+                            it["_sem_checagem"] = True
                 itens = resumir.verificar_conteudo(itens, cfg, estado)
+                ficou = {id(i) for i in itens}
+                for it in antes_v:            # v169: o que a leitura da pagina inteira tirou vai para "O que o filtro tirou"
+                    res = (estado.get("_conteudo") or {}).get(it["link"])
+                    if id(it) not in ficou and res and not res.get("ok"):
+                        _anotar_corte(cfg, it, "a página inteira não cita " + ("Física" if cfg["verificar_conteudo"].get("fisica") else "Farmácia"))
             except Exception as exc:
                 # Sem a checagem, o feed encheria de editais sem Fisica (e o leitor
                 # nunca os apagaria). Mantem o feed anterior e conta como falha.
@@ -2668,6 +2693,7 @@ def main():
     apagar_feeds_antigos(config)
     print(f"[CONDICIONAL] {condicional.resumo()}")
     condicional.salvar(estado)
+    google_noticias.salvar(estado)
     ARQ_ESTADO.write_text(json.dumps(estado, indent=1, sort_keys=True))
     if config.get("versao_feeds"):
         VERSAO_ENDERECO["sufixo"] = f"?v={config['versao_feeds']}"
@@ -2791,6 +2817,7 @@ def main():
     marcar_presentes(ARTIGOS_PUXADOS)
     limpeza.faxina(estado, PRESENTES["links"], PRESENTES["guids"])
     condicional.salvar(estado)
+    google_noticias.salvar(estado)
     ARQ_ESTADO.write_text(json.dumps(estado, indent=1, sort_keys=True))
     # Falha o job so se TODAS as paginas falharem (assim o GitHub avisa por e-mail).
     if gerados == [] and erros:

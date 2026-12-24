@@ -526,6 +526,13 @@ def reunir(link, max_pdfs=None):
     A mesma pagina nao e baixada duas vezes na mesma execucao."""
     if link in _FONTES:
         return _FONTES[link]
+    pedido = link
+    if "news.google." in link:
+        # v169: o link do Google Noticias nao tem a noticia; acha o endereco do jornal e le a pagina inteira
+        import google_noticias
+        link = google_noticias.endereco_real(link)
+        if not link:
+            raise ValueError("Google Notícias: não achei o endereço da notícia")
     _pausa_por_site(link)
     resp = baixar(link, headers=CABECALHOS, timeout=40)
     if resp.status_code == 429 or "google.com/sorry" in (getattr(resp, "url", "") or ""):
@@ -556,7 +563,7 @@ def reunir(link, max_pdfs=None):
                  "pdfs_citados": links_de_pdf(resp.text, link, pagina)[:max_pdfs or MAX_PDFS],
                  "inscricao": links_de_inscricao(resp.text, link),
                  "kw": palavras_da_pagina(resp.text)}
-    _FONTES[link] = fonte
+    _FONTES[link] = _FONTES[pedido] = fonte
     return fonte
 
 

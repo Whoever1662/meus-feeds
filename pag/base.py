@@ -32,7 +32,7 @@ INTRO = {
     "especializacoes": "Especializações a distância em ensino de Física, Ciências, Matemática, Química e Astronomia "
                        "e em áreas próximas, que aceitam graduado em Física, conferidas na página oficial de cada "
                        "instituição. Particulares com IGC 4 ou 5 (ou 3, se de atuação nacional); públicas e gratuitas "
-                       "sem corte de IGC. Numa lista só, da maior afinidade para a menor: no topo as que mais batem com o seu filtro.",
+                       "sem corte de IGC. Primeiro o que é novo e os editais que a vigia achou; depois os cursos da lista conferida, da maior afinidade para a menor.",
 }
 DATAS = ["Inscrições", "Isenção da taxa", "Data da prova", "Resultado final"]
 EVENTOS = {"Inscrições": ("Fim das inscrições", "insc"), "Isenção da taxa": ("Fim do pedido de isenção", "isen"),
@@ -197,11 +197,11 @@ ROTAS = {("hoje", 0): "", ("acompanhando", 0): "seguindo/",
          ("concursos", 0): "fisica/", ("concursos", 1): "fisica/previstos/",
          ("posdocs", 0): "fisica/posdocs/", ("posdocs", 1): "fisica/posdocs/temas/",
          ("oportunidades", 0): "fisica/oportunidades/", ("oportunidades", 1): "fisica/oportunidades/temas/",
-         ("especializacoes", 0): "fisica/especializacoes/",
+         ("especializacoes", 0): "fisica/especializacoes/", ("estudos", 0): "fisica/estudos/",
          ("artigos", 0): "fisica/artigos/", ("artigos", 1): "fisica/artigos/temas/",
          ("farmacia", 0): "farmacia/", ("farmacia", 1): "farmacia/previstos/",
          ("acompanhando", 1): "seguindo/agenda/", ("feeds", 0): "feeds/", ("busca", 0): "busca/"}
-_GRUPO_ABA = {"oportunidades": "concursos", "posdocs": "concursos", "artigos": "concursos", "especializacoes": "concursos"}
+_GRUPO_ABA = {"oportunidades": "concursos", "posdocs": "concursos", "artigos": "concursos", "especializacoes": "concursos", "estudos": "concursos"}
 # pagina sendo gravada agora (escrever_site muda): a subpagina aberta e a secao marcada saem prontas no HTML
 _GER = {"aba": None, "pag": None}
 
@@ -235,6 +235,7 @@ _IC_SEC = {"Editais": "<path d='M7 3h7l4 4v14H7z'/><path d='M14 3v4h4M9.5 12h6M9
            "Pós-docs": "<path d='M2.5 9.5L12 5l9.5 4.5L12 14z'/><path d='M6.5 11.5V16c1.8 1.6 3.6 2.3 5.5 2.3s3.7-.7 5.5-2.3v-4.5M21.5 9.5v5'/>",
            "Oportunidades": "<circle cx='12' cy='12' r='8.5'/><circle cx='12' cy='12' r='4.5'/><circle cx='12' cy='12' r='.8'/>",
            "Especializações": "<path d='M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z'/><path d='M12 6v13.5'/>",
+           "Estudos": "<path d='M3 7l9-4 9 4-9 4z'/><path d='M7 9.5V15c1.6 1.4 3.3 2 5 2s3.4-.6 5-2V9.5'/>",
            "Artigos": "<rect x='4.5' y='3.5' width='15' height='17' rx='2'/><path d='M8 8h8M8 11.5h8M8 15h5'/>",
            "Temas": "<path d='M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3-8.7 8.7z'/><circle cx='8' cy='8' r='1.3'/>",
            "Lista": "<path d='M9 6.5h11M9 12h11M9 17.5h11'/><circle cx='4.8' cy='6.5' r='.9'/><circle cx='4.8' cy='12' r='.9'/><circle cx='4.8' cy='17.5' r='.9'/>",
@@ -255,7 +256,7 @@ def _icone(aba):
 
 def cabecalho(raiz, ativa, contagem, atualizado):
     # v158: ficha de oportunidade, pos-doc, artigo ou previsto acende a aba Fisica
-    ativa = "concursos" if ativa in ("oportunidades", "artigos", "posdocs", "previstos", "especializacoes") else ativa
+    ativa = "concursos" if ativa in ("oportunidades", "artigos", "posdocs", "previstos", "especializacoes", "estudos") else ativa
     inicio = raiz or "./"        # v144: a pagina inicial e a pasta (sem /index.html no endereco)
     links = []
     for aba, nome in ABAS:

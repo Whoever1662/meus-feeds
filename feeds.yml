@@ -338,6 +338,22 @@ feeds:
     ranking: criterios      # pontos por tema em criterios.yml
     arquivo: "fapesq-bolsas"
 
+  # ==================== FACEPE (site oficial) ====================
+  # v169 (Diego, 24/12/2026): o site da FACEPE em Física > Oportunidades, mostrando TUDO o que ele publicar
+  # (sem_filtro: nenhum filtro de assunto, afinidade, data ou resultado). O site está fora do ar; enquanto
+  # não voltar, a fonte aparece com erro em Saúde das fontes e o feed fica com a última leitura boa.
+  - nome: "FACEPE (site oficial)"
+    grupo: "Oportunidades"
+    urls:
+      - {url: "https://www.facepe.br/feed/", rss: true, resumir_links: true}
+    sem_filtro: true
+    resumir: true
+    resumo: oportunidade
+    aba: oportunidades
+    etiqueta: "FACEPE"
+    ranking: criterios
+    arquivo: "facepe"
+
   # ==================== Editais das FAPs do Nordeste ====================
   # v159: editais abertos da FAPESB, FAPITEC, FAPEMA e FAPEAL (paginas oficiais) e da FACEPE,
   # FUNCAP, FAPEPI e FAPERN (Google Noticias, so chamada aberta). Fontes e filtros em fontes.yml.

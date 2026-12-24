@@ -1,0 +1,33 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//meus-feeds//calendario//PT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:IFMT - MT abre processo seletivo com 23 vagas para professores
+  substit
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:b0cd999649597eef-20270104-insc@meus-feeds
+DTSTAMP:20261224T111205Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:Início das inscrições · IFMT - MT abre processo seletivo com 23
+  vagas para professores substitutos
+DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/b0cd99964
+ 9597eef/
+URL:https://whoever1662.github.io/meus-feeds/e/b0cd999649597eef/
+END:VEVENT
+BEGIN:VEVENT
+UID:b0cd999649597eef-20270118-insc@meus-feeds
+DTSTAMP:20261224T111205Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:Fim das inscrições · IFMT - MT abre processo seletivo com 23 vag
+ as para professores substitutos
+DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/b0cd99964
+ 9597eef/
+URL:https://whoever1662.github.io/meus-feeds/e/b0cd999649597eef/
+END:VEVENT
+END:VCALENDAR

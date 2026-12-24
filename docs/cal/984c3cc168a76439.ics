@@ -1,0 +1,33 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//meus-feeds//calendario//PT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:UENF - RJ abre seleção com 46 vagas para bolsistas de apoio 
+ ao ensino 
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:984c3cc168a76439-20261210-insc@meus-feeds
+DTSTAMP:20261224T111205Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261211
+SUMMARY:Início das inscrições · UENF - RJ abre seleção com 46 vagas p
+ ara bolsistas de apoio ao ensino em diversos campi
+DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/984c3cc16
+ 8a76439/
+URL:https://whoever1662.github.io/meus-feeds/e/984c3cc168a76439/
+END:VEVENT
+BEGIN:VEVENT
+UID:984c3cc168a76439-20270108-insc@meus-feeds
+DTSTAMP:20261224T111205Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:Fim das inscrições · UENF - RJ abre seleção com 46 vagas para 
+ bolsistas de apoio ao ensino em diversos campi
+DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/984c3cc16
+ 8a76439/
+URL:https://whoever1662.github.io/meus-feeds/e/984c3cc168a76439/
+END:VEVENT
+END:VCALENDAR

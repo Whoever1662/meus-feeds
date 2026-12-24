@@ -20,6 +20,8 @@
 --raio:10px;--sombra:none;--sombra2:0 4px 14px rgba(17,24,39,.08);--sombra-botao:rgba(35,40,56,.18);--sombra-abas:rgba(35,40,56,.06);--preto:#000;
 /* afinidade 1 (ceu) a 5 (ambar): cinco matizes bem separados, longe do verde do dia e do cinza do lido */
 --afin1:#1e9bc4;--afin2:#3f63d6;--afin3:#8048d4;--afin4:#c43d92;--afin5:#d4870f;--afin-vazio:#e6e8ef;
+/* v171: uma cor por matéria em Física > Estudos */
+--est-classica:#1f6fb2;--est-quantica:#7a3fc2;--est-estatistica:#b8620d;--est-eletro:#138a5c;
 --afin1-fundo:var(--sup);--afin2-fundo:var(--sup);--afin3-fundo:var(--sup);--afin4-fundo:var(--sup);--afin5-fundo:var(--sup);
 /* destaque (ambar, familia da afinidade 5) */
 --ouro:#b7791f;--dest1:#fbf4e4;--dest2:#fdf9ef;--dest-borda:#ecd49a;--dest-tinta:#7d5a14;
@@ -46,6 +48,7 @@
 --acento:#8fb0ff;--acento2:#1a2440;--acento3:#33467a;--sobre-acento:#101217;
 --topo:#101217;--topo2:#161920;--topo-tinta:#eceef2;--topo-sub:#a1a8b5;--topo-borda:#2a2e37;
 --afin1:#5cc6e6;--afin2:#8aa2f7;--afin3:#b893f5;--afin4:#ef88c6;--afin5:#f0b04a;--afin-vazio:#30343f;
+--est-classica:#6aa9e6;--est-quantica:#b593f2;--est-estatistica:#f0a24e;--est-eletro:#4fc79a;
 --afin1-fundo:var(--sup);--afin2-fundo:var(--sup);--afin3-fundo:var(--sup);--afin4-fundo:var(--sup);--afin5-fundo:var(--sup);
 --ouro:#e3b25c;--dest1:#2a2416;--dest2:#221e14;--dest-borda:#5a4a22;--dest-tinta:#ecc879;
 --novo:#7fc9a8;--novo2:#18291f;

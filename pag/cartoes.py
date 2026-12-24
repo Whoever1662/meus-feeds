@@ -183,7 +183,7 @@ def _card_compacto(e):
     """Linha curta (aba Hoje): estrelas, titulo, fonte e prazo."""
     org, loc = _orgao_local(e)
     return (f"<div class='card compacto s{e['estrelas']}{' novo' if e.get('novo') else ''}' data-id='{e['guid']}' "
-            f"data-s='{e['estrelas']}' data-pts='{e['pontos']}' data-ord='{int(e.get('fim') or 0)}'"
+            f"data-s='{e['estrelas']}' data-pts='{e['pontos']}' data-ord='{0 if e.get('sem_filtro') else int(e.get('fim') or 0)}'"
             + attrs_busca(e.get("titulo") or "", org, loc, e.get("etiqueta") or "", " ".join(e.get("motivos") or []))
             + ">"
             "<button class='ocultar' aria-label='Ocultar este item neste navegador' "
@@ -415,7 +415,7 @@ def _card(e, sem_estrelas=False):
               f"{esc(e['salario_brl'])}</span>" if e.get("salario_brl") else ""))
     return (f"<div class='card v143 {classe}{' novo' if e.get('novo') else ''}{' andam' if e.get('andamento') else ''}' data-id='{e['guid']}' "
             f"data-et='{esc(e['etiqueta'])}' data-grp='{esc(e.get('aba') or '')}' data-s='{0 if sem_estrelas else e['estrelas']}' "
-            f"data-pts='{e['pontos']}' data-ord='{int(fim)}' data-visto='{int(e.get('visto') or 0)}'"
+            f"data-pts='{e['pontos']}' data-ord='{0 if e.get('sem_filtro') else int(fim)}' data-visto='{int(e.get('visto') or 0)}'"
             f" data-sal='{1 if e.get('salario_brl') else 0}'{attrs}>"
             f"<h3><a href='e/{e['guid']}/'>{esc(e['titulo'])}</a></h3>"
             + (f"<div class='card-linha'><span class='card-org'>{esc(linha_org)}</span>{selo_item(e)}</div>"

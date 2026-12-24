@@ -1844,6 +1844,8 @@ def guardar_para_site(cfg, itens, estado):
             continue                 # concurso policial ou militar nao interessa na aba Fisica
         SITE["entradas"].append({
             "aba": aba, "etiqueta": etiqueta, "feed": cfg["nome"], "guid": it["guid"],
+            # v171: de qual fonte do feed veio ([PCI], [Professor Superior]...): o mesmo concurso de duas fontes vira um item
+            "fonte": (re.match(r"^\[([^\]]{1,60})\]", it.get("_titulo_base") or it["titulo"]) or [None, None])[1],
             "titulo": _sem_corte(_sem_caixa_alta(re.sub(r"^[★☆]{5}\s+", "", it["titulo"]) if novo_prev
                        else _com_instituicao(re.sub(r"^\[[^\]]{1,60}\]\s*", "", it.get("_titulo_base") or it["titulo"]),
                                              it.get("_inst") or _rotulo_inst(it.get("_titulo_base") or it["titulo"])))),

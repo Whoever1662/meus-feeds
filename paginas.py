@@ -99,18 +99,21 @@ def escrever_site(saida, entradas, artigos, grupos, sufixo, atualizado, base="",
             _art_nv = _nv("a:" + (a.get("link") or "")[-80:] for a in _lotes[0][1])
     except Exception:            # o +N de Artigos nunca derruba o site
         _art_nv = []
+    def _fica(e):
+        # v171: o navegador tira da pagina o cartao de prazo vencido (comum.js); ele nao pode contar no +N vermelho
+        return e.get("novo") and (e.get("sem_filtro") or not e.get("fim") or dia_de(e["fim"]) >= hoje())
     _GER["sec_nv"] = {
-        "concursos:0": _nv(e["guid"] for e in por_aba["concursos"] if e.get("novo")),
+        "concursos:0": _nv(e["guid"] for e in por_aba["concursos"] if _fica(e)),
         "concursos:1": _prev_nv("concursos"),
-        "posdocs:0": _nv(e["guid"] for e in por_aba["posdocs"] if e.get("novo")),
-        "oportunidades:0": _nv(e["guid"] for e in por_aba["oportunidades"] if e.get("novo")),
-        "especializacoes:0": _nv(e["guid"] for e in por_aba.get("especializacoes") or [] if e.get("novo")),
+        "posdocs:0": _nv(e["guid"] for e in por_aba["posdocs"] if _fica(e)),
+        "oportunidades:0": _nv(e["guid"] for e in por_aba["oportunidades"] if _fica(e)),
+        "especializacoes:0": _nv(e["guid"] for e in por_aba.get("especializacoes") or [] if _fica(e)),
         "artigos:0": _art_nv,
-        "farmacia:0": _nv(e["guid"] for e in por_aba.get("farmacia") or [] if e.get("novo")),
+        "farmacia:0": _nv(e["guid"] for e in por_aba.get("farmacia") or [] if _fica(e)),
         "farmacia:1": _prev_nv("farmacia")}
     # v156: o numero da aba Hoje (itens novos) tambem desconta os ja lidos
     # v161: os editais de especializacao nao aparecem no Hoje, entao nao entram no numero dele
-    _nov = [e for aba in por_aba if aba != "especializacoes" for e in por_aba[aba] if e.get("novo")]
+    _nov = [e for aba in por_aba if aba != "especializacoes" for e in por_aba[aba] if _fica(e)]
     contagem["_ids"]["hoje"] = (_ids(_nov)[0], [])
     # v156: novidades dos concursos (avisos e documentos novos), por ficha; o navegador soma so as dos que voce segue
     contagem["_seg"] = {k: f.get("novidades") or [] for k, f in (fichas or {}).items()

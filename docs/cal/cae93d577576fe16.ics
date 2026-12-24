@@ -8,14 +8,14 @@ X-WR-TIMEZONE:America/Sao_Paulo
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:cae93d577576fe16-20261223-res@meus-feeds
-DTSTAMP:20261224T161722Z
+UID:cae93d577576fe16-20261223-insc@meus-feeds
+DTSTAMP:20261224T175902Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 SUMMARY:Fim das inscrições · UFRN: Processo Seletivo para Professores Su
  bstitutos
-DESCRIPTION:Docentes temporários · https://whoever1662.github.io/meus-fee
- ds/e/cae93d577576fe16/
-URL:https://whoever1662.github.io/meus-feeds/e/cae93d577576fe16/
+DESCRIPTION:Concurso · https://whoever1662.github.io/meus-feeds/./#seguind
+ o
+URL:https://whoever1662.github.io/meus-feeds/./#seguindo
 END:VEVENT
 END:VCALENDAR

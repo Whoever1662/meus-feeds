@@ -8,25 +8,25 @@ X-WR-TIMEZONE:America/Sao_Paulo
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:48b4980c5e9484af-20261223-res@meus-feeds
-DTSTAMP:20261224T161722Z
+UID:48b4980c5e9484af-20261223-insc@meus-feeds
+DTSTAMP:20261224T175902Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 SUMMARY:Início das inscrições · UFPA: Processo Seletivo para Professore
  s Regentes
-DESCRIPTION:Docentes temporários · https://whoever1662.github.io/meus-fee
- ds/e/48b4980c5e9484af/
-URL:https://whoever1662.github.io/meus-feeds/e/48b4980c5e9484af/
+DESCRIPTION:Concurso · https://whoever1662.github.io/meus-feeds/./#seguind
+ o
+URL:https://whoever1662.github.io/meus-feeds/./#seguindo
 END:VEVENT
 BEGIN:VEVENT
-UID:48b4980c5e9484af-20261228-res@meus-feeds
-DTSTAMP:20261224T161722Z
+UID:48b4980c5e9484af-20261228-etapa@meus-feeds
+DTSTAMP:20261224T175902Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:Etapa do edital · UFPA: Processo Seletivo para Professores Regente
  s
-DESCRIPTION:Docentes temporários · https://whoever1662.github.io/meus-fee
- ds/e/48b4980c5e9484af/
-URL:https://whoever1662.github.io/meus-feeds/e/48b4980c5e9484af/
+DESCRIPTION:Concurso · https://whoever1662.github.io/meus-feeds/./#seguind
+ o
+URL:https://whoever1662.github.io/meus-feeds/./#seguindo
 END:VEVENT
 END:VCALENDAR

@@ -1,0 +1,30 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//meus-feeds//calendario//PT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:UFGD – 15 Professores Substitutos + CR
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:eac7db662e5c8976-20270218-prova@meus-feeds
+DTSTAMP:20261224T145534Z
+DTSTART;VALUE=DATE:20270218
+DTEND;VALUE=DATE:20270219
+SUMMARY:Prova · UFGD – 15 Professores Substitutos + CR
+DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/eac7db662
+ e5c8976/
+URL:https://whoever1662.github.io/meus-feeds/e/eac7db662e5c8976/
+END:VEVENT
+BEGIN:VEVENT
+UID:eac7db662e5c8976-20270223-res@meus-feeds
+DTSTAMP:20261224T145534Z
+DTSTART;VALUE=DATE:20270223
+DTEND;VALUE=DATE:20270224
+SUMMARY:Resultado final · UFGD – 15 Professores Substitutos + CR
+DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/eac7db662
+ e5c8976/
+URL:https://whoever1662.github.io/meus-feeds/e/eac7db662e5c8976/
+END:VEVENT
+END:VCALENDAR

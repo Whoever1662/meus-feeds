@@ -1,0 +1,40 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//meus-feeds//calendario//PT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:UENP – PR: 20 Docentes.
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:a9e2ba83211c301f-20270210-isen@meus-feeds
+DTSTAMP:20261224T145534Z
+DTSTART;VALUE=DATE:20270210
+DTEND;VALUE=DATE:20270211
+SUMMARY:Fim do pedido de isenção · UENP – PR: 20 Docentes.
+DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/a9e2ba832
+ 11c301f/
+URL:https://whoever1662.github.io/meus-feeds/e/a9e2ba83211c301f/
+END:VEVENT
+BEGIN:VEVENT
+UID:a9e2ba83211c301f-20270310-insc@meus-feeds
+DTSTAMP:20261224T145534Z
+DTSTART;VALUE=DATE:20270310
+DTEND;VALUE=DATE:20270311
+SUMMARY:Fim das inscrições · UENP – PR: 20 Docentes.
+DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/a9e2ba832
+ 11c301f/
+URL:https://whoever1662.github.io/meus-feeds/e/a9e2ba83211c301f/
+END:VEVENT
+BEGIN:VEVENT
+UID:a9e2ba83211c301f-20271110-res@meus-feeds
+DTSTAMP:20261224T145534Z
+DTSTART;VALUE=DATE:20271110
+DTEND;VALUE=DATE:20271111
+SUMMARY:Resultado final · UENP – PR: 20 Docentes.
+DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/a9e2ba832
+ 11c301f/
+URL:https://whoever1662.github.io/meus-feeds/e/a9e2ba83211c301f/
+END:VEVENT
+END:VCALENDAR

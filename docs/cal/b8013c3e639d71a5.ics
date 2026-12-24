@@ -1,0 +1,61 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//meus-feeds//calendario//PT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:UnB – 60 Professores Substitutos CR
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:b8013c3e639d71a5-20261214-insc@meus-feeds
+DTSTAMP:20261224T145534Z
+DTSTART;VALUE=DATE:20261214
+DTEND;VALUE=DATE:20261215
+SUMMARY:Período de Inscrição · UnB – 60 Professores Substitutos CR
+DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/b8013c3e6
+ 39d71a5/
+URL:https://whoever1662.github.io/meus-feeds/e/b8013c3e639d71a5/
+END:VEVENT
+BEGIN:VEVENT
+UID:b8013c3e639d71a5-20261230-insc@meus-feeds
+DTSTAMP:20261224T145534Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:Fim das inscrições · UnB – 60 Professores Substitutos CR
+DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/b8013c3e6
+ 39d71a5/
+URL:https://whoever1662.github.io/meus-feeds/e/b8013c3e639d71a5/
+END:VEVENT
+BEGIN:VEVENT
+UID:b8013c3e639d71a5-20270108-insc@meus-feeds
+DTSTAMP:20261224T145534Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:Inscrições · UnB – 60 Professores Substitutos CR
+DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/b8013c3e6
+ 39d71a5/
+URL:https://whoever1662.github.io/meus-feeds/e/b8013c3e639d71a5/
+END:VEVENT
+BEGIN:VEVENT
+UID:b8013c3e639d71a5-20270120-prova@meus-feeds
+DTSTAMP:20261224T145534Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:Prova · UnB – 60 Professores Substitutos CR
+DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/b8013c3e6
+ 39d71a5/
+URL:https://whoever1662.github.io/meus-feeds/e/b8013c3e639d71a5/
+END:VEVENT
+BEGIN:VEVENT
+UID:b8013c3e639d71a5-20270301-res@meus-feeds
+DTSTAMP:20261224T145534Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:Divulgação do Resultado Provisório · UnB – 60 Professores Sub
+ stitutos CR
+DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/b8013c3e6
+ 39d71a5/
+URL:https://whoever1662.github.io/meus-feeds/e/b8013c3e639d71a5/
+END:VEVENT
+END:VCALENDAR

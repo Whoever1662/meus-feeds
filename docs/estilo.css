@@ -21,6 +21,8 @@
 --raio:10px;--sombra:none;--sombra2:0 4px 14px rgba(17,24,39,.08);--sombra-botao:rgba(35,40,56,.18);--sombra-abas:rgba(35,40,56,.06);--preto:#000;
 /* afinidade 1 (ceu) a 5 (ambar): cinco matizes bem separados, longe do verde do dia e do cinza do lido */
 --afin1:#1e9bc4;--afin2:#3f63d6;--afin3:#8048d4;--afin4:#c43d92;--afin5:#d4870f;--afin-vazio:#e6e8ef;
+/* v171: uma cor por matéria em Física > Estudos */
+--est-classica:#1f6fb2;--est-quantica:#7a3fc2;--est-estatistica:#b8620d;--est-eletro:#138a5c;
 --afin1-fundo:var(--sup);--afin2-fundo:var(--sup);--afin3-fundo:var(--sup);--afin4-fundo:var(--sup);--afin5-fundo:var(--sup);
 /* destaque (ambar, familia da afinidade 5) */
 --ouro:#b7791f;--dest1:#fbf4e4;--dest2:#fdf9ef;--dest-borda:#ecd49a;--dest-tinta:#7d5a14;
@@ -47,6 +49,7 @@
 --acento:#8fb0ff;--acento2:#1a2440;--acento3:#33467a;--sobre-acento:#101217;
 --topo:#101217;--topo2:#161920;--topo-tinta:#eceef2;--topo-sub:#a1a8b5;--topo-borda:#2a2e37;
 --afin1:#5cc6e6;--afin2:#8aa2f7;--afin3:#b893f5;--afin4:#ef88c6;--afin5:#f0b04a;--afin-vazio:#30343f;
+--est-classica:#6aa9e6;--est-quantica:#b593f2;--est-estatistica:#f0a24e;--est-eletro:#4fc79a;
 --afin1-fundo:var(--sup);--afin2-fundo:var(--sup);--afin3-fundo:var(--sup);--afin4-fundo:var(--sup);--afin5-fundo:var(--sup);
 --ouro:#e3b25c;--dest1:#2a2416;--dest2:#221e14;--dest-borda:#5a4a22;--dest-tinta:#ecc879;
 --novo:#7fc9a8;--novo2:#18291f;
@@ -1332,6 +1335,19 @@ html:not(.modo-lista) .card.v143 .card-acoes>*{min-height:32px;justify-content:c
 /* v170: data em que a fonte publicou (cartões e ficha) */
 .tag.pub{background:transparent;border:1px solid var(--borda);color:var(--sub);white-space:nowrap}
 .ficha-topo .linha1 .tag.pub{font-size:.85em}
+/* v171: Estudos com as 4 matérias bem separadas (uma cor e um cabeçalho por matéria) */
+.est-m-classica{--m:var(--est-classica)}.est-m-quantica{--m:var(--est-quantica)}
+.est-m-estatistica{--m:var(--est-estatistica)}.est-m-eletro{--m:var(--est-eletro)}
+.est-indice a{border-left:4px solid var(--m,var(--borda))}
+.est-letra{display:inline-flex;align-items:center;justify-content:center;min-width:1.6em;height:1.6em;padding:0 .3em;border-radius:6px;background:var(--m,var(--sub));color:var(--bg);font-size:.8rem;font-weight:800;line-height:1}
+.est-materia{border:1px solid var(--borda);border-top:5px solid var(--m,var(--borda));border-radius:var(--raio);padding:14px 16px 16px;margin:0 0 32px}
+.est-cab{display:flex;align-items:center;gap:12px;margin:0 0 4px}
+.est-cab .est-letra{font-size:1rem;min-width:2.2em;height:2.2em}
+.est-cab h2{font-size:1.3rem;font-weight:800;letter-spacing:-.02em;margin:0;color:var(--m,var(--tinta));border:0;padding:0}
+.est-cab p{margin:2px 0 0;font-size:.84rem;color:var(--sub)}
+.est-materia .est-grupo h3{color:var(--m,var(--sub))}
+.est-materia .est-item,.est-materia .est-item.est-n1,.est-materia .est-item.est-n3{border-left-color:var(--m,var(--borda))}
+@media (max-width:560px){.est-materia{padding:12px 10px 12px}}
 /* ---- css/60-navegador-antigo.css ---- */
 /* Navegadores antigos (sem aspect-ratio): versao simples, com cores fixas de proposito. */
 @supports not (aspect-ratio:1/1){

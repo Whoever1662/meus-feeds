@@ -733,6 +733,7 @@ def avaliar_ato(ato, dou):
         "link": link,
         "descricao": f"{orgao}. {formacao} Trecho: {trecho}",
         "data": data_no_texto(str(ato.get("pubDate", ""))) or time.time(),
+        **({} if data_no_texto(str(ato.get("pubDate", ""))) else {"_data_falsa": True}),
     }
 
 
@@ -874,7 +875,7 @@ def esperar_vez(url):
 _RESPOSTAS = {}   # paginas de listagem ja baixadas nesta execucao (feeds que dividem fontes)
 
 
-SITES_SO_LEITOR_RSS = ("substack.com",)   # v156: so respondem a leitor de RSS (nao a "navegador" falso)
+SITES_SO_LEITOR_RSS = ("substack.com", "conectaprofessores.com")   # v170: Conecta recusa (403) o servidor do GitHub   # v156: so respondem a leitor de RSS (nao a "navegador" falso)
 # v156: sites que falham muito a partir do GitHub (bloqueio de servidor de fora do Brasil, Cloudflare,
 # limite de pedidos). Nesses, uma segunda tentativa com mais paciencia e, se tudo falhar, a ultima
 # leitura boa (ate 30 dias) segue no site.
@@ -1612,7 +1613,7 @@ def itens_do_pci(sub, estado=None):
         descricao = ". ".join(x for x in partes if x)
         itens.append({"titulo": noticia.get("titulo") or c.get("titulo") or "", "link": link,
                       "descricao": descricao, "data": inicio if inicio and inicio < time.time() else time.time(),
-                      "_cargos_pci": cargos})
+                      "_cargos_pci": cargos, **({} if inicio and inicio < time.time() else {"_data_falsa": True})})
     return itens
 
 
@@ -1854,7 +1855,8 @@ def guardar_para_site(cfg, itens, estado):
             "pci_formacao": (pci_info or {}).get("fo") or "",
             "salario_brl": (cambio.salario_em_reais(dict(resumir.campos_do_registro(reg)).get("Remuneração"),
                                                      CAMBIO["reais"]) if cfg.get("aba") == "oportunidades" else None),
-            "descricao_html": it.get("descricao_html"), "publicado": it.get("data"),
+            "descricao_html": it.get("descricao_html"), "publicado": None if it.get("_data_falsa") else it.get("data"),
+            **({"sem_filtro": True} if livre else {}),   # v170: rotulos de categoria do site nao viram temas
             # sem prazo: sai em 1 semana; Acompanhando: nunca sai
             # v159: feed de lista oficial de editais abertos (FAPs do NE): fica enquanto a fonte listar
             "dias_sem_prazo": 0 if (acompanhando or cfg.get("fica_enquanto_listado") or livre) else DIAS_SEM_PRAZO})
@@ -2595,8 +2597,11 @@ def main():
                 ficou = {id(i) for i in itens}
                 for it in antes_v:            # v169: o que a leitura da pagina inteira tirou vai para "O que o filtro tirou"
                     res = (estado.get("_conteudo") or {}).get(it["link"])
+                    area = "Física" if cfg["verificar_conteudo"].get("fisica") else "Farmácia"
                     if id(it) not in ficou and res and not res.get("ok"):
-                        _anotar_corte(cfg, it, "a página inteira não cita " + ("Física" if cfg["verificar_conteudo"].get("fisica") else "Farmácia"))
+                        _anotar_corte(cfg, it, "a página inteira não cita " + area)
+                    elif id(it) not in ficou and it.get("_nao_abriu"):
+                        _anotar_corte(cfg, it, f"a página não abriu nesta rodada e o título não cita {area}; nova tentativa na próxima")
             except Exception as exc:
                 # Sem a checagem, o feed encheria de editais sem Fisica (e o leitor
                 # nunca os apagaria). Mantem o feed anterior e conta como falha.

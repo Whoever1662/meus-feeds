@@ -719,3 +719,6 @@ html:not(.modo-lista) .card.v143 .card-acoes>*{min-height:32px;justify-content:c
 .td-col h3 small{text-transform:none;letter-spacing:0;font-weight:400}
 .est-tags{display:block;line-height:1}
 .est-tags span{margin:0 6px 4px 0;vertical-align:middle;padding:2px 8px}
+/* v170: data em que a fonte publicou (cartões e ficha) */
+.tag.pub{background:transparent;border:1px solid var(--borda);color:var(--sub);white-space:nowrap}
+.ficha-topo .linha1 .tag.pub{font-size:.85em}

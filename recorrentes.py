@@ -190,9 +190,14 @@ def sem_citacao(texto):
 _FRAGMENTO = re.compile(r"\b(?:van|der)\b|^advanced\b|\badvanced$|^condensed matter and\b")
 
 
+# v170: rotulos de categoria de sites de noticias (FACEPE: "Ultimas Noticias", "Publico em geral") nao sao temas
+_ROTULO_SITE = re.compile(r"\bnoticias?\b|\bultimas?\b|publico em geral|sem categoria|uncategori[sz]ed|\bdestaques?\b"
+                          r"|^(geral|home|inicio|blog|imprensa|comunicados?|eventos?|editais|agenda|estudantes?|pesquisador(es)?|empresas?|instituicoes)$")
+
+
 def _e_categoria(frase):
     ws = frase.split()
-    return any(w in _ARXIV_PALAVRAS for w in ws) or bool(_ARXIV.fullmatch(frase)) or bool(_REVISTA.search(frase)) \
+    return bool(_ROTULO_SITE.search(frase)) or any(w in _ARXIV_PALAVRAS for w in ws) or bool(_ARXIV.fullmatch(frase)) or bool(_REVISTA.search(frase)) \
         or bool(_FRAGMENTO.search(frase)) or all(w in _STOP or w in _GENERICAS for w in ws)
 
 
@@ -606,7 +611,9 @@ def atualizar(estado, artigos, entradas):
             if rotulo == "Do que se trata" and isinstance(valor, str):
                 sobre = valor
         texto = f"{e.get('titulo', '')} {e.get('descricao', '')} {sobre}"
-        kw = (e.get("registro") or {}).get("kw") or []
+        # v170: num site institucional sem filtro (FACEPE) as "palavras-chave" sao categorias do site
+        # ("Ultimas Noticias", "Estudante"): nao contam como tema; o texto da noticia continua contando
+        kw = [] if e.get("sem_filtro") else (e.get("registro") or {}).get("kw") or []
         (posdoc if e_posdoc(e) else oport).append((e.get("link"), texto, kw, e.get("estrelas") or 1))
         (vagas_pd if e_posdoc(e) else vagas_op).append({
             "link": e.get("link"), "titulo": e.get("titulo"), "descricao": texto, "palavras": kw,

@@ -152,6 +152,17 @@ def selo_item(e):
     return ""
 
 
+def selo_publicado(e, longo=False):
+    """v170 (Diego, 24/12/2026): data em que a fonte publicou a noticia ou o edital, quando a fonte informa."""
+    ts = e.get("publicado")
+    if not ts or e.get("_esp") or ts > time.time() + 86400:
+        return ""
+    d = data_br(ts)
+    curto = d if longo or dia_de(ts).year != hoje().year else d[:5]
+    return (f"<span class='tag pub' title='Data em que a fonte publicou ({esc(d)})'>"
+            f"{'Publicado em ' if longo else 'publicado '}{curto}</span>")
+
+
 def estrelas(n):
     return "★" * n + "☆" * (5 - n)
 

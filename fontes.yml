@@ -27,7 +27,7 @@ feeds:
         rotulo: "Professor Superior"
         item: "a[href^='http']"
         link_nao_contem: ["professorsuperior.com.br", "instagram.", "facebook.", "whatsapp.", "wa.me", "youtube.",
-                          "youtu.be", "t.me/", "hotmart.", "kiwify.", "linktr.ee", "elementor", "wordpress.org"]
+                          "youtu.be", "t.me/", "lattes.cnpq", "hotmart.", "kiwify.", "linktr.ee", "elementor", "wordpress.org"]
         contexto: bloco               # o negrito e a linha de vagas (ex.: "40 Docentes") entram nos filtros
         ano_atual_ou_seguinte: false  # o título não traz o ano; a leitura do edital decide
       - &dou_estado

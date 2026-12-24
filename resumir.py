@@ -349,6 +349,9 @@ def texto_do_pdf(url):
     import logging
     logging.getLogger("pypdf").setLevel(logging.ERROR)   # avisos de PDF mal formado poluem o log
     from pypdf import PdfReader
+    if re.search(r"\.pdf/view/?$", url, re.I):
+        # v170: Plone (IFTO e outros): ".pdf/view" e a pagina de visualizacao; o arquivo fica em @@download/file
+        url = re.sub(r"/view/?$", "/@@download/file", url)
     _pausa_por_site(url)
     resp = baixar(url, headers=CABECALHOS, timeout=60, stream=True)
     resp.raise_for_status()
@@ -473,7 +476,8 @@ _TRAVA = __import__("threading").Lock()
 _ULTIMO = {}
 
 
-_SITES_LENTOS = {"blogspot.com": 4.0, "fade.org.br": 4.0}   # o Google bloqueia (429) quem pede rapido demais
+ESPERA_429 = 45                          # v170: segundos de pausa quando um site pede para esperar
+_SITES_LENTOS = {"blogspot.com": 6.0, "fade.org.br": 4.0, "professorsuperior.com.br": 3.0}   # o Google bloqueia (429) quem pede rapido demais
 _BLOQUEADOS = set()                      # sites que pediram para esperar nesta rodada
 
 
@@ -520,6 +524,32 @@ def palavras_da_pagina(html_pagina):
     return limpo[:20]
 
 
+_FEED_BLOG = {}       # v170: host do blogspot -> {link do post: html do post}, lido uma vez por rodada
+
+
+def _post_do_feed(link):
+    """v170: texto de um post do Blogger tirado do feed do proprio blog (ate 150 posts num pedido so). O Google
+    responde 429 a quem abre post por post a partir do servidor do GitHub; com o feed, sao 1 ou 2 pedidos."""
+    host = _host(link)
+    if not host.endswith("blogspot.com") or "/p/" in link:
+        return None
+    if host not in _FEED_BLOG:
+        _FEED_BLOG[host] = {}
+        try:
+            _pausa_por_site(link)
+            r = baixar(f"https://{host}/feeds/posts/default?alt=json&max-results=150", headers=CABECALHOS, timeout=40)
+            r.raise_for_status()
+            for ent in (r.json().get("feed") or {}).get("entry") or []:
+                alt = next((l.get("href") for l in ent.get("link") or [] if l.get("rel") == "alternate"), "")
+                corpo = ((ent.get("content") or ent.get("summary") or {}).get("$t")) or ""
+                if alt and corpo:
+                    _FEED_BLOG[host][alt.split("?")[0].split("#")[0]] = corpo
+            print(f"[CONTEUDO] {host}: {len(_FEED_BLOG[host])} posts lidos do feed do blog")
+        except Exception as exc:          # noqa: BLE001 - sem o feed, abre post por post como antes
+            print(f"[CONTEUDO] {host}: feed do blog não abriu ({exc}); abro post por post")
+    return _FEED_BLOG[host].get(link.split("?")[0].split("#")[0])
+
+
 def reunir(link, max_pdfs=None):
     """Abre a pagina do item. Devolve o texto dela e a lista de PDFs citados,
     ainda sem ler os PDFs (eles so sao lidos se a pagina nao bastar).
@@ -533,8 +563,22 @@ def reunir(link, max_pdfs=None):
         link = google_noticias.endereco_real(link)
         if not link:
             raise ValueError("Google Notícias: não achei o endereço da notícia")
+    corpo = _post_do_feed(link)
+    if corpo:
+        pagina = texto_da_pagina(corpo)
+        fonte = {"pagina": pagina, "pdf": "", "pdfs": [], "pdfs_citados": links_de_pdf(corpo, link, pagina)[:max_pdfs or MAX_PDFS],
+                 "inscricao": links_de_inscricao(corpo, link), "kw": []}
+        _FONTES[link] = fonte
+        return fonte
     _pausa_por_site(link)
     resp = baixar(link, headers=CABECALHOS, timeout=40)
+    if resp.status_code == 429 or "google.com/sorry" in (getattr(resp, "url", "") or ""):
+        # v170: antes de desistir do site, da uma pausa longa (os outros pedidos a ele esperam junto) e tenta uma vez
+        host = _host(link)
+        with _TRAVA:
+            _ULTIMO[host] = max(_ULTIMO.get(host, 0), time.time() + ESPERA_429)
+        _pausa_por_site(link)
+        resp = baixar(link, headers=CABECALHOS, timeout=40)
     if resp.status_code == 429 or "google.com/sorry" in (getattr(resp, "url", "") or ""):
         _BLOQUEADOS.add(_host(link))
     resp.raise_for_status()
@@ -1713,7 +1757,7 @@ def verificar_conteudo(itens, cfg, estado):
             for it, res in zip(faltam, pool.map(seguro, faltam)):
                 if res is None:
                     falhas += 1
-                    cache.pop(it["link"], None)
+                    it["_nao_abriu"] = True   # v170: fica a leitura anterior (se houver); nova tentativa na proxima rodada
                 else:
                     res["assinatura"] = assinatura_de(it)
                     cache[it["link"]] = res
@@ -1727,13 +1771,23 @@ def verificar_conteudo(itens, cfg, estado):
             # itens dele ficam de fora (e voltam a ser tentados na proxima rodada).
             raise RuntimeError(f"nenhum dos {falhas} itens abriu")
         if falhas:
-            print(f"[CONTEUDO] {cfg.get('nome', '')}: {falhas} itens não abriram e ficam de fora nesta rodada")
+            print(f"[CONTEUDO] {cfg.get('nome', '')}: {falhas} itens não abriram; valem a leitura anterior ou o "
+                  "título e o resumo, e a página é tentada de novo na próxima rodada")
     mantidos = []
     for it in itens:
         if it.get("_sem_checagem"):
             mantidos.append(it)         # fonte ja filtrada (ex.: edital de FAP)
             continue
         res = cache.get(it["link"])
+        if not res and it.get("_nao_abriu") and "news.google." not in it["link"]:
+            # (Google Noticias fica de fora: o titulo da manchete foi justamente o que deixava passar lixo)
+            # v170: pagina que nao abriu (429, 403, fora do ar) nao tira o item: sem leitura anterior, vale o que o
+            # titulo e o resumo da fonte dizem (a pagina nao e guardada, entao e lida de novo na proxima rodada)
+            r = _avaliar_texto(it.get("titulo", "") + "\n" + re.sub(r"<[^>]+>", " ", it.get("descricao") or ""), regra_de(it))
+            if r["fisica"] and r["regiao"]:
+                it["_so_titulo"] = True
+                mantidos.append(it)
+            continue
         if not res or not res["ok"]:
             continue
         if res.get("trecho") and regra.get("mostrar_trecho"):

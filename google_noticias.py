@@ -35,6 +35,28 @@ def _id(url):
     return m.group(1) if m else ""
 
 
+def _ler_resposta(texto):
+    """v170: endereco na resposta do batchexecute, lido como JSON (o endereco pode vir com \\u003d, \\u0026...)."""
+    for linha in (texto or "").splitlines():
+        if "garturlres" not in linha:
+            continue
+        try:
+            for bloco in json.loads(linha):
+                if isinstance(bloco, list) and len(bloco) > 2 and isinstance(bloco[2], str) and "garturlres" in bloco[2]:
+                    dado = json.loads(bloco[2])
+                    u = dado[1] if isinstance(dado, list) and len(dado) > 1 else ""
+                    if isinstance(u, str) and u.startswith("http") and "google." not in urlsplit(u).netloc:
+                        return u
+        except (ValueError, TypeError):
+            pass
+        m = re.search(r'garturlres\\",\\"(https?://.+?)\\"', linha)
+        if m:
+            u = m.group(1).encode().decode("unicode_escape")
+            if "google." not in urlsplit(u).netloc:
+                return u
+    return None
+
+
 def endereco_real(url, sessao=None):
     """Endereco da noticia original, ou None se nao der para descobrir agora."""
     if "news.google." not in (url or ""):
@@ -59,9 +81,7 @@ def endereco_real(url, sessao=None):
                 corpo = "f.req=" + quote(json.dumps([[["Fbv4je", pedido, None, "generic"]]]))
                 r2 = s.post("https://news.google.com/_/DotsSplashUi/data/batchexecute", data=corpo, timeout=25,
                             headers={**_CAB, "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"})
-                m = re.search(r'\[\\"garturlres\\",\\"(https?://[^"\\]+)', r2.text)
-                if m and "google." not in urlsplit(m.group(1)).netloc:
-                    real = m.group(1)
+                real = _ler_resposta(r2.text)
     except Exception as exc:              # rede, mudanca do Google: fica sem leitura
         print(f"[GOOGLE NOTICIAS] não achei o endereço de {gid[:20]}…: {exc}")
     _CACHE[url] = {"u": real or "", "quando": time.time()}

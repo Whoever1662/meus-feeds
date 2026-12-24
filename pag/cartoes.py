@@ -66,7 +66,7 @@ def ficha(e, contagem, atualizado):
               f"{esc(e['nivel'] if (e.get('nivel') or '').strip() else str(e['estrelas']) + ' de 5')}"
             + (f" · {e['pontos']} pontos" if (e.get('pontos') or 0) > 0 else "") + "</span>")
             + ("<span class='destaque'>DESTAQUE · 5 ESTRELAS</span>" if e["estrelas"] == 5 else "")
-            + ("<span class='selo-novo'>NOVO HOJE</span>" if e.get("novo") else "") + "</div></div>")
+            + ("<span class='selo-novo'>NOVO HOJE</span>" if e.get("novo") else "") + selo_publicado(e, longo=True) + "</div></div>")
 
     # coluna lateral: prazo, botoes, estrelas, documentos
     lado = ["<div class='secao'><h2>Prazo</h2><div class='grande'>"
@@ -191,7 +191,7 @@ def _card_compacto(e):
             + afinidade(e["estrelas"], dica=f"afinidade {e['estrelas']} de 5" + (f" · {e['pontos']} pontos" if (e.get("pontos") or 0) > 0 else ""), mini=True)
             + f"<h3><a href='e/{e['guid']}/'>{esc(e['titulo'])}</a></h3>"
             f"<div class='meta'><span class='tag'>{esc(e['etiqueta'])}</span>"
-            + selo_item(e) + "</div>"
+            + selo_publicado(e) + selo_item(e) + "</div>"
             "</div>")
 
 
@@ -407,7 +407,7 @@ def _card(e, sem_estrelas=False):
                         " ".join([e.get("titulo") or "", e.get("etiqueta") or "", " ".join(cargos)]))
     afin = ("" if sem_estrelas else afinidade(e["estrelas"], e["pontos"] if (e.get("pontos") or 0) > 0 else None, f"{e['ranking_nome']} {e['nivel']}"))
     classe = "doc" if sem_estrelas else f"s{e['estrelas']}"
-    sub = (afin + f"<span class='tag tag-et'>{esc(e['etiqueta'])}</span>"
+    sub = (afin + f"<span class='tag tag-et'>{esc(e['etiqueta'])}</span>" + selo_publicado(e)
            + (f"<span class='card-selos'>{selos}</span>" if selos else "")
            + (f"<a class='tag provas' href='e/{e['guid']}/#provas' title='Provas anteriores do mesmo órgão (PCI)'>"
               f"📝 {len(e['provas'])} prova{'s' if len(e['provas']) > 1 else ''}</a>" if e.get("provas") else "")

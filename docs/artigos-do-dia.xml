@@ -3,7 +3,7 @@
 <title>Artigos do dia</title>
 <link>http://feeds.aps.org/rss/recent/prl.xml</link>
 <description>Feed gerado de http://feeds.aps.org/rss/recent/prl.xml</description>
-<lastBuildDate>Thu, 24 Dec 2026 23:54:11 GMT</lastBuildDate>
+<lastBuildDate>Fri, 25 Dec 2026 04:12:10 GMT</lastBuildDate>
 <item>
 <title>[AVISO] Voltou a funcionar: INCT NeuroComp - Oportunidades</title>
 <link>https://inctneurocomp.substack.com/feed</link>
@@ -17,6 +17,51 @@
 <guid isPermaLink="false">aviso-c4e2dd4abc55ec8a</guid>
 <pubDate>Thu, 17 Dec 2026 21:54:37 GMT</pubDate>
 <description>INCT NeuroComp - Oportunidades: 6 execuções seguidas sem dados; erro ao acessar a página (https://inctneurocomp.substack.com/feed: 403 Client Error: Forbidden for url: https://inctneurocomp.substack.com/feed). Página: https://inctneurocomp.substack.com/feed</description>
+</item>
+<item>
+<title>★★★★★ 1. [arXiv mes-hall] Spin-wave-driven skyrmions in d-wave altermagnets</title>
+<link>https://arxiv.org/abs/2612.38471</link>
+<guid isPermaLink="false">4da815eaa768dea9</guid>
+<pubDate>Fri, 25 Dec 2026 04:12:09 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;1º de 5 do dia&lt;/b&gt; · afinidade alta (63 pontos) · grupo seguido, altermagnet, magnon, magnonic, spin wave, antiferromagnet&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Minghao Cong, Nicolai Timon Bechler, Jilei Chen, Haiming Yu, Sai Li, Jan Masell, Weisheng Zhao&lt;/p&gt;
+&lt;p&gt;Altermagnets offer a promising platform for spintronics by combining a net compensated magnetization while showing features of net-magnetization magnets in particular crystallographic directions. Here, we investigate the dynamics of spin-wave-driven skyrmions in a d-wave altermagnet. We show that the anisotropic magnetic stiffness leads to distinct magnons on the two magnetic sublattices with distinct scattering cross sections and distinct decay lengths. The resulting imbalance of magnonic linear momentum transfer generates a transverse skyrmion motion, which otherwise cancels in standard antiferromagnets. The deflection angle depends linearly on the distance to the magnon source and can reverse sign at a compensation point. We show that the skyrmion's velocity depends on the direction of the magnon current, with the deflection angle changing sign between perpendicular directions while the compensation point remains unaffected. Our work provides the quantitative foundation for future low-power spintronic devices based on the positional information of altermagnetic skyrmions.&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;arXiv cond-mat.mes-hall (preprint, sem revisão por pares)&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>★★★★★ 2. [arXiv mtrl-sci] Picosecond photoelastic response to terahertz coherent phonons in kagome semimetal Mn₃Sn</title>
+<link>https://arxiv.org/abs/2612.39220</link>
+<guid isPermaLink="false">fc74f19d34a1422f</guid>
+<pubDate>Fri, 25 Dec 2026 04:12:08 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;2º de 5 do dia&lt;/b&gt; · afinidade alta (47 pontos) · grupo seguido, magnon, magnonic, antiferromagnet, spintronic, antiferromagnet + magnon&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Anton K. Samusev, Andrey V. Akimov, Anneke Reinold, Tomohiro Uchimura, Siyu Duan, Tim Modrow, Leonid E. Golub, Dirk Schemionek, Steven Nicolai, Jörg Debus, Manfred Bayer, Shunsuke Fukami e mais 2&lt;/p&gt;
+&lt;p&gt;Ultrafast approaches for manipulating magnonic and spintronic responses enable the control of spin dynamics on intrinsic timescales, opening routes to information processing beyond limits of conventional electronics. Kagome semimetals with topologically nontrivial band structures and unconventional antiferromagnetic phases provide a promising platform for modulating spin-related properties in the terahertz (THz) range. Here, picosecond-steep acoustic pulses are injected into 20- and 30-nm-thick Mn₃Sn kagome semimetal layers by photoexcitation of an acoustic transducer, and the ultrafast photoelastic response is monitored via polarization-resolved measurements of reflected probe light. The experiments employ a "remote" THz acoustic excitation geometry, in which the acoustic transducer is separated from Mn₃Sn layer by thick crystalline MgO substrate, minimizing thermal and optical side effects. Remarkably, the polarization-rotation signal exhibits sharp picosecond-scale features with a characteristic rise time of ~2 ps, whereas considerably slower ellipticity modulation follows a typical photoelastic temporal response for layers thicker than 10 nm. Transfer-matrix calculations show that these picosecond-scale features originate from the interplay between real and imaginary parts of the dielectric and photoelastic parameters of Mn₃Sn. These results demonstrate ultrafast photoelastic dynamics in THz-acoustically driven kagome semimetals and provide a basis for future studies of acoustic control of their electronic and magnetic properties.&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;arXiv cond-mat.mtrl-sci (preprint, sem revisão por pares)&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>★★★★★ 3. [arXiv mes-hall] Robust parametric generation of nonlinear magnonics for unconventional information processing</title>
+<link>https://arxiv.org/abs/2612.39127</link>
+<guid isPermaLink="false">92a355cb48db30db</guid>
+<pubDate>Fri, 25 Dec 2026 04:12:07 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;3º de 5 do dia&lt;/b&gt; · afinidade alta (45 pontos) · grupo seguido, magnon, magnonic, YIG, yttrium iron garnet, neuromorphic + magnet&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Moojune Song, Alex Szymczak, Rachelle Rosiles, Pratap Kumar Pal, Jinho Lim, Kab-Jin Kim, Axel Hoffmann, Valentine Novosad, Yi Li&lt;/p&gt;
+&lt;p&gt;Magnons, the fundamental excitation of magnetic spins, exhibit rich nonlinear properties that are promising for unconventional information processing such as pattern recognition, reservoir computing, and neuromorphic computing. In this paper, we show that a magnetic delay line fabricated by a yttrium iron garnet (YIG) thin film can be used to excite robust nonlinear microwave magnon signals, called spontaneous mode, that are highly power-efficient and spectrally narrow, up to 25% of the pump power and down to 2 kHz in linewidth. We show the time-domain measurements of the spontaneous mode using an IQ-mixing technique, which allows us to analyzer the transient property during pump ramping. Furthermore, we show the capability of modulating the frequency of the spontaneous mode by modulating the pump power in the time domain. The results open up new potential for implementing information processing and communications with magnonics.&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;arXiv cond-mat.mes-hall (preprint, sem revisão por pares)&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>★★★★☆ 4. [arXiv mes-hall] Cavity-enhanced optical spectroscopy of magnon dynamic in YIG-film-based Fabry-Pérot cavities</title>
+<link>https://arxiv.org/abs/2612.39114</link>
+<guid isPermaLink="false">f55287a5d4bd230e</guid>
+<pubDate>Fri, 25 Dec 2026 04:12:06 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;4º de 5 do dia&lt;/b&gt; · afinidade boa (26 pontos) · grupo seguido, magnon, YIG, yttrium iron garnet&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; Junming Wu, Maximo Dipreta, Nathaniel Atticus Irwin, Bo-Rung Chen, Zhixin Zhang, Shihao Zhou, Andrew Christy, Yin Lyu, Brandon M. Stone, Frank Tsui, Rene Lopez, James F. Cahoon e mais 5&lt;/p&gt;
+&lt;p&gt;Cavity optomagnonics has emerged as a promising platform for coherent microwave-to-optical transduction through magneto-optical interactions in magnetic materials. Here, we demonstrate cavity-enhanced stroboscopic optical spectroscopy of magnon dynamic in an optical Fabry-Pérot cavity formed by epitaxial yttrium iron garnet films grown on a gadolinium gallium garnet substrate with two gold mirrors grown on the top and bottom sides. By tuning the optical wavelength to the cavity resonances, we observe cavity-enhanced dynamical modulation of the light polarization induced by microwave-driven magnon excitations in YIG, whose resonance frequency is tunable by an external magnetic field. Furthermore, we demonstrate an alternating frequency splitting between the cavity resonances of two orthogonal optical polarizations, with a maximum splitting of approximately 5 GHz, potentially enabling frequency matching to the magnon resonance. These results establish a thin-film-based platform for exploring cavity optomagnonics and bring new opportunities toward tunable microwave-to-optical transduction.&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;arXiv cond-mat.mes-hall (preprint, sem revisão por pares)&lt;/i&gt;&lt;/p&gt;</description>
+</item>
+<item>
+<title>★★★★☆ 5. [arXiv mes-hall] Stochastic atomistic spin dynamics with nonlocal Gilbert damping: application to skyrmion and skyrmionium dynamics</title>
+<link>https://arxiv.org/abs/2612.38274</link>
+<guid isPermaLink="false">331243466162b52a</guid>
+<pubDate>Fri, 25 Dec 2026 04:12:05 GMT</pubDate>
+<description>&lt;p&gt;&lt;b&gt;5º de 5 do dia&lt;/b&gt; · afinidade boa (23 pontos) · magnon, ferromagnetic resonance, Gilbert damping, Landau Lifshitz, skyrmion, spin transfer torque&lt;/p&gt;&lt;p&gt;&lt;b&gt;Autores:&lt;/b&gt; I. P. Miranda, J. E. B. Barbosa, Anders Bergman, M. Pankratova, D. Thonig, A. B. Klautau&lt;/p&gt;
+&lt;p&gt;Is the Gilbert damping of the uniform mode, α(q=0), as measured by ferromagnetic resonance, sufficient to describe the dynamics of a magnetic texture? To answer this question, we introduce a theoretical and computational framework for extending stochastic atomistic spin dynamics to systems with nonlocal Gilbert damping. In this formulation, the fluctuation-dissipation relation becomes tensorial in real space, and the effective thermal noise is spatially correlated and depends on the instantaneous magnetic configuration. Two additional drift terms are generally required to preserve the Gibbs measure. One acts through the dissipative channel to compensate for the compressibility of the reversible probability flow, while the other cancels a contribution to the probability current arising from thermal torques in the Stratonovich formulation. We illustrate how to compute both corrections numerically. We solve the resulting stochastic Landau-Lifshitz-type equation using the new Generalized Semi-Implicit B scheme (GSIB), which preserves spin lengths and treats the nonlocal drift and noise at the operator level. Under spin-transfer torque at zero temperature, we find that, even at a given α(q=0), nonlocal damping changes the skyrmion Hall angle and an anisotropic damping kernel can induce a skyrmionium Hall effect. Both results agree with a Thiele-like description that includes nonlocal damping. At finite temperatures and within the rigid-texture approximation, nonlocal damping can increase or decrease skyrmion diffusivity, depending on α(q) at finite wavevectors relevant to the translational modes. At $T=40$ K, we refine this prediction using the thermally averaged skyrmion profile and magnon-skyrmion scattering. Our results thus show that both current-driven motion and thermal diffusion of magnetic textures probe Gilbert damping beyond the uniform mode.&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;arXiv cond-mat.mes-hall (preprint, sem revisão por pares)&lt;/i&gt;&lt;/p&gt;</description>
 </item>
 <item>
 <title>★★★★★ 1. [arXiv mes-hall] Chiral Resonant Phase Control of Bragg Bandgaps in a Reconfigurable Magnonic Crystal</title>

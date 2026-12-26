@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//meus-feeds//calendario//PT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Marinha do Brasil - 3º Distrito Naval prorroga seleção para
+  Oficiais T
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:0271f59d82673c28-20270111-insc@meus-feeds
+DTSTAMP:20261226T105427Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:Fim das inscrições · Marinha do Brasil - 3º Distrito Naval pror
+ roga seleção para Oficiais Temporários
+DESCRIPTION:Farmácia · https://whoever1662.github.io/meus-feeds/e/0271f59
+ d82673c28/
+URL:https://whoever1662.github.io/meus-feeds/e/0271f59d82673c28/
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,44 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//meus-feeds//calendario//PT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:UNIFAP: Concurso Público para Professores do Magistério Supe
+ rior
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:9b79dbf1a9855547-20270104-isen@meus-feeds
+DTSTAMP:20270101T041611Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:Fim do pedido de isenção · UNIFAP: Concurso Público para Profes
+ sores do Magistério Superior
+DESCRIPTION:Concurso · https://whoever1662.github.io/meus-feeds/./#seguind
+ o
+URL:https://whoever1662.github.io/meus-feeds/./#seguindo
+END:VEVENT
+BEGIN:VEVENT
+UID:9b79dbf1a9855547-20270122-isen@meus-feeds
+DTSTAMP:20270101T041611Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+SUMMARY:Pedido de isenção (início) · UNIFAP: Concurso Público para Pro
+ fessores do Magistério Superior
+DESCRIPTION:Concurso · https://whoever1662.github.io/meus-feeds/./#seguind
+ o
+URL:https://whoever1662.github.io/meus-feeds/./#seguindo
+END:VEVENT
+BEGIN:VEVENT
+UID:9b79dbf1a9855547-20270125-isen@meus-feeds
+DTSTAMP:20270101T041611Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:Pedido de isenção (fim) · UNIFAP: Concurso Público para Profess
+ ores do Magistério Superior
+DESCRIPTION:Concurso · https://whoever1662.github.io/meus-feeds/./#seguind
+ o
+URL:https://whoever1662.github.io/meus-feeds/./#seguindo
+END:VEVENT
+END:VCALENDAR

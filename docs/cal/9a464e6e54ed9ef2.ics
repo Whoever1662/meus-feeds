@@ -1,0 +1,44 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//meus-feeds//calendario//PT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:IFTO - TO anuncia processo seletivo para professores substitut
+ os com r
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:9a464e6e54ed9ef2-20270107-insc@meus-feeds
+DTSTAMP:20270101T041611Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:Início das inscrições · IFTO - TO anuncia processo seletivo par
+ a professores substitutos com remuneração de até R$ 8.992\,93
+DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/9a464e6e5
+ 4ed9ef2/
+URL:https://whoever1662.github.io/meus-feeds/e/9a464e6e54ed9ef2/
+END:VEVENT
+BEGIN:VEVENT
+UID:9a464e6e54ed9ef2-20270124-insc@meus-feeds
+DTSTAMP:20270101T041611Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:Fim das inscrições · IFTO - TO anuncia processo seletivo para pr
+ ofessores substitutos com remuneração de até R$ 8.992\,93
+DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/9a464e6e5
+ 4ed9ef2/
+URL:https://whoever1662.github.io/meus-feeds/e/9a464e6e54ed9ef2/
+END:VEVENT
+BEGIN:VEVENT
+UID:9a464e6e54ed9ef2-20270217-prova@meus-feeds
+DTSTAMP:20270101T041611Z
+DTSTART;VALUE=DATE:20270217
+DTEND;VALUE=DATE:20270218
+SUMMARY:Prova · IFTO - TO anuncia processo seletivo para professores subst
+ itutos com remuneração de até R$ 8.992\,93
+DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/9a464e6e5
+ 4ed9ef2/
+URL:https://whoever1662.github.io/meus-feeds/e/9a464e6e54ed9ef2/
+END:VEVENT
+END:VCALENDAR

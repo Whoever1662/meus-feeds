@@ -1,0 +1,55 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//meus-feeds//calendario//PT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:UERR - RR reabre seleção para professores temporários em di
+ versas área
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:ab2b2db487e97dd8-20261229-insc@meus-feeds
+DTSTAMP:20270101T041611Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:Início das inscrições · UERR - RR reabre seleção para profess
+ ores temporários em diversas áreas e cidades
+DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/ab2b2db48
+ 7e97dd8/
+URL:https://whoever1662.github.io/meus-feeds/e/ab2b2db487e97dd8/
+END:VEVENT
+BEGIN:VEVENT
+UID:ab2b2db487e97dd8-20270108-isen@meus-feeds
+DTSTAMP:20270101T041611Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:Fim do pedido de isenção · UERR - RR reabre seleção para profe
+ ssores temporários em diversas áreas e cidades
+DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/ab2b2db48
+ 7e97dd8/
+URL:https://whoever1662.github.io/meus-feeds/e/ab2b2db487e97dd8/
+END:VEVENT
+BEGIN:VEVENT
+UID:ab2b2db487e97dd8-20270121-insc@meus-feeds
+DTSTAMP:20270101T041611Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:Fim das inscrições · UERR - RR reabre seleção para professores
+  temporários em diversas áreas e cidades
+DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/ab2b2db48
+ 7e97dd8/
+URL:https://whoever1662.github.io/meus-feeds/e/ab2b2db487e97dd8/
+END:VEVENT
+BEGIN:VEVENT
+UID:ab2b2db487e97dd8-20270205-prova@meus-feeds
+DTSTAMP:20270101T041611Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270206
+SUMMARY:Prova · UERR - RR reabre seleção para professores temporários e
+ m diversas áreas e cidades
+DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/ab2b2db48
+ 7e97dd8/
+URL:https://whoever1662.github.io/meus-feeds/e/ab2b2db487e97dd8/
+END:VEVENT
+END:VCALENDAR

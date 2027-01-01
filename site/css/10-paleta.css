@@ -1,0 +1,54 @@
+/* Paleta (v167): visual limpo no modelo do Domingo de Prova: fundo branco, texto quase preto, cinza para o
+   secundario, bordas finas, um azul so para links e ativos, botao principal preto, sem sombras.
+   TODAS as cores do site ficam aqui; o resto do CSS so usa estas variaveis. Para mudar o visual do site,
+   mude so este arquivo. Claro primeiro; escuro no bloco prefers-color-scheme:dark.
+   Significados (um so por cor):
+   --acento   azul: links, aba e pilula ativas, filtros
+   --botao    botao principal (preto no claro, branco no escuro): Feed RSS, Abrir
+   --ouro     destaque: "Destaque", tema forte, estrela; e a mesma familia da afinidade 5
+   --afin1..5 afinidade 1 a 5 (barra e borda esquerda do cartao; o fundo do cartao fica neutro)
+   --novo     verde: so "do dia" (faixa a esquerda, ponto e selo Novo)
+   --verm/--notif vermelho: so avisos, prazo curto, erro e selo +N
+   --lido-*   cinza: so lido e desativado */
+.bq-acompanhando,.bq-concursos,.bq-artigos,.bq-previstos{--bq:var(--acento)}
+.bq-prazo{--bq:var(--verm)}
+.bq-previstos{background:none}
+:root{
+--bg:#fff;--sup:#fff;--tinta:#111827;--sub:#5b6472;--borda:#e5e7eb;--linha:#eceef1;--cinza2:#f5f6f8;--fonte:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--botao:#111827;--sobre-botao:#fff;
+--acento:#1f4fd8;--acento2:#eef3ff;--acento3:#c7d6fb;--sobre-acento:#fff;
+--topo:#fff;--topo2:#f5f6f8;--topo-tinta:#111827;--topo-sub:#5b6472;--topo-borda:#e5e7eb;--topo-bt:var(--botao);--topo-bt-tinta:var(--sobre-botao);
+--raio:10px;--sombra:none;--sombra2:0 4px 14px rgba(17,24,39,.08);--sombra-botao:rgba(35,40,56,.18);--sombra-abas:rgba(35,40,56,.06);--preto:#000;
+/* afinidade 1 (ceu) a 5 (ambar): cinco matizes bem separados, longe do verde do dia e do cinza do lido */
+--afin1:#1e9bc4;--afin2:#3f63d6;--afin3:#8048d4;--afin4:#c43d92;--afin5:#d4870f;--afin-vazio:#e6e8ef;
+--afin1-fundo:var(--sup);--afin2-fundo:var(--sup);--afin3-fundo:var(--sup);--afin4-fundo:var(--sup);--afin5-fundo:var(--sup);
+/* destaque (ambar, familia da afinidade 5) */
+--ouro:#b7791f;--dest1:#fbf4e4;--dest2:#fdf9ef;--dest-borda:#ecd49a;--dest-tinta:#7d5a14;
+/* do dia (verde) */
+--novo:#28704d;--novo2:#e8f4ed;
+/* aviso, erro e +N (vermelho) */
+--verm:#b23a31;--verm2:#fbeeec;--verm3:#f0c4bf;--notif:#b23a31;--notif-tinta:#fff;
+/* lido e desativado (cinza) */
+--lido-tinta:#6b7280;--lido-fundo:#f6f7f9;--lido-borda:#dfe2e7;--lido-check:#8a919e;
+/* apelidos: nomes antigos apontando para as cores acima (nada de cor nova aqui) */
+--s1:var(--afin1);--s2:var(--afin2);--s3:var(--afin3);--s4:var(--afin4);--s5:var(--afin5);--s4bg:var(--afin4-fundo);--s5bg:var(--dest1);
+--fisica:var(--acento);--fisica2:var(--acento2);--farmacia:var(--acento);--farmacia2:var(--acento2);--azul:var(--acento);--azul2:var(--acento2);
+--c-con:var(--acento);--c-far:var(--acento);--c-art:var(--acento);--c-aco:var(--acento);--c-prev:var(--acento);--c-opo:var(--acento);
+--ok:var(--acento);--ok2:var(--acento2);--verde:var(--acento);--verde2:var(--acento2);--feito:var(--acento);--autorizado:var(--acento);
+--aviso:var(--verm);--aviso2:var(--verm2);--aviso3:var(--verm3);--erro:var(--verm);--erro2:var(--verm2);--alerta:var(--verm);
+--alertas-fundo:var(--verm2);--alertas-tinta:var(--tinta);--alertas-borda:var(--verm3);
+--abre-fundo:var(--acento2);--abre-tinta:var(--acento);--abre-borda:var(--acento3);
+--salario:var(--tinta);--salario-fundo:var(--cinza2);--salario-borda:var(--borda);
+--provas-tinta:var(--dest-tinta);--obs-tinta:var(--dest-tinta);--destaque-tinta:var(--dest-tinta);--marca-fundo:var(--dest1);
+--novo-fundo:var(--sup);--suave:var(--sub);--pulso-fim:rgba(0,0,0,0)}
+@media (prefers-color-scheme:dark){
+:root{
+--bg:#101217;--sup:#161920;--tinta:#eceef2;--sub:#a1a8b5;--borda:#2a2e37;--linha:#23262e;--cinza2:#1d2028;--botao:#eceef2;--sobre-botao:#101217;
+--acento:#8fb0ff;--acento2:#1a2440;--acento3:#33467a;--sobre-acento:#101217;
+--topo:#101217;--topo2:#161920;--topo-tinta:#eceef2;--topo-sub:#a1a8b5;--topo-borda:#2a2e37;
+--afin1:#5cc6e6;--afin2:#8aa2f7;--afin3:#b893f5;--afin4:#ef88c6;--afin5:#f0b04a;--afin-vazio:#30343f;
+--afin1-fundo:var(--sup);--afin2-fundo:var(--sup);--afin3-fundo:var(--sup);--afin4-fundo:var(--sup);--afin5-fundo:var(--sup);
+--ouro:#e3b25c;--dest1:#2a2416;--dest2:#221e14;--dest-borda:#5a4a22;--dest-tinta:#ecc879;
+--novo:#7fc9a8;--novo2:#18291f;
+--verm:#ef8a80;--verm2:#2e1a1a;--verm3:#5a2c28;--notif:#d0453d;--notif-tinta:#fff;
+--lido-tinta:#7d8492;--lido-fundo:#13151a;--lido-borda:#2a2e37;--lido-check:#7d8492}
+}

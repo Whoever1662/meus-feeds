@@ -1,0 +1,44 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//meus-feeds//calendario//PT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:UFF - RJ abre seleção para professor substituto de Física G
+ eral em Nit
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:3fff63a2c7397927-20261222-insc@meus-feeds
+DTSTAMP:20270101T041611Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:Início das inscrições · UFF - RJ abre seleção para professor 
+ substituto de Física Geral em Niterói
+DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/3fff63a2c
+ 7397927/
+URL:https://whoever1662.github.io/meus-feeds/e/3fff63a2c7397927/
+END:VEVENT
+BEGIN:VEVENT
+UID:3fff63a2c7397927-20270118-insc@meus-feeds
+DTSTAMP:20270101T041611Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:Fim das inscrições · UFF - RJ abre seleção para professor subs
+ tituto de Física Geral em Niterói
+DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/3fff63a2c
+ 7397927/
+URL:https://whoever1662.github.io/meus-feeds/e/3fff63a2c7397927/
+END:VEVENT
+BEGIN:VEVENT
+UID:3fff63a2c7397927-20270125-isen@meus-feeds
+DTSTAMP:20270101T041611Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:Fim do pedido de isenção · UFF - RJ abre seleção para professo
+ r substituto de Física Geral em Niterói
+DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/3fff63a2c
+ 7397927/
+URL:https://whoever1662.github.io/meus-feeds/e/3fff63a2c7397927/
+END:VEVENT
+END:VCALENDAR

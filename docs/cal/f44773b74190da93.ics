@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//meus-feeds//calendario//PT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:IFPB: Processo Seletivos para Professor Formador e Mediador Ea
+ D
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:f44773b74190da93-20270104-abre@meus-feeds
+DTSTAMP:20270101T041611Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:Início das inscrições · IFPB: Processo Seletivos para Professor
+  Formador e Mediador EaD
+DESCRIPTION:Trabalho extra · https://whoever1662.github.io/meus-feeds/e/f4
+ 4773b74190da93/
+URL:https://whoever1662.github.io/meus-feeds/e/f44773b74190da93/
+END:VEVENT
+END:VCALENDAR

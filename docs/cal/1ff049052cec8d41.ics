@@ -8,63 +8,63 @@ X-WR-TIMEZONE:America/Sao_Paulo
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:1ff049052cec8d41-20261222-insc@meus-feeds
-DTSTAMP:20270101T150427Z
+UID:1ff049052cec8d41-20261222-abre@meus-feeds
+DTSTAMP:20270101T175239Z
 DTSTART;VALUE=DATE:20261222
 DTEND;VALUE=DATE:20261223
 SUMMARY:Início das inscrições · UFJF – 2 Substitutos
-DESCRIPTION:Concurso · https://whoever1662.github.io/meus-feeds/./#seguind
- o
-URL:https://whoever1662.github.io/meus-feeds/./#seguindo
+DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/1ff049052
+ cec8d41/
+URL:https://whoever1662.github.io/meus-feeds/e/1ff049052cec8d41/
 END:VEVENT
 BEGIN:VEVENT
 UID:1ff049052cec8d41-20270123-etapa@meus-feeds
-DTSTAMP:20270101T150427Z
+DTSTAMP:20270101T175239Z
 DTSTART;VALUE=DATE:20270123
 DTEND;VALUE=DATE:20270124
 SUMMARY:Recursos (início) · UFJF – 2 Substitutos
-DESCRIPTION:Concurso · https://whoever1662.github.io/meus-feeds/./#seguind
- o
-URL:https://whoever1662.github.io/meus-feeds/./#seguindo
+DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/1ff049052
+ cec8d41/
+URL:https://whoever1662.github.io/meus-feeds/e/1ff049052cec8d41/
 END:VEVENT
 BEGIN:VEVENT
 UID:1ff049052cec8d41-20270124-etapa@meus-feeds
-DTSTAMP:20270101T150427Z
+DTSTAMP:20270101T175239Z
 DTSTART;VALUE=DATE:20270124
 DTEND;VALUE=DATE:20270125
 SUMMARY:Recursos (fim) · UFJF – 2 Substitutos
-DESCRIPTION:Concurso · https://whoever1662.github.io/meus-feeds/./#seguind
- o
-URL:https://whoever1662.github.io/meus-feeds/./#seguindo
+DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/1ff049052
+ cec8d41/
+URL:https://whoever1662.github.io/meus-feeds/e/1ff049052cec8d41/
 END:VEVENT
 BEGIN:VEVENT
 UID:1ff049052cec8d41-20270125-res@meus-feeds
-DTSTAMP:20270101T150427Z
+DTSTAMP:20270101T175239Z
 DTSTART;VALUE=DATE:20270125
 DTEND;VALUE=DATE:20270126
 SUMMARY:Homologação das inscrições · UFJF – 2 Substitutos
-DESCRIPTION:Concurso · https://whoever1662.github.io/meus-feeds/./#seguind
- o
-URL:https://whoever1662.github.io/meus-feeds/./#seguindo
+DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/1ff049052
+ cec8d41/
+URL:https://whoever1662.github.io/meus-feeds/e/1ff049052cec8d41/
 END:VEVENT
 BEGIN:VEVENT
 UID:1ff049052cec8d41-20270202-prova@meus-feeds
-DTSTAMP:20270101T150427Z
+DTSTAMP:20270101T175239Z
 DTSTART;VALUE=DATE:20270202
 DTEND;VALUE=DATE:20270203
 SUMMARY:Prova · UFJF – 2 Substitutos
-DESCRIPTION:Concurso · https://whoever1662.github.io/meus-feeds/./#seguind
- o
-URL:https://whoever1662.github.io/meus-feeds/./#seguindo
+DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/1ff049052
+ cec8d41/
+URL:https://whoever1662.github.io/meus-feeds/e/1ff049052cec8d41/
 END:VEVENT
 BEGIN:VEVENT
 UID:1ff049052cec8d41-20270210-res@meus-feeds
-DTSTAMP:20270101T150427Z
+DTSTAMP:20270101T175239Z
 DTSTART;VALUE=DATE:20270210
 DTEND;VALUE=DATE:20270211
 SUMMARY:Resultado · UFJF – 2 Substitutos
-DESCRIPTION:Concurso · https://whoever1662.github.io/meus-feeds/./#seguind
- o
-URL:https://whoever1662.github.io/meus-feeds/./#seguindo
+DESCRIPTION:Física · https://whoever1662.github.io/meus-feeds/e/1ff049052
+ cec8d41/
+URL:https://whoever1662.github.io/meus-feeds/e/1ff049052cec8d41/
 END:VEVENT
 END:VCALENDAR
